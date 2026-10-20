@@ -3,7 +3,8 @@
 Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-20, through checkpoint 164, plus independent compatibility regressions.
 
 - [Android host and independent compatibility regressions](google-camera-photosphere-cleanroom-contract-checks-2026-10-20.md)
-- [Latest checkpoint 164: consuming capture handoff and exact yaw multiplier](google-camera-photosphere-checkpoint-164-capture-handoff.md)
+- [Latest checkpoint 165: native-to-Java integer progress and terminal lifecycle](google-camera-photosphere-checkpoint-165-java-progress.md)
+- [Checkpoint 164: consuming capture handoff and exact yaw multiplier](google-camera-photosphere-checkpoint-164-capture-handoff.md)
 - [Checkpoint 163: typed post-render metadata writer](google-camera-photosphere-checkpoint-163-typed-metadata-writer.md)
 - [Checkpoints 160–162: concrete manager, render queue and renderer](google-camera-photosphere-checkpoint-160-162-render-manager.md)
 - [Consolidated implementation map](google-camera-photosphere-implementation.md)
