@@ -62,3 +62,7 @@ The independent Rust engine already has an explicit nine-field append writer. It
 The Java consumer remains the distinct first-comma / last-duplicate-wins map proven from the original app. Native readback behavior is not inferred from that Java map.
 
 Remaining substantial parity work includes optional metadata production, file reset/restore/undo/error timing outside this path, native numerical details, non-null lens correction/device calibration, actual camera/UI integration and original-device capture/image comparisons. Static proof of the writer chain does not establish 1:1 GCam app or panorama equivalence.
+
+## Producer-chain and scalar follow-up
+
+[Checkpoint 164](google-camera-photosphere-checkpoint-164-capture-handoff.md) additionally proves that FinishCapture takes the SessionImpl from the capture builder and forwards that exact pointer into the queue record. It decodes the multiplier at 0x618d0 as 57.29577951308232, completing the ordinary finite yaw conversion arithmetic described above.
