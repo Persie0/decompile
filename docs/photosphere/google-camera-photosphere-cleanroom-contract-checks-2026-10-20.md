@@ -41,3 +41,10 @@ Source and current validation live in https://github.com/Persie0/PhotosphereClea
 
 ## Remaining original-reference requirements
 Retain a real stock session's actual indexed JPEGs, orientation sidecar, calibrated intrinsics/FOV, mode/device/rotation details, post-render metadata and final GPano JPEG. Per-stage thumbnails, features, masks and blend levels would allow numerical localization. Synthetic/emulator success alone does not close the remaining native solver, lens correction, sensor, preview, UI, timing or pixel-parity gaps.
+
+## Final Android verification
+[Playground 39504131894](https://github.com/Persie0/Playground/actions/runs/39504131894) passed the linked Android baseline: 9 JVM tests, lint, arm64/x86_64 builds, 16 KB alignment, APK generation and five native/persistence/gallery emulator tests. It reused the already passed Rust suites from 39502775603 at exactly unchanged native source.
+
+[Playground 39505113288](https://github.com/Persie0/Playground/actions/runs/39505113288) demonstrated three behavioral failures on the baseline: stale save, stale undo and absent exposure handoff. Persisted revisions and per-directory serialization now reject stale file mutations; the host uses valid exposure read from the original saved JPEG EXIF and retains its unknown-exposure fallback otherwise. The SDK's saved decimal exposure precision is treated as input data, not as an exact 1/30 fixture.
+
+[Playground 39508726628](https://github.com/Persie0/Playground/actions/runs/39508726628) passed 9 JVM and eight emulator tests and the packaged camera UI path: capture, force-stop recovery, undo/recapture, foreground rendering and gallery publication of a decodable 8192 x 4096 GPano 4:2:0 JPEG, with source hashes unchanged. These are emulator checks of the independent application, not stock GCam output comparisons.
