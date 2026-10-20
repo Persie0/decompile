@@ -101,3 +101,7 @@ There is enough architectural and behavioral knowledge to seed [PhotosphereClean
 A verified Java post-render mismatch was identified in the existing Rust engine: its typed reader called the strict raw parser, which rejected malformed/no-comma lines, and used Rust's Unicode trim instead of Java's control/ASCII trim. The new repository keeps the strict ordered parser separate and adds an explicitly named structural Java parser. Behavioral regression tests and engine validation are recorded in that repository.
 
 Full parity still needs original-device captures, calibration/lens data, per-stage image comparisons, solver/mask/pyramid validation, all-mode lifecycle coverage and camera/UI integration. Passing host/cross-compilation tests does not settle these gaps.
+
+## Checkpoint 163 follow-up
+
+The typed writer handoff identified as the next target above is now established. See [checkpoint 163](google-camera-photosphere-checkpoint-163-typed-metadata-writer.md): SessionImpl +0x80 returns its owned storage, storage +0x38 produces a concrete FilePathSessionStorage clone, and post-render helper 0x119ff0 calls that receiver's +0x18 writer after rendering succeeds. The earlier uncertainty is retained above as the historical scope of checkpoints 160–162.
