@@ -45,3 +45,5 @@ Subsequent findings should update the focused Markdown note and this index, pres
 
 - [177: final ports, executable contracts and verification](google-camera-photosphere-checkpoint-177-port-and-oracle-results.md) records focal-gradient scaling, the directly executed stop loop, 240 inverse/391 edge comparisons, reviewed code fixes and the exact implementation source pin.
 - The gyro calibration gate getter is now identified as effective horizontal FOV (radians), with a strict >70° rejection; it is distinct from Start's 90° reference angle.
+
+- [178: continuation audit](google-camera-photosphere-checkpoint-178-continuation-audit.md) retains full signed/byte caller execution, add-before-saturate correction, Rodrigues/storage and frozen-gradient comparisons, repeated-layout performance evidence, high-pitch startup, complete-Java producer search and passing Android20-test/camera validation.

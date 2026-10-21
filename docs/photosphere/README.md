@@ -1,6 +1,6 @@
 # Photo Sphere mapping index
 
-Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-21, through checkpoint 167, plus independent compatibility regressions.
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-21, through checkpoint178, plus independent compatibility regressions.
 
 - [Android host and independent compatibility regressions](google-camera-photosphere-cleanroom-contract-checks-2026-10-20.md)
 - [Latest checkpoint 167: covariance transport and Android orientation frames](google-camera-photosphere-checkpoint-167-covariance-frames.md)
@@ -30,3 +30,6 @@ Checkpoints [175](google-camera-photosphere-checkpoint-175-gyro-residual-refinem
 ### Ongoing investigation record
 
 Record every further discovery in a Markdown checkpoint in this directory, update the implementation map and ledger, and preserve the source/build hashes, addresses, reproduction commands, tests, port status and remaining uncertainty. Keep corrected assumptions visible as superseded findings. Preserve research originals/probes here and independently written implementation in PhotosphereCleanroom; do not claim full 1:1 behavior from isolated kernels or synthetic tests.
+
+
+[Checkpoint178: continued native oracles, pitched starts, producer audit and Android verification](google-camera-photosphere-checkpoint-178-continuation-audit.md) preserves the subsequent six-track investigation, full-plane signed/byte caller probes, frozen-gradient negative result, aligned-provider ancestry, corrected recovery fixtures and passing20-test packaged Android validation. Later implementation/performance work is appended with separate pins and evidence.

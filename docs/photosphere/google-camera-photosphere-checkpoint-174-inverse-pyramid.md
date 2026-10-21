@@ -94,3 +94,8 @@ The table itself is now recovered; complete caller-border, signed-extreme, and b
 ## Scope and limits
 
 This finding is about the **inverse reconstruction and quantization** gap only. It does not establish exact native forward-pyramid construction, mask normalization/feathering, channel source format, YUV plane mapping, or which collapse mode production Photo Sphere selects. The current RGB renderer may still be useful as an independent quality path; replacing it with the integer collapse requires matching the upstream pyramid coefficients and mask accumulator contracts as separate verified steps. Preserve the prior Gaussian reuse optimization; it changes neither decoded output nor the gap described here.
+
+
+## Checkpoint 178: full signed and byte callers executed
+
+The full-caller descriptor requires32 bytes including field+0x18=0x80000010. Its omission caused the previous assertion, not empty segment enumeration. New fail-closed direct Unicorn probes pass144 complete signed-plane comparisons at0x32bf50 and144 byte-plane comparisons at0x32b438, with both2N-2/2N-1 extents, min2x2 inputs, padded strides, signed extremes and prefilled destinations. A targeted all-minimum source/base1 case proves raw vertical Q16 is added before final signed saturation; clamping first is off by1. Byte tests include bases128..255 and coefficients0,1,-127,-128. [Detailed findings](../../research/photosphere/checkpoint178/inverse-full-plane.md) and [checkpoint178](google-camera-photosphere-checkpoint-178-continuation-audit.md) preserve commands, hooks, hashes, corrections and production limits. This supersedes the above outer-caller blocker only for the tested kernel contract; forward pyramids, masks and YUV integration remain open.

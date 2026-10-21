@@ -43,3 +43,8 @@ Live preview helpers may analyze/convert images, but the pose published to the t
 - All Actions run in public Playground; implementation source, APKs, screenshots and complete diagnostics remain private. No public artifact/cache is used for private material.
 
 Original-device calibration, sensor traces, final pixels, timing, stock UI, optional date/GPS producers, outer blend dispatch and all capture modes are still not established as 1:1. Native-kernel execution and synthetic host tests only establish their stated contracts.
+
+
+## Continuation result (checkpoint178)
+
+Run39594373526 built both release ABIs/APK and passed18/19 Android tests; the failure was a tamper fixture that wrote JSONObject.remove's returned scalar instead of the modified object. Continuation source0dc153ff76106eb5a8f015fd1bd2fbec4cd2365d fixes that fixture and allows native-supported pitched starts through the existing pose-aware layout. Run39612046648 passed45 JVM/20 emulator tests, lint, APK/alignment checks, and the complete packaged two-photo capture/recovery/undo/render/progress/gallery flow. Source JPEG hashes remained unchanged. Unchanged native inputs and the private fixture digest were verified before reusing the earlier Rust/JNI evidence. See [checkpoint178](google-camera-photosphere-checkpoint-178-continuation-audit.md) for exact artifacts, native caller corrections and subsequent work.

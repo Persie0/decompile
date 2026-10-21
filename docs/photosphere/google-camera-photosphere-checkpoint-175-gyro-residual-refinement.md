@@ -50,3 +50,8 @@ The exhaustive result is scoped to this exact APK/source archive and those Java 
 ## Reproduction snippets
 
 The original ELF can be rechecked with `sha256sum research/native/liblightcycle.so`. Existing ARM64 disassembly captures are in `research/live_tracker/calibration-bridge.txt`, `research/live_tracker/native-calibration-core.txt`, and `research/live_tracker/frameprocessor-detail.txt`; the follow-up register-level dump can be regenerated from the ELF with Capstone. The relevant call sites are `0xefe38` (Start context getter), `0xf2458` (Start), `0xf24b4` (frame/update path), `0xf2a54` (retained calibration matrices), `0xf2488` (End receiver), `0xf2fac` (End core), `0xf2b44` (composition/residual), and `0xf2e54` (matrix-to-vector conversion). The double constants decode directly from `.rodata`: `0x61b40 = 1.2217304763960306 = 70°`, `0x61ae0 = 0.017453292519943295 = π/180`.
+
+
+## Checkpoint 178 refinement of A and B
+
+The next trace resolves the retained input distinction left open above: Start helper 0xf2a54 initializes A to identity, while B is the ongoing visual solver output through 0xf40f0 and 0xf4010/0xf2af8. Successful output writes B; early failures leave it unchanged, although the caller still rolls the retained B state at +0x244..+0x264. A is not a frame-derived transform. The residual-rate equation and the finding that Java does not apply the returned bias are unchanged. See [checkpoint 178](google-camera-photosphere-checkpoint-178-continuation-audit.md) for the retained phase-two findings and validation provenance.
