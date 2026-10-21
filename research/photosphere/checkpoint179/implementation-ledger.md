@@ -11,6 +11,6 @@ Task 1: complete. Cache spec and quality approved in independent scoped and broa
 
 Task 2: complete. Complete signed16/byte plane helpers reviewed, numeric original-oracle fixtures tested; isolated from productionRGB.
 
-Task 3: implementation and static review complete. Persistent corner cue, separate edge ROI, scaled density, narrow large-font RTL clip and premultiplied pixel scan corrections accepted. Actual Android validation pending.
+Task 3: implementation and static review complete. Persistent corner cue, separate edge ROI, scaled density, narrow large-font RTL clip and premultiplied pixel scan corrections accepted. Actual Android validation passed45 JVM/22 Android plus complete camera flow; post-change corner/edge screenshot reviewed.
 
-Integration source64d80e23c38361e176a818bbfa34145714d43f8a; all10uploadedblobs verified. Local fullRust259/253/259 and45Kotlinchecks passed. Public source-pinned run39616414940queued; previous20-test run39612046648passedsource0dc153ff.
+Integration source64d80e23c38361e176a818bbfa34145714d43f8a; all10uploadedblobs verified. Local fullRust259/253/259 and45Kotlinchecks passed. Public source-pinned run39616414940passed259/253/259 Rust,45 JVM,22 Android and full camera flow; evidencee06b7c6d and private0.5 APK linked in checkpoint179.
