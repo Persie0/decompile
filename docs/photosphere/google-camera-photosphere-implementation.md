@@ -84,7 +84,7 @@ EXIF + GPano XMP
 MediaStore / Google Photos
 ```
 
-The important architectural point is that Google does **not** continuously capture full-resolution images. It uses a small preview stream for tracking and only requests a full-resolution JPEG when the native target/capture logic says the camera is in an acceptable pose.
+Google uses a small preview stream and requests a full-resolution JPEG only when target/capture logic accepts the pose. Checkpoints 168–174 refine earlier tracking descriptions: the pose returned to the live target gate is the last sensor rotation supplied through SetFilteredRotation; preview conversion/analysis is not evidence of a visual correction entering that pose mailbox.
 
 ---
 
@@ -240,7 +240,7 @@ LightCycle performs a short gyro calibration sequence around target acquisition:
 - Java accumulates integrated gyro values, sample count, and elapsed time.
 - `EndGyroCalibration(integratedGyro, sampleCount, elapsedMs``
 
-The native method returns a three-element bias vector. The inspected Java UI logs the result. The listener subtracts a separate external vector initialized/reset to zero; a learned assignment to that vector was not found. Native retention/application of a bias estimate remains unresolved. See checkpoints 166–167.
+The native method returns a three-element bias vector. The inspected Java UI logs the result. The listener subtracts a separate external vector initialized/reset to zero; a learned assignment to that vector was not found. The native result is a bounded residual rotation-rate estimate; no learned assignment into the published pose mailbox or Java bias array was found in the complete source/alias-aware scan. Exact residual composition and quality-getter semantics remain scoped in checkpoint 169. See checkpoints 166–169.
 
 This calibration is separate from the normal orientation estimator.
 
@@ -768,7 +768,7 @@ C. LIVE TRACKING
   10. Integrate gyro and gravity correction continuously.
   11. Send filtered 4x4 rotation to native engine.
   12. Send low-res preview frame to ProcessFrame().
-  13. Native engine evaluates visual tracking + target geometry + movement.
+  13. Native engine processes the preview, copies the supplied sensor pose, and evaluates target geometry + movement (checkpoint 170).
   14. Adapt angular hit tolerance based on phone motion.
   15. Render target dots from native target orientation matrices.
 
@@ -823,7 +823,7 @@ H. OUTPUT
 
 Several design decisions explain why this can run completely locally:
 
-1. **Tiny tracking stream.** Visual tracking is done from a roughly 320-pixel-wide preview rather than full-resolution camera images.
+1. **Tiny preview stream.** Roughly 320-pixel-wide preview processing keeps conversion/display costs small. Checkpoint 170 finds no visual correction entering the published sensor-pose mailbox; captured-image alignment is a separate visual stage.
 2. **Sparse full-resolution captures.** High-resolution JPEGs only exist for accepted target positions.
 3. **Sensor prior.** Gyroscope/gravity pose gives image matching a good initial estimate.
 4. **Incremental alignment.** Work is performed during capture rather than postponing everything until the user presses Finish.
@@ -1499,7 +1499,8 @@ This pass resolves the native capture flags and the second rejection check used 
 The JNI function at `0x001eeef4` performs this sequence after processing the low-resolution frame:
 
 ```text
-frame_pose = tracker.ProcessFrame(preview, width, height)
+processor.ProcessFrame(preview, width, height)
+frame_pose = processor.GetFilteredRotation()  // last SetFilteredRotation matrix
 target_hit = session_builder.TargetHit(frame_pose)
 
 PhotoSkippedTooFast = false
@@ -1526,7 +1527,7 @@ This corrects the earlier broad description that `MovingTooFast(`` might represe
 
 The JNI wrapper `LightCycleNative.DeviceOrientationStatus(``:
 
-1. asks the frame/tracker object for the current 3x3 camera pose;
+1. copies the frame processor's last supplied filtered sensor rotation (checkpoint 170);
 2. calls the same `CaptureSessionBuilderImpl` vtable method at offset `+0x78` that `ProcessFrame(`` uses as its second rejection test.
 
 The Java caller `p000.exh.m8000a(`` forwards the result into `p000.exp`. Java interprets:
@@ -2615,3 +2616,8 @@ Pinned public [Rust #37865294570](https://github.com/Persie0/Playground/actions/
 **Checkpoint 141–143 native seam & Gamma pair correction:** stock main stitcher `FUN_00433478` calls mask helper `FUN_0043605c` which invokes the native occupancy-run RLE decode virtual `+0x58` with **fill=1**, creating dense 0/1 masks in the principal seam path (not merely unrelated temporary graph-cut buffers, which use fill=100). Independent `FUN_00437498` also decodes masks with 1. Pinned [Ghidra #37865506963](https://github.com/Persie0/Playground/actions/runs/37865506963) **2/2 green**. Blender's final per-level receiver path still not exhaustively traced.
 
 Native `FUN_00440994` pairs only actual ray-observing cameras, so [`PhotosphereRust` commit `2c25f51c`](https://github.com/Persie0/PhotosphereRust/commit/2c25f51c157c2dbf05eec5e407214da5deea02b4) removes the *extra nonnative coarse FOV overlap matrix* from `collect_gamma_pair_samples`, preserving the separate robust-gain estimator's heuristic. Regression has an off-center-camera case with 125° separated nominal forward axes: native-style real shared rays are counted. Full pinned [Rust suite #37865764783](https://github.com/Persie0/Playground/actions/runs/37865764783) **3/3 green**, **178 default / 174 portable / 178 Android-JNI**; both actual Android target `cargo check` jobs [#37865771640](https://github.com/Persie0/Playground/actions/runs/37865771640) **2/2 green**. Together with full-size JPEG scanline Q30 Gamma, these are implemented and tested, but real Google-camera capture parity and physical device resource benchmarks remain outstanding. [Full checkpoint 138–143 report](google-camera-photosphere-checkpoint-138-140-streaming-jpeg.md).
+
+
+## 2026-10-21 — Checkpoints 168–174: parallel native audit
+
+[Checkpoint 168](google-camera-photosphere-checkpoint-168-parallel-native-audit.md) indexes the six focused notes and preserves corrections to previous interpretations. The complete original Java archive and original ELF were reassembled and SHA-256 verified. New evidence covers the native gyro-calibration gate, sensor-pose mailbox, start-pitch target lattice, optional GPano integer parsing, flow convergence and signed int16 inverse-pyramid edges. The independent port adds the verified start-pitch/actual-axis target behavior and optional metadata contracts, with legacy layout recovery retained. Full device/pixel/UI parity remains unverified; each focused checkpoint states its remaining boundaries.

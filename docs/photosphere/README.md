@@ -18,3 +18,8 @@ Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-21, through che
 The consolidated map and historical “completion summary” contain findings from different investigation dates. Newer checkpoint evidence supersedes older inferences where explicitly corrected. Neither static coverage nor successful Rust tests establishes complete Google Camera behavior or image equality.
 
 Checkpoint 163 establishes the typed post-render writer chain through 0x119ff0. Remaining targets include optional metadata production, other lifecycle/error paths, runtime calibration, original-device fixtures and numerical comparisons for 1:1 parity.
+
+
+## Latest parallel investigation (2026-10-21)
+
+[Checkpoint 168: full evidence index and corrections](google-camera-photosphere-checkpoint-168-parallel-native-audit.md) links checkpoints 169–174 for gyro calibration, live pose, initial target geometry, GPano metadata, optical flow, and inverse pyramids. Earlier checkpoints are retained; the index identifies the statements superseded by new direct Java/native evidence. Research probes are preserved in `tools/photosphere/checkpoint168/`.
