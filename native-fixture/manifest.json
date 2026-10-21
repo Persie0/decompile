@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "apk_sha256": "9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47",
+  "entry": "lib/arm64-v8a/liblightcycle.so",
+  "sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "size": 4286776,
+  "chunk_size": 196608,
+  "parts": [
+    {
+      "path": "native-fixture/part-000.b64",
+      "size": 196608,
+      "sha256": "d56350b6a68d7b67ce23d28a6b0885e924a97afabbde10113e354a4ed73d3435",
+      "blob": "b6ff97a19461e9dd1a2bb2f4c889c6eca6114043"
+    },
+    {
+      "path": "native-fixture/part-001.b64",
+      "size": 196608,
+      "sha256": "e84a0fa124eff01c245a796aea9ce2c68e8fc6fc8c26fd8ab5868a2de8a2099d",
+      "blob": "e89356b76390369a8b16f3aa0019e63fdce41023"
+    },
+    {
+      "path": "native-fixture/part-002.b64",
+      "size": 196608,
+      "sha256": "e9a6b1cbc1f3758c5207768b8430b74649acd48b6d282dd55a62f1769311d3d9",
+      "blob": "8d37be0d2348e31c06ff3dcbaa4973a64461a05f"
+    },
+    {
+      "path": "native-fixture/part-003.b64",
+      "size": 196608,
+      "sha256": "44692d30511ba6ad609df79c694b81bc097cfa608d4a3c5ed9c006e8fb0bd3dd",
+      "blob": "08b7a69d5503576479773f91761ae6079c929a3f"
+    },
+    {
+      "path": "native-fixture/part-004.b64",
+      "size": 196608,
+      "sha256": "c2349a51489790a0f7f881bf96d4f4e12d3527f314227eee9327c77c45901d74",
+      "blob": "b22581f94114d05a7183e824020588f8e2307d35"
+    },
+    {
+      "path": "native-fixture/part-005.b64",
+      "size": 196608,
+      "sha256": "edf7291de580a7f52c08c366acac980674d195fed26dd1f2d34acc4c710fd4ca",
+      "blob": "be2d7114a1e458b917f61a598f379447a7067279"
+    },
+    {
+      "path": "native-fixture/part-006.b64",
+      "size": 196608,
+      "sha256": "b5dd624c68c3790b7489c1a7e13782745413e58c5905521f99c551b4c559e6d1",
+      "blob": "58bf3bc12e8136256956204873f986c8caab2bb9"
+    },
+    {
+      "path": "native-fixture/part-007.b64",
+      "size": 196608,
+      "sha256": "21b273f97f68b32648fb3c9ba9f6033c573205ffc762ac78f47bdb00350ee938",
+      "blob": "6d936a26aeddbe2ef1028aa918d16b88141a0b6a"
+    },
+    {
+      "path": "native-fixture/part-008.b64",
+      "size": 196608,
+      "sha256": "2de0f7ed9057a1c31bab84dec41f7625d7ecf97729628b79f14602d414bf3783",
+      "blob": "076dbb7176637c2694eb93a82b7adbd1adaba4fc"
+    },
+    {
+      "path": "native-fixture/part-009.b64",
+      "size": 196608,
+      "sha256": "e3fa1a29d19176be2024a5af5d175ecb7146a330f7ddcf82b2da19b55ce71a65",
+      "blob": "c14d4b9855f8c2d016221096b4c2d9226c0c230b"
+    },
+    {
+      "path": "native-fixture/part-010.b64",
+      "size": 196608,
+      "sha256": "43110bcc949d8f0e56e61c7f2a9a94e7bf1296cfc933734734941fb71404cc7e",
+      "blob": "50ed1ce3c29aede6cc866fd71b95a31b5f9372c8"
+    },
+    {
+      "path": "native-fixture/part-011.b64",
+      "size": 196608,
+      "sha256": "91725afb4652689b1d53158b8a414a745e1ba0aa711c038758ca4ccf6ff02455",
+      "blob": "3847b043eb089b479b0f02636fa5ef983c9479f0"
+    },
+    {
+      "path": "native-fixture/part-012.b64",
+      "size": 196608,
+      "sha256": "59d62f7680e9cdfe36c8fc68e05ff94824df58c9e144c994c41f30e2c8292ae4",
+      "blob": "7d053ea63cc4aefdf78f41e428664361d221a339"
+    },
+    {
+      "path": "native-fixture/part-013.b64",
+      "size": 196608,
+      "sha256": "f2d4594bb0c4916f276fd58aa1e8b64a9ddcc68fa1c254ac56c3309dc8b7ebd2",
+      "blob": "0d147e672af960d1eff47fc05374a85e2033bacf"
+    },
+    {
+      "path": "native-fixture/part-014.b64",
+      "size": 196608,
+      "sha256": "aca107bbb2a789ed2535e205aaa54682420ae5a28a9fdd413a21435b40d6a798",
+      "blob": "ba0fe2b62b82ced3bca45bcbc864277988b9f47e"
+    },
+    {
+      "path": "native-fixture/part-015.b64",
+      "size": 196608,
+      "sha256": "68c0f717997e38923b3330387b8883f0818264bf8709aaf8737f7b24113badc4",
+      "blob": "51e86d8146d542c2840d2f4b4e21851c209fbed5"
+    },
+    {
+      "path": "native-fixture/part-016.b64",
+      "size": 196608,
+      "sha256": "e4045c5d6c4f62b0ca927076ef4d84aeaf75c00bd40dd01dde4f4e368fefae56",
+      "blob": "afd85412b460da50b068705cdf1ca7df188b6c1f"
+    },
+    {
+      "path": "native-fixture/part-017.b64",
+      "size": 196608,
+      "sha256": "479ac6943bdbdc0db968feb4229a3113a4f67f0871980c0bdaa37c1726b46812",
+      "blob": "8cefbb4e7648fec60bbf305af39501b1eb4475f1"
+    },
+    {
+      "path": "native-fixture/part-018.b64",
+      "size": 196608,
+      "sha256": "22107c1c9547d99fb51635962121a577a41a39d674b38bb83fa16209cb82923e",
+      "blob": "1af4ce5409382546f94ae48022d6ce057b2cb05f"
+    },
+    {
+      "path": "native-fixture/part-019.b64",
+      "size": 196608,
+      "sha256": "4b4fefdfa6d11211168a747958c198b67136321eeb523a1696bab46778983df5",
+      "blob": "9248c7bdc3bc90805a3f7c470d4210117e43851d"
+    },
+    {
+      "path": "native-fixture/part-020.b64",
+      "size": 196608,
+      "sha256": "83d0a3031aea3ac2eada9bc6237b6b4de50ae9d1a6d40c08c609a9352d922a2f",
+      "blob": "a3f0fd27e9e4a1ee71ca4283dd9d547238b3c27a"
+    },
+    {
+      "path": "native-fixture/part-021.b64",
+      "size": 158008,
+      "sha256": "154ffdc8cc1de5c1ee9c7c96dafaad6ad64aa06b9fde8ac8e963b67acbfe185b",
+      "blob": "7492c27089246b2f21a66897033b05bde51dbb4d"
+    }
+  ]
+}
