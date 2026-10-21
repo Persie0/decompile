@@ -23,6 +23,21 @@ For the audited `liblightcycle.so` hash `878feb4ab3912bc0a4c399d9eb14b6c615926e1
 4. `FUN_0042b438` applies the corresponding spatial interpolation, converts the signed coefficient to a byte increment with `+0x7f` then arithmetic `>>7`, interprets the pre-existing base byte as `int8_t`, adds, and clamps to `[0,255]`.
 5. The alternate collapse dispatch calls a two-pass edge-only row correction before each upsample-add. The helper updates left/right edge samples in order, only for widths at least 6; interior rows are not globally blurred. The mode bit's product meaning is still unknown.
 
+### Recovered inverse phase table
+
+The original `FUN_0042da60` export (`research/ghidra-isolated/32da60.c`, raw ELF VA `0x32da60`) closes the main phase-table gap. It is called from `FUN_0042bf50` on interior regions and requires the destination height to be exactly `2 * source_height - 1`. Its first argument's low bit enables the final interior row; the caller separately handles the outer top and bottom border rows. The active 1D phase rules, applied left-to-right and then top-to-bottom, are:
+
+| Destination coordinate `k` | Source support | Q16 operation |
+| --- | --- | --- |
+| `k = 0` | source `0,1` | `q90(src[0], src[1])` |
+| odd `k = 2i+1` | source `i,i+1` | `qhalf(src[i], src[i+1])` |
+| interior even `k = 2i` | source `i-1,i,i+1` | `q801010(src[i-1], src[i], src[i+1])` |
+| final even `k = 2n-2` (only for output length `2n-1`) | source `n-1,n-2` | `q90(src[n-1], src[n-2])` |
+
+Here `q90(a,b) = sat16(((a*0x7333 + b*0x0ccd)*2 + 0x8000) >> 16)`, `qhalf(a,b) = sat16(((a+b)*0x8000 + 0x8000) >> 16)`, and `q801010(l,c,r) = sat16(((c*0x6666 + (l+r)*0x0ccd)*2 + 0x8000) >> 16)`. `sat16` clamps to `[-32767,32767]`. The right endpoint uses 90% of the last sample and 10% of its predecessor. If the caller requests output length `2n-2`, the last coordinate is odd and uses the half phase; the final even endpoint is absent.
+
+For the 2D interior, first expand every source row horizontally, then expand each resulting column vertically. The decompiled `FUN_0042da60` contains the same alternating half and 80/10/10 rows, while `FUN_0042bf50` supplies edge rows and accepts each dimension in `[2n-2, 2n-1]`. The direct 2D helper leaves target rows `0` and `height-1` for that caller; `param_1 & 1` controls whether it writes target row `height-2`.
+
 ## Native binary capstone verification and a completed scalar kernel
 
 The locally provisioned ELF matches the audited SHA-256 above. Capstone confirms these Ghidra VA function spans (Ghidra base is the raw ELF mapping plus `0x00100000`):
@@ -33,6 +48,7 @@ The locally provisioned ELF matches the audited SHA-256 above. Capstone confirms
 | `FUN_0042bf50` | `0x0042bf50..0x0042cb17` | Signed-16 upsample-add; rejects dimension mismatch outside `2*src-2 .. 2*src-1`. Scalar path and alias/alignment-checked NEON fast paths. |
 | `FUN_0042b438` | `0x0042b438..0x0042bf4f` | Signed-16-to-byte reconstruction, same dimensional bounds, scalar and NEON paths. |
 | `FUN_0042cc34` | `0x0042cc34..0x0042cd53` | Alternate edge update; early return when width < 6 or height < 1; signed row-stride traversal. |
+| `FUN_0042da60` | `0x0042da60..0x0042e20f` | Interior 2D inverse-pyramid phase kernel; target height must equal `2*src_h-1`; low bit of first argument enables the last interior row. |
 
 The native edge helper's recovered ordered per-row update is now executable as an independent scalar reference in [scalar_reference.py](scalar_reference.py):
 
@@ -48,7 +64,9 @@ The leftmost and rightmost updates wrap across the row. This order follows the n
 
 The [Unicorn differential probe](unicorn_edge_probe.py) maps the exact ELF PT_LOAD bytes and compares native output against the scalar reference across width 0–12, height 0–4, three padded strides, signed extremes, and two consecutive calls. `python3 research/blend_parity/unicorn_edge_probe.py` passes **391 single/double-pass checks** against the verified SHA-256 binary. `python3 research/blend_parity/scalar_reference.py` also passes its standalone contract checks. This is native differential verification of the edge helper, not yet of the main inverse-pyramid kernel.
 
-The remaining incomplete part is the main 2D phase table inside `FUN_0042bf50` and its byte counterpart. The exact native dispatch bounds are now known, but this note does not fabricate which Q15 interpolant each 2D parity/border coordinate selects. Ghidra exports or a controlled native wrapper fixture are still needed to complete that table without guessing.
+The phase table is now represented as an independent scalar implementation in [scalar_reference.py](scalar_reference.py). Its direct native differential is in [unicorn_inverse_probe.py](unicorn_inverse_probe.py). The table is separable, but the distinction between the interior kernel and its caller matters: `FUN_0042da60` leaves the two outer vertical rows for `FUN_0042bf50`, and signed-extreme/boundary cases still need exact differential coverage before calling the entire parent collapse path a bit-exact port.
+
+The Unicorn harness maps the audited ELF at raw VA, applies its relative relocations, and stubs the allocation/byte helper imports used by this call. With ELF hash `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`, `python3 research/blend_parity/unicorn_inverse_probe.py` compares the native kernel against the independently authored reference on **120** deterministic cases: source widths 3–8, heights 3–7, both valid destination widths (`2n-2`, `2n-1`), and both final-row flag states, using signed values in `[-1000,1000]`. It compares the full output, including rows the helper leaves untouched. All 120 pass. An additional sweep using signed-extreme inputs found 1-LSB differences in 28/120 cases, concentrated in small dimensions and truncated-width/edge coordinates; these are not hidden by the moderate-value pass and remain an exact-arithmetic follow-up.
 
 These points come from [checkpoint 66](https://github.com/Persie0/decompile/blob/research/photosphere-160-162/docs/photosphere/google-camera-photosphere-checkpoint-66-blender-collapse-and-source-registers.md) and [checkpoint 67](https://github.com/Persie0/decompile/blob/research/photosphere-160-162/docs/photosphere/google-camera-photosphere-checkpoint-67-fixed-point-inverse-pyramid.md), whose evidence cites successful Ghidra and independent AArch64 numeric-readback jobs against the pinned binary.
 
@@ -56,7 +74,7 @@ These points come from [checkpoint 66](https://github.com/Persie0/decompile/blob
 
 Add a small scalar 2D collapse module that operates on explicit width, height, row stride, and signed-16 slices. Keep the existing scalar helpers as arithmetic kernels, but implement the `FUN_0042bf50` dispatch as a separate phase-aware pass. Model the ordinary and alternate collapse modes explicitly; in alternate mode preserve the recovered ordered edge updates rather than approximating them with a generic blur. Add a final base-image pass implementing the signed-base-byte conversion and clamp.
 
-Before wiring it into `stitch.rs`, establish the per-coordinate dispatch table from the mapped native kernel (or run controlled calls against the locally provisioned native binary). A single two-dimensional phase table should specify which neighboring sample(s), coefficient formula, and border branch apply for every `(x parity, y parity)` combination, including last row/column. Do not infer the missing phase mapping from the coefficient names alone. Once confirmed, render fixture pyramids through the local scalar implementation and compare every output sample against native `FUN_0042bf50`/`FUN_0042b438` calls; then test row padding, odd/even dimensions, the minimum valid width, signed extremes, and the alternate edge mode.
+Before wiring it into `stitch.rs`, run the scalar reference against `FUN_0042bf50` and `FUN_0042b438` directly as well as `FUN_0042da60`; the current Unicorn probe verifies the interior stage, not the full recursive caller or byte reconstruction. Resolve the 1-LSB signed-extreme cases, then compare every output sample on odd/even and cropped dimensions, padded strides, minimum valid sizes, and alternate mode. Keep the existing Gaussian reuse optimization, which already preserves decoded hashes and measured performance.
 
 Useful exact scalar oracles already represented by local tests include:
 
@@ -69,7 +87,7 @@ Useful exact scalar oracles already represented by local tests include:
 | final base byte `0xff`, coefficient `0` | `0` |
 | edge mean `(-1, -1, 0)` | `0` (C division truncates toward zero) |
 
-The phase/dispatch table remains the blocker for claiming exact 2D behavior; these scalar oracles do not prove border parity. Avoid comparing JPEG bytes until this native integer collapse is exercised at the decoded-pixel stage.
+The table itself is now recovered; complete caller-border, signed-extreme, and byte-output differentials remain the blockers for claiming end-to-end exact behavior. Avoid comparing JPEG bytes until this native integer collapse is exercised at the decoded-pixel stage.
 
 ## Scope and limits
 

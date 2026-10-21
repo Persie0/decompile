@@ -1,10 +1,4 @@
-"""Independent scalar reference for the mapped alternate-collapse edge pass.
-
-The normal inverse upsample kernel still needs its complete 2D phase table.
-This module only implements the separately recovered width>=6 edge helper
-(`FUN_0042cc34`) and its caller's two-pass repetition.
-"""
-
+"""Independent scalar contracts for the mapped inverse-pyramid kernels."""
 from __future__ import annotations
 
 
@@ -21,14 +15,86 @@ def _mean3(a: int, b: int, c: int) -> int:
     return _sat_i16(_trunc_div3(a + b + c))
 
 
+def _q90(a: int, b: int) -> int:
+    return _sat_i16(((a * 0x7333 + b * 0x0CCD) * 2 + 0x8000) >> 16)
+
+
+def _qhalf(a: int, b: int) -> int:
+    return _sat_i16(((a + b) * 0x8000 + 0x8000) >> 16)
+
+
+def _q801010(left: int, center: int, right: int) -> int:
+    return _sat_i16(((center * 0x6666 + (left + right) * 0x0CCD) * 2 + 0x8000) >> 16)
+
+
+def inverse_axis(
+    values: list[int], out_len: int | None = None, *, saturate: bool = True
+) -> list[int]:
+    """Upsample one axis using the native signed-16 Q16 phase table.
+
+    Output samples follow the `2n-1` grid, optionally omitting its final sample
+    (`2n-2`). The final 90/10 edge phase therefore exists only when the full
+    even endpoint is present.
+    """
+    n = len(values)
+    if n < 2:
+        raise ValueError("inverse pyramid axis requires at least two samples")
+    if out_len is None:
+        out_len = 2 * n - 1
+    if out_len not in (2 * n - 2, 2 * n - 1):
+        raise ValueError("output axis length must be 2n-2 or 2n-1")
+    out: list[int] = []
+    def store(value: int) -> int:
+        if saturate:
+            return _sat_i16(value)
+        return ((value + 0x8000) & 0xFFFF) - 0x8000
+    for k in range(out_len):
+        if k == 0:
+            out.append(store(((values[0] * 0x7333 + values[1] * 0x0CCD) * 2 + 0x8000) >> 16))
+        elif k & 1:
+            out.append(store(((values[k // 2] + values[k // 2 + 1]) * 0x8000 + 0x8000) >> 16))
+        elif k == 2 * n - 2:
+            out.append(store(((values[-1] * 0x7333 + values[-2] * 0x0CCD) * 2 + 0x8000) >> 16))
+        else:
+            i = k // 2
+            out.append(store(((values[i] * 0x6666 + (values[i - 1] + values[i + 1]) * 0x0CCD) * 2 + 0x8000) >> 16))
+    return out
+
+
+def inverse_upsample_reference(
+    source: list[list[int]], out_width: int, *, process_final_interior_row: bool = True
+) -> list[list[int]]:
+    """Scalar reference for the region handled by FUN_0042da60.
+
+    The native caller handles the outer top/bottom borders separately. This
+    function returns those rows as zero and models the kernel's final-row flag.
+    Its supported native height is exactly `2 * source_height - 1`.
+    """
+    if not source or not source[0]:
+        raise ValueError("source image must be non-empty")
+    width = len(source[0])
+    if any(len(row) != width for row in source):
+        raise ValueError("all source rows must have the same width")
+    if out_width not in (2 * width - 2, 2 * width - 1):
+        raise ValueError("output width must be 2n-2 or 2n-1")
+
+    horizontal = [inverse_axis(row, out_width, saturate=False) for row in source]
+    out_height = 2 * len(source) - 1
+    out = [[0] * out_width for _ in range(out_height)]
+    last_row = out_height - 2 if process_final_interior_row else out_height - 3
+    for x in range(out_width):
+        vertical = inverse_axis([row[x] for row in horizontal])
+        for y in range(1, last_row + 1):
+            out[y][x] = vertical[y]
+    return out
+
+
 def edge_pass(rows: list[list[int]]) -> None:
     """Apply one in-place native-contract horizontal boundary pass.
 
     For width >= 6, the helper updates p1 first, then derives p0 from that
     updated value. The last output uses old neighbors, then the penultimate
-    output sees the updated last sample. Rows are independent;
-    each list is the logical row, so any byte stride/padding is outside this
-    compact reference representation.
+    output sees the updated last sample. Rows are independent.
     """
     if not rows or len(rows[0]) < 6:
         return
@@ -53,12 +119,14 @@ def _self_test() -> None:
     row = [[0, 30, 60, 90, 120, 150]]
     alternate_collapse_edge_correction(row)
     assert row == [[66, 50, 60, 90, 91, 83]], row
-
-    # Native signed division truncates toward zero, then clamps to avoid -32768.
+    assert _q90(1000, 0) == 900
+    assert _q90(-1000, 0) == -900
+    assert _qhalf(-1, 0) == 0
+    assert _sat_i16(-34000) == -32767
+    assert _q801010(100, 200, 300) == 200
     assert _mean3(-1, -1, 0) == 0
     assert _mean3(-32768, -32768, -32768) == -32767
-
-    # Widths below six are untouched by the native helper.
+    assert inverse_axis([0, 10, 20, 30]) == [1, 5, 10, 15, 20, 25, 29]
     short = [[-4, 0, 5, 11, 24]]
     before = [short[0][:]]
     edge_pass(short)
@@ -67,4 +135,4 @@ def _self_test() -> None:
 
 if __name__ == "__main__":
     _self_test()
-    print("alternate edge scalar reference: 3 contract checks passed")
+    print("inverse-pyramid scalar reference: phase and edge checks passed")

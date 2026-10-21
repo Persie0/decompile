@@ -1,6 +1,6 @@
 # Rotational flow: audited ELF probe findings
 
-The private ELF at `research/native/liblightcycle.so` was SHA-256 verified as `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1` before inspection. This note records static AArch64 observations only; the binary was not executed.
+The private ELF at `research/native/liblightcycle.so` was SHA-256 verified as `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1` before inspection. This note records static AArch64 observations and a bounded Unicorn run of the coordinator with controlled stubs; the binary was not run as an Android application.
 
 ## Established from the instruction path
 
@@ -14,16 +14,22 @@ The private ELF at `research/native/liblightcycle.so` was SHA-256 verified as `8
 
 ## Stop-path control-flow detail
 
-`FUN_001ffc30` initializes its local counter `w22` to zero before its first iteration. Every iteration applies the update before measuring the vector norm. If the norm is `>= 0.0010000000474974513`, it increments `w22`, then checks the maximum field at solver `+0x0c`. If the norm is below the threshold, it does not increment `w22`; it loops again only while `w22 <= [solver+0x10]`, otherwise returns with success determined by `w22 < max`.
-
-That is the exact branch shape, but the source-level meaning of the second field and whether another caller initializes/adjusts these fields remains to be confirmed in the focused Ghidra read. I did not change Rust convergence behavior based on the threshold literal alone. In particular, the branch should not yet be paraphrased as a simple “minimum N total iterations” policy.
+`FUN_001ffc30` starts its loop counter at zero. Each iteration applies the update and measures its norm. The raw branch at `0xffe9c` sends norm >= threshold to the increment block at `0xffdc0`. The strict-small path compares the current counter with the minimum field; `b.le` at `0xffea8` also targets `0xffdc0`, so every continued iteration increments the counter. The loop stops early only when `norm < threshold` and the current counter is greater than the minimum; otherwise it continues until the maximum count. The strict comparison and exact branch targets are confirmed by raw instruction bytes, Capstone, and the bounded Unicorn harness.
 
 ## Rust port status
 
-No production code changes were made. The current model row and Rodrigues sign already match mapped behavior. Candidate gradient interpolation/scaling and exact stop-counter semantics still need end-to-end argument tracing and the Ghidra decompilation. Existing Rust uses rounded target-gradient lookup and a different residual-improvement early break; whether either is a safe replacement depends on that remaining evidence and an image-level regression.
+The current model row and Rodrigues sign already match mapped behavior. The current Rust also has a residual-improvement early break and uses rounded target-gradient lookup; these behaviors remain distinct from the original and are not changed by this convergence correction.
 
 Reproduce the raw probe with:
 
 ```sh
 python3 research/rotational_flow/probe_flow.py research/native/liblightcycle.so --range sample:0xff7dc:0x2d0 --range solve:0xfff14:0x240
 ```
+
+## Field initialization and bounded-loop interpretation
+
+The constructor `FUN_001f327c` stores the 64-bit value from raw rodata VA `0x61778` (`0x0000003200000000`) at outer-object offset `+0x80` and stores integer `3` at `+0x88`. The optimizer passes `outer + 0x78` to `FUN_001ffc30` (raw `0xf44c8`), so the coordinator reads maximum `50` at subobject `+0x0c` and minimum `3` at `+0x10`.
+
+The bounded Unicorn probe executes the original coordinator loop and original norm/threshold methods with stubs for model projection, row preparation, matrix solve, update, and scratch-vector handling. A sequence of four `0.002f` updates followed by `0.0005f` returns after five iterations. An all-`0.0005f` sequence also returns after five iterations; the first four small updates continue and increment the counter, and the fifth small update exits because the pre-increment counter is 4 > 3. Fifty consecutive `0.002f` updates hit the maximum and return false. These tests validate the native stop-control-flow only, not the model's image/update values.
+
+The earlier isolated Ghidra export had an invalid PIC control-flow graph and misleading branch interpretation. `research/ghidra-analyzed/ffc30.c` is now an analyzed export consistent with the machine-code behavior. Raw Capstone branch targets and execution remain the source of truth.

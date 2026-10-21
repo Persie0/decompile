@@ -9,6 +9,7 @@ independent scalar reference. It does not copy or patch native code.
 from __future__ import annotations
 
 import hashlib
+import os
 import random
 import struct
 from pathlib import Path
@@ -23,7 +24,7 @@ from unicorn.arm64_const import UC_ARM64_REG_X30
 from scalar_reference import alternate_collapse_edge_correction, edge_pass
 
 
-ELF_PATH = Path(__file__).parents[1] / "native" / "liblightcycle.so"
+ELF_PATH = Path(os.environ.get("LIGHTCYCLE_ELF", str(Path(__file__).parents[1] / "native" / "liblightcycle.so")))
 ELF_SHA256 = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 EDGE_ELF_VA = 0x32CC34
 LOAD_BASE = 0x10000000

@@ -15,11 +15,11 @@ Date: 2026-10-21. This checkpoint preserves all six investigation tracks, includ
 
 | Checkpoint | Scope | New evidence and current port decision |
 | --- | --- | --- |
-| [169](google-camera-photosphere-checkpoint-169-gyro-calibration.md) | Native gyro calibration | JNI ignores Java sample count; residual estimate uses elapsed time and a strict norm gate. Applying a learned bias to live pose is not established. |
+| [169](google-camera-photosphere-checkpoint-169-gyro-calibration.md) | Native gyro calibration | JNI ignores Java sample count; full-angle SO(3) residual rate uses elapsed time and exact rejection gates. Applying a learned bias to live pose is not established; see refinement 175. |
 | [170](google-camera-photosphere-checkpoint-170-live-pose-mailbox.md) | Live pose and capture handoff | The nine-float pose mailbox copies the last sensor rotation. Preview processing must not be described as proven visual correction of that matrix. |
 | [171](google-camera-photosphere-checkpoint-171-start-pose-targets.md) | Initial target geometry | First ring latitude is `asin(R[1,2])`; FOV axes depend on actual start-pose dominance, not display rotation alone. Ported with legacy zero-pitch ID compatibility; app wiring/validation recorded in the implementation repo. |
 | [172](google-camera-photosphere-checkpoint-172-optional-gpano.md) | GPano and metadata lifecycle | Optional fields require parsed metadata. Invalid Java integers return null and are omitted. Heading uses Java wrapping `int` addition and signed remainder. |
-| [173](google-camera-photosphere-checkpoint-173-flow-stop-and-sampling.md) | Flow sampling and convergence | Native sampler uses strict interior bounds and truncation; update norm threshold is float32 0.001. Minimum-counter semantics require full control-flow verification before changing the independent solver. |
+| [173](google-camera-photosphere-checkpoint-173-flow-stop-and-sampling.md) | Flow sampling and convergence | Native sampler uses strict interior bounds/truncation. Direct bounded execution verifies float32 0.001, first possible threshold exit at update 5, and maximum 50; an earlier branch-target transcription is corrected in 173. |
 | [174](google-camera-photosphere-checkpoint-174-inverse-pyramid.md) | Inverse pyramid and wrap edges | Direct original-ELF emulation verifies signed int16 edge update order. Main 2D phase tables remain under investigation; no speculative float-pipeline substitution. |
 
 ## Corrections to prior interpretations
@@ -35,3 +35,10 @@ Date: 2026-10-21. This checkpoint preserves all six investigation tracks, includ
 The independent implementation must contain independently written code and mathematical contracts, not original decompiled bodies or Google binaries. Original probes, recovered bodies and fixtures remain in this private research repository. A passing host regression or a synthetic emulation fixture does not prove full original-device pixel, sensor, UI, timing or end-to-end 1:1 parity. Each unresolved item remains explicit in its focused checkpoint.
 
 Subsequent findings should update the focused Markdown note and this index, preserving superseded statements as corrections when they explain the evidence. The parallel notes below are the detailed record, not just a final summary.
+
+## Follow-up evidence
+
+- [175: native gyro residual refinement](google-camera-photosphere-checkpoint-175-gyro-residual-refinement.md) records exact SO(3) composition and corrects half-angle/row-major hypotheses.
+- [176: independent code review](google-camera-photosphere-checkpoint-176-independent-review.md) preserves the exact-axis-tie recovery repro and verified canonicalization fix.
+- Checkpoint 172 now includes complete Java date/GPS conversion and runtime Unicode-integer boundaries. Optional producers remain unidentified.
+- Checkpoint 171 now records source-count-gated orientation-offset lifetime and the v2 host port, including live-before-first-photo and retained-first-source behavior.
