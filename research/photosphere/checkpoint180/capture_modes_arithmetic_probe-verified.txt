@@ -1,0 +1,11 @@
+ELF sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+ID2 vertical, upright (first effective FOV is VFOV), overlap=.65:
+  VFOV=55deg -> count=19, angle_step=18.947368229deg
+  VFOV=60deg -> count=18, angle_step=19.999999418deg
+ID1 horizontal, upright latitude=0, overlap=.65:
+  HFOV=70deg -> count=15, azimuth_step=24.000000668deg
+  HFOV=80deg -> count=13, azimuth_step=27.692307018deg
+ID2 boundary around ideal count=19 (adjacent float32 radian inputs):
+  radians_f32=0.9448397756 (54.135331456deg) -> count=20, angle_step=18.000000501deg
+  radians_f32=0.9448398352 (54.135334871deg) -> count=20, angle_step=18.000000501deg
+  radians_f32=0.9448398948 (54.135338286deg) -> count=19, angle_step=18.947368229deg

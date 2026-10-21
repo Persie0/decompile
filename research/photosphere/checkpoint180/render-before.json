@@ -1,0 +1,27 @@
+{
+  "capture_alignment_ms": 796.416404,
+  "decoded_pixel_hashes": [
+    "f5e0e098beae509a",
+    "f5e0e098beae509a",
+    "f5e0e098beae509a",
+    "f5e0e098beae509a",
+    "f5e0e098beae509a"
+  ],
+  "duplicate_restore_ms": 1119.689214,
+  "jpeg_quality": 95,
+  "multiband_levels": 10,
+  "output_width": 4096,
+  "source_count": 6,
+  "source_size": [
+    1024,
+    768
+  ],
+  "threads": 2,
+  "trials_ms": [
+    8422.561494,
+    8995.196656,
+    9111.661353000001,
+    10422.428460000001,
+    11727.785993
+  ]
+}

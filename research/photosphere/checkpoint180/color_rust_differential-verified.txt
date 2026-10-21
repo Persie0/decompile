@@ -1,0 +1,5 @@
+matched 1024 randomized pixels and both half-tie vectors
+half-tie RGB values: (1,1,2), (2,1,1); native planes: Y=[1, 1], Cb=[129, 128], Cr=[128, 129]
+ELF SHA-256: 878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+Corpus SHA-256 (source, native planes, tie source and planes): d26aaea35a1ce890d9eb3ffd3b3ecb3a905352b4aa62b32a538c0b5a74a61009
+Corpus: 64x16, source stride 197, seed 0x180c0de

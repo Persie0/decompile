@@ -1,0 +1,2 @@
+raw 0x32d2bc mask-pyramid sampling: 48 exact row comparisons passed; fixture sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+oracle: out[y,x] = source[((anchor_y+y)<<level)-base_y, ((anchor_x+x)<<level)-base_x] when in bounds, else 0; copied mask bytes are unchanged

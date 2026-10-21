@@ -1,0 +1,76 @@
+[
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/source_planes_oracle.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/forward_pyramid_oracle.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/forward_mask_pyramid_oracle.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/centering_native_probe.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/flow_fdcc0_unicorn.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/flow_equation_probe.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "research/checkpoint180/capture_modes_arithmetic_probe.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "research/checkpoint180/final_pose_join_probe.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/mask_native_trace.py"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint180/color_rust_differential.py",
+      "--rust-source",
+      "engine/src/native_color.rs",
+      "--rustc",
+      "toolchain/rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/rustc"
+    ],
+    "exit_code": 0
+  }
+]

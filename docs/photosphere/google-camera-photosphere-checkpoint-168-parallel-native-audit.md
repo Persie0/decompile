@@ -49,3 +49,5 @@ Subsequent findings should update the focused Markdown note and this index, pres
 - [178: continuation audit](google-camera-photosphere-checkpoint-178-continuation-audit.md) retains full signed/byte caller execution, add-before-saturate correction, Rodrigues/storage and frozen-gradient comparisons, repeated-layout performance evidence, high-pitch startup, complete-Java producer search and passing Android20-test/camera validation.
 
 - [179: cache/corner/full-plane integration](google-camera-photosphere-checkpoint-179-guidance-corner-plane-port.md) preserves the independent ports, full local matrix, benchmark methodology, review corrections and separate Android source pin.
+
+- [180: native pipeline and new independent ports](google-camera-photosphere-checkpoint-180-native-pipeline-audit.md) adds exact RGB plane conversion, signed merge probes, forward image/mask distinctions, camera-mode dispatch, direct flow-row execution, capture-mode rounding, source-camera ownership, angular normal-dot fade, mask reuse and review records.

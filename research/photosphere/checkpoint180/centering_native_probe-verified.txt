@@ -1,0 +1,95 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "function_va": "0x324620",
+  "contract": "active nonzero byte is sign-extended directly; 0x80 base is cleared; sum clamps to [-127,127]",
+  "cases": [
+    {
+      "source_u8": 0,
+      "signed_source": 0,
+      "dest_initial": 128,
+      "mask": 1,
+      "dest_after_native": 0,
+      "expected": 0
+    },
+    {
+      "source_u8": 1,
+      "signed_source": 1,
+      "dest_initial": 128,
+      "mask": 1,
+      "dest_after_native": 1,
+      "expected": 1
+    },
+    {
+      "source_u8": 127,
+      "signed_source": 127,
+      "dest_initial": 128,
+      "mask": 1,
+      "dest_after_native": 127,
+      "expected": 127
+    },
+    {
+      "source_u8": 128,
+      "signed_source": -128,
+      "dest_initial": 128,
+      "mask": 1,
+      "dest_after_native": 129,
+      "expected": 129
+    },
+    {
+      "source_u8": 129,
+      "signed_source": -127,
+      "dest_initial": 128,
+      "mask": 1,
+      "dest_after_native": 129,
+      "expected": 129
+    },
+    {
+      "source_u8": 255,
+      "signed_source": -1,
+      "dest_initial": 128,
+      "mask": 1,
+      "dest_after_native": 255,
+      "expected": 255
+    }
+  ],
+  "inactive_mask_preserves_77": 77,
+  "zero_source_preserves_77": 77,
+  "base_10_plus_source_129": 139,
+  "higher_level_i16_cases": [
+    {
+      "source_i16": 0,
+      "dest_initial_i16": -32768,
+      "dest_after_native_i16": -32768,
+      "expected": -32768,
+      "sample_exit": "0x324250"
+    },
+    {
+      "source_i16": 1,
+      "dest_initial_i16": -32768,
+      "dest_after_native_i16": -32767,
+      "expected": -32767,
+      "sample_exit": "0x324284"
+    },
+    {
+      "source_i16": 4660,
+      "dest_initial_i16": -32768,
+      "dest_after_native_i16": -28108,
+      "expected": -28108,
+      "sample_exit": "0x324284"
+    },
+    {
+      "source_i16": -32768,
+      "dest_initial_i16": 1000,
+      "dest_after_native_i16": -31768,
+      "expected": -31768,
+      "sample_exit": "0x324284"
+    },
+    {
+      "source_i16": 32767,
+      "dest_initial_i16": 1000,
+      "dest_after_native_i16": 32767,
+      "expected": 32767,
+      "sample_exit": "0x324284"
+    }
+  ]
+}
