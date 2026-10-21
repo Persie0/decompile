@@ -1,0 +1,5 @@
+0x11fc18 bounded native resize: 51 shape/constant cases passed; sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+
+Covered upscale/identity descriptors, odd/tiny shapes, padded source and destination strides, RGB-byte extrema, constant planes (0/128/255), and 40 seeded random shape/pixel cases. Source bytes and padding remained unchanged; destination row padding retained its 0xa5 sentinel. Every native pixel was within 1 of the scalar float32 model; ties are retained as native-oracle outputs because ARM intermediate float rounding can cross a half-unit boundary.
+
+Call-edge correction: 0x11fb6c sends source dimensions >= destination dimensions to 0x39e91c. The target chroma downsize does not enter 0x11fc18. See chroma-downsample.md.

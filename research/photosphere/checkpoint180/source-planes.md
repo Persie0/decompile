@@ -4,7 +4,7 @@
 
 This checkpoint follows the production source path from the render caller into the native packed-RGB conversion and records an executable differential oracle for `FUN_003a7d28` (VA `0x3a7d28`). It does not change the engine or publish native function bodies. Evidence is from the private `liblightcycle.so` fixture with SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1` (4,286,776 bytes).
 
-The probe is [source_planes_oracle.py](../../tools/photosphere/checkpoint180/source_planes_oracle.py). Run it from the repository root with:
+The probe is [source_planes_oracle.py](../../../tools/photosphere/checkpoint180/source_planes_oracle.py). Run it from the repository root with:
 
 ```sh
 python3 tools/photosphere/checkpoint180/source_planes_oracle.py --random 512
@@ -58,3 +58,8 @@ The conversion contract can be implemented independently as a small RGB8-to-thre
 This evidence establishes where the 128 chroma center enters: it is already present in the converter's Cb/Cr output bytes, before the separate half-size resize. It does not yet prove the subsequent signed-byte seam-blend contract or explain how these offset-binary chroma bytes interact with the `0x80` level-zero sentinel and `ldrsb` reads in the multiband path. That should remain an explicit follow-up; do not insert an inferred subtract-128 step into the source converter. The already documented inverse path (`0x32bf50`, `0x32b438`) reconstructs the renderer's signed pyramid planes, but the converter-to-pyramid centering transition is not closed by this checkpoint.
 
 Useful next native contracts to trace are the downsample routine rooted at `0x11fc18`, the per-channel pyramid producer/caller around `0x323f2c`, and their descriptor data pointers/strides. In particular, establish whether centering occurs during chroma resize, pyramid initialization, masked accumulation, or inverse reconstruction before changing any port behavior.
+
+
+## Superseding checkpoint181 evidence
+
+[Checkpoint181](../../../docs/photosphere/google-camera-photosphere-checkpoint-181-final-native-joins-and-validation.md) corrects the chroma dispatcher branch:11fc18 is identity/upscale; actual chroma downsize enters39e91c with one channel and the proven gamma1.6/inverse0.625 LUTs. It also traces converter Y/resized Cb/resized Cr wrappers into3297ec and the shared3a4740 reduction stage. A146-case base-residual oracle now explains the signed byte consumed by the merge: raw byte minus a Q7 Gaussian predictor, clamped to±127; no guessed subtract128 is needed at that merge. Full higher-level/whole-builder geometry remains unverified. This new evidence supersedes the earlier unjoined producer/feature-only/downsize wording above where applicable.

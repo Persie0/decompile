@@ -38,3 +38,8 @@ python3 tools/photosphere/checkpoint180/centering_native_probe.py
 ```
 
 This is an inner-body differential with controlled registers, not an end-to-end constructor/caller emulation. It establishes the byte and signed-16 arithmetic contracts at the merge instructions, but cannot identify which upstream object owns the exact source plane without a complete renderer fixture.
+
+
+## Superseding checkpoint181 evidence
+
+[Checkpoint181](../../../docs/photosphere/google-camera-photosphere-checkpoint-181-final-native-joins-and-validation.md) corrects the chroma dispatcher branch:11fc18 is identity/upscale; actual chroma downsize enters39e91c with one channel and the proven gamma1.6/inverse0.625 LUTs. It also traces converter Y/resized Cb/resized Cr wrappers into3297ec and the shared3a4740 reduction stage. A146-case base-residual oracle now explains the signed byte consumed by the merge: raw byte minus a Q7 Gaussian predictor, clamped to±127; no guessed subtract128 is needed at that merge. Full higher-level/whole-builder geometry remains unverified. This new evidence supersedes the earlier unjoined producer/feature-only/downsize wording above where applicable.

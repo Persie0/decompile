@@ -1,6 +1,6 @@
 # Photo Sphere mapping index
 
-Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-21, through checkpoint180, plus independent compatibility regressions.
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-21, through checkpoint181, plus independent compatibility regressions.
 
 - [Android host and independent compatibility regressions](google-camera-photosphere-cleanroom-contract-checks-2026-10-20.md)
 - [Latest checkpoint 167: covariance transport and Android orientation frames](google-camera-photosphere-checkpoint-167-covariance-frames.md)
@@ -38,3 +38,6 @@ Record every further discovery in a Markdown checkpoint in this directory, updat
 
 
 [Checkpoint180: parallel native pipeline, target visibility and independent ports](google-camera-photosphere-checkpoint-180-native-pipeline-audit.md) preserves all subsequent Luna reports, oracle scripts, reviews, unresolved joins, source9a6c86e1 and source-pinned validation. Its APK verification result is tracked separately.
+
+
+[Checkpoint181: corrected native joins and verified0.6 APK](google-camera-photosphere-checkpoint-181-final-native-joins-and-validation.md) records the additional six-track Luna investigation, corrected color/resampler attributions,146-case base residual, final265/259/265 Rust +47 JVM/23 Android/camera validation, APK digest and evidence ancestry.

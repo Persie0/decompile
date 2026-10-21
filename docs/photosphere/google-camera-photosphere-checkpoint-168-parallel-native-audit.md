@@ -51,3 +51,5 @@ Subsequent findings should update the focused Markdown note and this index, pres
 - [179: cache/corner/full-plane integration](google-camera-photosphere-checkpoint-179-guidance-corner-plane-port.md) preserves the independent ports, full local matrix, benchmark methodology, review corrections and separate Android source pin.
 
 - [180: native pipeline and new independent ports](google-camera-photosphere-checkpoint-180-native-pipeline-audit.md) adds exact RGB plane conversion, signed merge probes, forward image/mask distinctions, camera-mode dispatch, direct flow-row execution, capture-mode rounding, source-camera ownership, angular normal-dot fade, mask reuse and review records.
+
+- [181: final native joins and verified0.6](google-camera-photosphere-checkpoint-181-final-native-joins-and-validation.md) preserves corrected chroma branching, actual color-pyramid/Q7 residual trace and targeted rounding tests, FOV/camera/active-mode boundaries, flow accessor negative fixture and full packaged validation.

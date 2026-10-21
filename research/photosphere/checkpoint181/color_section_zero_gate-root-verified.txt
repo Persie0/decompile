@@ -1,0 +1,2 @@
+0x32b114 exact zero-propagation probe passed: 9x2, padded rows; sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+Mask contract: mask byte == 0 clears corresponding signed-16 destination; nonzero mask leaves it unchanged.

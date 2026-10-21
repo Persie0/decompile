@@ -58,3 +58,8 @@ Reviewed exact upstream evidence paths at pinned decompile ref `680addbb817508a0
 ## Remaining boundary
 
 The next forward-parity join is still the `FixedPointPyramidSection` image input: prove where `0x3a7d28` Y/Cb/Cr planes enter it, identify the exact image-level builder (as distinct from mask-level `0x32d224` and the feature downsampler `0x3a4740`), and recover its source support, per-pass rounding, edge treatment and output normalization with a full-descriptor native fixture. No engine files were edited.
+
+
+## Superseding checkpoint181 evidence
+
+[Checkpoint181](../../../docs/photosphere/google-camera-photosphere-checkpoint-181-final-native-joins-and-validation.md) corrects the chroma dispatcher branch:11fc18 is identity/upscale; actual chroma downsize enters39e91c with one channel and the proven gamma1.6/inverse0.625 LUTs. It also traces converter Y/resized Cb/resized Cr wrappers into3297ec and the shared3a4740 reduction stage. A146-case base-residual oracle now explains the signed byte consumed by the merge: raw byte minus a Q7 Gaussian predictor, clamped to±127; no guessed subtract128 is needed at that merge. Full higher-level/whole-builder geometry remains unverified. This new evidence supersedes the earlier unjoined producer/feature-only/downsize wording above where applicable.
