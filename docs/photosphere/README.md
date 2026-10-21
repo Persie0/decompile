@@ -23,3 +23,10 @@ Checkpoint 163 establishes the typed post-render writer chain through 0x119ff0. 
 ## Latest parallel investigation (2026-10-21)
 
 [Checkpoint 168: full evidence index and corrections](google-camera-photosphere-checkpoint-168-parallel-native-audit.md) links checkpoints 169–174 for gyro calibration, live pose, initial target geometry, GPano metadata, optical flow, and inverse pyramids. Earlier checkpoints are retained; the index identifies the statements superseded by new direct Java/native evidence. Research probes are preserved in `tools/photosphere/checkpoint168/`.
+
+
+Checkpoints [175](google-camera-photosphere-checkpoint-175-gyro-residual-refinement.md)–[177](google-camera-photosphere-checkpoint-177-port-and-oracle-results.md) add resolved calibration/FOV ownership, independent review, executed native oracles, port outcomes and validation provenance.
+
+### Ongoing investigation record
+
+Record every further discovery in a Markdown checkpoint in this directory, update the implementation map and ledger, and preserve the source/build hashes, addresses, reproduction commands, tests, port status and remaining uncertainty. Keep corrected assumptions visible as superseded findings. Preserve research originals/probes here and independently written implementation in PhotosphereCleanroom; do not claim full 1:1 behavior from isolated kernels or synthetic tests.
