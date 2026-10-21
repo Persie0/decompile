@@ -47,3 +47,5 @@ Subsequent findings should update the focused Markdown note and this index, pres
 - The gyro calibration gate getter is now identified as effective horizontal FOV (radians), with a strict >70° rejection; it is distinct from Start's 90° reference angle.
 
 - [178: continuation audit](google-camera-photosphere-checkpoint-178-continuation-audit.md) retains full signed/byte caller execution, add-before-saturate correction, Rodrigues/storage and frozen-gradient comparisons, repeated-layout performance evidence, high-pitch startup, complete-Java producer search and passing Android20-test/camera validation.
+
+- [179: cache/corner/full-plane integration](google-camera-photosphere-checkpoint-179-guidance-corner-plane-port.md) preserves the independent ports, full local matrix, benchmark methodology, review corrections and separate Android source pin.
