@@ -240,7 +240,7 @@ LightCycle performs a short gyro calibration sequence around target acquisition:
 - Java accumulates integrated gyro values, sample count, and elapsed time.
 - `EndGyroCalibration(integratedGyro, sampleCount, elapsedMs``
 
-The native method returns a three-element bias vector. The recovered Java UI logs/displays this result; the native engine retains its own calibration state.
+The native method returns a three-element bias vector. The inspected Java UI logs the result. The listener subtracts a separate external vector initialized/reset to zero; a learned assignment to that vector was not found. Native retention/application of a bias estimate remains unresolved. See checkpoints 166–167.
 
 This calibration is separate from the normal orientation estimator.
 
@@ -1041,20 +1041,9 @@ The unfiltered acceleration sample is separately passed into the orientation est
 
 The orientation estimator computes gyro `dt` from sensor timestamps.
 
-If the measured gap exceeds **40 ms**, it does not trust that long gap directly:
+For a float32 interval strictly greater than **40 ms**, the code selects the running mean when the established flag is true, otherwise 10 ms. Literal initialization sets that flag true and the mean zero; the inspected class never assigns the flag false. A first long gap therefore substitutes zero, not an assumed 10 ms. Reset retains the mean/initialization history while clearing event timestamps.
 
-- after enough history, it substitutes the running mean sample interval;
-- before the mean is established, it substitutes **10 ms**.
-
-The running mean uses approximately:
-
-```text
-mean_dt = 0.95 * old_mean + 0.05 * new_dt
-```
-
-and is considered established after more than 10 samples.
-
-This avoids a delayed sensor callback producing one very large erroneous rotation step.
+Normal intervals initialize the mean and then update it with float32 coefficients 0.95f and 0.050000012f; long gaps do not train it. The count threshold greater than 10 is visible, but does not undo the initial true flag. Checkpoints 166–167 supersede the earlier simplified description. Original-device behavior and the reason for that unusual initialization remain unverified.
 
 ### Exact dynamic target-hit angle
 
