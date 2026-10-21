@@ -2624,3 +2624,12 @@ Native `FUN_00440994` pairs only actual ray-observing cameras, so [`PhotosphereR
 
 
 [Checkpoint 175](google-camera-photosphere-checkpoint-175-gyro-residual-refinement.md) refines native calibration as full-angle SO(3) Log/Exp residual-rate composition, explicitly correcting an earlier half-rate hypothesis. [Checkpoint 176](google-camera-photosphere-checkpoint-176-independent-review.md) records an independently reproduced exact-axis-tie recovery defect and the canonical-quaternion fix. Research findings are updated as evidence develops; unresolved numerical and original-device behavior is retained rather than presented as completed parity.
+
+
+## 2026-10-21 — Checkpoint 177: executable contracts and independent ports
+
+[Checkpoint 177](google-camera-photosphere-checkpoint-177-port-and-oracle-results.md) records the final port source pin, local verification matrix, direct original-ELF differential sweeps and remaining boundaries. Native flow gradient construction explicitly applies separate camera focal scalars after dividing by 16; omitting those factors was a concrete independent-port defect. The fixed-point inverse interior now has a tested separable phase contract including int16 scratch narrowing and later saturation. Complete native YUV blend dispatch and original optimizer trajectories are not claimed.
+
+The formerly unnamed calibration gate getter is now resolved as effective horizontal camera FOV in radians: reject strictly above 70°, distinct from Start's retained 90° angle. See checkpoint 175 for the concrete vtable/constructor/Java Init chain. This corrects the earlier quality-score uncertainty without inventing bias application.
+
+The original decompiler exports selected for these claims are preserved under `research/photosphere/checkpoint168/native/`. Read warnings and use raw ELF/Capstone/executed oracles when a decompiler CFG differs. Probe restoration and commands are documented in `tools/photosphere/checkpoint168/README.md`.

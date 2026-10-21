@@ -31,3 +31,22 @@ I found no additional concrete correctness bug in the reviewed actual app/sessio
 ## Validation limits / test gaps
 
 The numerical boundary repro was run in Python with the Kotlin conversion formulas. I did not run Android instrumentation tests locally; the new test is present for the root CI run. Alignment behavior remains outside this review while its investigation is active.
+
+## Fixed-point and focal-scaled flow follow-up review
+
+**No concrete defect found in the reviewed primitive and Jacobian changes.**
+
+I checked the fixed-point loops for arithmetic and address safety. Dimension doubling and minimum destination widths use checked operations; `required_len` checks `(height - 1) * stride + width`; buffer lengths are checked before indexing. Given the validated shapes and strides, row/scratch indices stay within the lengths checked, while the contract intentionally does not require trailing padding after the final logical row. The 90/10 and half-phase intermediate `i32` expressions fit signed 32-bit even at ±32768; horizontal scratch narrowing uses the intended wrapping `as i16` conversion before the vertical result saturates to [-32767,32767]. The width-2 paths index only the two source samples, both accepted destination widths (2 and 3) follow the endpoint/half phase table, and the final-row flag controls row `height-2` without writing top/bottom borders.
+
+The optimized edge pass still matches the native ordered dependency: it caches the four original edge samples, writes p1, computes p0 from new p1, computes the last sample from cached old p0/last/penultimate, then computes penultimate using new last. The two-pass wrapper preserves that order on both calls and only writes the four edge positions of each logical row; width-6 is safe and stride padding remains untouched.
+
+Validation performed:
+
+- `cargo test --lib fixed_point::tests --no-default-features`: 12 passed.
+- Direct Unicorn inverse differential: 240 cases passed; edge differential: 391 cases passed; scalar reference self-check passed.
+- Additional direct Unicorn checks for the minimum 2×3 source: 12 cases passed across both output widths, both final-row flags, and moderate/signed-extreme sample vectors. The Rust unit suite has a 2×3/minimum-dimension fixture for the enabled flag and covers the disabled flag on 3×3; this supplemental native check fills the combined minimum-size/disabled-flag gap.
+- The analytic optical-flow image-pair test and strict native threshold test both pass after the shared alignment file settled; `cargo test --lib fixed_point::tests --no-default-features` also passed on the final snapshot.
+
+For the focal-scaled `CameraRotationModel` update, the code computes `fx = target_width / (2 tan(target_hfov/2))` and the corresponding `fy` from target height/VFOV. Those dimensions and intrinsic formulas agree with `pixel_to_ray`/`ray_to_pixel`, including when the registration grayscale image has been resized (dimensions change, angular FOV remains constant). The gradients are divided by the recovered producer factor 16, then multiplied by their respective focal lengths, matching the mapped native constraint producer. The existing row variables and Rodrigues update signs are unchanged. The new analytic rotation test supports this correction, and the convergence helper uses the strict `<` comparison to the float32 0.001 value after at least five accepted updates, capped at 50 iterations.
+
+**Parity limitation retained:** the solver still breaks when an update does not improve its independent photometric residual and only returns a result if the best measured residual improves the initial residual. This guard is explicitly outside the recovered native step-norm threshold; it remains a clean-room safety/acceptance condition, so these edits do not establish exact native trajectory parity. No separate production RGB wiring was introduced by the fixed-point helpers.

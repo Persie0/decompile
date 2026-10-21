@@ -14,6 +14,7 @@ solver's real update sequence.
 from __future__ import annotations
 
 import hashlib
+import os
 import struct
 from pathlib import Path
 
@@ -27,7 +28,7 @@ from unicorn.arm64_const import (
     UC_ARM64_REG_X29, UC_ARM64_REG_X30, UC_ARM64_REG_S0, UC_ARM64_REG_S8,
 )
 
-ELF_PATH = Path(__file__).parents[1] / "native" / "liblightcycle.so"
+ELF_PATH = Path(os.environ.get("LIGHTCYCLE_ELF", str(Path(__file__).parents[1] / "native" / "liblightcycle.so")))
 ELF_SHA256 = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 LOAD_BASE = 0x10000000
 LOAD_SIZE = 0x00500000
