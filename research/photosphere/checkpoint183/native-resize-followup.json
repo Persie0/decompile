@@ -1,0 +1,106 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "execution_boundary": "native wrapper 0x39e91c verified against direct initializer 0x39e5c8 + row routine 0x39e718",
+  "gray_equal_2x2": {
+    "source_hex": "01020304",
+    "output_hex": "00030305",
+    "output_sha256": "1e1c7d274fb94108402560406a5afa7920be805253ba84796715494306b1d1bb"
+  },
+  "gray_9x3_to_8x2": {
+    "source_rule": "source[i] = (i*17+3)&255, row-major, one byte per pixel",
+    "source_hex": "031425364758697a8b9cadbecfe0f102132435465768798a9bacbd",
+    "output_hex": "505e6d7e8f6b5d6e61728497a98c8494",
+    "output_sha256": "29d18b9cd76bce38cfabe0b9c96f878dcc93c9e8e1501d966151010b681aa46c",
+    "state_words": [
+      "0x9",
+      "0x3",
+      "0x1020000",
+      "0x0",
+      "0x8",
+      "0x2",
+      "0x8",
+      "0x1",
+      "0x8000000",
+      "0x20000000",
+      "0x25ed097b",
+      "0x0",
+      "0x3000000",
+      "0x0",
+      "0x0",
+      "0x3",
+      "0x3000000",
+      "0x0",
+      "0x3000020",
+      "0x0"
+    ],
+    "intercepted_boundaries": {
+      "malloc": 1,
+      "free": 0,
+      "memset": 1
+    }
+  },
+  "rgb3_9x3_to_8x2": {
+    "source_rule": "source[i] = (i*17+3)&255, row-major interleaved RGB bytes",
+    "source_hex": "031425364758697a8b9cadbecfe0f102132435465768798a9bacbdcedff00112233445566778899aabbccddeef00112233445566778899aabbccddeeff102132435465768798a9bacbdcedfe0f20314253",
+    "output_hex": "626e7b3746566c7c8da3b4c592a0ae424e5d5060708696a7aabbcca996a4a63a495e6f7f96a6b7a2b1c1c0505d5a5162",
+    "output_sha256": "127afe0475ff470f1389e2efecd27cd4dbf969ef4d31a080df45aad4b4835b8d",
+    "state_words": [
+      "0x9",
+      "0x3",
+      "0x1020000",
+      "0x0",
+      "0x8",
+      "0x2",
+      "0x18",
+      "0x3",
+      "0x8000000",
+      "0x20000000",
+      "0x25ed097b",
+      "0x0",
+      "0x3000000",
+      "0x0",
+      "0x0",
+      "0x3",
+      "0x3000000",
+      "0x0",
+      "0x3000060",
+      "0x0"
+    ],
+    "intercepted_boundaries": {
+      "malloc": 1,
+      "free": 0,
+      "memset": 1
+    },
+    "split_one_channel_oracle_sha256": "127afe0475ff470f1389e2efecd27cd4dbf969ef4d31a080df45aad4b4835b8d",
+    "matches_three_separate_native_one_channel_runs": true,
+    "wrapper_0x39e91c_output_sha256": "127afe0475ff470f1389e2efecd27cd4dbf969ef4d31a080df45aad4b4835b8d",
+    "wrapper_matches_direct_initializer_and_row_core": true,
+    "wrapper_state_words": [
+      "0x9",
+      "0x3",
+      "0x1020030",
+      "0x0",
+      "0x8",
+      "0x2",
+      "0x18",
+      "0x3",
+      "0x8000000",
+      "0x20000000",
+      "0x25ed097b",
+      "0x0",
+      "0x3000000",
+      "0x0",
+      "0x2",
+      "0x3",
+      "0x3000000",
+      "0x0",
+      "0x3000060",
+      "0x0"
+    ],
+    "wrapper_intercepted_boundaries": {
+      "malloc": 1,
+      "free": 0,
+      "memset": 1
+    }
+  }
+}

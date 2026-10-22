@@ -1,5 +1,7 @@
 # Geometry and source-axis trace
 
+This report describes the pre-fix0.6 behavior. Source `54a26a2f` wires the persisted plan pose into the Activity gate; see [fix](geometry-fix.md) and [final review](geometry-final-review.md). The characterization probe was moved from the temporary engine test target to [axis_mismatch_probe.rs](axis_mismatch_probe.rs) in this private research directory.
+
 ## Conclusion
 
 There is a deterministic v2 target/source axis mismatch path. `CaptureStore.create()` freezes the target FOV axis from the begin-time pose, but before the first source `CaptureActivity.guidance()` derives the orientation gate from the live pose. A user can begin in landscape, rotate to portrait before the first accepted shutter, and commit portrait-quaternion sources under a landscape target plan. Once committed, the first source pose controls the roll gate, but the target plan stays frozen. The reverse transition is also allowed. The source raster/FOV/quaternion passed to stitching remain internally consistent; it is the target lattice that can describe a different orientation than the actual saved source frusta.
@@ -40,12 +42,12 @@ Both restored native regression tests passed:
 
 They sample the sphere against source-axis frusta and assert zero uncovered samples with a 3.5° margin; the pitched test checks ±30° starts in both landscape and portrait.
 
-The new `engine/tests/axis_mismatch_probe.rs` passed. It reproduces both crossed-axis directions and records 852 missing 1° samples for landscape-plan→portrait-source at ±30° start pitch; it also verifies matching plans remain at zero. This is a characterization probe of the existing behavior, not a fix.
+The temporary `engine/tests/axis_mismatch_probe.rs` passed and was then preserved as [axis_mismatch_probe.rs](axis_mismatch_probe.rs) here. It reproduces both crossed-axis directions and records 852 missing 1° samples for landscape-plan→portrait-source at ±30° start pitch; it also verifies matching plans remain at zero. This is a characterization probe of the existing behavior, not a permanent application test.
 
 ## Files and provenance
 
 - Probe: [`geometry-probe.kt`](geometry-probe.kt)
-- Transition/coverage probe: `engine/tests/axis_mismatch_probe.rs`
+- Transition/coverage probe: [axis_mismatch_probe.rs](axis_mismatch_probe.rs)
 - Inspected upload: `upload/PhotoSphere_ad0e809a-5f18-41f7-aca5-651c61c0bf8d(1).jpg`; 2048×1024, no EXIF/XMP tags.
 - Source snapshot: restored 0.6 blobs marked `SOURCE_READY_183` by root.
 - No app-code edits were made.

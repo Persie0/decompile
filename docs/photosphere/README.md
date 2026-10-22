@@ -1,9 +1,11 @@
 # Photo Sphere mapping index
 
-Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-21, through checkpoint181, plus independent compatibility regressions.
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoints182–183, plus independent compatibility regressions.
+
+- [Checkpoints182–183: capture gaps, metering, terminal notifications, native color and corrected FOV scope](google-camera-photosphere-checkpoint-182-183-capture-quality.md)
 
 - [Android host and independent compatibility regressions](google-camera-photosphere-cleanroom-contract-checks-2026-10-20.md)
-- [Latest checkpoint 167: covariance transport and Android orientation frames](google-camera-photosphere-checkpoint-167-covariance-frames.md)
+- [Checkpoint 167: covariance transport and Android orientation frames](google-camera-photosphere-checkpoint-167-covariance-frames.md)
 - [Checkpoint 166: Java sensor, gyro timing and 3-DOF orientation filter](google-camera-photosphere-checkpoint-166-sensor-ekf.md)
 - [Checkpoint 165: native-to-Java integer progress and terminal lifecycle](google-camera-photosphere-checkpoint-165-java-progress.md)
 - [Checkpoint 164: consuming capture handoff and exact yaw multiplier](google-camera-photosphere-checkpoint-164-capture-handoff.md)
