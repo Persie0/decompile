@@ -1,0 +1,9 @@
+{
+  "source": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+  "head": "47ff8006ec2d8fa33f6a54afde9b796f4d0f3782",
+  "code_blobs": 93,
+  "mismatches": 0,
+  "method": "Compare immutable Git trees, excluding Markdown and docs/validation assets; all93 code/data/build blobs exactly match the tested source.",
+  "run_id": 39763937685,
+  "apk_sha256": "a3ec1bf82db49c7b3629794782f7ec436e327932bb94954a9827fb41882f531b"
+}
