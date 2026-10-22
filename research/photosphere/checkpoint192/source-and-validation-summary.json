@@ -121,7 +121,7 @@
       "contents_preserved": true
     }
   },
-  "android_complete": false,
+  "android_complete": true,
   "latest_apk": "0.8.0/code9",
   "private_evidence_readback": {
     "repository": "Persie0/PhotosphereCleanroom",
@@ -130,5 +130,46 @@
     "bytes": 213329,
     "all_verified": true,
     "method": "All exact-commit downloads compared to golden Git blob SHA and byte count by validation192"
+  },
+  "android_validation": {
+    "run": {
+      "id": 39831708960,
+      "url": "https://github.com/Persie0/Playground/actions/runs/39831708960",
+      "head_sha": "2bf6fa7e1d352240fdada62d5c85670da866809d",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-10-22T18:45:05Z"
+    },
+    "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+    "ci_commit": "2bf6fa7e1d352240fdada62d5c85670da866809d",
+    "private_ci_commit": "a591e6625cc732b58162c13dee5a05d665e2a7e7",
+    "private_evidence_commit": "fb5efb5b8d20e7f47d40ca35bfdd3f4dca6aaa4e",
+    "files": 36,
+    "bytes": 1061362,
+    "source_tree_identical": true,
+    "rust": {
+      "default": 297,
+      "portable": 291,
+      "jni": 297,
+      "suites_per_mode": 17
+    },
+    "jvm_tests": 58,
+    "instrumentation_tests": 25,
+    "camera_checks": {
+      "camera_ui_capture": true,
+      "process_death_recovery": true,
+      "undo_and_recapture": true,
+      "foreground_render": true,
+      "native_session_reused": true,
+      "notification_measured_progress": true,
+      "notification_measured_seam_progress": true,
+      "notification_terminal_cleanup": true,
+      "coverage_guidance": true,
+      "edge_guidance_accessible": true,
+      "gallery_publication": true,
+      "original_source_hashes_unchanged": true
+    },
+    "public_artifacts": 0,
+    "android_complete": true
   }
 }
