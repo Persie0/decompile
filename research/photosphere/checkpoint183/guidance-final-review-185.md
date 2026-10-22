@@ -1,0 +1,28 @@
+# Final planned-axis and corner-guidance review
+
+**Follow-up qualification:** [cross-axis validation](cross-axis-coverage-validation-185.md) found zero nominal uncovered grid rays in every tested arrangement. The 624 count below measures reduced 3.5° edge clearance, not nominal holes. No additional capture restriction was ported from this review.
+
+## Result
+
+The behind-camera next-target cue stays usable: the selected target is projected to a safe edge, while its direction badge remains fixed at the overlay's upper corner. The code explicitly keeps an off-screen `selectedHint`, draws the badge, and then draws an edge chevron. Existing unit tests cover behind-camera bearings, exact rear-facing fallback, all display quarter-turns, and letterboxed preview geometry; instrumentation tests separately verify the behind-camera chevron/direction and the persistent corner badge.
+
+I found one reachable axis-transition gap. The planned axis is used before the first source, but the first saved source axis replaces it without checking that it matches the axis used to create the target lattice. Because the native gate intentionally accepts every roll when `abs(pitch) > 40°`, a user can capture the first target after rolling the camera 90° about its optical axis while keeping that target centered. This can store a portrait-axis first source for a landscape plan (or the reverse). The gate then follows the first source while the persisted target lattice and its FOV axes remain based on the Begin pose.
+
+## Concrete transition trigger
+
+For example, Begin with a landscape raw-camera axis at +50° pitch, then rotate the phone 90° around the optical axis without changing its pointing direction. The first target remains centered. `engine/src/targets.rs:444-468` returns orientation status 0 whenever `abs(pitch) > 40`, before evaluating roll; `CaptureActivity.capture()` accepts and stores the shutter pose whenever `capture_allowed` remains true (`CaptureActivity.kt:322-351`). Once committed, `CaptureActivity.guidance()` selects the first source quaternion ahead of the persisted planned pose (`CaptureActivity.kt:269-281`), and `CaptureGeometry.orientationShift90()` classifies that source axis (`CaptureGeometry.kt:30-43`). `CaptureStore.create()` keeps the lattice FOV and start pitch derived from the initial pose (`CaptureStore.kt:140-157`); committing a source does not regenerate those targets or validate the first-source axis against the plan (`CaptureStore.kt:39-64`).
+
+I ran a focused offline geometry calculation with the existing `accepted-pose-coverage-probe.py` functions, without running tests. For a 70×55° landscape plan at +50° start pitch and source axes rolled 90°, its 1° full-sphere sample leaves 624 of 64,800 rays without 3.5° frustum-edge clearance (31 targets). At matching axes the same planner check has no sampled misses. This is a deterministic geometry discrepancy for that setup, not evidence about the uploaded panorama. The existing accepted-pose follow-up samples matching plan/source axes at ±60° but does not exercise this plan/source cross-axis transition above the 40° pitch exemption.
+
+## Corner and behind-camera projection
+
+`ScreenGuidance.project()` uses direct perspective placement for an on-screen forward ray. For a ray behind the camera or outside the safe rectangle, it uses the ray's tangent-plane components, scaled by the preview aspect and FOV, and intersects that bearing with the safe rectangle (`ScreenGuidance.kt:35-77`). An exactly rear-facing ray has no unique bearing, so it chooses screen-right consistently. In `GuidanceOverlay.onDraw()`, `selectedHint` is set before off-edge target dots are skipped; the upper-corner badge is drawn for any non-null hint and the chevron is drawn separately when `edge == true` (`GuidanceOverlay.kt:44-70`). The chevron uses a 24dp inset and extends at most 12dp toward the edge, keeping its triangle inside the view (`:69-90`).
+
+Relevant existing regressions include `ScreenGuidanceTest.behindCameraTargetUsesTangentDirectionWithoutPerspectiveFlip`, `exactRearPoleUsesStableRightFallback`, and `displayRotationMapsRightBearingToExpectedEdgeForAllRotations`. `GuidanceOverlayTest.behindCameraTargetKeepsEdgeChevronAndReadableDirection` verifies the edge chevron and “Right” accessibility text; `frontCenterTargetShowsPersistentCornerCue` verifies the pinned corner badge. Those two instrumentation cases are separate, but the shared drawing path confirms both appear for an offscreen selected target. I found no concrete corner-placement regression.
+
+## Parity and evidence limits
+
+- The prior axis fix correctly aligns the no-source state with the immutable Begin plan and makes the first retained source the subsequent reference. The remaining case is specifically a first source captured outside the native roll-gate pitch range, where the native classifier permits a quarter-turn roll transition.
+- The safest behavioral fix would need to keep the first source from silently redefining the plan axis: either require its dominant axis to match the persisted plan before accepting it, or rebuild/validate target layout and coverage before capture. This review made no application changes.
+- Original GCam Java proves a live sensor transform is supplied to native capture and later sampled again for the orientation log; the exact native target-axis rule and UI arrow placement are not exposed as Java-level behavior. The current projection is therefore verified against its own geometry and regressions, not claimed pixel-identical to GCam's native overlay.
+- No tests or engine code were changed or run for this review. The source snapshot remained read-only.

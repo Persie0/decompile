@@ -1,6 +1,8 @@
 # Photo Sphere mapping index
 
-Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint184, plus independent compatibility regressions.
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint185, plus independent compatibility regressions.
+
+- [Checkpoint185: verified0.7.1 APK, final parallel findings and evidence limits](google-camera-photosphere-checkpoint-185-verified-release-and-limits.md)
 
 - [Checkpoint184: native source ownership, gamma brightness fix and complete validation](google-camera-photosphere-checkpoint-184-gamma-source-order.md)
 

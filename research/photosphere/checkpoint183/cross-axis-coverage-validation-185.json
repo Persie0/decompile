@@ -1,0 +1,194 @@
+[
+  {
+    "scenario": "matching_landscape_plan_sources_roll0",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 0,
+    "targets": 35,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "landscape_plan_all_sources_roll90_after_axis_switch",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 0,
+    "targets": 35,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "matching_portrait_plan_all_sources_roll90",
+    "plan_fov_deg": [
+      55,
+      70
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 0,
+    "targets": 34,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "matching_landscape_plan_sources_roll0",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 30,
+    "targets": 33,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "landscape_plan_all_sources_roll90_after_axis_switch",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 30,
+    "targets": 33,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 426,
+    "uncovered_with_3_5deg_clearance": 852
+  },
+  {
+    "scenario": "matching_portrait_plan_all_sources_roll90",
+    "plan_fov_deg": [
+      55,
+      70
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 30,
+    "targets": 34,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "matching_landscape_plan_sources_roll0",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 50,
+    "targets": 31,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "landscape_plan_all_sources_roll90_after_axis_switch",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 50,
+    "targets": 31,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 316,
+    "uncovered_with_3_5deg_clearance": 624
+  },
+  {
+    "scenario": "matching_portrait_plan_all_sources_roll90",
+    "plan_fov_deg": [
+      55,
+      70
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 50,
+    "targets": 33,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 0,
+    "uncovered_with_3_5deg_clearance": 0
+  },
+  {
+    "scenario": "landscape_plan_roll90_only_above_native_pitch_exemption",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 0,
+    "targets": 35,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 20,
+    "uncovered_with_3_5deg_clearance": 108
+  },
+  {
+    "scenario": "landscape_plan_roll90_only_above_native_pitch_exemption",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 30,
+    "targets": 33,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 42,
+    "uncovered_with_3_5deg_clearance": 126
+  },
+  {
+    "scenario": "landscape_plan_roll90_only_above_native_pitch_exemption",
+    "plan_fov_deg": [
+      70,
+      55
+    ],
+    "source_raw_fov_deg": [
+      70,
+      55
+    ],
+    "start_pitch_deg": 50,
+    "targets": 31,
+    "nominal_uncovered_1deg_grid": 0,
+    "uncovered_with_2_75deg_clearance": 2,
+    "uncovered_with_3_5deg_clearance": 52
+  }
+]
