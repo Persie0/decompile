@@ -22,10 +22,10 @@
 
 ## Task 1: Original-code oracle
 
-- [ ] Review the partially written probe, verify ELF mapping/relocations, allocator-only scaffolding and complete dispatcher return.
-- [ ] Run native actual-footprint and independent-axis cases; verify original input and destination padding.
-- [ ] Compare gamma/Q30 hypothesis, record counterexamples and determine the smallest supported contract.
-- [ ] Save numeric fixtures and provenance for the supported native domain.
+- [x] Review the partially written probe, verify ELF mapping/relocations, allocator-only scaffolding and complete dispatcher return.
+- [x] Run native actual-footprint and independent-axis cases; verify original input and destination padding.
+- [x] Compare gamma/Q30 hypothesis, record counterexamples and determine the smallest supported contract.
+- [x] Save numeric fixtures and provenance for the supported native domain.
 
 ## Task 2: Checked independent helper
 
@@ -33,13 +33,15 @@
 
 **Interface:** `resize_chroma_plane(source: &[u8], width: usize, height: usize, source_stride: usize, destination: &mut [u8], output_width: usize, output_height: usize, destination_stride: usize) -> Result<(), &'static str>`.
 
-- [ ] Add fixture assertions against a deliberate unimplemented helper; retain the expected RED result privately.
-- [ ] Implement the established one-channel downsize equation with checked allocation/layout and exact transfer values.
-- [ ] Run original fixtures, invalid-layout/padding checks and an additional live native/Rust comparison outside the captured fixtures.
-- [ ] Review arithmetic, allocations and isolation separately from implementation.
+- [x] Add fixture assertions against a deliberate unimplemented helper; retain the expected RED result privately.
+- [x] Implement the established one-channel downsize equation with checked allocation/layout and exact transfer values.
+- [x] Run original fixtures, invalid-layout/padding checks and an additional live native/Rust comparison outside the captured fixtures.
+- [x] Review arithmetic, allocations and isolation separately from implementation. Author review only: requested Luna workers are quota blocked.
 
 ## Task 3: Validation and durable evidence
 
-- [ ] Freeze source and run all-target default, portable and JNI Rust modes, recording full logs and exact suite totals.
-- [ ] Publish source under the existing private branches and validate that exact pin using public Playground CI, with Android tests/flow and both JNI builds.
-- [ ] Save all positive/negative findings and corrections in this research repository, update indexes and both open PRs, and verify committed bytes/ancestry/CI evidence.
+- [x] Freeze source and run all-target default, portable and JNI Rust modes, recording full logs and exact suite totals.
+- [x] Publish source and full private local evidence under the existing feature branches; verify committed bytes and unchanged non-validation source tree.
+- [ ] Validate the exact qualified pin using public Playground CI, with Android tests/flow and both JNI builds. Prepared workflow/recorder are byte-verified; no new run has appeared and the Git/tunnel fallbacks are unavailable. This check stays incomplete.
+- [x] Save positive/negative mask and coordinate/phase findings, including the clamped ROI and phase-dependent chroma-footprint corrections, alongside the chroma port evidence.
+- [ ] Finish index/PR updates and committed-byte/ancestry readback. No current-source CI result may be inferred from older runs.

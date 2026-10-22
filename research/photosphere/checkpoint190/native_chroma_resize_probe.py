@@ -164,4 +164,8 @@ def main():
 
 if __name__=='__main__':
     result=main(); out=Path(__file__).with_suffix('.json'); out.write_text(json.dumps(result,indent=2)+'\n')
+    summary = {k:v for k,v in result.items() if k!='cases'}
+    summary['raw_numeric_report_sha256'] = hashlib.sha256(out.read_bytes()).hexdigest()
+    summary['cases'] = [{**{k:v for k,v in c.items() if k not in ('source','native','reference')}, 'source_sha256':hashlib.sha256(bytes(v for row in c['source'] for v in row)).hexdigest(), 'native_sha256':hashlib.sha256(bytes(v for row in c['native'] for v in row)).hexdigest()} for c in result['cases']]
+    out.with_name('native-chroma-summary.json').write_text(json.dumps(summary,separators=(',',':'))+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='cases'},indent=2))

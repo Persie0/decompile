@@ -1,6 +1,6 @@
 # One-channel chroma resize: complete dispatcher evidence
 
-The complete original descriptor-level entry `0x11fb6c` selects the gamma/Q30 downsize path when neither destination axis exceeds its source axis. The channel count is one. Its two established multilevel callers are `0x3212c8` and `0x321318`; the actual pre-pyramid footprint is `floor(W/2)+1` by `floor(H/2)+1`.
+The complete original descriptor-level entry `0x11fb6c` selects the gamma/Q30 downsize path when neither destination axis exceeds its source axis. The channel count is one. Its two established multilevel callers are `0x3212c8` and `0x321318`. Their zero-phase pre-pyramid footprint is `floor(W/2)+1` by `floor(H/2)+1`; the later [complete-builder origin investigation](source-origin-and-chroma-footprint.md) establishes a 0/1 phase which adds one on the corresponding axis. The slice helper takes explicit output extents and does not hard-code the zero-phase footprint.
 
 `native_chroma_resize_probe.py` executes the original dispatcher, initializer `0x39e5c8`, wrapper `0x39e91c`, and every source-row invocation of `0x39e718`. It maps the digest-pinned ELF and applies its AArch64 RELATIVE relocations. Only allocation, free and memset scaffolding is replaced; no transfer, integration, rounding, source scan or destination store is hooked.
 
