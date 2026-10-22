@@ -8,6 +8,8 @@ Independent implementation source is `89978045c5833bb9b3723153a67026bdcae089de`,
 
 The fresh local all-target Rust run passed271 tests in14 suites with no failures or ignored tests. The pure Kotlin/JUnit run passed50 tests. Android compiler, lint, both release JNI ABIs, instrumentation and the complete packaged camera flow are running from that exact source in [Playground39702138937](https://github.com/Persie0/Playground/actions/runs/39702138937). No new APK is described as verified until that run succeeds. Public output contains no original binary, personal panorama or private build artifact.
 
+**Follow-up:** that run passed all Rust/JVM/lint/native-build checks and25 Android tests; the camera UI smoke was blocked by a Pixel Launcher ANR before capture. [Checkpoint184](google-camera-photosphere-checkpoint-184-gamma-source-order.md) records the exact failure, bounded emulator handling and a subsequently proved gamma source-index defect/fix in sourcefd53435c. Its new source-pinned validation supersedes this pending status; source89978045 was not released as a verified APK.
+
 | User-visible problem | Reproduction and implementation | Evidence / boundary |
 | --- | --- | --- |
 | Preview jumps when top text changes | Reserve two font-scaled status lines and single-line title/count; test actual SurfaceView bounds across blank, long and narrow layouts | [Plan and scope](../../research/photosphere/checkpoint183/app-continuation-plan.md); Android test pending in the pinned run |

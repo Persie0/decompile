@@ -1,0 +1,249 @@
+warning: struct `LinearCamera` is never constructed
+ --> src/camera_models.rs:9:12
+  |
+9 | pub struct LinearCamera {
+  |            ^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `project`, `unproject`, `resized_to_width`, and `resized` are never used
+   --> src/camera_models.rs:19:12
+    |
+ 18 | impl LinearCamera {
+    | ----------------- associated items in this implementation
+ 19 |     pub fn new(
+    |            ^^^
+...
+ 38 |     pub fn project(&self, ray: [f32; 3]) -> Option<[f32; 2]> {
+    |            ^^^^^^^
+...
+ 68 |     pub fn unproject(&self, pixel: [f32; 2]) -> Option<[f32; 3]> {
+    |            ^^^^^^^^^
+...
+ 85 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+...
+102 |     pub fn resized(&self, new_width: u32, new_height: u32) -> Option<Self> {
+    |            ^^^^^^^
+
+warning: struct `EquidistantFisheyeCamera` is never constructed
+   --> src/camera_models.rs:124:12
+    |
+124 | pub struct EquidistantFisheyeCamera {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `project`, `unproject`, and `resized_to_width` are never used
+   --> src/camera_models.rs:134:12
+    |
+133 | impl EquidistantFisheyeCamera {
+    | ----------------------------- associated items in this implementation
+134 |     pub fn new(fov_degrees: f32, width: u32, height: u32) -> Option<Self> {
+    |            ^^^
+...
+153 |     pub fn project(&self, ray: [f32; 3]) -> Option<[f32; 2]> {
+    |            ^^^^^^^
+...
+197 |     pub fn unproject(&self, pixel: [f32; 2]) -> Option<[f32; 3]> {
+    |            ^^^^^^^^^
+...
+223 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: function `clamp_signed_32767` is never used
+ --> src/fixed_point.rs:9:15
+  |
+9 | pub(crate) fn clamp_signed_32767(value: i32) -> i16 {
+  |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_90_10` is never used
+  --> src/fixed_point.rs:14:15
+   |
+14 | pub(crate) fn interpolate_90_10(a: i16, b: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_half` is never used
+  --> src/fixed_point.rs:22:15
+   |
+22 | pub(crate) fn interpolate_half(a: i16, b: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_80_10_10` is never used
+  --> src/fixed_point.rs:30:15
+   |
+30 | pub(crate) fn interpolate_80_10_10(left: i16, center: i16, right: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `saturating_add_i16` is never used
+  --> src/fixed_point.rs:40:15
+   |
+40 | pub(crate) fn saturating_add_i16(destination: i16, adjustment: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `coefficient_to_byte_adjustment` is never used
+  --> src/fixed_point.rs:45:15
+   |
+45 | pub(crate) fn coefficient_to_byte_adjustment(value: i16) -> i32 {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `add_to_signed_base_byte` is never used
+  --> src/fixed_point.rs:51:15
+   |
+51 | pub(crate) fn add_to_signed_base_byte(original_byte: u8, coefficient: i16) -> u8 {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `c_div3_toward_zero` is never used
+  --> src/fixed_point.rs:59:15
+   |
+59 | pub(crate) fn c_div3_toward_zero(sum: i32) -> i32 {
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `smooth_triplet_center` is never used
+  --> src/fixed_point.rs:65:15
+   |
+65 | pub(crate) fn smooth_triplet_center(left: i16, center: i16, right: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_90_10_raw` is never used
+  --> src/fixed_point.rs:72:4
+   |
+72 | fn interpolate_90_10_raw(a: i16, b: i16) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_half_raw` is never used
+  --> src/fixed_point.rs:77:4
+   |
+77 | fn interpolate_half_raw(a: i16, b: i16) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_80_10_10_raw` is never used
+  --> src/fixed_point.rs:82:4
+   |
+82 | fn interpolate_80_10_10_raw(left: i16, center: i16, right: i16) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `required_len` is never used
+  --> src/fixed_point.rs:86:4
+   |
+86 | fn required_len(width: usize, height: usize, stride: usize) -> Option<usize> {
+   |    ^^^^^^^^^^^^
+
+warning: function `validate_inverse_plane` is never used
+  --> src/fixed_point.rs:96:4
+   |
+96 | fn validate_inverse_plane(
+   |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `horizontal_inverse_plane` is never used
+   --> src/fixed_point.rs:137:4
+    |
+137 | fn horizontal_inverse_plane(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `vertical_inverse_raw` is never used
+   --> src/fixed_point.rs:168:4
+    |
+168 | fn vertical_inverse_raw(horizontal: &[i16], width: usize, height: usize, x: usize, y: usize) -> i32 {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inverse_pyramid_add_plane_i16` is never used
+   --> src/fixed_point.rs:202:15
+    |
+202 | pub(crate) fn inverse_pyramid_add_plane_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inverse_pyramid_add_plane_u8` is never used
+   --> src/fixed_point.rs:251:15
+    |
+251 | pub(crate) fn inverse_pyramid_add_plane_u8(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inverse_pyramid_add_i16` is never used
+   --> src/fixed_point.rs:302:15
+    |
+302 | pub(crate) fn inverse_pyramid_add_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `alternate_edge_pass_i16` is never used
+   --> src/fixed_point.rs:394:15
+    |
+394 | pub(crate) fn alternate_edge_pass_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `alternate_edge_correction_i16` is never used
+   --> src/fixed_point.rs:423:15
+    |
+423 | pub(crate) fn alternate_edge_correction_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `rgb_to_ycbcr_planes` is never used
+  --> src/native_color.rs:11:15
+   |
+11 | pub(crate) fn rgb_to_ycbcr_planes(
+   |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `ycbcr_to_rgb8` is never used
+   --> src/native_color.rs:106:4
+    |
+106 | fn ycbcr_to_rgb8(y: u8, cb: u8, cr: u8) -> [u8; 3] {
+    |    ^^^^^^^^^^^^^
+
+warning: function `residual_byte` is never used
+   --> src/native_color.rs:122:4
+    |
+122 | fn residual_byte(a: i16, b: i16, pixel: u8) -> u8 {
+    |    ^^^^^^^^^^^^^
+
+warning: function `blend_u16` is never used
+   --> src/native_color.rs:132:4
+    |
+132 | fn blend_u16(a: i16, b: i16, destination: u16) -> u16 {
+    |    ^^^^^^^^^
+
+warning: function `half_blend_u16` is never used
+   --> src/native_color.rs:142:4
+    |
+142 | fn half_blend_u16(a: i16, b: i16, destination: u16) -> u16 {
+    |    ^^^^^^^^^^^^^^
+
+warning: constant `FIELDS_PER_ROTATION` is never used
+  --> src/google_lightcycle.rs:18:7
+   |
+18 | const FIELDS_PER_ROTATION: usize = 10;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: field `graph_cuts` is never read
+   --> src/seam.rs:113:9
+    |
+106 | pub(crate) struct SeamMap {
+    |                   ------- field in this struct
+...
+113 |     pub graph_cuts: usize,
+    |         ^^^^^^^^^^
+    |
+    = note: `SeamMap` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `tile_near_boundary` is never used
+   --> src/seam.rs:243:19
+    |
+193 | impl SeamMap {
+    | ------------ method in this implementation
+...
+243 |     pub(crate) fn tile_near_boundary(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: function `stitch_to_jpeg` is never used
+   --> src/stitch.rs:359:8
+    |
+359 | pub fn stitch_to_jpeg(
+    |        ^^^^^^^^^^^^^^
+
+warning: `photosphere-cleanroom` (lib) generated 34 warnings
+   Compiling photosphere-cleanroom v0.1.0 (/workspace/scratch/a2ee55373e22/engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running tests/gamma_balance.rs (target183/gamma-red/debug/deps/gamma_balance-2527356d327227bb)
+
+running 1 test
+test gamma_adjusts_each_sources_own_brightness_in_either_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+

@@ -1,0 +1,15 @@
+# Accepted-pose coverage follow-up
+
+## Result
+
+I found no sampled coverage gap for the coverage planner at camera FOV 70×55° or 90×60°, with initial pitches ±30°, ±60°, and ±90°. This includes the maximum accepted target-hit offset: `adaptive_hit_angle_deg` tops out at 3.5°, and `evaluate_capture` accepts only a strict angular distance `< hit_angle_deg` (`engine/src/targets.rs:189,218-220`). The planner uses an inset of 3.5° on all four frustum edges by subtracting 7° from each world FOV (`engine/src/targets.rs:629-645`). A point with 3.5° clearance from every frustum boundary remains inside after any camera-frame rotation of less than 3.5°, so this inset bounds the accepted target-center error; exact 3.5° is not accepted by the strict test.
+
+The numerical probe sampled the full sphere on a 1° latitude/longitude-center grid (64,800 rays per case), requiring at least 3.5° signed angular clearance from all four edges of a covering frustum. For both FOV pairs and all six starting pitches, all zero-margin failures remained zero across the accepted orientation representatives: roll 0°, 20°, 160°, 180°, 200°, 340° with landscape target FOV and 90°, 270° with swapped portrait target FOV. This is 96 combinations, with no uncovered grid samples. The 20° values exercise the maximum in the roll intervals accepted by `device_orientation_status`; 90° and 270° exercise the exact portrait boundaries. The probe script is `accepted-pose-coverage-probe.py`.
+
+Roll 45° is not an accepted capture orientation: `device_orientation_status` returns -1 for roll 45° and +1 after a +90° shift, while `capture_allowed` requires status 0 (`engine/src/targets.rs:228-237,443-468`). As a diagnostic, an unshifted 45° roll with the 90×60° planner and ±30° start does produce 94 grid misses with the 3.5° edge-clearance requirement; that pose is blocked by the capture gate and therefore does not expose a coverage defect. The 70×55° case has 0 or 1 such misses depending on start. These invalid-roll counts are not treated as product coverage failures.
+
+## Limits and interpretation
+
+This is a deterministic geometric check of the target lattice and capture gate. It does not validate the device-specific relationship between sensor quaternion, preview/display rotation, and the FOV values passed to the planner; those are separate geometry inputs. The 1° grid is strong numerical evidence, not a formal exact cover proof. The edge-clearance criterion is conservative: it asks that a sampled ray remain at least 3.5° inside one source frustum, which protects against an accepted camera-axis displacement up to 3.5° for that orientation. It does not say that every physical device or arbitrary sensor/display mapping is correct.
+
+The capture gate's roll classifier is piecewise. At exact 20°, 160°, 200°, and 340° it returns 0; values in the adjacent open intervals may return a nonzero status. I used the allowed boundaries and representative axis rolls rather than pretending that a 45° tie can capture. For roll 45°, `orientation_shift_90` changes which nonzero status is returned but not the fact that capture is blocked.

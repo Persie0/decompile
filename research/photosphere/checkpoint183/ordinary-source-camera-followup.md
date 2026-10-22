@@ -1,5 +1,7 @@
 # Ordinary PhotoSphere source-camera path: native follow-up
 
+The later [AddImage vtable follow-up](add-image-vtable-followup.md) resolves the indirect call's receiver and direct target to0x10f6c8. It narrows the uncertainty described below: deeper virtual camera construction/association remains unresolved, rather than the direct AddImage slot address itself.
+
 Artifact inspected: `research/native/liblightcycle.so`, AArch64, 4,286,776 bytes, verified SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Disassembly below is Capstone over ELF `.text`; addresses are virtual addresses from the verified image. Java side is the verified GCam 8.8.225.510547499.09 archive; line-numbered extracts are in sibling `p000/` and `com/google/android/apps/lightcycle/panorama/` directories. This note describes the normal product path and explicitly excludes the separate FOV calibration sweep.
 
 ## JNI entries and normal call chain

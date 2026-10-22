@@ -1,0 +1,47 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x3416ac",
+  "stop_before": "0x3417c8",
+  "native_code_span_only": true,
+  "external_calls_intercepted": {
+    "malloc": 0,
+    "free": 0,
+    "memset": 0
+  },
+  "camera_count": 2,
+  "overlap_count_matrix_row_major": [
+    0,
+    6,
+    6,
+    0
+  ],
+  "accepted_pair_count": 6,
+  "minimum_pair_count_exclusive": 5,
+  "g": 1.0,
+  "source_means_byte_luma": [
+    100,
+    120
+  ],
+  "normalized_log_matrix_row_major": [
+    -0.9360933591703348,
+    -0.7537718023763802,
+    -0.9360933591703348,
+    -0.7537718023763802
+  ],
+  "input_log_ownership": "log[i*n+j] = log(normalized_mean of source camera j); directly supplied at coefficient-span boundary based on collector store trace",
+  "native_matrix_row_major": [
+    16.515249324993615,
+    -8.467209342412602,
+    -8.467209342412602,
+    12.81806316069284
+  ],
+  "native_rhs": [
+    6.0,
+    6.0
+  ],
+  "native_matrix_bytes_sha256": "609a3dd76922d83d55fd53aaab716c8bb8c921d072cc4f1e408b777ba9ebcb92",
+  "native_rhs_bytes_sha256": "e1bdbf186478b66d8884f4d518b524e94c400f0b213fe21166cdd10c61b0dca6",
+  "matrix_bytes_hex": "37223861e783304078181c1036ef20c078181c1036ef20c0ee79b22cd9a22940",
+  "rhs_bytes_hex": "00000000000018400000000000001840",
+  "bitset_bytes_hex": "0300000000000000"
+}

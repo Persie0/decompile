@@ -1,0 +1,283 @@
+{
+  "fixture": {
+    "source_rgb": [
+      [
+        100,
+        100,
+        100
+      ],
+      [
+        120,
+        120,
+        120
+      ]
+    ],
+    "source_size": [
+      128,
+      96
+    ],
+    "pose_yaw_degrees": [
+      -20,
+      20
+    ],
+    "fov_degrees": [
+      90,
+      60
+    ],
+    "output_size": [
+      512,
+      256
+    ],
+    "alignment": false,
+    "optimal_seams": false,
+    "exposure_gain_solver": false,
+    "gamma_on_enables_exposure_compensation": true
+  },
+  "runs": {
+    "before-fix": {
+      "gamma-off": {
+        "gamma_adjustment_used": false,
+        "gamma_exponents": [
+          1.0,
+          1.0
+        ],
+        "exposure_gains": [
+          1.0,
+          1.0
+        ],
+        "left_source_only_xy": [
+          200,
+          128
+        ],
+        "left_source_only_rgb": [
+          100,
+          100,
+          100
+        ],
+        "shared_overlap_xy": [
+          256,
+          128
+        ],
+        "shared_overlap_rgb": [
+          110,
+          110,
+          110
+        ],
+        "right_source_only_xy": [
+          310,
+          128
+        ],
+        "right_source_only_rgb": [
+          120,
+          120,
+          120
+        ],
+        "overlap_region_rect_xyxy": [
+          236,
+          112,
+          276,
+          144
+        ],
+        "overlap_region_rgb_mean": [
+          110.0,
+          110.0,
+          110.0
+        ],
+        "overlap_region_rgb_min": [
+          110,
+          110,
+          110
+        ],
+        "overlap_region_rgb_max": [
+          110,
+          110,
+          110
+        ]
+      },
+      "gamma-on": {
+        "gamma_adjustment_used": true,
+        "gamma_exponents": [
+          1.0706777572631836,
+          0.9122267961502075
+        ],
+        "exposure_gains": [
+          1.0,
+          1.0
+        ],
+        "left_source_only_xy": [
+          200,
+          128
+        ],
+        "left_source_only_rgb": [
+          93,
+          93,
+          93
+        ],
+        "shared_overlap_xy": [
+          256,
+          128
+        ],
+        "shared_overlap_rgb": [
+          111,
+          111,
+          111
+        ],
+        "right_source_only_xy": [
+          310,
+          128
+        ],
+        "right_source_only_rgb": [
+          128,
+          128,
+          128
+        ],
+        "overlap_region_rect_xyxy": [
+          236,
+          112,
+          276,
+          144
+        ],
+        "overlap_region_rgb_mean": [
+          110.975,
+          110.975,
+          110.975
+        ],
+        "overlap_region_rgb_min": [
+          110,
+          110,
+          110
+        ],
+        "overlap_region_rgb_max": [
+          111,
+          111,
+          111
+        ]
+      }
+    },
+    "after-fix": {
+      "gamma-off": {
+        "gamma_adjustment_used": false,
+        "gamma_exponents": [
+          1.0,
+          1.0
+        ],
+        "exposure_gains": [
+          1.0,
+          1.0
+        ],
+        "left_source_only_xy": [
+          200,
+          128
+        ],
+        "left_source_only_rgb": [
+          100,
+          100,
+          100
+        ],
+        "shared_overlap_xy": [
+          256,
+          128
+        ],
+        "shared_overlap_rgb": [
+          110,
+          110,
+          110
+        ],
+        "right_source_only_xy": [
+          310,
+          128
+        ],
+        "right_source_only_rgb": [
+          120,
+          120,
+          120
+        ],
+        "overlap_region_rect_xyxy": [
+          236,
+          112,
+          276,
+          144
+        ],
+        "overlap_region_rgb_mean": [
+          110.0,
+          110.0,
+          110.0
+        ],
+        "overlap_region_rgb_min": [
+          110,
+          110,
+          110
+        ],
+        "overlap_region_rgb_max": [
+          110,
+          110,
+          110
+        ]
+      },
+      "gamma-on": {
+        "gamma_adjustment_used": true,
+        "gamma_exponents": [
+          0.9122267961502075,
+          1.0706777572631836
+        ],
+        "exposure_gains": [
+          1.0,
+          1.0
+        ],
+        "left_source_only_xy": [
+          200,
+          128
+        ],
+        "left_source_only_rgb": [
+          108,
+          108,
+          108
+        ],
+        "shared_overlap_xy": [
+          256,
+          128
+        ],
+        "shared_overlap_rgb": [
+          111,
+          111,
+          111
+        ],
+        "right_source_only_xy": [
+          310,
+          128
+        ],
+        "right_source_only_rgb": [
+          113,
+          113,
+          113
+        ],
+        "overlap_region_rect_xyxy": [
+          236,
+          112,
+          276,
+          144
+        ],
+        "overlap_region_rgb_mean": [
+          110.975,
+          110.975,
+          110.975
+        ],
+        "overlap_region_rgb_min": [
+          110,
+          110,
+          110
+        ],
+        "overlap_region_rgb_max": [
+          111,
+          111,
+          111
+        ]
+      }
+    }
+  },
+  "deltas": {
+    "source_only_difference_before_gamma": 20,
+    "source_only_difference_after_wrong_order_gamma": 35,
+    "source_only_difference_after_native_order_gamma": 5
+  }
+}
