@@ -1,0 +1,269 @@
+{
+  "repository": "Persie0/decompile",
+  "corrected_commit_sha": "b65f75d1b7ee4025f76d914ac38e7d9504f206c1",
+  "commit_tree_sha": "4b10b78f3ee72ac4d0f3b669c5b857b332b498bb",
+  "checkpoint192_subtree_sha": "f70e981f09b30d5e8c6f761f86fe707ec4549d66",
+  "export_path_correction_history": {
+    "first_tree_sha": "4d76e176ed6de1bafe4e5167d35a509592ea53c4",
+    "initial_prefix": "decompile189/research/photosphere/checkpoint192/",
+    "corrected_prefix": "research/photosphere/checkpoint192/",
+    "verified_old_path_blobs": 35,
+    "verified_same_blob_shas_and_sizes_at_corrected_paths": true
+  },
+  "verified_files": 35,
+  "verified_total_bytes": 1744135,
+  "downloaded_content_git_blob_hashes_verified": true,
+  "corpus_already_published": {
+    "path": "research/photosphere/checkpoint192/origins-native-collapse-cases.json",
+    "size_bytes": 1331554,
+    "git_blob_sha": "644b7aba20ddc3f8a913588a1c81316049fd7fa1",
+    "content_fetch_skipped_separately_verified": true
+  },
+  "files": [
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/assert_selected_instructions.py",
+      "size_bytes": 2075,
+      "git_blob_sha": "53d96a88b0b4ac4c10b28f8077c1597dc4393d26",
+      "sha256": "8de1e854ffb66d339c53ea2aad595666d62f707706e961f7d78fe45fd2d5276c",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/boundary_arithmetic_probe.py",
+      "size_bytes": 4609,
+      "git_blob_sha": "1f3d2a42ac461fa3fc1f40c9cbce50341f22aac9",
+      "sha256": "924f215f245602943ab17a84c5b5b82e99339615bc1323815c15bbd9eaf4865d",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/evidence.json",
+      "size_bytes": 5426,
+      "git_blob_sha": "6607af57a6b42e37fb698cf02c4d84560c07c236",
+      "sha256": "a564e25c5dc6e6e3fa7c154d2666309d5bf6f1ea1b4210e6a98af58269a0c231",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/findings.md",
+      "size_bytes": 5726,
+      "git_blob_sha": "677663aaf602988d26c13fd60ed5d8233ee06c41",
+      "sha256": "ecdcdcbccefe9f6fc3472740f01d78f7d07aa6a07440045e6509d928ef564f0b",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/native-arithmetic-fixtures.json",
+      "size_bytes": 7547,
+      "git_blob_sha": "dbbabb3d7e5012661c7472bb662d6ddbcc5b6d73",
+      "sha256": "8b8bfd0386fbb2c47cc96ffe6d243cdecaf97839444aaa8b14ebbd28a86a34a9",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/native-boundary-arithmetic-fixtures.json",
+      "size_bytes": 2995,
+      "git_blob_sha": "99bed87791a632bc34511ed3c798c914b99c2da7",
+      "sha256": "e248d4966c122dd696a2071c77436faf311bd9aaa01c2861fb81f62a461bc2a7",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/accumulation-boundary/native_arithmetic_probe.py",
+      "size_bytes": 4665,
+      "git_blob_sha": "f884e1e29c480f4f26f74697000be93fcab7ca91",
+      "sha256": "69445047e96d4d21033923d9e27cb45d97b8e9fd9826327df60200b36c48f300",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/implementation-plan.md",
+      "size_bytes": 5988,
+      "git_blob_sha": "60fd2c41fb1d430be117fa06124ea28027fe54ba",
+      "sha256": "2183a778d34bd31f475a0bd4fba4cd196f007b6b6e4311222454711bdc2124c7",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/normalization/normalization-assertions.py",
+      "size_bytes": 4713,
+      "git_blob_sha": "6b3bf6c2f3f0a9596515d4de5db5e75e7a7d0280",
+      "sha256": "669e0f19ccce2f20947b61ec0916647dca4f802aea676c67e58c0bfcfb9375c6",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/normalization/normalization-caller-join.md",
+      "size_bytes": 3981,
+      "git_blob_sha": "e3549e3bb178304e0bfa2147dffef0c56bc97129",
+      "sha256": "826584581d5b746f5043f4bfa1219020fdbf1ac5384a52c09bd77767ce007a2b",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/normalization/normalization-evidence.json",
+      "size_bytes": 2800,
+      "git_blob_sha": "c529f169139dda7d57f74d8f3ae807bc83edef88",
+      "sha256": "bdbc1a59ed3ba4496623d8632dc02728ad1bbc0b4c206be8ab5fe494c1368d42",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/normalization/normalization-findings.md",
+      "size_bytes": 5679,
+      "git_blob_sha": "98900b95e549cc32474e5508def086567bf7e0ea",
+      "sha256": "a413731ba2d82c43c4ef24da1254206975a85406ce2bf2438014ff37eae8c0cd",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-domain-report.md",
+      "size_bytes": 7922,
+      "git_blob_sha": "ec444097d470dff1b5522709ce4c92f30b4b8748",
+      "sha256": "dcf5c2e68b69a028b6d025433d46707a4aac30548252bc955af8d1d82634564c",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-holdout-cases.json",
+      "size_bytes": 483115,
+      "git_blob_sha": "b3c971d1c174d4614ddbb26170145ba3983b45eb",
+      "sha256": "9549b5bf780a21073773190f689fa509d6753a6f88f78c1767542b17b72a6185",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-holdout-findings.md",
+      "size_bytes": 3507,
+      "git_blob_sha": "a483ab99733147d8d5f773cac0be3108f1a0b92a",
+      "sha256": "f047046392e5437a338da067f26484288800742c13ee7f90a5a5c732582a093e",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-holdout-probe.py",
+      "size_bytes": 6505,
+      "git_blob_sha": "a0094a276acd5356c1248b9feb5bdd727c579495",
+      "sha256": "ee1892edf8240719fb2020475fc2c10aaac0ef1678aefa4f45b861fc879e4521",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-holdout-report.md",
+      "size_bytes": 1913,
+      "git_blob_sha": "ba6cd85cdf0111ccaf7b3cfefd588fed8424be40",
+      "sha256": "84690460d978b49523800b872c4ed2be7d1b50be00c61c5d063821dc4df1f57d",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-holdout-summary.json",
+      "size_bytes": 2352,
+      "git_blob_sha": "512c1037d3f964eec13ca4d65366ee49a6717edb",
+      "sha256": "f3b3cc447a46dd664f26b1b690d12605f4baaed5e155e0d0e555697e6d19f0a5",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-native-collapse-probe.py",
+      "size_bytes": 11050,
+      "git_blob_sha": "c7fd45e0e2c338c5863feb4d2f28a8371904e395",
+      "sha256": "aab84973e3d9d2dbafd74c46bb8682139d065ec640058d576ccb53cf0f79c6bb",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-numeric-verification.json",
+      "size_bytes": 97628,
+      "git_blob_sha": "885e59ebf8004e8217cf07984686aaba805f7f7c",
+      "sha256": "842d0f8e0893e4bbc5847b9b74b18a63531a41894af18799ac857ee47a356d0f",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-phase-filter-reference.py",
+      "size_bytes": 8412,
+      "git_blob_sha": "b436da663a773a3523944a30e05ca07b04c9681f",
+      "sha256": "21a5a322fc69df749da22c5ee0b0ba2aeafea4b26bf0592b86ff2ce3f449911a",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-phase-reference-fixtures.json",
+      "size_bytes": 972286,
+      "git_blob_sha": "924ebafd33ccb160c54a0871c525d4660c0357c6",
+      "sha256": "180c1c425389d7926347958b86f110840dfea82169c8fc53e8d8f1b04015ccb5",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/origins-verify-numeric-contract.py",
+      "size_bytes": 7579,
+      "git_blob_sha": "7188a9116a2ef9ea58954dd8918bc52b7948188d",
+      "sha256": "8f17e4e08be2ae8d09a982322c225a998f689f8b57186b229bd489cba0756686",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/performance-work-bound-probe.json",
+      "size_bytes": 16993,
+      "git_blob_sha": "307ebee45b2f392aefdeb90653c38d871e62c8dc",
+      "sha256": "fa2745f4c6436f26f60cd18939df3192e97d27122cee6d9b9f9e1869c8727229",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/performance-work-bound-probe.py",
+      "size_bytes": 11731,
+      "git_blob_sha": "0bf092c45a9c6f2e27aea300865c776cb28eb297",
+      "sha256": "21298f21a81e9462cce2cc38ffa1ff80d725829ff76d5c20beac2227442d0a7f",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/performance-work-contracts.md",
+      "size_bytes": 7734,
+      "git_blob_sha": "8c5402586eff74837b65566b717d922186a5699d",
+      "sha256": "d0f1eea53bd0e50998e7fbadc9cd3ac6d44f3b1a57932c783f33d80d733f62ce",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/phase-port-review.md",
+      "size_bytes": 5142,
+      "git_blob_sha": "14c18c9050dc14917da47fd7890471cee06103f1",
+      "sha256": "9d8a971b4a0d52085b9783309dce71d6e01216d554e7e91cb292fb0ecaf7ab3f",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/progress-ledger.md",
+      "size_bytes": 5059,
+      "git_blob_sha": "cd6291865090c1c1284b4f5707142407c0c0aeeb",
+      "sha256": "afd163521d3ea8d9bc1df347ebabd8aed1defcfeda9c95b98be7d8535533846a",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/review191-ci-findings.md",
+      "size_bytes": 1995,
+      "git_blob_sha": "9d968a1b203f4eee1b38429d6a61851855fb599d",
+      "sha256": "22bb91a2510016ac7995959a7746f4df19c03dce4b0d7a36eb9a7d8270905684",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/review191-findings.md",
+      "size_bytes": 1758,
+      "git_blob_sha": "8f0be0d9318b7e1669fdd0c9acfa2e2d0e6f260b",
+      "sha256": "12bdd0bdbd47c3f35ee8a1701ea66feda93bb7a46f7f32e5373c1865e24d6d22",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/review192-accumulation.md",
+      "size_bytes": 3089,
+      "git_blob_sha": "a7ce919d1997c9fcfac479b599f1f22734095a62",
+      "sha256": "b5bbfc0766aa344a07e85c4d9592fe0800def7302246c16852970b00c94f07ff",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/review192-performance.md",
+      "size_bytes": 4916,
+      "git_blob_sha": "012f3a7fe5c6f114201c5e2d65227f54cbaf268e",
+      "sha256": "c84367ace2028f8e88afe528ff61c0607a61ded420e2aaea53b446ef1070a3c3",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/selector-runtime-provider-join.json",
+      "size_bytes": 9827,
+      "git_blob_sha": "74e417858e01bafe8c1e3b5327b2172bfdfb3111",
+      "sha256": "a66ab6fd76cb549dbf76f1082f04efc4ded3ef207ba539df4b21ea307ad3e7c2",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/selector-runtime-provider-join.md",
+      "size_bytes": 2748,
+      "git_blob_sha": "74f29d0df23125de98d7adfbcf445ef26926a55b",
+      "sha256": "53c80a677952d69a0dace18075b35a8b3e44ca0c3a8816857491d30805ad3735",
+      "downloaded_blob_hash_verified": true
+    },
+    {
+      "path": "research/photosphere/checkpoint192/selector-runtime-provider-join.py",
+      "size_bytes": 14670,
+      "git_blob_sha": "db8b9d9b93427eddf851f02cff65dd07195d63ab",
+      "sha256": "f6e1bbeeae4ddad3c91fde1b53b38bfd11b09582dae3ea563d20f12a278dc20f",
+      "downloaded_blob_hash_verified": true
+    }
+  ]
+}

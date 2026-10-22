@@ -4,7 +4,9 @@
 
 Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
 
-Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint191, plus independent compatibility regressions.
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint192, plus independent compatibility regressions.
+
+- [Checkpoint192: phase-aware pyramids, ordinary projection and corrected ROI work bounds](google-camera-photosphere-checkpoint-192-parallel-native-phase.md)
 
 - [Checkpoint191: source-mask port, ordered boundaries and safe tiny-region domain](google-camera-photosphere-checkpoint-191-source-mask-port.md)
 
@@ -42,7 +44,7 @@ The consolidated map and historical “completion summary” contain findings fr
 Checkpoint 163 establishes the typed post-render writer chain through 0x119ff0. Remaining targets include optional metadata production, other lifecycle/error paths, runtime calibration, original-device fixtures and numerical comparisons for 1:1 parity.
 
 
-## Latest parallel investigation (2026-10-21)
+## Parallel investigation (2026-10-21)
 
 [Checkpoint 168: full evidence index and corrections](google-camera-photosphere-checkpoint-168-parallel-native-audit.md) links checkpoints 169–174 for gyro calibration, live pose, initial target geometry, GPano metadata, optical flow, and inverse pyramids. Earlier checkpoints are retained; the index identifies the statements superseded by new direct Java/native evidence. Research probes are preserved in `tools/photosphere/checkpoint168/`.
 

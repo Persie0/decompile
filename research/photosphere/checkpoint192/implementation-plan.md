@@ -38,18 +38,22 @@ Interfaces:
 - SourcePyramid stores origins:Vec<(i32,i32)> and phases:Vec<(usize,usize)> alongside existing owned base/levels.
 - Preserve collapse_source_pyramid(SourcePyramid,bool)->Result<Vec<u8>,&'static str>; validate/use owner phase metadata.
 
-- [ ] Copy only complete numeric input/base/level/metadata/output expectations from the original fixtures into a compact app fixture, deduplicating repeated builder inputs if useful; no original function code.
-- [ ] Write phase_builder_matches_complete_native_owners and phase_builder_collapse_matches_both_native_paths. Compare every allocated coefficient, base residual, origin/phase and all48finaloutputs.
-- [ ] Add phase_builder_rejects_unsupported_origin_and_layouts and phase_collapse_rejects_malformed_metadata covering odd/min origins, strides/buffers/oversized dimensions/level counts and late metadata/plane failures.
-- [ ] Observe expected RED against a deliberate unimplemented explicit-origin constructor and/or zero-phase collapse; retain full private RED log.
-- [ ] Implement minimal checked allocation/metadata/view changes; reuse existing fixed-point helpers and keep zero-origin wrapper unchanged.
-- [ ] Run focused tests, inspect failing output and fix root causes. New modules/files must be formatted; no wholesale unrelated formatting.
-- [ ] Request independent source review; fix confirmed defects with regressions.
+- [x] Copy only complete numeric input/base/level/metadata/output expectations from the original fixtures into a compact app fixture, deduplicating repeated builder inputs if useful; no original function code.
+- [x] Write phase_builder_matches_complete_native_owners and phase_builder_collapse_matches_both_native_paths. Compare every allocated coefficient, base residual, origin/phase and all48finaloutputs.
+- [x] Add phase_builder_rejects_unsupported_origin_and_layouts and phase_collapse_rejects_malformed_metadata covering odd/min origins, strides/buffers/oversized dimensions/level counts and late metadata/plane failures.
+- [x] Observe expected RED against a deliberate unimplemented explicit-origin constructor and/or zero-phase collapse; retain full private RED log.
+- [x] Implement minimal checked allocation/metadata/view changes; reuse existing fixed-point helpers and keep zero-origin wrapper unchanged.
+- [x] Run focused tests, inspect failing output and fix root causes. New modules/files must be formatted; no wholesale unrelated formatting.
+- [x] Request independent source review; fix confirmed defects with regressions.
 
 ## Task2: freeze and persist exact evidence
 
-- [ ] Root freezes all non-validation source files and runs --locked --offline --all-targets default/portable/JNI, requiring exactly17suites/mode and zero failed/ignored, with expected totals derived from final tests.
-- [ ] Verify inventory before/after every mode, exclude temporary examples/drivers, save full private logs.
-- [ ] Publish source and validation child to both feature branches, download/Git-blob verify changed files and prove all non-validation blobs equal source.
-- [ ] Prepare exact-source public Playground CI with fresh counts/required regression names and token fallback. Do not claim Android until actual current-source run succeeds.
-- [ ] Preserve all six domains' findings, negative hypotheses, reviews and native execution limits in decompile; update report/index/progress/map/PRs and read back.
+- [x] Root freezes all non-validation source files and runs --locked --offline --all-targets default/portable/JNI, requiring exactly17suites/mode and zero failed/ignored, with expected totals derived from final tests.
+- [x] Verify inventory before/after every mode, exclude temporary examples/drivers, save full private logs.
+- [x] Publish source and validation child to both feature branches, download/Git-blob verify changed files and prove all non-validation blobs equal source.
+- [x] Prepare exact-source public Playground CI with fresh counts/required regression names and token fallback. Do not claim Android until actual current-source run succeeds.
+- [x] Preserve all six domains' findings, negative hypotheses, reviews and native execution limits in decompile; update report/index/progress/map/PRs and read back.
+
+## Final execution evidence
+
+Source 968a83ab05975c462baaa7aa8f085933b7c9bb11 and private evidence child c12223d39df667c68d1cd8263268014dbfe842e4 are published. A fresh validation worker ran the frozen297/291/297 all-target matrix,17suites/mode, zero failed/ignored; root independently parsed the three committed private logs. All127 product hashes stayed fixed. Both feature branches agree, and all127 evidence-child product blobs equal source. Root's exec connection failed while agent filesystem connections remained available, so validation/export/readback were delegated without source changes or repeated tests. Exact-source CI 2bf6fa7e1d352240fdada62d5c85670da866809d is prepared and byte-verified; actual current-head Android execution is incomplete.

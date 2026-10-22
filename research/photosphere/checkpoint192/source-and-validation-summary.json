@@ -1,0 +1,134 @@
+{
+  "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+  "evidence": "c12223d39df667c68d1cd8263268014dbfe842e4",
+  "source_readback": [
+    {
+      "path": "src/source_pyramid.rs",
+      "expected_blob_sha": "b756cdf0db9889d8902551841170663dab9675f7",
+      "compiled_working_source_blob_sha": "b756cdf0db9889d8902551841170663dab9675f7",
+      "downloaded_commit_blob_sha": "b756cdf0db9889d8902551841170663dab9675f7",
+      "bytes": 25166,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/src/source_pyramid.rs"
+    },
+    {
+      "path": "src/pyramid_collapse.rs",
+      "expected_blob_sha": "5ccf1c3e3243d859c7c8b1d50f6e6c4ac2250380",
+      "compiled_working_source_blob_sha": "5ccf1c3e3243d859c7c8b1d50f6e6c4ac2250380",
+      "downloaded_commit_blob_sha": "5ccf1c3e3243d859c7c8b1d50f6e6c4ac2250380",
+      "bytes": 8800,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/src/pyramid_collapse.rs"
+    },
+    {
+      "path": "src/source_mask.rs",
+      "expected_blob_sha": "2a8132ed85cd3f193f553b03a0c3731da5fecdc9",
+      "compiled_working_source_blob_sha": "2a8132ed85cd3f193f553b03a0c3731da5fecdc9",
+      "downloaded_commit_blob_sha": "2a8132ed85cd3f193f553b03a0c3731da5fecdc9",
+      "bytes": 16266,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/src/source_mask.rs"
+    },
+    {
+      "path": "docs/NATIVE_SOURCE_PYRAMID.md",
+      "expected_blob_sha": "ebd16f6a54f08ac0503a5f1769c2af082d1fe0ea",
+      "compiled_working_source_blob_sha": "ebd16f6a54f08ac0503a5f1769c2af082d1fe0ea",
+      "downloaded_commit_blob_sha": "ebd16f6a54f08ac0503a5f1769c2af082d1fe0ea",
+      "bytes": 5794,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/docs/NATIVE_SOURCE_PYRAMID.md"
+    },
+    {
+      "path": "docs/PARITY.md",
+      "expected_blob_sha": "c7c55b29a1988d512159a4a1c985e8e0cf8888c2",
+      "compiled_working_source_blob_sha": "c7c55b29a1988d512159a4a1c985e8e0cf8888c2",
+      "downloaded_commit_blob_sha": "c7c55b29a1988d512159a4a1c985e8e0cf8888c2",
+      "bytes": 21680,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/docs/PARITY.md"
+    },
+    {
+      "path": "tests/fixtures/native_origin_pyramid.json",
+      "expected_blob_sha": "68b7ae328655a94f134095610c4d55de619d41de",
+      "compiled_working_source_blob_sha": "68b7ae328655a94f134095610c4d55de619d41de",
+      "downloaded_commit_blob_sha": "68b7ae328655a94f134095610c4d55de619d41de",
+      "bytes": 226667,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/tests/fixtures/native_origin_pyramid.json"
+    }
+  ],
+  "ci_readback": [
+    {
+      "path": ".github/workflows/photosphere-native-chroma-validation.yml",
+      "expected_blob_sha": "60a089cb18ae880641d808b37aaaec216b518839",
+      "downloaded_blob_sha": "60a089cb18ae880641d808b37aaaec216b518839",
+      "bytes": 6760,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/ci/photosphere-native-chroma-validation.yml"
+    },
+    {
+      "path": "scripts/record_photosphere_chroma_validation.py",
+      "expected_blob_sha": "669ff4228439c9cc7e290ba1db038f956c4fd246",
+      "downloaded_blob_sha": "669ff4228439c9cc7e290ba1db038f956c4fd246",
+      "bytes": 11344,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/ci/record_photosphere_chroma_validation.py"
+    }
+  ],
+  "matrix": {
+    "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+    "evidence": "c12223d39df667c68d1cd8263268014dbfe842e4",
+    "source_files": 127,
+    "rows": [
+      {
+        "mode": "default",
+        "passed": 297,
+        "suites": 17,
+        "failed": 0,
+        "ignored": 0,
+        "log_sha": "19ecda5c1647f8cae8895dc9324bb77e2fc4b46a",
+        "independently_parsed": true
+      },
+      {
+        "mode": "portable",
+        "passed": 291,
+        "suites": 17,
+        "failed": 0,
+        "ignored": 0,
+        "log_sha": "8114d705680e3b861ae30d94009b9127e007c249",
+        "independently_parsed": true
+      },
+      {
+        "mode": "jni",
+        "passed": 297,
+        "suites": 17,
+        "failed": 0,
+        "ignored": 0,
+        "log_sha": "b0feba58f0f76215ef84972a1650c9315fbef832",
+        "independently_parsed": true
+      }
+    ],
+    "raw_private_logs_independently_parsed": true
+  },
+  "product_tree": {
+    "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+    "evidence": "c12223d39df667c68d1cd8263268014dbfe842e4",
+    "non_validation_blobs": 127,
+    "all_identical": true
+  },
+  "research_readback": {
+    "repository": "Persie0/decompile",
+    "commit": "b65f75d1b7ee4025f76d914ac38e7d9504f206c1",
+    "files": 36,
+    "bytes": 3075689,
+    "all_verified": true,
+    "methods": "35 corrected-path downloads and Git-blob hashes verified by origins192; corpus independently downloaded/hashed earlier by root",
+    "path_correction": {
+      "wrong_prefix": "decompile189/",
+      "correct_prefix": "research/photosphere/checkpoint192/",
+      "contents_preserved": true
+    }
+  },
+  "android_complete": false,
+  "latest_apk": "0.8.0/code9",
+  "private_evidence_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "c12223d39df667c68d1cd8263268014dbfe842e4",
+    "files": 19,
+    "bytes": 213329,
+    "all_verified": true,
+    "method": "All exact-commit downloads compared to golden Git blob SHA and byte count by validation192"
+  }
+}
