@@ -1,0 +1,311 @@
+{
+  "application_source": "f66f1a06ed7505584be918ea1d3ef2958a68a8ef",
+  "application_evidence": "bd161bd6480c1d4c6fa92f25a32226b191fd24f2",
+  "source_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "f66f1a06ed7505584be918ea1d3ef2958a68a8ef",
+    "files": 6,
+    "bytes": 151499,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "src/lib.rs",
+        "bytes": 3406,
+        "verified": true
+      },
+      {
+        "path": "src/source_mask.rs",
+        "bytes": 16094,
+        "verified": true
+      },
+      {
+        "path": "tests/fixtures/native_source_mask.json",
+        "bytes": 103054,
+        "verified": true
+      },
+      {
+        "path": "docs/NATIVE_SOURCE_MASK.md",
+        "bytes": 3934,
+        "verified": true
+      },
+      {
+        "path": "docs/NATIVE_SOURCE_PYRAMID.md",
+        "bytes": 4421,
+        "verified": true
+      },
+      {
+        "path": "docs/PARITY.md",
+        "bytes": 20590,
+        "verified": true
+      }
+    ]
+  },
+  "private_evidence_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "bd161bd6480c1d4c6fa92f25a32226b191fd24f2",
+    "files": 20,
+    "bytes": 333333,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "docs/validation/checkpoint191/boundary-records-red.txt",
+        "bytes": 2875,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/ci-readback.json",
+        "bytes": 559,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/local-report.md",
+        "bytes": 4817,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/local-rust-summary.json",
+        "bytes": 14487,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/mask-final-green.txt",
+        "bytes": 2418,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/mask-green.txt",
+        "bytes": 2418,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/mask-live-driver.txt",
+        "bytes": 16206,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/mask-records-green.txt",
+        "bytes": 2418,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/mask-red.txt",
+        "bytes": 2865,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/preliminary-coefficients-only-local-rust-summary.json",
+        "bytes": 14502,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/preliminary-coefficients-only-rust-default.txt",
+        "bytes": 39313,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/preliminary-coefficients-only-rust-jni.txt",
+        "bytes": 39229,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/preliminary-coefficients-only-rust-portable.txt",
+        "bytes": 40630,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/preliminary-coefficients-only-source-inventory-before.json",
+        "bytes": 13794,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/rust-default.txt",
+        "bytes": 39399,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/rust-jni.txt",
+        "bytes": 39398,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/rust-portable.txt",
+        "bytes": 40798,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/source-inventory-before.json",
+        "bytes": 13794,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/source-readback.json",
+        "bytes": 772,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint191/tiny-region-red.txt",
+        "bytes": 2641,
+        "verified": true
+      }
+    ]
+  },
+  "product_tree": {
+    "non_validation_blobs": 126,
+    "all_identical": true,
+    "source": "f66f1a06ed7505584be918ea1d3ef2958a68a8ef",
+    "evidence": "bd161bd6480c1d4c6fa92f25a32226b191fd24f2"
+  },
+  "research_readback": {
+    "repository": "Persie0/decompile",
+    "commit": "b6e1d2487cf2402f0b14a88a2e289c81de342285",
+    "files": 20,
+    "bytes": 849836,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "docs/photosphere/README.md",
+        "bytes": 6913,
+        "verified": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-progress.md",
+        "bytes": 213280,
+        "verified": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-implementation.md",
+        "bytes": 244282,
+        "verified": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-checkpoint-191-source-mask-port.md",
+        "bytes": 7216,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-region-boundaries.md",
+        "bytes": 4729,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/implementation-plan.md",
+        "bytes": 3760,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/progress-ledger.md",
+        "bytes": 5647,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/source-mask-fixtures.json",
+        "bytes": 103054,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/source-mask-live-differential.py",
+        "bytes": 6302,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/source-mask-live-differential.json",
+        "bytes": 168388,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/native-mask-tiny-regions.py",
+        "bytes": 2216,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/native-mask-tiny-regions.json",
+        "bytes": 72337,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/native-mask-tiny-regions.md",
+        "bytes": 1558,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/boundary-output-consumer.md",
+        "bytes": 1375,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/boundary-output-consumer.json",
+        "bytes": 676,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/source-readback.json",
+        "bytes": 772,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/private-evidence-readback.json",
+        "bytes": 3019,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint191/ci-readback.json",
+        "bytes": 559,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/review191-findings.md",
+        "bytes": 1758,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/review191-ci-findings.md",
+        "bytes": 1995,
+        "verified": true
+      }
+    ]
+  },
+  "ci": {
+    "repository": "Persie0/Playground",
+    "commit": "5bd7956acdfbe245f6c870ab61f22f6dcf2e1fa4",
+    "files": 2,
+    "bytes": 17499,
+    "all_verified": true,
+    "results": [
+      {
+        "path": ".github/workflows/photosphere-native-chroma-validation.yml",
+        "bytes": 6757,
+        "verified": true
+      },
+      {
+        "path": "scripts/record_photosphere_chroma_validation.py",
+        "bytes": 10742,
+        "verified": true
+      }
+    ]
+  },
+  "ci_run_count": 0,
+  "android_complete": false,
+  "prs": [
+    {
+      "repository": "Persie0/PhotosphereCleanroom",
+      "number": 1,
+      "head": "bd161bd6480c1d4c6fa92f25a32226b191fd24f2",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "body_verified": true
+    },
+    {
+      "repository": "Persie0/decompile",
+      "number": 2,
+      "head": "b6e1d2487cf2402f0b14a88a2e289c81de342285",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "body_verified": true
+    }
+  ],
+  "mains_unchanged": true,
+  "latest_apk_version": "0.8.0 / code9",
+  "complete_parity": false
+}
