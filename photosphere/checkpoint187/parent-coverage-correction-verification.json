@@ -1,0 +1,6 @@
+{
+  "script": "host-policy-coverage.py",
+  "exit_code": 0,
+  "output_sha256": "9ed1c8a6564570e0cc81f1c5ccd6a90c892099a046414ec66ed2803ead47f515",
+  "note": "Replay after center-self-nearest assertion and corrected near-pole prose; replaces earlier root script digest only, prior replay preserved."
+}

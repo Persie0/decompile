@@ -99,8 +99,13 @@ def run(width: int, height: int, *, include_pixels: bool = False, source_values:
     uc.mem_write(DST_WRAP + 8, DST_DESC.to_bytes(8, "little"))
 
     allocations = []
+    events = []
+    watched = {REDUCE: 0, 0x3A4B30: 0, 0x3A4B34: 0}
     def hook(emu: Uc, address: int, size: int, user_data: object) -> None:
+        if address in watched:
+            watched[address] += 1
         if address == 0x3F1A98:
+            events.append({"intercept": "wrapper_destructor", "address": hex(address)})
             emu.reg_write(UC_ARM64_REG_PC, emu.reg_read(UC_ARM64_REG_X30))
             return
         if address != IMAGE_CREATE:
@@ -115,6 +120,8 @@ def run(width: int, height: int, *, include_pixels: bool = False, source_values:
         uc.mem_write(target, SCRATCH_DESC.to_bytes(8, "little"))
         uc.mem_write(SCRATCH_DATA, bytes(w * h * 2))
         allocations.append({"width": w, "height": h, "channels": channels, "bits_arg": bits})
+        events.append({"intercept": "image_constructor_allocator_only", "address": hex(address),
+                       "width": w, "height": h, "channels": channels, "bits": bits})
         emu.reg_write(UC_ARM64_REG_X0, 1)
         emu.reg_write(UC_ARM64_REG_PC, emu.reg_read(UC_ARM64_REG_X30))
 
@@ -124,6 +131,11 @@ def run(width: int, height: int, *, include_pixels: bool = False, source_values:
     uc.reg_write(UC_ARM64_REG_X0, SRC_WRAP)
     uc.reg_write(UC_ARM64_REG_X1, DST_WRAP)
     uc.emu_start(REDUCE, RET, count=20_000_000)
+    return_pc = uc.reg_read(UC_ARM64_REG_PC)
+    assert return_pc == RET, (hex(REDUCE), hex(return_pc), "native emulation did not reach RET sentinel")
+    event_kinds = [event["intercept"] for event in events]
+    assert event_kinds == ["image_constructor_allocator_only", "wrapper_destructor", "wrapper_destructor"], events
+    assert watched[REDUCE] > 0, watched
 
     data = bytes(uc.mem_read(DST_DATA, dst_stride * out_h))
     rows = []
@@ -137,7 +149,7 @@ def run(width: int, height: int, *, include_pixels: bool = False, source_values:
     expected = reduce_axis(reduce_axis(logical, 1), 0)
     assert rows == expected, (width, height, rows, expected)
     packed = b"".join(int(v).to_bytes(2, "little", signed=True) for row in rows for v in row)
-    result = {"source": [width, height], "destination": [out_w, out_h], "source_stride": src_stride, "destination_stride": dst_stride, "internal_allocations": allocations, "exact_vs_separable_reference": True, "destination_padding_preserved": True, "destination_sha256": hashlib.sha256(packed).hexdigest()}
+    result = {"source": [width, height], "destination": [out_w, out_h], "source_stride": src_stride, "destination_stride": dst_stride, "internal_allocations": allocations, "emulation_completed": True, "return_pc": hex(return_pc), "watched_native_instruction_hits": {hex(a): n for a, n in watched.items() if n}, "constructor_intercept_count": sum(e["intercept"] == "image_constructor_allocator_only" for e in events), "destructor_intercept_count": sum(e["intercept"] == "wrapper_destructor" for e in events), "expected_hook_sequence_asserted": event_kinds, "exact_vs_separable_reference": True, "destination_padding_preserved": True, "destination_sha256": hashlib.sha256(packed).hexdigest()}
     if include_pixels:
         result["source_pixels"] = logical
         result["destination_pixels"] = rows

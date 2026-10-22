@@ -1,0 +1,1881 @@
+{
+  "status": "no_counterexample_in_bounded_sampling",
+  "seed": 1872026,
+  "accepted_pose_sets_per_case_target": 16,
+  "native_slow_capture_hit_limit_deg_strict": 2.75,
+  "configuration_count_tested": 56,
+  "accepted_pose_sets_tested": 896,
+  "source_raster": "1-degree sky-ray centers",
+  "acceptance_model": [
+    "native nearest-target identity and strict hit angle < 2.75 degrees",
+    "native device orientation status equals zero",
+    "host v2 planned-axis roll classes within +/-20 degrees for all nonpolar hits",
+    "host roll exemption only for the actually hit explicit +/-90 degree target IDs",
+    "connected native target traversal; zero modeled angular speed"
+  ],
+  "sampled_pose_modes": [
+    "all nonpolar sources at +20 degrees roll; zero pointing offset",
+    "all nonpolar sources at -20 degrees roll; zero pointing offset",
+    "alternating +/-20 degree per-target roll; zero pointing offset",
+    "seeded random roll and 2.74 degree offsets",
+    "seeded discrete roll and 0/1.37/2.74 degree offsets",
+    "seeded random permitted roll and hit offset up to 2.74 degrees",
+    "explicit pole IDs additionally rotate through arbitrary roll"
+  ],
+  "cases": [
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        47,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        2,
+        3,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 1,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        45,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 1,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        39,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        29,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        17,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        9,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        3,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 51,
+      "explicit_pole_target_ids": [
+        49,
+        50
+      ],
+      "reachable_capture_order_count": 51,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 50,
+      "explicit_pole_target_ids": [
+        47,
+        49
+      ],
+      "reachable_capture_order_count": 50,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        41,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 51,
+      "explicit_pole_target_ids": [
+        32,
+        50
+      ],
+      "reachable_capture_order_count": 51,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 49,
+      "explicit_pole_target_ids": [
+        18,
+        48
+      ],
+      "reachable_capture_order_count": 49,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 50,
+      "explicit_pole_target_ids": [
+        10,
+        49
+      ],
+      "reachable_capture_order_count": 50,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        60.0,
+        45.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        45.0,
+        60.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 51,
+      "explicit_pole_target_ids": [
+        5,
+        50
+      ],
+      "reachable_capture_order_count": 51,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 32,
+      "explicit_pole_target_ids": [
+        30,
+        31
+      ],
+      "reachable_capture_order_count": 32,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 31,
+      "explicit_pole_target_ids": [
+        28,
+        30
+      ],
+      "reachable_capture_order_count": 31,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 33,
+      "explicit_pole_target_ids": [
+        26,
+        32
+      ],
+      "reachable_capture_order_count": 33,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 35,
+      "explicit_pole_target_ids": [
+        21,
+        34
+      ],
+      "reachable_capture_order_count": 35,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        2,
+        3,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 1,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 33,
+      "explicit_pole_target_ids": [
+        12,
+        32
+      ],
+      "reachable_capture_order_count": 33,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 31,
+      "explicit_pole_target_ids": [
+        6,
+        30
+      ],
+      "reachable_capture_order_count": 31,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 32,
+      "explicit_pole_target_ids": [
+        3,
+        31
+      ],
+      "reachable_capture_order_count": 32,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 33,
+      "explicit_pole_target_ids": [
+        31,
+        32
+      ],
+      "reachable_capture_order_count": 33,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 33,
+      "explicit_pole_target_ids": [
+        30,
+        32
+      ],
+      "reachable_capture_order_count": 33,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 34,
+      "explicit_pole_target_ids": [
+        28,
+        33
+      ],
+      "reachable_capture_order_count": 34,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 34,
+      "explicit_pole_target_ids": [
+        22,
+        33
+      ],
+      "reachable_capture_order_count": 34,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 34,
+      "explicit_pole_target_ids": [
+        14,
+        33
+      ],
+      "reachable_capture_order_count": 34,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 33,
+      "explicit_pole_target_ids": [
+        8,
+        32
+      ],
+      "reachable_capture_order_count": 33,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        70.0,
+        55.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        55.0,
+        70.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 33,
+      "explicit_pole_target_ids": [
+        4,
+        32
+      ],
+      "reachable_capture_order_count": 33,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 25,
+      "explicit_pole_target_ids": [
+        23,
+        24
+      ],
+      "reachable_capture_order_count": 25,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": -3.552713678800501e-15,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 25,
+      "explicit_pole_target_ids": [
+        22,
+        24
+      ],
+      "reachable_capture_order_count": 25,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 24,
+      "explicit_pole_target_ids": [
+        19,
+        23
+      ],
+      "reachable_capture_order_count": 24,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 26,
+      "explicit_pole_target_ids": [
+        16,
+        25
+      ],
+      "reachable_capture_order_count": 26,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 24,
+      "explicit_pole_target_ids": [
+        9,
+        23
+      ],
+      "reachable_capture_order_count": 24,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 25,
+      "explicit_pole_target_ids": [
+        6,
+        24
+      ],
+      "reachable_capture_order_count": 25,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 25,
+      "explicit_pole_target_ids": [
+        2,
+        24
+      ],
+      "reachable_capture_order_count": 25,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": -3.552713678800501e-15,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 26,
+      "explicit_pole_target_ids": [
+        24,
+        25
+      ],
+      "reachable_capture_order_count": 26,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 26,
+      "explicit_pole_target_ids": [
+        24,
+        25
+      ],
+      "reachable_capture_order_count": 26,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 27,
+      "explicit_pole_target_ids": [
+        23,
+        26
+      ],
+      "reachable_capture_order_count": 27,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 29,
+      "explicit_pole_target_ids": [
+        19,
+        28
+      ],
+      "reachable_capture_order_count": 29,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 27,
+      "explicit_pole_target_ids": [
+        11,
+        26
+      ],
+      "reachable_capture_order_count": 27,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 26,
+      "explicit_pole_target_ids": [
+        7,
+        25
+      ],
+      "reachable_capture_order_count": 26,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        80.0,
+        60.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        60.0,
+        80.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 26,
+      "explicit_pole_target_ids": [
+        3,
+        25
+      ],
+      "reachable_capture_order_count": 26,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        17,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        16,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 20,
+      "explicit_pole_target_ids": [
+        16,
+        19
+      ],
+      "reachable_capture_order_count": 20,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        12,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 20,
+      "explicit_pole_target_ids": [
+        8,
+        19
+      ],
+      "reachable_capture_order_count": 20,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        5,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "landscape",
+      "world_planner_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        2,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": -70.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        17,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": -50.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        17,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": -30.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        16,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": 0.0,
+      "target_count": 21,
+      "explicit_pole_target_ids": [
+        14,
+        20
+      ],
+      "reachable_capture_order_count": 21,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": 30.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        8,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.740000000000174,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": 50.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        5,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    },
+    {
+      "raw_fov_deg": [
+        90.0,
+        70.0
+      ],
+      "planned_axis": "portrait",
+      "world_planner_fov_deg": [
+        70.0,
+        90.0
+      ],
+      "start_pitch_deg": 70.0,
+      "target_count": 19,
+      "explicit_pole_target_ids": [
+        3,
+        18
+      ],
+      "reachable_capture_order_count": 19,
+      "accepted_pose_sets_tested": 16,
+      "accepted_pose_modes_0_to_5": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "proposals_rejected_by_native_or_host_gate": 0,
+      "maximum_pointing_offset_deg": 2.7400000000003066,
+      "minimum_nonpolar_roll_headroom_deg": 0.0,
+      "ray_grid_step_deg": 1.0,
+      "uncovered_ray_counts": "all zero",
+      "counterexample": null
+    }
+  ],
+  "limits": [
+    "sampled poses only; not every allowed pose combination",
+    "1-degree raster only; not a continuous-sphere proof",
+    "nominal pinhole source frusta; no lens distortion, calibration error, or image-content assessment",
+    "sampled raw FOVs and start pitches do not cover all supported layouts"
+  ]
+}

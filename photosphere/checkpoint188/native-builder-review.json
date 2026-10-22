@@ -1,0 +1,248 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "independent_review": true,
+  "case_count": 9,
+  "cases": [
+    {
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 0,
+        "0x3a4740": 0,
+        "0x3269ac": 0
+      },
+      "builder_image_constructor_entries": 8,
+      "all_emulation_image_constructor_entries": 12,
+      "all_emulation_image_constructor_scaffold_events": 12,
+      "emu_start_count_including_direct_differential": 4,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        4,
+        4
+      ],
+      "levels": 2,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 0,
+        "0x3a4740": 0,
+        "0x3269ac": 0
+      },
+      "builder_image_constructor_entries": 8,
+      "all_emulation_image_constructor_entries": 12,
+      "all_emulation_image_constructor_scaffold_events": 12,
+      "emu_start_count_including_direct_differential": 4,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        5,
+        4
+      ],
+      "levels": 2,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 0,
+        "0x3a4740": 0,
+        "0x3269ac": 0
+      },
+      "builder_image_constructor_entries": 8,
+      "all_emulation_image_constructor_entries": 12,
+      "all_emulation_image_constructor_scaffold_events": 12,
+      "emu_start_count_including_direct_differential": 4,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "levels": 2,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 0,
+        "0x3a4740": 0,
+        "0x3269ac": 0
+      },
+      "builder_image_constructor_entries": 8,
+      "all_emulation_image_constructor_entries": 12,
+      "all_emulation_image_constructor_scaffold_events": 12,
+      "emu_start_count_including_direct_differential": 4,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        10,
+        8
+      ],
+      "levels": 3,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 1,
+        "0x3a4740": 1,
+        "0x3269ac": 1
+      },
+      "builder_image_constructor_entries": 14,
+      "all_emulation_image_constructor_entries": 22,
+      "all_emulation_image_constructor_scaffold_events": 22,
+      "emu_start_count_including_direct_differential": 7,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        17,
+        16
+      ],
+      "levels": 3,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 1,
+        "0x3a4740": 1,
+        "0x3269ac": 1
+      },
+      "builder_image_constructor_entries": 14,
+      "all_emulation_image_constructor_entries": 22,
+      "all_emulation_image_constructor_scaffold_events": 22,
+      "emu_start_count_including_direct_differential": 7,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "levels": 4,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 2,
+        "0x3a4740": 2,
+        "0x3269ac": 2
+      },
+      "builder_image_constructor_entries": 20,
+      "all_emulation_image_constructor_entries": 32,
+      "all_emulation_image_constructor_scaffold_events": 32,
+      "emu_start_count_including_direct_differential": 10,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        33,
+        34
+      ],
+      "levels": 4,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 2,
+        "0x3a4740": 2,
+        "0x3269ac": 2
+      },
+      "builder_image_constructor_entries": 21,
+      "all_emulation_image_constructor_entries": 34,
+      "all_emulation_image_constructor_scaffold_events": 34,
+      "emu_start_count_including_direct_differential": 10,
+      "all_direct_comparisons_equal": true
+    },
+    {
+      "source_size": [
+        34,
+        33
+      ],
+      "levels": 4,
+      "builder_pc_returned_to_sentinel": true,
+      "builder_native_entry_counts": {
+        "0x3297ec": 1,
+        "0x329d24": 1,
+        "0x3a3a8c": 1,
+        "0x3a3d48": 1,
+        "0x325e50": 1,
+        "0x3a3b48": 2,
+        "0x3a4740": 2,
+        "0x3269ac": 2
+      },
+      "builder_image_constructor_entries": 21,
+      "all_emulation_image_constructor_entries": 34,
+      "all_emulation_image_constructor_scaffold_events": 34,
+      "emu_start_count_including_direct_differential": 10,
+      "all_direct_comparisons_equal": true
+    }
+  ],
+  "assertions": [
+    "All nine corpus cases were rerun through the original builder harness.",
+    "The main emulation returns with PC exactly at the configured sentinel.",
+    "No invalid memory access and no Unicorn exception occurred.",
+    "Builder/predictor/residual native-entry counts match the level count for each case.",
+    "Constructor counts exceed pyramid levels because the builder creates temporary image wrappers and region views; all intercepted 0xf0b28 entries agree with the support-event log. Tag 0x80000010 maps to two bytes/sample as confirmed by native 0xf0c44 format decoding (bits[30:3] == 2).",
+    "All direct component joins in the preserved corpus remain byte-exact."
+  ],
+  "scaffold_boundary": {
+    "intercepted": [
+      "0x3f19f4 bounded allocator",
+      "0xf0b28 image descriptor/plane allocation",
+      "0x3fbba0 vector zero-fill",
+      "0x3fbb60 vector copy",
+      "0x3f1a98 temporary/shared destructor"
+    ],
+    "not_intercepted_pixel_or_residual_paths": [
+      "0x329d24",
+      "0x3a3a8c",
+      "0x3a3d48",
+      "0x3a3b48",
+      "0x3a4740",
+      "0x325e50",
+      "0x3269ac",
+      "0x325c40"
+    ],
+    "constructor_format_decode": "Original 0xf0c44 computes sample byte size as channels * ((bits >> 3) & 0x0fffffff); tags 8 and 0x80000010 therefore give one-byte and two-byte single-channel samples. The harness allocates matching active row strides but leaves image pixel filtering/writes to the original native routines."
+  },
+  "limits": [
+    "The main run uses zero x offset and zero origin/options; it does not verify nonzero crop/origin behavior.",
+    "The direct component comparison is a composition of original ELF routines, not a second independent implementation of the filter math.",
+    "The synthetic inputs are grayscale 8-bit ramp images, not production Y/Cb/Cr layouts or camera-derived resize footprints.",
+    "This proves no device performance, full panorama layout, or downstream collapse/blend semantics."
+  ]
+}

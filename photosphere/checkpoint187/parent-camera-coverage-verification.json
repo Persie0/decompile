@@ -1,0 +1,26 @@
+[
+  {
+    "script": "live-rosette-camera-calibration.py",
+    "exit_code": 0,
+    "output_sha256": "1ecee0c5ca879fa4866313fe63576953fbc3cc9712a463d926acf88de5ed8edc",
+    "summary_keys": [
+      "ok",
+      "output",
+      "elf_sha256",
+      "source_camera_resize",
+      "source_model_entry"
+    ],
+    "summary": {
+      "ok": true,
+      "output": "/workspace/scratch/a2ee55373e22/research/photosphere/checkpoint187/live-rosette-camera-calibration.json",
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "source_camera_resize": "0x11be38 -> 0x11bed4",
+      "source_model_entry": "0x11d570 -> 0x11d7a8 -> 0x3440ec -> 0x343e74"
+    }
+  },
+  {
+    "script": "host-policy-coverage.py",
+    "exit_code": 0,
+    "output_sha256": "9ed1c8a6564570e0cc81f1c5ccd6a90c892099a046414ec66ed2803ead47f515"
+  }
+]

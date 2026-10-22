@@ -1,5 +1,7 @@
 # Checkpoint186: coverage safeguard, cropped rendering and native joins
 
+Final result: **verified0.8.0**, full CI39763937685. [APK](https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-830a8efc077d/PhotoSphere-preview.apk). The investigation record below retains its pre-CI statements; the final release and raw-log retention correction are appended at the end.
+
 This checkpoint continues the verified0.7.1 source `ad9704e9bba68a6a6ea55b62149b8bc5fcd95f30` (packaged source `fd53435c233dd29dc2c3a9fc357940065c39a3fa`). Six Luna workers investigated independent tracks. The new0.8.0 code is frozen at `830a8efc077dfc7ed763d0f8a7a93299b7466ffa` after independent reviews and local Rust277 tests/17 suites and JVM58 tests. [Source-pinned CI39763937685](https://github.com/Persie0/Playground/actions/runs/39763937685), workflow `e48ea9de73d1f546dcc6cba757bbbee389872ffa`, is running fresh three-mode Rust and full Android checks. Its result will be appended; it is not yet release evidence. The verified downloadable build remains0.7.1 until that validation completes. Full1:1 parity is not established.
 
 ## Capture geometry and policy
@@ -36,3 +38,14 @@ Root independently replayed the8+169+22 native executions and static camera/live
 [Default Rust log](../../research/photosphere/checkpoint186/rust-default.log):277 passed,17 result suites, zero failed/ignored. [JVM log](../../research/photosphere/checkpoint186/jvm-full.log):58 passed. These local checks do not establish Android packaging or a successful device flow; those gates are pending for the frozen new source. Previous stable UI bounds, persistent corner cue, measured seam progress, gallery publication and foreground notification cleanup remain release requirements.
 
 The ordinary camera-intrinsic producer, full fixed-point YCbCr pyramid builder/residual/collapse integration, sensor/exposure timing, complete UI/mode/lifecycle equality and original-device source/output fixtures remain open. Previously inspected black wedges and brightness transitions cannot all be apportioned without source images and session metadata. All old corrections and negative results remain in history.
+
+
+## Final0.8.0 release result
+
+[CI39763937685](https://github.com/Persie0/Playground/actions/runs/39763937685), workflowe48ea9de, completed successfully on source830a8efc: fresh Rust277/271/277 in17 suites each,58JVM/25Android, lint, both JNI/16KB/APK and actual two-photo Camera1 recovery/undo/native-session/render/Gallery flow. Measured Finding seams/Blending percentages and removal of active foreground42 with ordinary result43 were observed. Output decoded6293x6330 as GPano4:2:0; source hashes stayed unchanged. Five private screenshots were byte/Git-blob checked; two-photo capture and saved screens were visually inspected.
+
+[Verified0.8.0 APK](https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-830a8efc077d/PhotoSphere-preview.apk):8,113,716bytes, SHA256 `a3ec1bf82db49c7b3629794782f7ec436e327932bb94954a9827fb41882f531b`. Private prerelease targets exactly830a8efc. Evidencea45b69fd has that source as its sole parent and changes only eight validation files; both app feature branches adopted it and docs-only47ff8006. Product main remains unmerged. Public artifacts:0. [Provenance](../../research/photosphere/checkpoint186/ci-release-provenance.json) and [gate excerpts](../../research/photosphere/checkpoint186/ci-gates.txt) bind these checks.
+
+An evidence-retention mistake was caught after the run: copied Rust `.log` paths matched the app's ignore rule, so full CI wrapper logs were checked but not committed. The eight-file evidence retains checked JSON/report and screenshots, with public Cargo gate summaries separately verified. [Retention correction](../../research/photosphere/checkpoint187/ci-log-retention-review.md) changes future copies to `.txt` and asserts they are not ignored. Report/release wording was corrected without changing app source, APK asset or test gates; public notes-correction run39766592418 passed. The earlier raw-log preservation claim in the preparation report is explicitly superseded.
+
+This result establishes the packaged emulator path. It does not establish every physical-camera pose/exposure or full stock pixel/UI/timing equality. The controlled host memory savings and mixed timing are still scoped to their workload.

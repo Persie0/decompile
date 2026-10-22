@@ -1,0 +1,25 @@
+# Independent review: render camera dispatch and live rosette ownership
+
+Target: `research/native/liblightcycle.so`, 4,286,776 bytes, SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. The independent probe `live-rosette-calibration-review.py` writes the selected instruction windows and verified joins to `live-rosette-calibration-review.json`.
+
+## Render factory argument correction
+
+The queue worker passes work-item `+0x20` in renderer argument 3 (`0x119870`, `0x119b24–0x119b34`). In `SessionRendererImpl` method `0x11a0e8`, the separate pair in argument 1 is loaded into `x21/x26` (`0x11a100`) and forwarded to factory arguments 1 and 2 (`0x11a138–0x11a140`). The virtual call at `0x11a108–0x11a12c` is on argument 3 (`x3`): it invokes that object's slot `+0x10`, and the return becomes factory argument 4. The mode-2 branch in factory `0x31c618` then invokes factory argument 4's own slot `+0x10` (`0x31c6ec–0x31c6f8`) and calls the returned object's slot `+0x68` with width from config `+0x38` (`0x31c704–0x31c70c`). These are two distinct indirect `+0x10` calls on two objects. This confirms the checkpoint187 correction: the first callsite is not established as a `RangeProgressUpdater`; its receiver is queue work-item `+0x20`. It also confirms the exact dynamic type through this path remains unresolved.
+
+## Estimator child type and insertion path
+
+AlignmentEstimator constructor `0x11c86c` builds its `+0x70` field by copying its `+0x80` object through `0x343d24` (`0x11cab0–0x11cac0`). That copy path calls `0x343e74`, which writes vtable address point `0x40dc10`; RTTI at `0x40dcd0` identifies `cityblock::portable::{anonymous}::StandardRosette`. AlignmentEstimator vtable slot `+0x50` points to `0x11eef4`, whose entire body returns `[this+0x70]`. So the finalizer's initial getter does return a StandardRosette object, rather than an unidentified provider object.
+
+AddImage `0x11d570` clones its already dimension-configured camera argument through camera virtual `+0x10` (`0x11d5b4–0x11d5c4`) and passes that clone to the estimator child at `+0x70`, slot `+0x60` (`0x11d794–0x11d7a8`). StandardRosette slot `+0x60` is `0x3450dc`; it calls the passed camera's virtual `+0x10` and appends the returned clone to the vector at rosette `+0x28`. This supports that the estimator's StandardRosette accumulates cloned source-camera entries from AddImage.
+
+## Finalizer index-0 prototype and repeated-clone behavior
+
+The finalizer first gets the estimator child through `+0x50` and checks its StandardRosette `+0x18` count against the image accessor count (`0x11b890–0x11b8dc`). It obtains image dimensions for index zero through accessor slot `+0x28`, with output pointers `x2=sp+0x50` and `x3=sp+0x4c` (`0x11b900–0x11b914`). It reloads the estimator child, calls StandardRosette slot `+0x28` (`0x3448d0`) with `w1=0` (`0x11b928–0x11b934`), and receives the first camera-model pointer. It clones that model through its virtual `+0x10` (`0x11b938–0x11b940`), then configures the clone through virtual `+0x70` (`0x11b94c–0x11b954`). The AArch64 argument order is `w1 = first dimension at sp+0x50`, `w2 = second dimension at sp+0x4c` because `ldp w2,w1,[sp+0x4c]` loads the lower address into `w2` and the next word into `w1`.
+
+The finalizer passes this single configured index-0 clone as helper argument 0 (`0x11b958–0x11b964`). Helper `0x3440ec` saves that pointer in `x21`, obtains the count from image-accessor argument 2 slot `+0x20`, and loops that many times. Each iteration calls the same `x21` prototype's virtual `+0x10` and stores the clone in a temporary pointer vector (`0x344168–0x344188`). It then passes that vector into StandardRosette constructor `0x343e74` (`0x344194–0x3441ac`), which copies it into the new object's `+0x28` vector. The helper does not fetch estimator-child entry `i` during this loop: it repeats clones of the single configured index-0 prototype.
+
+Consequently, the ordinary AddImage path does place cloned source-camera objects into the estimator's StandardRosette after decoded dimensions have been applied. Separately, the finalizer's new rosette helper selects child entry zero, resizes that clone with image-zero dimensions, and uses it as a prototype for all output entries. The helper does not prove per-index camera models or per-index JPEG-dimension calibration in the newly constructed rosette. The earlier `live-rosette-camera-calibration.md` wording that said the helper fetches one model pointer per source item from the child overstated this path; the companion report/probe is being corrected to distinguish estimator entries from the finalizer's prototype-derived output.
+
+## Verification
+
+Both `python3 research/photosphere/checkpoint187/live-rosette-camera-calibration.py` and `python3 research/photosphere/checkpoint187/camera-interface-subtype.py` pass. The independent `python3 research/photosphere/checkpoint187/live-rosette-calibration-review.py` also passes against the pinned hash. This is static disassembly evidence; no runtime vptr or particular Photo Sphere session was sampled.

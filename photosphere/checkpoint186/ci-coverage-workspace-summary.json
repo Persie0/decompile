@@ -1,0 +1,39 @@
+{
+  "source_sha": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+  "run_id": "39763937685",
+  "rust_evidence_run_id": "39763937685",
+  "rust_checks_fresh_same_run": true,
+  "rust": {
+    "default": 277,
+    "portable": 271,
+    "jni": 277
+  },
+  "rust_suite_counts": {
+    "default": 17,
+    "portable": 17,
+    "jni": 17
+  },
+  "jvm_tests": 58,
+  "instrumentation_tests": 25,
+  "camera": {
+    "camera_ui_capture": true,
+    "process_death_recovery": true,
+    "undo_and_recapture": true,
+    "foreground_render": true,
+    "native_session_reused": true,
+    "notification_measured_progress": true,
+    "notification_measured_seam_progress": true,
+    "notification_terminal_cleanup": true,
+    "coverage_guidance": true,
+    "edge_guidance_accessible": true,
+    "gallery_publication": true,
+    "original_source_hashes_unchanged": true,
+    "decoded_dimensions": [
+      6293,
+      6330
+    ],
+    "jpeg_sampling": "4:2:0",
+    "source_count": 2,
+    "capture_id": "8fee292d-f628-49ce-9674-d02255373078"
+  }
+}

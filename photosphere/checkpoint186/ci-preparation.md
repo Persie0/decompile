@@ -32,3 +32,7 @@ It requires all 14 current immutable-plan, `CoverageOrientationPolicyTest`, and 
 - Ran the recorder against isolated JVM/instrumentation XML fixtures and fresh mode logs derived from the actual root `rust-default.log`; the portable fixture count was adjusted to 271 while its test output retained the same real cases. It generated the report/JSON, copied raw logs, and recorded 17 suites per mode successfully.
 
 These are preparation/static checks, not a live Cargo/Gradle/emulator run. The report's 277/271/277, 58 and 25 assertions are the requested CI expectations; the workflow run must produce matching evidence before the report can be published. Root owns freezing the source SHA and committing any files.
+
+## Erratum: raw log retention
+
+The recorder check above established that the three fresh Rust logs were read from `RUNNER_TEMP` and passed all assertions, but its statement that they were copied into private evidence was incorrect. It copied them with a `.log` suffix under the engine checkout, where `.gitignore` excludes `*.log`; the run's evidence commit `a45b69fde3d13191bd83bc61feea3877f53c4c0d` therefore contains no raw Rust logs. Run `39763937685` still passed the 277/271/277 Rust, 58 JVM, 25 instrumentation, and two-camera UI/emulator gates, with eight other evidence files retained. See [checkpoint 187 log-retention review](../checkpoint187/ci-log-retention-review.md) for the exact correction. The recorder now copies as `.txt` and checks `git check-ignore` before reporting success. No CI rerun was triggered for this correction.

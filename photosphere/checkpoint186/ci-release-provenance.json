@@ -1,0 +1,78 @@
+{
+  "source_sha": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+  "workflow_sha": "e48ea9de73d1f546dcc6cba757bbbee389872ffa",
+  "run_id": 39763937685,
+  "job_id": 119774609597,
+  "conclusion": "success",
+  "rust": {
+    "default": {
+      "passed": 277,
+      "suites": 17,
+      "failed": 0,
+      "ignored": 0
+    },
+    "portable": {
+      "passed": 271,
+      "suites": 17,
+      "failed": 0,
+      "ignored": 0
+    },
+    "jni": {
+      "passed": 277,
+      "suites": 17,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "jvm": 58,
+  "instrumentation": 25,
+  "evidence_commit": "a45b69fde3d13191bd83bc61feea3877f53c4c0d",
+  "evidence_parent": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+  "evidence_changed_files": 8,
+  "evidence_only_validation": true,
+  "release": {
+    "tag": "capture-start-pose-830a8efc077d",
+    "target": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+    "size": 8113716,
+    "sha256": "a3ec1bf82db49c7b3629794782f7ec436e327932bb94954a9827fb41882f531b"
+  },
+  "public_artifacts": 0,
+  "screens": [
+    {
+      "file": "capture.png",
+      "size": 94335,
+      "sha": "cd4f35af2b9832d20b85bd84049fc55af2e96f0f",
+      "sha256": "53d8bafd229f40dc884125b6e0c9376eb81d7f955c5ae9308a3bb7e1f7f458d4"
+    },
+    {
+      "file": "saved.png",
+      "size": 59911,
+      "sha": "93449458379de51365354528e6c299ab290d3910",
+      "sha256": "107835165f2c513637b911756476925b96f7ff8d07689d3e69cb8a2acdb516d9"
+    },
+    {
+      "file": "two-photo-capture.png",
+      "size": 95303,
+      "sha": "a29a2df391cef841cc2d4e642aed90f1b243af76",
+      "sha256": "78226dc24d8c58cf75f0e92e14a62dd9f4bb4028c3165f676eba57ac22a05e78"
+    },
+    {
+      "file": "recovered.png",
+      "size": 97949,
+      "sha": "ef392578e56fd25cb4a282cd62e4b98459dd23d0",
+      "sha256": "f04ce511487aa17fd652a7236aaa4c3d1019b1983fc227282099c37457bd063a"
+    },
+    {
+      "file": "last-state.png",
+      "size": 59911,
+      "sha": "93449458379de51365354528e6c299ab290d3910",
+      "sha256": "107835165f2c513637b911756476925b96f7ff8d07689d3e69cb8a2acdb516d9"
+    }
+  ],
+  "raw_log_retention_note": "Recorder verified full Rust RUNNER_TEMP logs, but copied *.log paths were excluded by repository .gitignore; raw CI wrapper logs were not committed. Public gate summary and checked JSON/screens are retained. A follow-up fixes file extension and corrects report/release notes; no product/test gate weakened.",
+  "adopted_evidence": "a45b69fde3d13191bd83bc61feea3877f53c4c0d",
+  "documentation_head": "47ff8006ec2d8fa33f6a54afde9b796f4d0f3782",
+  "notes_correction_workflow": "6d78ea4bcc6217b0320d9272f5f2ea388613f906",
+  "notes_correction_run": 39766592418,
+  "notes_correction_result": "success; source target and APK asset unchanged"
+}

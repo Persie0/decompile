@@ -1,0 +1,19 @@
+{
+  "runs": [
+    {
+      "script": "native_builder_corpus.py",
+      "exit_code": 0,
+      "stdout_sha256": "254a39bf22087c6aa676182d520ad68d889e6e19dcd7245fed63c249533b2407"
+    },
+    {
+      "script": "native-builder-review.py",
+      "exit_code": 0,
+      "stdout_sha256": "9673699dca28bfb5a25ed75fe9e052bf3d8ead174b18ce035b0a52c71de6eb6d"
+    }
+  ],
+  "case_count": 9,
+  "i16_planes": 17,
+  "i16_pixels": 1174,
+  "native_component_diff_all_equal": true,
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+}

@@ -1,6 +1,12 @@
 # Photo Sphere mapping index
 
-Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint186, plus independent compatibility regressions.
+[Latest verified0.8.0 APK](https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-830a8efc077d/PhotoSphere-preview.apk), source830a8efc, full validation39763937685. Complete1:1 parity remains unverified.
+
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint188, plus independent compatibility regressions.
+
+- [Checkpoint188: whole source-pyramid execution and independent review](google-camera-photosphere-checkpoint-188-whole-source-builder.md)
+
+- [Checkpoint187: live camera producers, native base predictor and policy validation](google-camera-photosphere-checkpoint-187-native-producers-and-policy.md)
 
 - [Checkpoint186: coverage safeguard, cropped render workspace and deeper native joins](google-camera-photosphere-checkpoint-186-coverage-workspace-native.md)
 

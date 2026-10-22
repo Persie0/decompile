@@ -1,0 +1,2546 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "base_function": "0x3a3d48",
+  "higher_function": "0x3a4740",
+  "case_count": 169,
+  "input_domain": "same byte values 0..255, represented as u8 to base predictor and signed i16 to higher reducer",
+  "all_output_pixels_equal": true,
+  "all_padding_preserved": true,
+  "results": [
+    {
+      "source_size": [
+        3,
+        3
+      ],
+      "destination_size": [
+        2,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f4efe144413a344aed3087dfbd673bf6e206a22941ecf0083dfa3cb5c84b4cbb",
+      "higher_reducer_destination_sha256": "f4efe144413a344aed3087dfbd673bf6e206a22941ecf0083dfa3cb5c84b4cbb",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        4
+      ],
+      "destination_size": [
+        2,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "c3a2f99e70574a1deef7fee7879cf2f96cccfc1d42ee43f5975cb027ba27dbcd",
+      "higher_reducer_destination_sha256": "c3a2f99e70574a1deef7fee7879cf2f96cccfc1d42ee43f5975cb027ba27dbcd",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        5
+      ],
+      "destination_size": [
+        2,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6419daf8fdb142bbdbf1a3edf5850aba3c91e7cfecf48f57b47523f2102281ec",
+      "higher_reducer_destination_sha256": "6419daf8fdb142bbdbf1a3edf5850aba3c91e7cfecf48f57b47523f2102281ec",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        6
+      ],
+      "destination_size": [
+        2,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "1d24b98d8042707b4b1f384ae67d9351889219e55ffeff7380efa115f375d207",
+      "higher_reducer_destination_sha256": "1d24b98d8042707b4b1f384ae67d9351889219e55ffeff7380efa115f375d207",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        7
+      ],
+      "destination_size": [
+        2,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "47cce1a55a9ef277bc071f6a4990fcb48c1f53cc69796be794bf8cf68373093a",
+      "higher_reducer_destination_sha256": "47cce1a55a9ef277bc071f6a4990fcb48c1f53cc69796be794bf8cf68373093a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        8
+      ],
+      "destination_size": [
+        2,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "948bcd4943d18ee8810f9effa2c29684b0ebc27e99c540132f75e6f274c0f677",
+      "higher_reducer_destination_sha256": "948bcd4943d18ee8810f9effa2c29684b0ebc27e99c540132f75e6f274c0f677",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        9
+      ],
+      "destination_size": [
+        2,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "11d01518afc3863a10448e0fc0a275cfa42bc8d8565a07f07eba47943a528ec7",
+      "higher_reducer_destination_sha256": "11d01518afc3863a10448e0fc0a275cfa42bc8d8565a07f07eba47943a528ec7",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        15
+      ],
+      "destination_size": [
+        2,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "e7a4ef082625afb58d2a7b4094111d8c32c6c790a76eeef1feb9c88efe6aaf5d",
+      "higher_reducer_destination_sha256": "e7a4ef082625afb58d2a7b4094111d8c32c6c790a76eeef1feb9c88efe6aaf5d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        16
+      ],
+      "destination_size": [
+        2,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0de30c402f149accaf26acee9c083a08143a0e510402fa25f6405053712a7b9c",
+      "higher_reducer_destination_sha256": "0de30c402f149accaf26acee9c083a08143a0e510402fa25f6405053712a7b9c",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        17
+      ],
+      "destination_size": [
+        2,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0faf1ede585ee6f434f944e52b75a365518301188ee6001d462dd7ecd7cb7cf4",
+      "higher_reducer_destination_sha256": "0faf1ede585ee6f434f944e52b75a365518301188ee6001d462dd7ecd7cb7cf4",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        32
+      ],
+      "destination_size": [
+        2,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "eb11275a97b06336df314cd023f995b3c21c7e1951933e5cbcedf79f2f3dfdd2",
+      "higher_reducer_destination_sha256": "eb11275a97b06336df314cd023f995b3c21c7e1951933e5cbcedf79f2f3dfdd2",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        33
+      ],
+      "destination_size": [
+        2,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "af5f4d610d1b9b97730185304a4ec7d35e87c0f868eee841fbad534cbc31f888",
+      "higher_reducer_destination_sha256": "af5f4d610d1b9b97730185304a4ec7d35e87c0f868eee841fbad534cbc31f888",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        3,
+        34
+      ],
+      "destination_size": [
+        2,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "128d0ad4b15c1cd33449ae6fa70ea5f2ecbae83523d18e299bb18f206bfd118e",
+      "higher_reducer_destination_sha256": "128d0ad4b15c1cd33449ae6fa70ea5f2ecbae83523d18e299bb18f206bfd118e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        3
+      ],
+      "destination_size": [
+        3,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "933048e50ca3647b8beb148cd946aaf243eca6c6dacec4e5ce74ec800cfe07c3",
+      "higher_reducer_destination_sha256": "933048e50ca3647b8beb148cd946aaf243eca6c6dacec4e5ce74ec800cfe07c3",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        4
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "1bf73a9e9c3618c305602880b1ab44a31b90879e7a7b46d272ca0f428b40c07a",
+      "higher_reducer_destination_sha256": "1bf73a9e9c3618c305602880b1ab44a31b90879e7a7b46d272ca0f428b40c07a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        5
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "bdc272bb0182021742bdf8056021eb108edf2c51e741bea84114a811f02920eb",
+      "higher_reducer_destination_sha256": "bdc272bb0182021742bdf8056021eb108edf2c51e741bea84114a811f02920eb",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        6
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "70e737006bd5db8d41112e46ffb2163b6fe0c2f66d43e425216a90c16ebc5201",
+      "higher_reducer_destination_sha256": "70e737006bd5db8d41112e46ffb2163b6fe0c2f66d43e425216a90c16ebc5201",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        7
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a16512ba7007fe0c84701147105dc4fdbef894b51323e758e0522c96b4962a4f",
+      "higher_reducer_destination_sha256": "a16512ba7007fe0c84701147105dc4fdbef894b51323e758e0522c96b4962a4f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        8
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7fb82fd9a6bdd1437b95607d1b67c2e52c596f72079764e78df027104e309fdd",
+      "higher_reducer_destination_sha256": "7fb82fd9a6bdd1437b95607d1b67c2e52c596f72079764e78df027104e309fdd",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        9
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "197fda032419d64e9cc127739a1bd2cddb6b2502f5bee63fef569c2685cac1ab",
+      "higher_reducer_destination_sha256": "197fda032419d64e9cc127739a1bd2cddb6b2502f5bee63fef569c2685cac1ab",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        15
+      ],
+      "destination_size": [
+        3,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0443edcc4b34f7f08dd674c8919fca3acd625a3eddf6a0195f26bc851c49b681",
+      "higher_reducer_destination_sha256": "0443edcc4b34f7f08dd674c8919fca3acd625a3eddf6a0195f26bc851c49b681",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        16
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9b3eb3b589f08ebb446f856f46817a4dee33cf661549be4beb8d7f49a7004641",
+      "higher_reducer_destination_sha256": "9b3eb3b589f08ebb446f856f46817a4dee33cf661549be4beb8d7f49a7004641",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        17
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "c7d8a2531ff724c7d2ec047cfa19bb28b599250717fbc706af4c8c09b904a770",
+      "higher_reducer_destination_sha256": "c7d8a2531ff724c7d2ec047cfa19bb28b599250717fbc706af4c8c09b904a770",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        32
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "5cc44474bea1aa1c319b7da3ef21f7fa6b9513843ff439fdc6beb514a230d150",
+      "higher_reducer_destination_sha256": "5cc44474bea1aa1c319b7da3ef21f7fa6b9513843ff439fdc6beb514a230d150",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        33
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "58c758bed2ab758f9db5515fa5f391fafacf7a7e29e1924ff1c27dcaf73f2618",
+      "higher_reducer_destination_sha256": "58c758bed2ab758f9db5515fa5f391fafacf7a7e29e1924ff1c27dcaf73f2618",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        4,
+        34
+      ],
+      "destination_size": [
+        3,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "738549e062a6e3c1b18894679b548ac23a0bc02a94b657a934ab183e75fe2669",
+      "higher_reducer_destination_sha256": "738549e062a6e3c1b18894679b548ac23a0bc02a94b657a934ab183e75fe2669",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        3
+      ],
+      "destination_size": [
+        3,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "33bd310a2822bac88573531dd2b2c377ad177058a6cd9095a139d9c0894517ba",
+      "higher_reducer_destination_sha256": "33bd310a2822bac88573531dd2b2c377ad177058a6cd9095a139d9c0894517ba",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        4
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "5d9ab4b9f8d450b9ac501aa3f6854bb1b00b0c582ae16ccf5612983f4346ad1b",
+      "higher_reducer_destination_sha256": "5d9ab4b9f8d450b9ac501aa3f6854bb1b00b0c582ae16ccf5612983f4346ad1b",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        5
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "48e3277114a64518d8293687bc83778d8316a9d357a877918dac5c4569d679b6",
+      "higher_reducer_destination_sha256": "48e3277114a64518d8293687bc83778d8316a9d357a877918dac5c4569d679b6",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        6
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "abe3ce3ceb2fd22bdd9e353d54f657b3b03110930411be290e7a5c2d121a0646",
+      "higher_reducer_destination_sha256": "abe3ce3ceb2fd22bdd9e353d54f657b3b03110930411be290e7a5c2d121a0646",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        7
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "84c08fc0ce706285fe53e1ab664e4abe875c5d5f08f84314fa9cfa031e25d6d6",
+      "higher_reducer_destination_sha256": "84c08fc0ce706285fe53e1ab664e4abe875c5d5f08f84314fa9cfa031e25d6d6",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        8
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "796c80b61ff8889c1fbc2384d54b7da5c9b71553546dd95960da266e36228305",
+      "higher_reducer_destination_sha256": "796c80b61ff8889c1fbc2384d54b7da5c9b71553546dd95960da266e36228305",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        9
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3ccd2924bd9a164c57166dfe482c6814cb0ff55d241e46fa931c9b7dc61b9475",
+      "higher_reducer_destination_sha256": "3ccd2924bd9a164c57166dfe482c6814cb0ff55d241e46fa931c9b7dc61b9475",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        15
+      ],
+      "destination_size": [
+        3,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "80dbedb32bd6d7bec43b40b5c0fc923c9fcc7cd13bf7cac37bda0e874e92ed32",
+      "higher_reducer_destination_sha256": "80dbedb32bd6d7bec43b40b5c0fc923c9fcc7cd13bf7cac37bda0e874e92ed32",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        16
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f8fb42b78a9fee07f2675c625fa765cd6ddaf78fd3e781794d22be74088bbe53",
+      "higher_reducer_destination_sha256": "f8fb42b78a9fee07f2675c625fa765cd6ddaf78fd3e781794d22be74088bbe53",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        17
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "828759c7b7158635945390125d6fa6ca4769d3d8e40a61be67ffd00512be211d",
+      "higher_reducer_destination_sha256": "828759c7b7158635945390125d6fa6ca4769d3d8e40a61be67ffd00512be211d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        32
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "2e8545904eb53806534eb5dc67757a56dec1ddeda0c7ba06faaa2f31dc24d2e7",
+      "higher_reducer_destination_sha256": "2e8545904eb53806534eb5dc67757a56dec1ddeda0c7ba06faaa2f31dc24d2e7",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        33
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "73d25c8586d6352b6947643bebd67f145c4d673e00459e9f4a9f860377e06ae1",
+      "higher_reducer_destination_sha256": "73d25c8586d6352b6947643bebd67f145c4d673e00459e9f4a9f860377e06ae1",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        5,
+        34
+      ],
+      "destination_size": [
+        3,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "88f10868b0d48eaf81dce469ead75ab008769f2c43e1e31f4fa2509757e129ae",
+      "higher_reducer_destination_sha256": "88f10868b0d48eaf81dce469ead75ab008769f2c43e1e31f4fa2509757e129ae",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        3
+      ],
+      "destination_size": [
+        4,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "292f3ee2ef4227bb650d1512507b0b4527771cf385735937f339bf4359816d6d",
+      "higher_reducer_destination_sha256": "292f3ee2ef4227bb650d1512507b0b4527771cf385735937f339bf4359816d6d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        4
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7dee657d42c082ccf503fedca4e2cdbc4425c9765caebb9ef22ced8e67954d88",
+      "higher_reducer_destination_sha256": "7dee657d42c082ccf503fedca4e2cdbc4425c9765caebb9ef22ced8e67954d88",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        5
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "992c21d22c098ec14b0a47b924a22ce5d761be47828a6ea78db86a1df0f4152c",
+      "higher_reducer_destination_sha256": "992c21d22c098ec14b0a47b924a22ce5d761be47828a6ea78db86a1df0f4152c",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        6
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "370ff50a4bb45ab612ebac1179a96fb92e17cfff410d4d9e17bcc272e2457837",
+      "higher_reducer_destination_sha256": "370ff50a4bb45ab612ebac1179a96fb92e17cfff410d4d9e17bcc272e2457837",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        7
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a2d4e0a634c86af3b17e300cab3c6d38d50aba6ece11a2c2d372ca86157ad05e",
+      "higher_reducer_destination_sha256": "a2d4e0a634c86af3b17e300cab3c6d38d50aba6ece11a2c2d372ca86157ad05e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        8
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a37b2603ecc2770ab8813296cf5a27178874de8afe7ccbfb7ae7069b51936b24",
+      "higher_reducer_destination_sha256": "a37b2603ecc2770ab8813296cf5a27178874de8afe7ccbfb7ae7069b51936b24",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        9
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a203c3bfe91ece7df3aee961352d9b0a75b09d9b772373379fd98e1a10c1c7b0",
+      "higher_reducer_destination_sha256": "a203c3bfe91ece7df3aee961352d9b0a75b09d9b772373379fd98e1a10c1c7b0",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        15
+      ],
+      "destination_size": [
+        4,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f879fd4021d5a68bb892924de08cbbf2ae3481fba65347812df3ef5d3cfa0374",
+      "higher_reducer_destination_sha256": "f879fd4021d5a68bb892924de08cbbf2ae3481fba65347812df3ef5d3cfa0374",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        16
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "b45887bbf23ed9d8d1a49e668b548084651ba7be23615e61468e316afc4718b1",
+      "higher_reducer_destination_sha256": "b45887bbf23ed9d8d1a49e668b548084651ba7be23615e61468e316afc4718b1",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        17
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "246db7a1e522f408d24fe5f8d1fe0fb20290f3582f040458d5d7340825fdead6",
+      "higher_reducer_destination_sha256": "246db7a1e522f408d24fe5f8d1fe0fb20290f3582f040458d5d7340825fdead6",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        32
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f599f6a71059aa8382e7c6dddbb6386989974076b1e19dc4eaaa61c9b41c7046",
+      "higher_reducer_destination_sha256": "f599f6a71059aa8382e7c6dddbb6386989974076b1e19dc4eaaa61c9b41c7046",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        33
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6abc6928976791de9891d8ce3fff17d2545fd927c2e9e6eb44d37321c23942e9",
+      "higher_reducer_destination_sha256": "6abc6928976791de9891d8ce3fff17d2545fd927c2e9e6eb44d37321c23942e9",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        6,
+        34
+      ],
+      "destination_size": [
+        4,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a107ea81aa1e22e8375c7746444852d1f510f6eebd6ef4622dfb87ab3cd29ad1",
+      "higher_reducer_destination_sha256": "a107ea81aa1e22e8375c7746444852d1f510f6eebd6ef4622dfb87ab3cd29ad1",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        3
+      ],
+      "destination_size": [
+        4,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "56286f6caa83c3c6f7336d7c52ba835c636af823955a277aa727b0bcc9a741f8",
+      "higher_reducer_destination_sha256": "56286f6caa83c3c6f7336d7c52ba835c636af823955a277aa727b0bcc9a741f8",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        4
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0be524202796bd40c579b141f61e6a2c9ef7d6539d7c91f3a555f35c40351a55",
+      "higher_reducer_destination_sha256": "0be524202796bd40c579b141f61e6a2c9ef7d6539d7c91f3a555f35c40351a55",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        5
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "2a4281cbd3878eb604fa0ab5b4eaf1b1655b44dcf821272e75148032fa7c5664",
+      "higher_reducer_destination_sha256": "2a4281cbd3878eb604fa0ab5b4eaf1b1655b44dcf821272e75148032fa7c5664",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        6
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "957bf6d80ff0f63ee8ef3395864f8cee473ccc61aff8a478f027fb24db46d4c8",
+      "higher_reducer_destination_sha256": "957bf6d80ff0f63ee8ef3395864f8cee473ccc61aff8a478f027fb24db46d4c8",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        7
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "bef21c223822100832bd35c635f51ce09a65bdb264d9fa4d710996b769fb0fa2",
+      "higher_reducer_destination_sha256": "bef21c223822100832bd35c635f51ce09a65bdb264d9fa4d710996b769fb0fa2",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        8
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "b19671c140401c0e6e30650a12e5ec341358e05fc743039926ca404d4779ebee",
+      "higher_reducer_destination_sha256": "b19671c140401c0e6e30650a12e5ec341358e05fc743039926ca404d4779ebee",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        9
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "94bb3c6a11a2735bdc599b2e61325c929d7cc6ee87e42d7dc815a2e8200321b2",
+      "higher_reducer_destination_sha256": "94bb3c6a11a2735bdc599b2e61325c929d7cc6ee87e42d7dc815a2e8200321b2",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        15
+      ],
+      "destination_size": [
+        4,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "65786558fa20e04bb88f10225a164acb86c2fb5cee6cff87bca089f76bde699b",
+      "higher_reducer_destination_sha256": "65786558fa20e04bb88f10225a164acb86c2fb5cee6cff87bca089f76bde699b",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        16
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0091bdcac72d487534f65b746dec13dec2a0c4d6a5b777f89868bc2fca39953f",
+      "higher_reducer_destination_sha256": "0091bdcac72d487534f65b746dec13dec2a0c4d6a5b777f89868bc2fca39953f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        17
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7ab750edc5bc682b1587b4ebac7b053ba34b2a66a29357e44c0007b2b272799c",
+      "higher_reducer_destination_sha256": "7ab750edc5bc682b1587b4ebac7b053ba34b2a66a29357e44c0007b2b272799c",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        32
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9eedc5286fa67026666b0e9d0a430f0f453852549dc273522e48824bc6624eea",
+      "higher_reducer_destination_sha256": "9eedc5286fa67026666b0e9d0a430f0f453852549dc273522e48824bc6624eea",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        33
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "30b748d018af15df200358e76dca910b6b19443dda45139085c0c6a9e93c75ad",
+      "higher_reducer_destination_sha256": "30b748d018af15df200358e76dca910b6b19443dda45139085c0c6a9e93c75ad",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        7,
+        34
+      ],
+      "destination_size": [
+        4,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3041bd8ca0aae36b2fea1fc91890ef27cc73fbf720d92959d9beb1f73a0b66f7",
+      "higher_reducer_destination_sha256": "3041bd8ca0aae36b2fea1fc91890ef27cc73fbf720d92959d9beb1f73a0b66f7",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        3
+      ],
+      "destination_size": [
+        5,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3e0d78862ff213076ac18c6b9fd23c449b22fcd8ef908f31719bd363783e0545",
+      "higher_reducer_destination_sha256": "3e0d78862ff213076ac18c6b9fd23c449b22fcd8ef908f31719bd363783e0545",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        4
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "334b4a3af399ebd8bace25c8cd6f03330389bc46b19db340a8fd261f1ca0965e",
+      "higher_reducer_destination_sha256": "334b4a3af399ebd8bace25c8cd6f03330389bc46b19db340a8fd261f1ca0965e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        5
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "90265f0055fdd2228934dd0551a1d9c19bb5330903830df5f2a20a0b3bf78238",
+      "higher_reducer_destination_sha256": "90265f0055fdd2228934dd0551a1d9c19bb5330903830df5f2a20a0b3bf78238",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        6
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6d858769b338af23f2c2bd06a0d9e7d939d898da8cf9f1a59dfaf3b87c8d4cd7",
+      "higher_reducer_destination_sha256": "6d858769b338af23f2c2bd06a0d9e7d939d898da8cf9f1a59dfaf3b87c8d4cd7",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        7
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "75c5a78ecd26ac41a038a0b378f45c088c81ea9b69c686c8f90c6ccdfcccb6f8",
+      "higher_reducer_destination_sha256": "75c5a78ecd26ac41a038a0b378f45c088c81ea9b69c686c8f90c6ccdfcccb6f8",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        8
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7bfcceaa2b2b43df813fc4d45e5843c6e67cc192051a6dfb9eaadd96df859d96",
+      "higher_reducer_destination_sha256": "7bfcceaa2b2b43df813fc4d45e5843c6e67cc192051a6dfb9eaadd96df859d96",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        9
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "fc3ec35e1d5ee9666a8793be59f9919155f75e5aafd15c45dc7e973c17ebc48f",
+      "higher_reducer_destination_sha256": "fc3ec35e1d5ee9666a8793be59f9919155f75e5aafd15c45dc7e973c17ebc48f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        15
+      ],
+      "destination_size": [
+        5,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a416c3449aac9c1dfdd112f9ba9b7278bd100cd46c620e68af1a9250ee71d49a",
+      "higher_reducer_destination_sha256": "a416c3449aac9c1dfdd112f9ba9b7278bd100cd46c620e68af1a9250ee71d49a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        16
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "895c7142c22b97c6d88ca4a97ac1c828d96e0b3614095234674dae0a3196a9b3",
+      "higher_reducer_destination_sha256": "895c7142c22b97c6d88ca4a97ac1c828d96e0b3614095234674dae0a3196a9b3",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        17
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3fa08750d527cb6a3d8ded4ca4165bc97b3e1d0eb75102c2a2e4ac866e0fab12",
+      "higher_reducer_destination_sha256": "3fa08750d527cb6a3d8ded4ca4165bc97b3e1d0eb75102c2a2e4ac866e0fab12",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        32
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "47bdeb8384b3d5387132644b656b5d9508c007a53f5e592a316d304075c4788e",
+      "higher_reducer_destination_sha256": "47bdeb8384b3d5387132644b656b5d9508c007a53f5e592a316d304075c4788e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        33
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9a5aa3cf68ce7b5d5d7ac6e57fe782f92207d363d2140f34c8d71f831f3ce9b1",
+      "higher_reducer_destination_sha256": "9a5aa3cf68ce7b5d5d7ac6e57fe782f92207d363d2140f34c8d71f831f3ce9b1",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        8,
+        34
+      ],
+      "destination_size": [
+        5,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7f3448a983596010296aa7e05290713322ceb5789b9ca3372d8f11b2be42ad0f",
+      "higher_reducer_destination_sha256": "7f3448a983596010296aa7e05290713322ceb5789b9ca3372d8f11b2be42ad0f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        3
+      ],
+      "destination_size": [
+        5,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "16affcf0a2d73a0620d2f31d394e42512546cf709777e239bde442077c90e134",
+      "higher_reducer_destination_sha256": "16affcf0a2d73a0620d2f31d394e42512546cf709777e239bde442077c90e134",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        4
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "81f44ca39ec18bfac0ce3ffc7dc78c231656159066296d84f6c5fc934324684e",
+      "higher_reducer_destination_sha256": "81f44ca39ec18bfac0ce3ffc7dc78c231656159066296d84f6c5fc934324684e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        5
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3cd9753bcf251f9af70e0063cf1f57dc6fe799c908013f74a1f831fe88a23dd3",
+      "higher_reducer_destination_sha256": "3cd9753bcf251f9af70e0063cf1f57dc6fe799c908013f74a1f831fe88a23dd3",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        6
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3059fda8add01c21b1e0c35274cfebafea92fac369ee1d265ef5f3125215375b",
+      "higher_reducer_destination_sha256": "3059fda8add01c21b1e0c35274cfebafea92fac369ee1d265ef5f3125215375b",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "afb78d15da3b185b60c48aab285e42b6bc4498d2a768d1d778418f2e72d1ed6f",
+      "higher_reducer_destination_sha256": "afb78d15da3b185b60c48aab285e42b6bc4498d2a768d1d778418f2e72d1ed6f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        8
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "01eda7771a3f6501a82289730a104c6756dd5261e2756e95d4ea58ea71ca5610",
+      "higher_reducer_destination_sha256": "01eda7771a3f6501a82289730a104c6756dd5261e2756e95d4ea58ea71ca5610",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        9
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "660d74efea949365138ec66ccdd778ca8e729bafaad95cc6e6dbad52e702c5a3",
+      "higher_reducer_destination_sha256": "660d74efea949365138ec66ccdd778ca8e729bafaad95cc6e6dbad52e702c5a3",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        15
+      ],
+      "destination_size": [
+        5,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "54e72b91ec56692e139b65837f9764ab146e11b5ef30e4d81573e49aa22bcabc",
+      "higher_reducer_destination_sha256": "54e72b91ec56692e139b65837f9764ab146e11b5ef30e4d81573e49aa22bcabc",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        16
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f6735528d7afc7e5f9166528f5d498998fbee7f0895a82f5617382f6d4f49e4e",
+      "higher_reducer_destination_sha256": "f6735528d7afc7e5f9166528f5d498998fbee7f0895a82f5617382f6d4f49e4e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        17
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "2c6e39d211845f732b91714863454ba0dd71c4716795c4451d1c34cf95e455e2",
+      "higher_reducer_destination_sha256": "2c6e39d211845f732b91714863454ba0dd71c4716795c4451d1c34cf95e455e2",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        32
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "d6a0e2998417e87e2b32b9515e567d7625f91cef9d83bc847d8c6f491e516a54",
+      "higher_reducer_destination_sha256": "d6a0e2998417e87e2b32b9515e567d7625f91cef9d83bc847d8c6f491e516a54",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        33
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f2188d1c572977699cae7b5edc5be93bbbf05b32f553f141c99339ed6e8122b9",
+      "higher_reducer_destination_sha256": "f2188d1c572977699cae7b5edc5be93bbbf05b32f553f141c99339ed6e8122b9",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        9,
+        34
+      ],
+      "destination_size": [
+        5,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "daaa42cbc78d1cae06e4ee3a8882dc5230945350cf93280942b814c004c0bb09",
+      "higher_reducer_destination_sha256": "daaa42cbc78d1cae06e4ee3a8882dc5230945350cf93280942b814c004c0bb09",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        3
+      ],
+      "destination_size": [
+        8,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "93578abd1cbd620eeca232f8fef97d62eb4873084a65ddbde192863185d816c9",
+      "higher_reducer_destination_sha256": "93578abd1cbd620eeca232f8fef97d62eb4873084a65ddbde192863185d816c9",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        4
+      ],
+      "destination_size": [
+        8,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "153479dd2c10492eab58f6d230104318862e00bd9460fa403fecc0a2e6381390",
+      "higher_reducer_destination_sha256": "153479dd2c10492eab58f6d230104318862e00bd9460fa403fecc0a2e6381390",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        5
+      ],
+      "destination_size": [
+        8,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9f5d3390597614bfb072d53838916c9553237170bada4acfa616960f6ae45c37",
+      "higher_reducer_destination_sha256": "9f5d3390597614bfb072d53838916c9553237170bada4acfa616960f6ae45c37",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        6
+      ],
+      "destination_size": [
+        8,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "ec7e3f2fb322697dbf6fdf4416e3b42df483a0ea3473de49dd0d276dbf0c668f",
+      "higher_reducer_destination_sha256": "ec7e3f2fb322697dbf6fdf4416e3b42df483a0ea3473de49dd0d276dbf0c668f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        7
+      ],
+      "destination_size": [
+        8,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3df5b584dfce849c59f2bf17f5d51fa4e613a82acb3e882e9c53e918232e3781",
+      "higher_reducer_destination_sha256": "3df5b584dfce849c59f2bf17f5d51fa4e613a82acb3e882e9c53e918232e3781",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        8
+      ],
+      "destination_size": [
+        8,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "da287492a0af2f22f649647fbbb2eece58eb8fea519a0af548e37d05c916b913",
+      "higher_reducer_destination_sha256": "da287492a0af2f22f649647fbbb2eece58eb8fea519a0af548e37d05c916b913",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        9
+      ],
+      "destination_size": [
+        8,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "ef29f806f830b81d1b466a7d58b87e9c85f887244ad99fa6f81cf88b0113ab7f",
+      "higher_reducer_destination_sha256": "ef29f806f830b81d1b466a7d58b87e9c85f887244ad99fa6f81cf88b0113ab7f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        15
+      ],
+      "destination_size": [
+        8,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "29fb3901c1a9e970a7c463d9c12958259529ca6ef7ec0cff231030fe0f0a7e25",
+      "higher_reducer_destination_sha256": "29fb3901c1a9e970a7c463d9c12958259529ca6ef7ec0cff231030fe0f0a7e25",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        16
+      ],
+      "destination_size": [
+        8,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "28415f18a072171c76663718675e3cea01b84b3fc6ecfb5f923f9cc987a5bfa8",
+      "higher_reducer_destination_sha256": "28415f18a072171c76663718675e3cea01b84b3fc6ecfb5f923f9cc987a5bfa8",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        17
+      ],
+      "destination_size": [
+        8,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "28f23fb071e70c30fec7d5c90c37c1e7f4b9a23d36c55c96ed6c6a441f01d503",
+      "higher_reducer_destination_sha256": "28f23fb071e70c30fec7d5c90c37c1e7f4b9a23d36c55c96ed6c6a441f01d503",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        32
+      ],
+      "destination_size": [
+        8,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "2ba474d0a0ad75982666fac7a4512ab5fa607a71d41f87c2c53b18cc7ab90a5d",
+      "higher_reducer_destination_sha256": "2ba474d0a0ad75982666fac7a4512ab5fa607a71d41f87c2c53b18cc7ab90a5d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        33
+      ],
+      "destination_size": [
+        8,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "8a2a576d03e91a6efdd1e234d35de100ce4d190935de1767ff01e690f290d77e",
+      "higher_reducer_destination_sha256": "8a2a576d03e91a6efdd1e234d35de100ce4d190935de1767ff01e690f290d77e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        15,
+        34
+      ],
+      "destination_size": [
+        8,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "26a23315638928518da23aa2b8557a49d18e990565126c470782f0caac5b1f44",
+      "higher_reducer_destination_sha256": "26a23315638928518da23aa2b8557a49d18e990565126c470782f0caac5b1f44",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        3
+      ],
+      "destination_size": [
+        9,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6a0d98f54c7eb26388baed91547ac99115e225ba196a631b0420bcf5663934ac",
+      "higher_reducer_destination_sha256": "6a0d98f54c7eb26388baed91547ac99115e225ba196a631b0420bcf5663934ac",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        4
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0478dca0cc1c730cb871d5170f33a7339f72260fdaff085a13c33d9db94c4f9e",
+      "higher_reducer_destination_sha256": "0478dca0cc1c730cb871d5170f33a7339f72260fdaff085a13c33d9db94c4f9e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        5
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "d69000514df23b507a0ce10c2df60aa1c51a2642c47b04f5ada193291e86700d",
+      "higher_reducer_destination_sha256": "d69000514df23b507a0ce10c2df60aa1c51a2642c47b04f5ada193291e86700d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        6
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "b6784c697aa8ebf246f7769ddfe2e28a59af81e28849d3be0c2301e1d8eb8913",
+      "higher_reducer_destination_sha256": "b6784c697aa8ebf246f7769ddfe2e28a59af81e28849d3be0c2301e1d8eb8913",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        7
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "1eaf2293f1c778fc22a22859c7d1d8593589934768f911dd4ed1135983ab3e1d",
+      "higher_reducer_destination_sha256": "1eaf2293f1c778fc22a22859c7d1d8593589934768f911dd4ed1135983ab3e1d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        8
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "4ccf21e952be10fb94cd752d5e228d4e19919e5d5e6914fe5a4094d04c9c3df9",
+      "higher_reducer_destination_sha256": "4ccf21e952be10fb94cd752d5e228d4e19919e5d5e6914fe5a4094d04c9c3df9",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        9
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3cab89fa3190775599fa4567f143d4cd34f758a3c7acdbc8000676cf4fa57c1e",
+      "higher_reducer_destination_sha256": "3cab89fa3190775599fa4567f143d4cd34f758a3c7acdbc8000676cf4fa57c1e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        15
+      ],
+      "destination_size": [
+        9,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f49343b729eaa01923ca07169faaa518736a1c84bbc17fc108bb0e99bde62a83",
+      "higher_reducer_destination_sha256": "f49343b729eaa01923ca07169faaa518736a1c84bbc17fc108bb0e99bde62a83",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        16
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9b229b8454f831d78fac838848cb933d7dc6d04210a898fc988c93fcf7db4b68",
+      "higher_reducer_destination_sha256": "9b229b8454f831d78fac838848cb933d7dc6d04210a898fc988c93fcf7db4b68",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        17
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "86b280075980cee87d9d1795285834189c69ff5260aca2d7167635a8b9f8efce",
+      "higher_reducer_destination_sha256": "86b280075980cee87d9d1795285834189c69ff5260aca2d7167635a8b9f8efce",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        32
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "1b2561108b84095c08bc83d6efab629b678650aa06744386903bbefebcc520b4",
+      "higher_reducer_destination_sha256": "1b2561108b84095c08bc83d6efab629b678650aa06744386903bbefebcc520b4",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        33
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "4d8e7ea996b2022d3c47a0196a6d56c0c405dc87077191620f625ccd07fed29d",
+      "higher_reducer_destination_sha256": "4d8e7ea996b2022d3c47a0196a6d56c0c405dc87077191620f625ccd07fed29d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        16,
+        34
+      ],
+      "destination_size": [
+        9,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "8b784e05378040d70ac21933b448df8140e275e813b64e470feeb5601878265c",
+      "higher_reducer_destination_sha256": "8b784e05378040d70ac21933b448df8140e275e813b64e470feeb5601878265c",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        3
+      ],
+      "destination_size": [
+        9,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9952306a7d6ed1cfabd577af7dee08010592ae8ec050490c21464c9d5c295553",
+      "higher_reducer_destination_sha256": "9952306a7d6ed1cfabd577af7dee08010592ae8ec050490c21464c9d5c295553",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        4
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "83a30ccb4b14f8a743af159a364fca0d3c0478bcfa3c671953e10595b9fafc05",
+      "higher_reducer_destination_sha256": "83a30ccb4b14f8a743af159a364fca0d3c0478bcfa3c671953e10595b9fafc05",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        5
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "eb77e24104ea82b53f92255eabdab8ba9b84d2ac36c87e8b456e56fb109c3ff8",
+      "higher_reducer_destination_sha256": "eb77e24104ea82b53f92255eabdab8ba9b84d2ac36c87e8b456e56fb109c3ff8",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        6
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "b68f0bed4446b737ae537785073e86badf1d39a08695bc10264391afba319f23",
+      "higher_reducer_destination_sha256": "b68f0bed4446b737ae537785073e86badf1d39a08695bc10264391afba319f23",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        7
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9adce1280e72bd99abdfc3443c856a7228d313616b7aa3457461184fcb9e3009",
+      "higher_reducer_destination_sha256": "9adce1280e72bd99abdfc3443c856a7228d313616b7aa3457461184fcb9e3009",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        8
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "5170b977878bf3c7f35da822fb8a0361389be331b7e68447dd016a15a40129d2",
+      "higher_reducer_destination_sha256": "5170b977878bf3c7f35da822fb8a0361389be331b7e68447dd016a15a40129d2",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        9
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "add9694f47cf5ddb20075e05b2c211a855fda6e34dd8e0c66ec858c1b5435020",
+      "higher_reducer_destination_sha256": "add9694f47cf5ddb20075e05b2c211a855fda6e34dd8e0c66ec858c1b5435020",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        15
+      ],
+      "destination_size": [
+        9,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7bc79a34ea59f78d48ea208ecd3b015efc306452b43ddf03c36884fcd298eaea",
+      "higher_reducer_destination_sha256": "7bc79a34ea59f78d48ea208ecd3b015efc306452b43ddf03c36884fcd298eaea",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        16
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "64711511d7488eb4eee39a9059847a3960f3dc4b2b2c0fce20e5f0fbc9713589",
+      "higher_reducer_destination_sha256": "64711511d7488eb4eee39a9059847a3960f3dc4b2b2c0fce20e5f0fbc9713589",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        17
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "d75365c9f46a2d68ff91a4814eac35357f2f8883654da50a65e5ca48382d6399",
+      "higher_reducer_destination_sha256": "d75365c9f46a2d68ff91a4814eac35357f2f8883654da50a65e5ca48382d6399",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        32
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9ece45f737a1ab6769ec265cad29a4fb15b70a447564a9acc67f64b866e2a53b",
+      "higher_reducer_destination_sha256": "9ece45f737a1ab6769ec265cad29a4fb15b70a447564a9acc67f64b866e2a53b",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        33
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "fabc2112088c11321637cc48b993879a836959dac46fbd1c0f13fdd1709eea4a",
+      "higher_reducer_destination_sha256": "fabc2112088c11321637cc48b993879a836959dac46fbd1c0f13fdd1709eea4a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        17,
+        34
+      ],
+      "destination_size": [
+        9,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "5620620b03446789202c87cd514798f22c326e2883675215a6a9c2c995536eea",
+      "higher_reducer_destination_sha256": "5620620b03446789202c87cd514798f22c326e2883675215a6a9c2c995536eea",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        3
+      ],
+      "destination_size": [
+        17,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "e428c6890104b438d520fa50da68a72719776bd0d1b45870e063d1bcceb2b4bb",
+      "higher_reducer_destination_sha256": "e428c6890104b438d520fa50da68a72719776bd0d1b45870e063d1bcceb2b4bb",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        4
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "00d6e3e7950949796592458389e55fc0af42557d78b54bc1b77fbab9170e144b",
+      "higher_reducer_destination_sha256": "00d6e3e7950949796592458389e55fc0af42557d78b54bc1b77fbab9170e144b",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        5
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "464eb561d1f62bbc8174a9882312b87eece837446fdfe3a5c2f4ef95b801266c",
+      "higher_reducer_destination_sha256": "464eb561d1f62bbc8174a9882312b87eece837446fdfe3a5c2f4ef95b801266c",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        6
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "e2b3d726075754e4be90b04f70a20e24a5e68be437b10ddfab4fe826df4770cc",
+      "higher_reducer_destination_sha256": "e2b3d726075754e4be90b04f70a20e24a5e68be437b10ddfab4fe826df4770cc",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        7
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6e0c4c7bce0e30a58abf52dfcbb38e0a696ad308da9539d8d41f5cb8f40dbccd",
+      "higher_reducer_destination_sha256": "6e0c4c7bce0e30a58abf52dfcbb38e0a696ad308da9539d8d41f5cb8f40dbccd",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        8
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a755ea18241c288eb1a553725a7be3e967954fdc5c09267b0da1c4a5fefcc152",
+      "higher_reducer_destination_sha256": "a755ea18241c288eb1a553725a7be3e967954fdc5c09267b0da1c4a5fefcc152",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        9
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "4b84e233ab6c2730c4f4a36dee8ef995d7742a879a682f6ef063695ce1b268ab",
+      "higher_reducer_destination_sha256": "4b84e233ab6c2730c4f4a36dee8ef995d7742a879a682f6ef063695ce1b268ab",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        15
+      ],
+      "destination_size": [
+        17,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "8e2e1cde6c66cec5448b60e4715b6a5d2d34030b7667e564a78dfda8ae8294b5",
+      "higher_reducer_destination_sha256": "8e2e1cde6c66cec5448b60e4715b6a5d2d34030b7667e564a78dfda8ae8294b5",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        16
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "4cd6a07a763167821d74dde4bf73498b8459742fe550747b90d97d5724480b1d",
+      "higher_reducer_destination_sha256": "4cd6a07a763167821d74dde4bf73498b8459742fe550747b90d97d5724480b1d",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        17
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "24ac1ce3b55a4c5b1d1df16be796014a338193864e02f91de78cc241cfbcba31",
+      "higher_reducer_destination_sha256": "24ac1ce3b55a4c5b1d1df16be796014a338193864e02f91de78cc241cfbcba31",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        32
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9ee26c36606e0034d881fb47b696d8842cc65ba1d3d6a414d3694ace35474705",
+      "higher_reducer_destination_sha256": "9ee26c36606e0034d881fb47b696d8842cc65ba1d3d6a414d3694ace35474705",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        33
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "5fa4ba8a80438cdf80f217b036f33a857de9293ee47ae6005f06f8d10aa5e81a",
+      "higher_reducer_destination_sha256": "5fa4ba8a80438cdf80f217b036f33a857de9293ee47ae6005f06f8d10aa5e81a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        32,
+        34
+      ],
+      "destination_size": [
+        17,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "092f24324935c75db96e54f07b5f722da3d0522ebdc28f7f0c6d376b45e1b6a9",
+      "higher_reducer_destination_sha256": "092f24324935c75db96e54f07b5f722da3d0522ebdc28f7f0c6d376b45e1b6a9",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        3
+      ],
+      "destination_size": [
+        17,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "2e2e03affdb00c92a46ac691e7baad847f08bc3127403ab8596df2bb9ff4a003",
+      "higher_reducer_destination_sha256": "2e2e03affdb00c92a46ac691e7baad847f08bc3127403ab8596df2bb9ff4a003",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        4
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "e7269ac4e0da092ade5c67a283d3c263b8de9b2092bd8310bc71bac176df7890",
+      "higher_reducer_destination_sha256": "e7269ac4e0da092ade5c67a283d3c263b8de9b2092bd8310bc71bac176df7890",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        5
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "3bdc19eda9bcf826352ceea002761a84932bc121619275ca45167797e1d47551",
+      "higher_reducer_destination_sha256": "3bdc19eda9bcf826352ceea002761a84932bc121619275ca45167797e1d47551",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        6
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f069de70598807ea810934d33fdc58c373b79a2befb9abdc36e65ee186c7772b",
+      "higher_reducer_destination_sha256": "f069de70598807ea810934d33fdc58c373b79a2befb9abdc36e65ee186c7772b",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        7
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "7320707c57b49cf0b84bd7be7bd6fcbf2065eec4da9f845b11af9776e508bfa3",
+      "higher_reducer_destination_sha256": "7320707c57b49cf0b84bd7be7bd6fcbf2065eec4da9f845b11af9776e508bfa3",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        8
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "656489ce432bdf57bdcf4f043185e2acd74031955255844a04bfb5e7ef04ff92",
+      "higher_reducer_destination_sha256": "656489ce432bdf57bdcf4f043185e2acd74031955255844a04bfb5e7ef04ff92",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        9
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "d966dd88b95833f746171c5215a60007ea98da394ce77df2f5c034dd32cb915c",
+      "higher_reducer_destination_sha256": "d966dd88b95833f746171c5215a60007ea98da394ce77df2f5c034dd32cb915c",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        15
+      ],
+      "destination_size": [
+        17,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "9f41805f3e174ca535a50714e001912350950ede5f18a8802dce7ae4de3ae354",
+      "higher_reducer_destination_sha256": "9f41805f3e174ca535a50714e001912350950ede5f18a8802dce7ae4de3ae354",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        16
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6c3ec99c07d5c4adbf653174687e13e14829af26fbe5354c6e750c649e2c8416",
+      "higher_reducer_destination_sha256": "6c3ec99c07d5c4adbf653174687e13e14829af26fbe5354c6e750c649e2c8416",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        17
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "322cade46ef497593186871cebfcc35a38447f73e28d0224646197d51384b8f9",
+      "higher_reducer_destination_sha256": "322cade46ef497593186871cebfcc35a38447f73e28d0224646197d51384b8f9",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        32
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "0b4945d099f69d783a28c3123d8511b72ffb80ce4ecc4cc8c852e4fc46209492",
+      "higher_reducer_destination_sha256": "0b4945d099f69d783a28c3123d8511b72ffb80ce4ecc4cc8c852e4fc46209492",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        33
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "2841d672f9c777ebc52b6ed5b781db39b99ec5358f3c6299afcef477fe58b779",
+      "higher_reducer_destination_sha256": "2841d672f9c777ebc52b6ed5b781db39b99ec5358f3c6299afcef477fe58b779",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        33,
+        34
+      ],
+      "destination_size": [
+        17,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "d83326a2afdde67baeef7b22198cd24b56b29027131926e94c6d7a33e39aa90a",
+      "higher_reducer_destination_sha256": "d83326a2afdde67baeef7b22198cd24b56b29027131926e94c6d7a33e39aa90a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        3
+      ],
+      "destination_size": [
+        18,
+        2
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f0eae89b40dd7cd8d6a70d0cc0c4f118809f7adb1c00d5de0decbbe71786e4c0",
+      "higher_reducer_destination_sha256": "f0eae89b40dd7cd8d6a70d0cc0c4f118809f7adb1c00d5de0decbbe71786e4c0",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        4
+      ],
+      "destination_size": [
+        18,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "56056497e5181564402034e59d8a84e5238d826771a009c922306b8426583b3f",
+      "higher_reducer_destination_sha256": "56056497e5181564402034e59d8a84e5238d826771a009c922306b8426583b3f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        5
+      ],
+      "destination_size": [
+        18,
+        3
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "c8866feff91810d18d5b385e0ddca456ae237e5623b32516479af30167524dcc",
+      "higher_reducer_destination_sha256": "c8866feff91810d18d5b385e0ddca456ae237e5623b32516479af30167524dcc",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        6
+      ],
+      "destination_size": [
+        18,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "f131336aca553037b313fe8d2766150ebe16b2dcb50443516e60d7d2dc57e54e",
+      "higher_reducer_destination_sha256": "f131336aca553037b313fe8d2766150ebe16b2dcb50443516e60d7d2dc57e54e",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        7
+      ],
+      "destination_size": [
+        18,
+        4
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "300ad0f94a778835736830a4dc03a7b30322b90d290fb12d092c81b2c92cd9cc",
+      "higher_reducer_destination_sha256": "300ad0f94a778835736830a4dc03a7b30322b90d290fb12d092c81b2c92cd9cc",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        8
+      ],
+      "destination_size": [
+        18,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "19a25ce658ee63618243939d408b78a820fa458e208fa3dca34aa60d343893e5",
+      "higher_reducer_destination_sha256": "19a25ce658ee63618243939d408b78a820fa458e208fa3dca34aa60d343893e5",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        9
+      ],
+      "destination_size": [
+        18,
+        5
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "a674fa9428954d3ef73c8f984290467dc31d57b11fe4375a0c3c517689195367",
+      "higher_reducer_destination_sha256": "a674fa9428954d3ef73c8f984290467dc31d57b11fe4375a0c3c517689195367",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        15
+      ],
+      "destination_size": [
+        18,
+        8
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "34473a944f3ad5dec2c5b5b66c456311bba29a2ad8be4c31c2877f510d5c32c0",
+      "higher_reducer_destination_sha256": "34473a944f3ad5dec2c5b5b66c456311bba29a2ad8be4c31c2877f510d5c32c0",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        16
+      ],
+      "destination_size": [
+        18,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "c294ec9ee5953112593a87cd67920af8944d04df35fde1d7a29b650fbb78c7a3",
+      "higher_reducer_destination_sha256": "c294ec9ee5953112593a87cd67920af8944d04df35fde1d7a29b650fbb78c7a3",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        17
+      ],
+      "destination_size": [
+        18,
+        9
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "4bc49f3493f23380a09bf0467d6b37ccaf837107e77969bf8358727902abd64a",
+      "higher_reducer_destination_sha256": "4bc49f3493f23380a09bf0467d6b37ccaf837107e77969bf8358727902abd64a",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        32
+      ],
+      "destination_size": [
+        18,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "783500eac261e0ed34e41b9c87bdc6513d7744ada210832f772ee7acec0c7242",
+      "higher_reducer_destination_sha256": "783500eac261e0ed34e41b9c87bdc6513d7744ada210832f772ee7acec0c7242",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        33
+      ],
+      "destination_size": [
+        18,
+        17
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "6fce60d59daa3e54265ba7c6540931b013d85e1b33ef7afb118d94a066c82196",
+      "higher_reducer_destination_sha256": "6fce60d59daa3e54265ba7c6540931b013d85e1b33ef7afb118d94a066c82196",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    },
+    {
+      "source_size": [
+        34,
+        34
+      ],
+      "destination_size": [
+        18,
+        18
+      ],
+      "same_input_u8_vs_i16": true,
+      "base_predictor_destination_sha256": "d7e3272e433ccd4aa554727a247ab85d493bed230b9fbd75f0e0a33f4b43890f",
+      "higher_reducer_destination_sha256": "d7e3272e433ccd4aa554727a247ab85d493bed230b9fbd75f0e0a33f4b43890f",
+      "base_output_padding_preserved": true,
+      "higher_output_padding_preserved": true
+    }
+  ]
+}

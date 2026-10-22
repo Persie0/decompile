@@ -1,0 +1,8 @@
+{
+  "source_sha": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+  "parent_sha": "ad9704e9bba68a6a6ea55b62149b8bc5fcd95f30",
+  "checked_existing_blobs": 109,
+  "changed_or_added_blobs": 16,
+  "mismatches": [],
+  "method": "All local source files were restored/hash checked against parent; changed blobs were uploaded with expected Git blob SHA; immutable resulting tree checked for each old and changed path. No target build directories uploaded."
+}

@@ -1,0 +1,5925 @@
+{
+  "function": "0x3a3d48",
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "case_count": 169,
+  "reference": "two byte-domain passes with [11,4,1], [1,4,6,4,1], odd [1,4,11], even [1,4,6,5] and [1,15], +8 >> 4 after each pass",
+  "all_exact_vs_independent_reference": true,
+  "all_output_padding_preserved": true,
+  "results": [
+    {
+      "source_size": [
+        3,
+        3
+      ],
+      "destination_size": [
+        2,
+        2
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "97a7022aa1977552e9f8630e612dbae19ce6b26ac083aa18f2642e02d2294c81"
+    },
+    {
+      "source_size": [
+        3,
+        4
+      ],
+      "destination_size": [
+        2,
+        3
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e406893dbf4bc7ea351178bbc6c2bd6bbf8809019dada651f290f854542c7801"
+    },
+    {
+      "source_size": [
+        3,
+        5
+      ],
+      "destination_size": [
+        2,
+        3
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "f46225a2ce19020f2c2aa5900aa8ea175cdff424a38e6d645d3e9527d1bcb5d3"
+    },
+    {
+      "source_size": [
+        3,
+        6
+      ],
+      "destination_size": [
+        2,
+        4
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3677db0ed45e6a10fafe4723b8d7e2eebc67985362556c245841b751336d6f6c"
+    },
+    {
+      "source_size": [
+        3,
+        7
+      ],
+      "destination_size": [
+        2,
+        4
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "beada4c2b1397c6adf2237d2f075ce3a130cf8c73b91c2fa44209322d1f5f8f9"
+    },
+    {
+      "source_size": [
+        3,
+        8
+      ],
+      "destination_size": [
+        2,
+        5
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3a2c648cddf5d34cd68d61cf46fb32467346294e8f1489d3d65174e45062af8c"
+    },
+    {
+      "source_size": [
+        3,
+        9
+      ],
+      "destination_size": [
+        2,
+        5
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3353ed70489fd42b55531d9557b017ee9f0ea720e9f2507e26de3a6eeef22cc7"
+    },
+    {
+      "source_size": [
+        3,
+        15
+      ],
+      "destination_size": [
+        2,
+        8
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "4e3616580e2f4dcea65494b5ab234257dee0b71acf1de4f0dd484e4dcbd803c9"
+    },
+    {
+      "source_size": [
+        3,
+        16
+      ],
+      "destination_size": [
+        2,
+        9
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "cbb862f444d3ebd28c4c707aca0affe290aebf9ab9ea4fa80e291c67445e9684"
+    },
+    {
+      "source_size": [
+        3,
+        17
+      ],
+      "destination_size": [
+        2,
+        9
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "d4b597f3dc6aed1b0a93051660fb0bdd00e8cc3838c48ddbfe8353fd9ecaeb27"
+    },
+    {
+      "source_size": [
+        3,
+        32
+      ],
+      "destination_size": [
+        2,
+        17
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "ba96dff7941e992b0be69e42184b17271c8ba29e422ef74fd1accd5456212615"
+    },
+    {
+      "source_size": [
+        3,
+        33
+      ],
+      "destination_size": [
+        2,
+        17
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "cfe41d0f36442a2f76a841bd78c7bd629980ba45f5b59d767ddf30f3eef081cb"
+    },
+    {
+      "source_size": [
+        3,
+        34
+      ],
+      "destination_size": [
+        2,
+        18
+      ],
+      "source_stride_bytes": 6,
+      "destination_stride_bytes": 8,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 2,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "59e7ba0bd7aa82346e0f4b33784e2970c75f23baa6ffbaa42c57db18c6cad455"
+    },
+    {
+      "source_size": [
+        4,
+        3
+      ],
+      "destination_size": [
+        3,
+        2
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b10990c2e7187d56ce86d835da7ad9ae9f4e5f87b262735784dfde1d22fb7faf"
+    },
+    {
+      "source_size": [
+        4,
+        4
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "26a3b11074ed6ec9bb77a526170b52aca3d8f8a4efddea24b659c07ed7370480"
+    },
+    {
+      "source_size": [
+        4,
+        5
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a503fd8e675750d9614f5c78bc19ea6403859ab5882189ef9b4d531b52ebee05"
+    },
+    {
+      "source_size": [
+        4,
+        6
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "392c1e2247c39c0fd8833e20dbeca7b505c2e601fb418adebee3e5f33b8ee248"
+    },
+    {
+      "source_size": [
+        4,
+        7
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b0614a238179cbc5715fb17fb6ddcdd55d3e73003b423deeab8c968237a41126"
+    },
+    {
+      "source_size": [
+        4,
+        8
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "46c9394a7c53ba72a4eaeee5651748fd0ff55fbfb0f3c56f09a0537403c081b3"
+    },
+    {
+      "source_size": [
+        4,
+        9
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "48fe8a99c32ccb69cbe92081b13dbf5321da52fb033b1d34dd59f3ef60c06f6b"
+    },
+    {
+      "source_size": [
+        4,
+        15
+      ],
+      "destination_size": [
+        3,
+        8
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "acb3e8297e7ca41274523cf4564e1cae2c9cf62cb0679886e68df4a66cf4a5dc"
+    },
+    {
+      "source_size": [
+        4,
+        16
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1f7d49d3d3817e990adb3ffeefa125cb69a3158113532cb02327863c5f5e3b36"
+    },
+    {
+      "source_size": [
+        4,
+        17
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "877154ad75e6f5de6b85e4fa06c867c9c43d43816cfff4e7326b6662db1a0eea"
+    },
+    {
+      "source_size": [
+        4,
+        32
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "92b90c24b26137a3847dec87a9ba87b551b92337e661dda1edf4d2ff3a6cf6af"
+    },
+    {
+      "source_size": [
+        4,
+        33
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b2a926c3fda32e0dbee40cc14265ca3190b94816ce3b198fb5db092bc7f131ea"
+    },
+    {
+      "source_size": [
+        4,
+        34
+      ],
+      "destination_size": [
+        3,
+        18
+      ],
+      "source_stride_bytes": 7,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "383d016a1ec09f95c29606ecb4931a62e035cbeb9a47e92271e7ccdb95347a00"
+    },
+    {
+      "source_size": [
+        5,
+        3
+      ],
+      "destination_size": [
+        3,
+        2
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "9de8084f58a04090a849af66bac8f38a4045fadb46b7baadcf283a33730f9995"
+    },
+    {
+      "source_size": [
+        5,
+        4
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "88c5d55a09fe237b3efd51c81728b6b9f76044f761d3e8c7ffd000b7406d8343"
+    },
+    {
+      "source_size": [
+        5,
+        5
+      ],
+      "destination_size": [
+        3,
+        3
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "8ae45c62e3b9569aad07289db9735b04e2e4de1326d4a565c13afe453052ca87"
+    },
+    {
+      "source_size": [
+        5,
+        6
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b621aeaa9218b85845238c8e9e673553524e26be9cb596292b5c927ba4f09a00"
+    },
+    {
+      "source_size": [
+        5,
+        7
+      ],
+      "destination_size": [
+        3,
+        4
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1680705bbe5e31bdb47bb19ad27b242391b271baa7634669f2a711ca11415a5e"
+    },
+    {
+      "source_size": [
+        5,
+        8
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "6ee1137a5d9f87b0907b1f295a40f9dc318975951556931201d66e7908c917d4"
+    },
+    {
+      "source_size": [
+        5,
+        9
+      ],
+      "destination_size": [
+        3,
+        5
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "8db25b933c6a7eeaaa05ef3fc597dcb5467dde85085df359c875238c712d99ad"
+    },
+    {
+      "source_size": [
+        5,
+        15
+      ],
+      "destination_size": [
+        3,
+        8
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "5c16f9df7682059b6ebb968bcee929109fde14eaf15a82980785a9a411f2a430"
+    },
+    {
+      "source_size": [
+        5,
+        16
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "6fc40f057ff461bf025ed1edf7c2e6b3282a11e6dcccbc83a6d776b36ac21c6d"
+    },
+    {
+      "source_size": [
+        5,
+        17
+      ],
+      "destination_size": [
+        3,
+        9
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "fc9d161dc5a50e21cace62206181c68d9c97f174bdec5149777dea3f9eb2f21a"
+    },
+    {
+      "source_size": [
+        5,
+        32
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e5cb2a36ad98b73c5c0d3ce4db34319fd2b78b7e3ab464a3f0ba157ee86cb002"
+    },
+    {
+      "source_size": [
+        5,
+        33
+      ],
+      "destination_size": [
+        3,
+        17
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "cc0d0a0f1109db4f90e9d8fcde2b1ff9277d49605722ec9d24932d8a3155bd6d"
+    },
+    {
+      "source_size": [
+        5,
+        34
+      ],
+      "destination_size": [
+        3,
+        18
+      ],
+      "source_stride_bytes": 8,
+      "destination_stride_bytes": 10,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 3,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0e9d20a526ee69b6de4ac2b67d962480ba06cbc1678e8482607cca24d2d98d72"
+    },
+    {
+      "source_size": [
+        6,
+        3
+      ],
+      "destination_size": [
+        4,
+        2
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "4c204b58a479e4b11c0ac5651d2ca45db2caf0a1d34bca38d413e551b6247529"
+    },
+    {
+      "source_size": [
+        6,
+        4
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "24a332562e598c03e12e2a38ee6cbeca59a10a3e8f9fa7c2be1aff922fd7f007"
+    },
+    {
+      "source_size": [
+        6,
+        5
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b8e6ddf5c878fa5a42409d540b0bd386e7e554afc45046a1ff42880e3b2171ab"
+    },
+    {
+      "source_size": [
+        6,
+        6
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "452673ab0ae48b553fe3fec08940b9122c7294008b75210efe7ca6fc7396c7d4"
+    },
+    {
+      "source_size": [
+        6,
+        7
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "d4a646c03346c3e73028a62db8c19fca792f8909ff8fb34e7e5f1dde5407606c"
+    },
+    {
+      "source_size": [
+        6,
+        8
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0f4312cb61dc2e03dc2c0cb2bc24792ddd0da0150eaf78f59d9ff3f029f66484"
+    },
+    {
+      "source_size": [
+        6,
+        9
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "8e445b679db9c2387191c4a68b4e5d795d6f9f4675a27f42b4c44ffe43ac7077"
+    },
+    {
+      "source_size": [
+        6,
+        15
+      ],
+      "destination_size": [
+        4,
+        8
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "296fc38962515edc9b0fccd4bc033c2d24498459df46f52a47a73c2070d673bd"
+    },
+    {
+      "source_size": [
+        6,
+        16
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3e55593181aeab4708227b0a3a42b89ea62668433180717d2065f3d0def4aea6"
+    },
+    {
+      "source_size": [
+        6,
+        17
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "fbbadb2be754adfc1aa12b310467d8312c0aae6f02327b9b3049a2759754ae76"
+    },
+    {
+      "source_size": [
+        6,
+        32
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "48f460573871783f9328182c69a3e18822c2db0ad2e61d7ed619c861683fc426"
+    },
+    {
+      "source_size": [
+        6,
+        33
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "fc846b07403518e33d987dacfd9dfbe8824d522c68c20956a2d84ba91357ac31"
+    },
+    {
+      "source_size": [
+        6,
+        34
+      ],
+      "destination_size": [
+        4,
+        18
+      ],
+      "source_stride_bytes": 9,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "692d0f91510bc2461461baf723f2adbc0dd0f1cb6df8903f928952a472382b9e"
+    },
+    {
+      "source_size": [
+        7,
+        3
+      ],
+      "destination_size": [
+        4,
+        2
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "5a1c2f5886904d5bf1d36f65ceb6ce7dd701eb4e6a4214a69ba539731269efaa"
+    },
+    {
+      "source_size": [
+        7,
+        4
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "d5c4d4b7d9c22839243b0c2cd4b80f76ad9c768ed8ece9949867bc68fc3dd280"
+    },
+    {
+      "source_size": [
+        7,
+        5
+      ],
+      "destination_size": [
+        4,
+        3
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "923ebcd228c2dfbf1cfc3fe82adfba4cc9bc191ddacadb0ddbf8ea3a04eabb82"
+    },
+    {
+      "source_size": [
+        7,
+        6
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "761390ece96b94bc1d31bb764cd73b694f32d16f710d930cfc2092298f1abb92"
+    },
+    {
+      "source_size": [
+        7,
+        7
+      ],
+      "destination_size": [
+        4,
+        4
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "54972122b1a02693a0a13d2ff098532faa7f627f77e985a49e71b4b8dcb03376"
+    },
+    {
+      "source_size": [
+        7,
+        8
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "61ac192fa977bfefb350ca40854139405d776d07feaf2117f02bc9b1df985a07"
+    },
+    {
+      "source_size": [
+        7,
+        9
+      ],
+      "destination_size": [
+        4,
+        5
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c91d714fd0d679d10687a6bea6e245150cc79a6b35cb28a972ef03d0356f732a"
+    },
+    {
+      "source_size": [
+        7,
+        15
+      ],
+      "destination_size": [
+        4,
+        8
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "18f1952795e2326995b24a956ae90b27fffcdb0e885d99ad47fb9d6e4f862433"
+    },
+    {
+      "source_size": [
+        7,
+        16
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "698d81ffebf7a688d2ff5c8c539d0bd6443937e511e6711795b67a830a889ad2"
+    },
+    {
+      "source_size": [
+        7,
+        17
+      ],
+      "destination_size": [
+        4,
+        9
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "14f7f7b6041621b1c60dd36e988488710cf37cd4fa601918ff72595af7f20c9f"
+    },
+    {
+      "source_size": [
+        7,
+        32
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1d42814f5c458bc0cbc59627cd05f572901e07ca75eb5211327f8c3568d1f696"
+    },
+    {
+      "source_size": [
+        7,
+        33
+      ],
+      "destination_size": [
+        4,
+        17
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "5f653da676966f8e7b8c033af1a68450dba420a70806081cfb241381abe9932c"
+    },
+    {
+      "source_size": [
+        7,
+        34
+      ],
+      "destination_size": [
+        4,
+        18
+      ],
+      "source_stride_bytes": 10,
+      "destination_stride_bytes": 12,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 4,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e24672b00f0dd28326bc850f157cb2488a9659d043a3c6f3f33e9c1bbbe1afc1"
+    },
+    {
+      "source_size": [
+        8,
+        3
+      ],
+      "destination_size": [
+        5,
+        2
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "2f41f0e7a408eb5908b2482113ca55d5853fd8ca0eccd34fda4c367b48ad349d"
+    },
+    {
+      "source_size": [
+        8,
+        4
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a2d5d8cd9db470e23efccdaa889838c579fd9a1d40e96af0d2cc7773a6b2359c"
+    },
+    {
+      "source_size": [
+        8,
+        5
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "26766110e7bbcd76894c40f7c4c12802cced4740005b7f37049e66f1613ee390"
+    },
+    {
+      "source_size": [
+        8,
+        6
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3812f44bebd19fe560e391a67ff7e5bdd7401a33030f0c4d6425c156284a67e8"
+    },
+    {
+      "source_size": [
+        8,
+        7
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c9e7f504b77007599ebb574da3cd5de6b2cc31c7d7c7a86098073b5c404dc283"
+    },
+    {
+      "source_size": [
+        8,
+        8
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "dc1ef7bde61cf64388b0e58379d07b0c04045e8792f04236e2118be37cd14ecc"
+    },
+    {
+      "source_size": [
+        8,
+        9
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "757e29e7a8a548aa62bc434002959cc14236020e5a61963948a8efe422091156"
+    },
+    {
+      "source_size": [
+        8,
+        15
+      ],
+      "destination_size": [
+        5,
+        8
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "39f55a4c7857fbb42a46656019287de1b75320cf9f55c74dc38d9df6d9c42044"
+    },
+    {
+      "source_size": [
+        8,
+        16
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0ee0c919ae94a0e2da72a4b2b641ea0c9da217a0bc8a41fa071f6795937ca558"
+    },
+    {
+      "source_size": [
+        8,
+        17
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "84a87260e2ddd4a5a7b81b01c21d23609028f2805350de1af3ba55d57b0a1e02"
+    },
+    {
+      "source_size": [
+        8,
+        32
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "73a9af5991b9e64d25d66fd80d0569ed6e702f5718546d6ab19d2e7ae26db4d6"
+    },
+    {
+      "source_size": [
+        8,
+        33
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1d0377e3c58d8295f5a8e8b5db9f30d7449bb397d8a02bba56cf22e1676662fa"
+    },
+    {
+      "source_size": [
+        8,
+        34
+      ],
+      "destination_size": [
+        5,
+        18
+      ],
+      "source_stride_bytes": 11,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "713632962f6de7df6ed90f69ef159a185cdcc743a7b4ba964b5a3ad29dadfec8"
+    },
+    {
+      "source_size": [
+        9,
+        3
+      ],
+      "destination_size": [
+        5,
+        2
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "748bbb8a03bb5f19b92dae1648d66a1482390610dff2b6a18da365e90dd788ae"
+    },
+    {
+      "source_size": [
+        9,
+        4
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1b277b7e9880ffa35d2d8a0448e1fdda2d008e52d95ff406f2e1dc3d6aa27c36"
+    },
+    {
+      "source_size": [
+        9,
+        5
+      ],
+      "destination_size": [
+        5,
+        3
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0d17118c1386ed2ca68c2b1e679966cd3f682e7b71b3bf0202fbd4a2da5838fd"
+    },
+    {
+      "source_size": [
+        9,
+        6
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "96ccd0ea8b2cf7658a94b5413faf366dffe864d005f6a107e4faa60329cf2d76"
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "destination_size": [
+        5,
+        4
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "9550b5970b929ac571e4119d39680f1f1b7711fb9dbceec3dbebbfe29e7d30da"
+    },
+    {
+      "source_size": [
+        9,
+        8
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "50539d5d49b858390e86de99cd2eaa7ac0d0420e8548aa2b5e33c54806da51b9"
+    },
+    {
+      "source_size": [
+        9,
+        9
+      ],
+      "destination_size": [
+        5,
+        5
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e9d9c12f7c78ea315dafc21a498a2dcc4f5a3baf95de0b14b30c8ecc9c9630db"
+    },
+    {
+      "source_size": [
+        9,
+        15
+      ],
+      "destination_size": [
+        5,
+        8
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "98b975d1ba30f1a53706c895097a9e1ef89c29e0a300f96b746d247a0409d112"
+    },
+    {
+      "source_size": [
+        9,
+        16
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "36c7ab59c112b367d8aad50f6c58cd3cb4c25feec7d82c9fd66376666c991edb"
+    },
+    {
+      "source_size": [
+        9,
+        17
+      ],
+      "destination_size": [
+        5,
+        9
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "868c9760a2cd6d406df2bb3ea3300de2436bb97f02ff271f48d3a42941bb3d0c"
+    },
+    {
+      "source_size": [
+        9,
+        32
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "15afb65502345f556cb86163a33ee486ec10e7a0a4dc6f58b4ec8874e2a0cfb3"
+    },
+    {
+      "source_size": [
+        9,
+        33
+      ],
+      "destination_size": [
+        5,
+        17
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "048da9eeca4dba53f64009fad673cbe76679d60a7096122a0c829298198fe1c5"
+    },
+    {
+      "source_size": [
+        9,
+        34
+      ],
+      "destination_size": [
+        5,
+        18
+      ],
+      "source_stride_bytes": 12,
+      "destination_stride_bytes": 14,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 5,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "404051f95c324d9f74630e8d95d8c93ea82ad888bdf57e69be80f861d204ff21"
+    },
+    {
+      "source_size": [
+        15,
+        3
+      ],
+      "destination_size": [
+        8,
+        2
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "94c0016676bf3f54bc3be03617ec893db0d982e88d56508da17b464a755f8a98"
+    },
+    {
+      "source_size": [
+        15,
+        4
+      ],
+      "destination_size": [
+        8,
+        3
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a90ed5ccc5eff7848fdbd5e7d20a58de776582c3a542bb39b02d97e561d45012"
+    },
+    {
+      "source_size": [
+        15,
+        5
+      ],
+      "destination_size": [
+        8,
+        3
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e4371c95ff753b7b7e2660b157436d3c5bd07a197dfdf03482137958109e07c6"
+    },
+    {
+      "source_size": [
+        15,
+        6
+      ],
+      "destination_size": [
+        8,
+        4
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "9edbd6edcfaf8ec89b3469d4981ee0eeb02dc9989bf09bc1e92d956a07f659a5"
+    },
+    {
+      "source_size": [
+        15,
+        7
+      ],
+      "destination_size": [
+        8,
+        4
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c47fabfd7b94586e82d3a50a92952592201ca4065107a5182d1d2fcdc237c109"
+    },
+    {
+      "source_size": [
+        15,
+        8
+      ],
+      "destination_size": [
+        8,
+        5
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "66e5549c4d243f1aeaad1d532f79fc08727eb7adcab57601436b401bf3bb3242"
+    },
+    {
+      "source_size": [
+        15,
+        9
+      ],
+      "destination_size": [
+        8,
+        5
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3e7ef7da1ef8e01cfa675c7a5654c83015512010a214bd18c3d5250a0cce6b9d"
+    },
+    {
+      "source_size": [
+        15,
+        15
+      ],
+      "destination_size": [
+        8,
+        8
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "97bf06b48070aaf32e617f906a46575c0ff0f0666579c03b39752d718d229e93"
+    },
+    {
+      "source_size": [
+        15,
+        16
+      ],
+      "destination_size": [
+        8,
+        9
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a6c957f99054c1c4d94392623f89e1b4410f2364d2e3a85215c6fec7f4188e70"
+    },
+    {
+      "source_size": [
+        15,
+        17
+      ],
+      "destination_size": [
+        8,
+        9
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "13b164e725f13bdd88ba01e103b7015bf2c12af2a9eba07482e987c4148e88b9"
+    },
+    {
+      "source_size": [
+        15,
+        32
+      ],
+      "destination_size": [
+        8,
+        17
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "f01b569673d1352e95404024e697614c986e8798ee4f0d330807cb65298c8708"
+    },
+    {
+      "source_size": [
+        15,
+        33
+      ],
+      "destination_size": [
+        8,
+        17
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1393025a3ea827e6c0559272b8c23aa1f5f75fe9a2dd8036ad68eb290fd82537"
+    },
+    {
+      "source_size": [
+        15,
+        34
+      ],
+      "destination_size": [
+        8,
+        18
+      ],
+      "source_stride_bytes": 18,
+      "destination_stride_bytes": 20,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 8,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1db54786f33e77dbb6d4f498ea13e1134450f0549d8c763030e528588dd3d1ed"
+    },
+    {
+      "source_size": [
+        16,
+        3
+      ],
+      "destination_size": [
+        9,
+        2
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "dc823b5dee9bcd2259d5818d96cc377cf171a69fd8c85f7ac1102cca5969c509"
+    },
+    {
+      "source_size": [
+        16,
+        4
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "4e5629a42dcbbfb5e7a008b8f0774f76239427ae918520e3ce908b9dca2c7a41"
+    },
+    {
+      "source_size": [
+        16,
+        5
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "38d8254cacbb6c442f198c5a840ad932ec90110701eb137ae117f2dc86db1793"
+    },
+    {
+      "source_size": [
+        16,
+        6
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "eb0a005dc2f3de6116b02435ebf98ea561c9238618bf0576f923b205ff854230"
+    },
+    {
+      "source_size": [
+        16,
+        7
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b2ebedf671b987d188f5e4ad96f4ff0792673bd057a3eb5e533bedce6153f005"
+    },
+    {
+      "source_size": [
+        16,
+        8
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3a215ab958fe086ce83de7ec9049fd37d3f0ca504cf1c495542e6882ca3a5b8e"
+    },
+    {
+      "source_size": [
+        16,
+        9
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c7dc73ca41b3e5fdc3fe43d08e2ab6ed1b5d73f9f960051582c133f17a0347da"
+    },
+    {
+      "source_size": [
+        16,
+        15
+      ],
+      "destination_size": [
+        9,
+        8
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "939ab83034b9a278eeac22406cfed55e5e5acead3efc0b779b281dc61c4571b6"
+    },
+    {
+      "source_size": [
+        16,
+        16
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "fae1d778b682d0f0b6d99b3c45a5244368f73e560a3fbdeed8f3063a08733fb6"
+    },
+    {
+      "source_size": [
+        16,
+        17
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "10f6a2b9c8b2fac0b81396cfd09798faf094971f12844272067fbdcb5dd146bc"
+    },
+    {
+      "source_size": [
+        16,
+        32
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "9aabde1d26597b540b315ff736ad34872ac3b18961b712415de60808d0286e58"
+    },
+    {
+      "source_size": [
+        16,
+        33
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b757b27919357bb08b698dca08dcfec1953a2ed6bc16a84b401bc69f8521238f"
+    },
+    {
+      "source_size": [
+        16,
+        34
+      ],
+      "destination_size": [
+        9,
+        18
+      ],
+      "source_stride_bytes": 19,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a51ff4389c947da843d7e3061d05af135db9e5bb5d35bb628745372a9cd42856"
+    },
+    {
+      "source_size": [
+        17,
+        3
+      ],
+      "destination_size": [
+        9,
+        2
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c311a10c7cc2f54736523e7604d20534bbbe72aea9e006713521990897b7668d"
+    },
+    {
+      "source_size": [
+        17,
+        4
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "aac03d591d37f74a628e3646b5a588a617b057e32d8344bb4d85d78147df7039"
+    },
+    {
+      "source_size": [
+        17,
+        5
+      ],
+      "destination_size": [
+        9,
+        3
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "b3e9b729e2baf98ee45e65eb5569b3aca1cef2ed6484b80ffd918319138ae35e"
+    },
+    {
+      "source_size": [
+        17,
+        6
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "2f307aee86d534127b363d955b1d44194b58b71cef9fad3f5c4aa312665c355b"
+    },
+    {
+      "source_size": [
+        17,
+        7
+      ],
+      "destination_size": [
+        9,
+        4
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "7ffac3fe86ec495ba35d42b17c0be9fe9b4aca7d5f91619ea0df658ade3c6981"
+    },
+    {
+      "source_size": [
+        17,
+        8
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3d9195ed7d97f8ecf96354e56bae51c7682886f393da687444e8e0bc3e589f94"
+    },
+    {
+      "source_size": [
+        17,
+        9
+      ],
+      "destination_size": [
+        9,
+        5
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a455d51b5063d3e2d54536ba8e84e4e26376b6252a837dfb52cff7ef8307e598"
+    },
+    {
+      "source_size": [
+        17,
+        15
+      ],
+      "destination_size": [
+        9,
+        8
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "abba15fa984a41a39b570b5fda693f2d70230110f082b08bb8025315672b5a5d"
+    },
+    {
+      "source_size": [
+        17,
+        16
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "f3c3f15b38ff42d7961c5afe6c223c0c769f2e25b06890b3f4c880452606f91c"
+    },
+    {
+      "source_size": [
+        17,
+        17
+      ],
+      "destination_size": [
+        9,
+        9
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "9e726de2483f9ef217323a078217db48dbb6227ca611abd4f84937e757ecc78e"
+    },
+    {
+      "source_size": [
+        17,
+        32
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "43e3be699acb064746c8128c013f5abf67a382087dd98b61a4b10cfdf590d97c"
+    },
+    {
+      "source_size": [
+        17,
+        33
+      ],
+      "destination_size": [
+        9,
+        17
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "195a5cf88ca4d5ec8537f7e4d02b7e2be816bca881ad6c80ce9390bc5a19e91e"
+    },
+    {
+      "source_size": [
+        17,
+        34
+      ],
+      "destination_size": [
+        9,
+        18
+      ],
+      "source_stride_bytes": 20,
+      "destination_stride_bytes": 22,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 9,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "6c212c0e39b208ad72137f826560947eb3d8cdf070be0b5cf9ed8665a57dd8af"
+    },
+    {
+      "source_size": [
+        32,
+        3
+      ],
+      "destination_size": [
+        17,
+        2
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0213ca081bc39fe413be41a02d223cf9f6f0345cbdf114f8b970f963a60e9089"
+    },
+    {
+      "source_size": [
+        32,
+        4
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "2d996c8b2cd75ffe636fed83b57a407d54630a23497f8d21ba02780e5392333e"
+    },
+    {
+      "source_size": [
+        32,
+        5
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "bf019d8cdf899e48a168e28f16487a7cb7979e404c66d3189aba3366e95296d4"
+    },
+    {
+      "source_size": [
+        32,
+        6
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "8a8de3b03b2da2ca549cec96fe26fef1c7e603d5754479ffe425606e57cf6875"
+    },
+    {
+      "source_size": [
+        32,
+        7
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "42cac05ab3d2e8bd6aae1d00834891f43ee2c74ee2e9588bc3a2ea94a34dad3f"
+    },
+    {
+      "source_size": [
+        32,
+        8
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "5bb405489a139fa28a42e8a305c15d662b3225c44df89f9763ea2ed1cf8c5e1f"
+    },
+    {
+      "source_size": [
+        32,
+        9
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "8c876077228354f59cddfc0f401103475bad2c1f44b5b3fe2bf45dbf780723b0"
+    },
+    {
+      "source_size": [
+        32,
+        15
+      ],
+      "destination_size": [
+        17,
+        8
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "4b43e3f169da36c076189deb806910753c6472d883f4f973404e09d66ba4441d"
+    },
+    {
+      "source_size": [
+        32,
+        16
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "18ee17aaa392e0989273e0350d03d65237596aa9c9ba879c50bdfe2ba8cb5ae8"
+    },
+    {
+      "source_size": [
+        32,
+        17
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "5560baa8a59a9a0d452fe8e2b5539790b7f3c623ad56183d8935fe04003e9b8c"
+    },
+    {
+      "source_size": [
+        32,
+        32
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "dcf40e86900280cad1e2d4de20161a2b07095f96459c74341abccb586f110bfa"
+    },
+    {
+      "source_size": [
+        32,
+        33
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "4c63a12ba7219a8aeb3f2fb0e26007ba80aab4eabb3337bfcf0bec90efce6d9a"
+    },
+    {
+      "source_size": [
+        32,
+        34
+      ],
+      "destination_size": [
+        17,
+        18
+      ],
+      "source_stride_bytes": 35,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "60059f65312f0fc332f4e6cbcc50ce1e641690e729c4721932291c77e7434fe9"
+    },
+    {
+      "source_size": [
+        33,
+        3
+      ],
+      "destination_size": [
+        17,
+        2
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "436d4c5b8d2244ab00e568928366162e71d27e00b2336193684dcd2fdfbf6180"
+    },
+    {
+      "source_size": [
+        33,
+        4
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "1bd76b3073528aa2ec9febd2aef427c0c82914afd4a7846c99609c702982a191"
+    },
+    {
+      "source_size": [
+        33,
+        5
+      ],
+      "destination_size": [
+        17,
+        3
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "377fde1a12a6d529a9f18e96022d48e0df1b80e97ce6a1d7961c7f7d06b11766"
+    },
+    {
+      "source_size": [
+        33,
+        6
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "f4a4681dd59dc0277c04254e91c00429bd09c9d7c0da272494a49f6ce57af1fd"
+    },
+    {
+      "source_size": [
+        33,
+        7
+      ],
+      "destination_size": [
+        17,
+        4
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "3120b55acdff59dcc34764dbcf9822cc70906ea08e63f7883b81d130f1ce54cf"
+    },
+    {
+      "source_size": [
+        33,
+        8
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "8593d65bc972386cdfed944ea6040368640d438d4e58be620b6082442a210146"
+    },
+    {
+      "source_size": [
+        33,
+        9
+      ],
+      "destination_size": [
+        17,
+        5
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "eeed1bd698b4f27d7879ab04d60d9da611ce5152fd63a0261863b1f09e75ab9e"
+    },
+    {
+      "source_size": [
+        33,
+        15
+      ],
+      "destination_size": [
+        17,
+        8
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "f33d5300cdbf9ce173294d6b9026bd60bee69cb5a7072632200f5bd1c2baf3b4"
+    },
+    {
+      "source_size": [
+        33,
+        16
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e73679ebb351e5c3b11224e7833eb70c8af647a543214233dd02682ce87c6b0d"
+    },
+    {
+      "source_size": [
+        33,
+        17
+      ],
+      "destination_size": [
+        17,
+        9
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c5837833de5763983465b0718ed06a5d03fc43469d07716d840c09324d46e2ef"
+    },
+    {
+      "source_size": [
+        33,
+        32
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "97f8affdc423eecbb49d86bdfad8e1e73d25c530c95bfa9ce634d8827db5fde7"
+    },
+    {
+      "source_size": [
+        33,
+        33
+      ],
+      "destination_size": [
+        17,
+        17
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e8c0070276194f64ad60f8288aa5fb0d05002fb12ac0a9f087fdcf1af043840c"
+    },
+    {
+      "source_size": [
+        33,
+        34
+      ],
+      "destination_size": [
+        17,
+        18
+      ],
+      "source_stride_bytes": 36,
+      "destination_stride_bytes": 38,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 17,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "58ff7639c57adf14e88d71d5be63c74292bcee1a9842ee82bb08d4862ec7a1c1"
+    },
+    {
+      "source_size": [
+        34,
+        3
+      ],
+      "destination_size": [
+        18,
+        2
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 3,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "5e24e1330313352ba48039b0b68a715c6a31d64f2785dcad80722d2f367f34c9"
+    },
+    {
+      "source_size": [
+        34,
+        4
+      ],
+      "destination_size": [
+        18,
+        3
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "4a2a73e382a63351a8a321259c10b49d8f9996154aba07f285b0670142e05cca"
+    },
+    {
+      "source_size": [
+        34,
+        5
+      ],
+      "destination_size": [
+        18,
+        3
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 5,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "e4c9c3aa70a698b89e7dd8d629ef7c0f6c2e16a9d613d117448896e5b3f275bc"
+    },
+    {
+      "source_size": [
+        34,
+        6
+      ],
+      "destination_size": [
+        18,
+        4
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "51261b8e27b326f69c1230c33275a13d846662d02fd947b588a98870b38eb4a4"
+    },
+    {
+      "source_size": [
+        34,
+        7
+      ],
+      "destination_size": [
+        18,
+        4
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 7,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a84862b2c56fa9280182a3f6cbadcd0568bc51817fa09f00910f663d2a3bcb6f"
+    },
+    {
+      "source_size": [
+        34,
+        8
+      ],
+      "destination_size": [
+        18,
+        5
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "c950e5d7c06b035081155d9816da973ab52c24c4d639571da5e2815636bb6930"
+    },
+    {
+      "source_size": [
+        34,
+        9
+      ],
+      "destination_size": [
+        18,
+        5
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 9,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0fa1875ce03d5f33f83d8d3514a2fd91c189718bd72a6a41bd8e1a905955394f"
+    },
+    {
+      "source_size": [
+        34,
+        15
+      ],
+      "destination_size": [
+        18,
+        8
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 15,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "a3b3c3ddea6ae265c962436238687a91f144f55fd97024540e08df25ec5ebb38"
+    },
+    {
+      "source_size": [
+        34,
+        16
+      ],
+      "destination_size": [
+        18,
+        9
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "dc0f5df82857f2f0fee7384cb622a2af5ae7b2cf24ead68b591ebc4f276bf000"
+    },
+    {
+      "source_size": [
+        34,
+        17
+      ],
+      "destination_size": [
+        18,
+        9
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 17,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "cca8363a2b2b87c544c6d56691008ded244e2472dff1a5746b20a650f7302dad"
+    },
+    {
+      "source_size": [
+        34,
+        32
+      ],
+      "destination_size": [
+        18,
+        17
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "0a5b202af8e06789aab8a25f0c90c80969b97a1cb22535617624748c5728fa59"
+    },
+    {
+      "source_size": [
+        34,
+        33
+      ],
+      "destination_size": [
+        18,
+        17
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 33,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "caeed277064857eeaf0d48f67adf361105df358a3ac1acc4a9cbe81031b13647"
+    },
+    {
+      "source_size": [
+        34,
+        34
+      ],
+      "destination_size": [
+        18,
+        18
+      ],
+      "source_stride_bytes": 37,
+      "destination_stride_bytes": 40,
+      "entry": "0x3a3d48",
+      "executed_predictor": "0x3a3d48",
+      "constructor_intercepts_only": [
+        {
+          "intercept": "image_constructor_allocator_only",
+          "address": "0xf0b28",
+          "width": 18,
+          "height": 35,
+          "channels": 1,
+          "bits": 8
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        },
+        {
+          "intercept": "wrapper_destructor",
+          "address": "0x3f1a98"
+        }
+      ],
+      "destination_padding_preserved": true,
+      "exact_vs_independent_byte_domain_reference": true,
+      "destination_sha256": "6497af58421214a705dfd62768d3d2bff7d2f5499483d6ce9abb7b5d9b86441f"
+    }
+  ]
+}
