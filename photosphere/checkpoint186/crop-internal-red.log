@@ -1,0 +1,77 @@
+   Compiling photosphere-cleanroom v0.1.0 (/workspace/scratch/a2ee55373e22/engine186)
+warning: method `resized` is never used
+   --> src/camera_models.rs:102:12
+    |
+ 18 | impl LinearCamera {
+    | ----------------- method in this implementation
+...
+102 |     pub fn resized(&self, new_width: u32, new_height: u32) -> Option<Self> {
+    |            ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `resized_to_width` is never used
+   --> src/camera_models.rs:223:12
+    |
+133 | impl EquidistantFisheyeCamera {
+    | ----------------------------- method in this implementation
+...
+223 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: constant `FIELDS_PER_ROTATION` is never used
+  --> src/google_lightcycle.rs:18:7
+   |
+18 | const FIELDS_PER_ROTATION: usize = 10;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: field `graph_cuts` is never read
+   --> src/seam.rs:113:9
+    |
+106 | pub(crate) struct SeamMap {
+    |                   ------- field in this struct
+...
+113 |     pub graph_cuts: usize,
+    |         ^^^^^^^^^^
+    |
+    = note: `SeamMap` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `tile_near_boundary` is never used
+   --> src/seam.rs:243:19
+    |
+193 | impl SeamMap {
+    | ------------ method in this implementation
+...
+243 |     pub(crate) fn tile_near_boundary(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: function `stitch_to_jpeg` is never used
+   --> src/stitch.rs:359:8
+    |
+359 | pub fn stitch_to_jpeg(
+    |        ^^^^^^^^^^^^^^
+
+warning: `photosphere-cleanroom` (lib test) generated 6 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.89s
+     Running unittests src/lib.rs (/workspace/scratch/a2ee55373e22/target186-native/debug/deps/photosphere-54a2c051ce3261f7)
+
+running 2 tests
+
+thread 'stitch::tests::cropped_render_reserves_only_tile_aligned_crop_workspace' (53) panicked at src/stitch.rs:3239:9:
+reserved 393216 for a 393216-byte sphere
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test stitch::tests::cropped_render_reserves_only_tile_aligned_crop_workspace ... FAILED
+
+thread 'stitch::tests::cropped_report_counts_only_pixels_written_inside_the_crop' (54) panicked at src/stitch.rs:3224:21:
+false/0/Exact: StitchReport { input_images: 2, output_width: 48, output_height: 32, virtual_full_width: 512, virtual_full_height: 256, cropped_area_left: 200, cropped_area_top: 112, virtual_yaw_offset_deg: 0.0, crop_applied: true, largest_valid_interior_left: 0, largest_valid_interior_top: 0, largest_valid_interior_width: 1, largest_valid_interior_height: 1, coverage: 1.0, uncovered_pixels: 0, exposure_gains: [1.0, 1.0], overlap_exposure_used: false, gamma_exponents: [1.0, 1.0], gamma_adjustment_used: false, exposure_decodes: 0, exposure_threads: 0, source_decodes: 24, peak_decoded_cache_bytes: 20736, peak_multiband_cache_bytes: 0, peak_multiband_tile_bytes: 0, output_buffer_bytes: 4608, output_buffer_file_backed: false, alignment_attempted_pairs: 0, alignment_connected_pairs: 0, alignment_detected_features: 0, alignment_matches: 0, alignment_ransac_inliers: 0, alignment_optimizer_iterations: 0, alignment_error_deg_before: 0.0, alignment_error_deg_after: 0.0, global_focal_multiplier: 1.0, principal_point_offset_normalized: [0.0, 0.0], seam_reference_width: 0, seam_reference_height: 0, seam_solve_width: 0, seam_solve_height: 0, seam_graph_cuts: 0, multiband_levels: 0, gpano_metadata_written: false }
+test stitch::tests::cropped_report_counts_only_pixels_written_inside_the_crop ... FAILED
+
+failures:
+
+failures:
+    stitch::tests::cropped_render_reserves_only_tile_aligned_crop_workspace
+    stitch::tests::cropped_report_counts_only_pixels_written_inside_the_crop
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 239 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--lib`

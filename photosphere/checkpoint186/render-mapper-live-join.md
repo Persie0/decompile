@@ -1,0 +1,23 @@
+# Render factory camera and source mapper join (checkpoint 186)
+
+Artifact: `research/native/liblightcycle.so`, AArch64, 4,286,776 bytes, SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Addresses below are ELF virtual addresses. The companion probe is `render-mapper-live-join.py`; it writes selected disassembly and the checked object/vtable joins to `render-mapper-live-join.json`.
+
+## Resolved live-render join
+
+In render factory `0x31c618`, mode value 2 takes the camera-adapter branch. It calls the fourth argument's virtual slot `+0x10` (`0x31c6ec–0x31c6f8`) and receives a camera-interface pointer in `x0`. It reads the configured width from the factory config at `+0x38` and calls the returned object's virtual slot `+0x68` (`0x31c6fc–0x31c70c`). The factory then passes that same pointer as arg 0 and the second image/rosette input (`x22`) as arg 1 to `0x33f3e0` (`0x31c710–0x31c718`). This establishes what pointer is acquired and configured; the dynamic subtype of the getter result is not encoded by this virtual callsite alone.
+
+The constructor `0x33f3e0` is the concrete `cityblock::portable::{anonymous}::DirectPixelMapper` (RTTI at `0x8bc5a`, vtable address point `0x40da58`). It allocates a 32-byte adapter, stores the second input at mapper `+0x08` and the camera-interface pointer at `+0x10`. It calls the camera object's virtual `+0x18` and `+0x20` and stores the returned integer values as floats at mapper `+0x18` and `+0x1c`. Those are cached camera dimensions supplied by the configured camera object; this constructor does not take a JPEG path or query the JPEG accessor dimensions slot.
+
+The mapper's forward coordinate callback `0x33f544` uses the cached width for wrap normalization, calls the camera object at mapper `+0x10` through virtual `+0x88`, then calls the wrapped rosette at mapper `+0x08` through virtual `+0x98`. The reverse callback `0x33f600` calls the wrapped object through virtual `+0xa0`, then sends that result through the camera object's virtual `+0x80`. These are camera projection and inverse-projection operations.
+
+The wrapped object on the normal route is `StandardRosette` (RTTI at `0x8be52`, vtable address point `0x40dc10`). Its `+0x18` slot (`0x344818`) returns the number of pointer entries in the vector at rosette `+0x28`. Its `+0x98` method (`0x345798`) selects the indexed per-camera entry, applies that entry's 3×3 transform to the ray, and invokes the selected camera-model object's virtual `+0x80`. Its `+0xa0` method (`0x34587c`) selects the same kind of indexed entry, invokes camera-model virtual `+0x88`, then applies the inverse transform. Thus the render mapper consumes per-index camera models already stored in the supplied rosette. The independent high-child trace documents how source indices align with this vector: `native-high-child-source-index.md`.
+
+## JPEG-intrinsics answer and limit
+
+This deeper join does **not** show the live render mapper loading JPEG dimensions or extracting per-image focal/FOV metadata. It shows a configured camera interface whose dimensions are cached once in the mapper, plus a `StandardRosette` that already owns indexed camera-model pointers used for projection. It does not establish how those camera-model objects were constructed or calibrated. In particular, the map cannot connect the JPEG accessor's `+0x28` dimensions query to creation of the rosette entries. That remains an open upstream-ownership join.
+
+The probe's no-JPEG-dimension result is only a direct `BL 0x346044` scan over the factory branch, mapper constructor/callbacks and selected StandardRosette projection methods. Their indirect virtual dispatch is the very path used for camera mapping; this direct-call check is not evidence that every indirect method or other render-stage builder avoids image metadata. The first report `render-camera-intrinsics.md` keeps the distinct AddExistingSession restoration result separate: restoration explicitly queries source index 0 dimensions to seed one camera. Neither finding should be conflated with the ordinary Init → Reset → AddImage camera association in checkpoint 185.
+
+## Verification
+
+`python3 research/photosphere/checkpoint186/render-mapper-live-join.py` passes against the pinned ELF. It verifies both RTTI/vtable identities, factory getter/setter/constructor edges, mapper camera/rosette field stores, projection-dispatch slots, and StandardRosette's vector-count implementation. It also emits the scoped direct JPEG-dimensions-call count. This is static disassembly evidence; the concrete dynamic class returned by the fourth argument's getter and the construction source for each StandardRosette camera model remain unresolved here.

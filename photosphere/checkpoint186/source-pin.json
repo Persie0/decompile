@@ -1,0 +1,14 @@
+{
+  "source_sha": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa",
+  "parent_sha": "ad9704e9bba68a6a6ea55b62149b8bc5fcd95f30",
+  "changed_file_count": 16,
+  "version_name": "0.8.0",
+  "version_code": 9,
+  "local_rust_default": 277,
+  "local_rust_suites": 17,
+  "local_jvm": 58,
+  "android_status": "source_pinned_CI_triggered",
+  "workflow_sha": "e48ea9de73d1f546dcc6cba757bbbee389872ffa",
+  "run_id": 39763937685,
+  "run_url": "https://github.com/Persie0/Playground/actions/runs/39763937685"
+}

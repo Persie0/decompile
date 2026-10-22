@@ -1,0 +1,28 @@
+[
+  {
+    "script": "native_color_reduce.py",
+    "args": [
+      "--fixtures"
+    ],
+    "case_count": 8,
+    "exit_code": 0,
+    "output_sha256": "b7ca61a91409dbadd06f3cd0b2ba0b58e40b635bd050efd9207b281baa7fdbfe",
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  },
+  {
+    "script": "native_color_reduce.py",
+    "args": [],
+    "case_count": 169,
+    "exit_code": 0,
+    "output_sha256": "caaa427ed03b1d429d734afac232bfd62ea0d1f1dea85d422291f9016cfb3066",
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  },
+  {
+    "script": "native_color_base_copy.py",
+    "args": [],
+    "case_count": 22,
+    "exit_code": 0,
+    "output_sha256": "6b9bad2b8d5d6b1306ce97f148f2879b97841f77e439fb09d3e6cbd4674eb7c2",
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  }
+]

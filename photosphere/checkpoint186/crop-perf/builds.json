@@ -1,0 +1,32 @@
+{
+  "compiler": {
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "profile": "release",
+    "features": [
+      "default",
+      "fast-jpeg",
+      "mmap-output"
+    ],
+    "jobs": 2,
+    "incremental": false
+  },
+  "baseline": {
+    "source_label": "root-provided immutable ad9704e9 snapshot (baseline186; on-disk source used)",
+    "binary": "baseline/bin/crop_workspace_probe",
+    "binary_sha256": "e547097c788abeb85d179fddea1db72dd0b1d1edf55c28d1b994e080660df358",
+    "probe_source_sha256": "003250fa2aba7f9506c1b26426a2f17562251d0a29414bc7759a9db1932fee63",
+    "stitch_source_sha256": "f43c323bd1e8a744b8ec0b0f92e066afda4ca13dc2d0f799a53e62b6b11e7443",
+    "types_source_sha256": "8af5f0770994081494a52b2879488a03e07d087acd9977592af7efe2f8dba78d",
+    "cargo_lock_sha256": "1728e7f667f644bd6cdffe74168e4222096f07eac0985a6df166d6e054f2d56b"
+  },
+  "optimized": {
+    "source_tree": "engine186",
+    "binary": "optimized/bin/crop_workspace_probe",
+    "binary_sha256": "48ffdab899f0d74b32dd6ac5f837615df713afd5b512076fecb4fb6a1f1e3044",
+    "probe_source_sha256": "003250fa2aba7f9506c1b26426a2f17562251d0a29414bc7759a9db1932fee63",
+    "stitch_source_sha256": "2ff8184fc61b622c28fde3dd843af8895f760eef40c2bc90b090c1be94274fcd",
+    "types_source_sha256": "35a1a0db27e608d59a576433df8545e6337924aa5d90e8cb6efaa7fd56a780fd",
+    "cargo_lock_sha256": "1728e7f667f644bd6cdffe74168e4222096f07eac0985a6df166d6e054f2d56b"
+  }
+}

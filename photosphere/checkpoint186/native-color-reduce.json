@@ -1,0 +1,3895 @@
+{
+  "function": "0x3a4740",
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "case_count": 169,
+  "reference": "two separable passes; 5-tap [1,4,6,4,1] with recovered first/right-edge phases and +8 >> 4 each pass",
+  "results": [
+    {
+      "source": [
+        3,
+        3
+      ],
+      "destination": [
+        2,
+        2
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "32d66c9492563a59e1cba4c12c9ec380abc420ed86ea5c40776a9ca77dadcfcc"
+    },
+    {
+      "source": [
+        3,
+        4
+      ],
+      "destination": [
+        2,
+        3
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "439b2d7a5528a863262dd2ccd04e37c500ce69dc70a9ce48baa40d209db5358a"
+    },
+    {
+      "source": [
+        3,
+        5
+      ],
+      "destination": [
+        2,
+        3
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "9148a9f11ece4d3304a2a0386df68e99894003271371db77dbbc6e9501fce1a7"
+    },
+    {
+      "source": [
+        3,
+        6
+      ],
+      "destination": [
+        2,
+        4
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "1b2aade459d76191e8b696f8ba2a215661b454a60c5e6fbee39167252527eb0e"
+    },
+    {
+      "source": [
+        3,
+        7
+      ],
+      "destination": [
+        2,
+        4
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f870e04d9a40476620b0e8588483abf80e4a384fe1841fb9c9108c77d239abc7"
+    },
+    {
+      "source": [
+        3,
+        8
+      ],
+      "destination": [
+        2,
+        5
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5439a02fe5509d5384dceae40ecbcff0f643d62d681fdc3c2f10cd966f407c71"
+    },
+    {
+      "source": [
+        3,
+        9
+      ],
+      "destination": [
+        2,
+        5
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "0f2533b7c7ce407424b070ac97fe04149e1eea772d4649efecce948c2720d496"
+    },
+    {
+      "source": [
+        3,
+        15
+      ],
+      "destination": [
+        2,
+        8
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "63d1e80e0716cf89cb3eed3603de535023113c689a15c027c5ad52e98c632601"
+    },
+    {
+      "source": [
+        3,
+        16
+      ],
+      "destination": [
+        2,
+        9
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5f512f50982b8fdd9dc669a31605c85cea23e7f4cf7dc1834f315aee7c014c08"
+    },
+    {
+      "source": [
+        3,
+        17
+      ],
+      "destination": [
+        2,
+        9
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e5eb735b0606323aef0338235cadf5febf625ad8b63fbd3b1e5d6e24424d3c03"
+    },
+    {
+      "source": [
+        3,
+        32
+      ],
+      "destination": [
+        2,
+        17
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "438f374099b139f40350521019946b761e2031797ed3600be7555c7612962f12"
+    },
+    {
+      "source": [
+        3,
+        33
+      ],
+      "destination": [
+        2,
+        17
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "9730ca61a1640869660ab912e227c8f5086819a2b4a9126eeac3c729c18d754e"
+    },
+    {
+      "source": [
+        3,
+        34
+      ],
+      "destination": [
+        2,
+        18
+      ],
+      "source_stride": 14,
+      "destination_stride": 10,
+      "internal_allocations": [
+        {
+          "width": 2,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "da4851da0a2d49c0b66da6bb94fc7dcf6325a400320d9a9f291de0f71928f86b"
+    },
+    {
+      "source": [
+        4,
+        3
+      ],
+      "destination": [
+        3,
+        2
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "89a86d20d708ec38a64ff0fcbf0de355ffe00949c16c0ff76855367b855ea99a"
+    },
+    {
+      "source": [
+        4,
+        4
+      ],
+      "destination": [
+        3,
+        3
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "92e5db784c165ad64d51443cb1d401681b32d81417aebf131329cffae6a3e360"
+    },
+    {
+      "source": [
+        4,
+        5
+      ],
+      "destination": [
+        3,
+        3
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e5d40d50997f153a046fe25582fc7c27d16d4aa2a9e1ebb343e62da679254b90"
+    },
+    {
+      "source": [
+        4,
+        6
+      ],
+      "destination": [
+        3,
+        4
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "2eb0868573be6fad790d33b62d081532a523789905a839a4bb3449e1f3ed7f5e"
+    },
+    {
+      "source": [
+        4,
+        7
+      ],
+      "destination": [
+        3,
+        4
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "abfb6c9997b7b90b8cc459164b795e01600f6d3f2e4eac46fabccde1a6c4c0cd"
+    },
+    {
+      "source": [
+        4,
+        8
+      ],
+      "destination": [
+        3,
+        5
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "1c00e43be491d99a1890d3f44355a3cb8a33375f0e5ca44865c88738bb0c0233"
+    },
+    {
+      "source": [
+        4,
+        9
+      ],
+      "destination": [
+        3,
+        5
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b9c332ade508f206532ab6c82aede8a7c698154e8c2a585106e453c4030cac21"
+    },
+    {
+      "source": [
+        4,
+        15
+      ],
+      "destination": [
+        3,
+        8
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "db65daae201e2f61904f723e509e86a25dc7192d0b1aa31e0ae3380f40fdf614"
+    },
+    {
+      "source": [
+        4,
+        16
+      ],
+      "destination": [
+        3,
+        9
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "41a233918d0078c58a91598858d47a8673dc53cc4f4a13a54da3a634b80ee1ee"
+    },
+    {
+      "source": [
+        4,
+        17
+      ],
+      "destination": [
+        3,
+        9
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c09fb546f1b112c5dd293fc970b538adf10365c3cf6f53c4b8c17c32daad29ab"
+    },
+    {
+      "source": [
+        4,
+        32
+      ],
+      "destination": [
+        3,
+        17
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "d6e5755e2abf5e344d6c839841702af533ff5ec6c9573be8c432d9585446733d"
+    },
+    {
+      "source": [
+        4,
+        33
+      ],
+      "destination": [
+        3,
+        17
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e11324222c0811c9864a1ba8ca0641b06abf834219bfed1642fbb7df201982ba"
+    },
+    {
+      "source": [
+        4,
+        34
+      ],
+      "destination": [
+        3,
+        18
+      ],
+      "source_stride": 16,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b59d41827b2acdb64751f2c506ce855a9439a91833a866ccd67f83b1abd1c50a"
+    },
+    {
+      "source": [
+        5,
+        3
+      ],
+      "destination": [
+        3,
+        2
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "7cd2b7a0e4e7d995285966887251cf0a1c1097963d6a3530101d2b6d20897db6"
+    },
+    {
+      "source": [
+        5,
+        4
+      ],
+      "destination": [
+        3,
+        3
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a963a6f1549cdd0acdd5690970fd422335756d0852e12c03566948e9b354ccbb"
+    },
+    {
+      "source": [
+        5,
+        5
+      ],
+      "destination": [
+        3,
+        3
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "253aa8364cde2d866fbf30015aced4a4b9c3efa826f89c674970f0326133d63a"
+    },
+    {
+      "source": [
+        5,
+        6
+      ],
+      "destination": [
+        3,
+        4
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f524da2bf158bc817e46b4ce6c1ce4abbfecad7d38627ff1b215a7dab6c04008"
+    },
+    {
+      "source": [
+        5,
+        7
+      ],
+      "destination": [
+        3,
+        4
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "4988936630755a3eab79f7919d819f7f35cbe2ee0e8c0caf4b94c95b48451387"
+    },
+    {
+      "source": [
+        5,
+        8
+      ],
+      "destination": [
+        3,
+        5
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a5216b4c16eeba459b5c2e40a3ca9bd29b8b2aaa0e5c1bc945a557c0861835d7"
+    },
+    {
+      "source": [
+        5,
+        9
+      ],
+      "destination": [
+        3,
+        5
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f73d01b7366e034216c3617efc887fc00937b615107d328cf722a37373ae1b36"
+    },
+    {
+      "source": [
+        5,
+        15
+      ],
+      "destination": [
+        3,
+        8
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "59f391b3d982589356729382c1b27854ada5e7a2b5df4a4d70a34480500332a7"
+    },
+    {
+      "source": [
+        5,
+        16
+      ],
+      "destination": [
+        3,
+        9
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "7f2cd77fc3ca1f9f25bc41f8791230682772934c8cf57c3bc9bfc69b33cdc477"
+    },
+    {
+      "source": [
+        5,
+        17
+      ],
+      "destination": [
+        3,
+        9
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "be4f2ac09ae3e8752fb33a8b273b381eb94b157f95d7577a6b4acefa81e64852"
+    },
+    {
+      "source": [
+        5,
+        32
+      ],
+      "destination": [
+        3,
+        17
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "0c8bf3bba370a327bd7a0f7e205277df1f62a858eb024c4d8c7e713c772db906"
+    },
+    {
+      "source": [
+        5,
+        33
+      ],
+      "destination": [
+        3,
+        17
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "df59e642ad36d0ee61d1e63688ca2befb7d9e40841d331b27d03b031af0dde7d"
+    },
+    {
+      "source": [
+        5,
+        34
+      ],
+      "destination": [
+        3,
+        18
+      ],
+      "source_stride": 18,
+      "destination_stride": 12,
+      "internal_allocations": [
+        {
+          "width": 3,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "10d039aade2575344946f1e4a904fca236d61e1e90759f5527533808bb0088f8"
+    },
+    {
+      "source": [
+        6,
+        3
+      ],
+      "destination": [
+        4,
+        2
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "106acd286164ce8cd67e33408a09a0fcfbffcabdc293693bc44726a5557c95df"
+    },
+    {
+      "source": [
+        6,
+        4
+      ],
+      "destination": [
+        4,
+        3
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "2b712a1774533c4e09a9506876de01a40a125df75288ec7fda95a084e7bd931f"
+    },
+    {
+      "source": [
+        6,
+        5
+      ],
+      "destination": [
+        4,
+        3
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a517e290a60d914b3282d43969c31c99e869874f119a1ac76db845189687dc8a"
+    },
+    {
+      "source": [
+        6,
+        6
+      ],
+      "destination": [
+        4,
+        4
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5e262d51a7740dc3f2ed7eacf170e5541f12d7e9dd4043731ebe2cee4385dcd2"
+    },
+    {
+      "source": [
+        6,
+        7
+      ],
+      "destination": [
+        4,
+        4
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f1ab7eba96e7baf13c6c5f830caa4a168365abe77fc6d7ba3aa88b6d34eeced4"
+    },
+    {
+      "source": [
+        6,
+        8
+      ],
+      "destination": [
+        4,
+        5
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c20bdadf810da76123cb5574717c3e0283750a64e108852c8c3e8dd5dcf0b313"
+    },
+    {
+      "source": [
+        6,
+        9
+      ],
+      "destination": [
+        4,
+        5
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b8563e77e5b4741080fbbc50ee3f13214d2b8f600bdd786c6bf74a2c9e0fc19c"
+    },
+    {
+      "source": [
+        6,
+        15
+      ],
+      "destination": [
+        4,
+        8
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f877f8a871e296b4a269af7b56b55ca3e5252d3c1f3778bbf0d2441cf386137a"
+    },
+    {
+      "source": [
+        6,
+        16
+      ],
+      "destination": [
+        4,
+        9
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "6aecd124113db8adf157320bc3096860b496a94fb2fc2df1f36e91240261c2a3"
+    },
+    {
+      "source": [
+        6,
+        17
+      ],
+      "destination": [
+        4,
+        9
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "092d32e53a532fc1cdb0a6b626278787057541b9f522810f0f002bd6dc9a037a"
+    },
+    {
+      "source": [
+        6,
+        32
+      ],
+      "destination": [
+        4,
+        17
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "d0b6c9d0c925680889acb93beeb634f0eeacf516a58086558024b34975668df6"
+    },
+    {
+      "source": [
+        6,
+        33
+      ],
+      "destination": [
+        4,
+        17
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "1dc8e09faa3c38ca936c3dc93fca83ae7b1289b4c34339b9a4c0273c204b84ca"
+    },
+    {
+      "source": [
+        6,
+        34
+      ],
+      "destination": [
+        4,
+        18
+      ],
+      "source_stride": 20,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "93446074b8e138e0bc094737c348314f77c6e9f60175b0b815683f11ebdb75b5"
+    },
+    {
+      "source": [
+        7,
+        3
+      ],
+      "destination": [
+        4,
+        2
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "1762f6bccf67af97adb39ca0fc393d3bf744037c9bb4ff5402a4934f2e5be497"
+    },
+    {
+      "source": [
+        7,
+        4
+      ],
+      "destination": [
+        4,
+        3
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "ed6289647a301a1b9adc1d489d22df0d816effc424b72c3f3dcedb1d3316d663"
+    },
+    {
+      "source": [
+        7,
+        5
+      ],
+      "destination": [
+        4,
+        3
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f40bfc147ea0edbd6a4f0b5824bb6430809e78db3296550b138d026e5a25db8c"
+    },
+    {
+      "source": [
+        7,
+        6
+      ],
+      "destination": [
+        4,
+        4
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "0b16e3d0f7abf335588441e7f5d3c24b9f07d105c67eaf148c248fe701018683"
+    },
+    {
+      "source": [
+        7,
+        7
+      ],
+      "destination": [
+        4,
+        4
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "1408071e602313fb4c7b75a2b118e46be952dab8ae484a953435728359263a6f"
+    },
+    {
+      "source": [
+        7,
+        8
+      ],
+      "destination": [
+        4,
+        5
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "78444895fad04072696642479086fcdbba1cdd38304ccb18a02796c7ecf2adda"
+    },
+    {
+      "source": [
+        7,
+        9
+      ],
+      "destination": [
+        4,
+        5
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "67a1c37a49c22a0ee618f42e2b77a20477d8434b4843cc011df80f425a707432"
+    },
+    {
+      "source": [
+        7,
+        15
+      ],
+      "destination": [
+        4,
+        8
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "74146a9724f2f697c654bdf1c71f4b7d139448a25ddd304fc76115cc42770eb9"
+    },
+    {
+      "source": [
+        7,
+        16
+      ],
+      "destination": [
+        4,
+        9
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "431316dd6e0f0b330ae4dc85573724f594078ddb9da55fecedf6bdc331f89aa4"
+    },
+    {
+      "source": [
+        7,
+        17
+      ],
+      "destination": [
+        4,
+        9
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "764183507b3fea77da195db118594e99d160f68e2fbb28b1fb8bd74860ca00ad"
+    },
+    {
+      "source": [
+        7,
+        32
+      ],
+      "destination": [
+        4,
+        17
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "3cf2a89d17b686268a851cb1bca7501e836bf40b34ad019e8f13bfbfb694bdf8"
+    },
+    {
+      "source": [
+        7,
+        33
+      ],
+      "destination": [
+        4,
+        17
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "aaeb273ac3bc91964b8e2a321b20ebf3b790ffbad0a439a32c670767f54e6693"
+    },
+    {
+      "source": [
+        7,
+        34
+      ],
+      "destination": [
+        4,
+        18
+      ],
+      "source_stride": 22,
+      "destination_stride": 14,
+      "internal_allocations": [
+        {
+          "width": 4,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a3ef58d0b41b5bd4637b677b7f4220cac85786b4b4093e852d59b3d114d70535"
+    },
+    {
+      "source": [
+        8,
+        3
+      ],
+      "destination": [
+        5,
+        2
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "83e547e273181896fe07ff77e5f10738e461c2bf5f20a685def5bf365d37a912"
+    },
+    {
+      "source": [
+        8,
+        4
+      ],
+      "destination": [
+        5,
+        3
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "ed7c42b30d693ec7c6544f88c5752a563f905561213197b9679406a42589f3f6"
+    },
+    {
+      "source": [
+        8,
+        5
+      ],
+      "destination": [
+        5,
+        3
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c2c7ede2f69ed566d58b6bbed3eaf3717bba179984de146aed5d37db423c68d7"
+    },
+    {
+      "source": [
+        8,
+        6
+      ],
+      "destination": [
+        5,
+        4
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b02a340c08d675d9b1f2ac96f8877610bda30dab79212db32bf0271ac0c2c328"
+    },
+    {
+      "source": [
+        8,
+        7
+      ],
+      "destination": [
+        5,
+        4
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "47ab2f96e34816d953f9b675292136e4480b8fb26b24e5f01ee84f0d8a82a03f"
+    },
+    {
+      "source": [
+        8,
+        8
+      ],
+      "destination": [
+        5,
+        5
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "cdb7cb96d7ca28921d77dba0755fd14cec9ec5c9c1ba97beda6f4aa755a72bde"
+    },
+    {
+      "source": [
+        8,
+        9
+      ],
+      "destination": [
+        5,
+        5
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b7da8da9d15478e0c6d942cbcf21b045a6ad1477be7880bff37a171901a2aaf6"
+    },
+    {
+      "source": [
+        8,
+        15
+      ],
+      "destination": [
+        5,
+        8
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "3f93e38841a366bd7847d115a9ba0e8b6944a661ab8901c2c4a4b744fd19778f"
+    },
+    {
+      "source": [
+        8,
+        16
+      ],
+      "destination": [
+        5,
+        9
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5370fd84a07bc8b513562aa17c2ee9a55bb4ac297ea7c17096647e4ee7689cb8"
+    },
+    {
+      "source": [
+        8,
+        17
+      ],
+      "destination": [
+        5,
+        9
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "9de29326f7e837d460a5dc720a0d0cdd00f2a36e4b711e6e0e95524b7b1a02cf"
+    },
+    {
+      "source": [
+        8,
+        32
+      ],
+      "destination": [
+        5,
+        17
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "3462618e85c1cbef0ef68bccfb558c10b3ffa38281b6288e82ec95af91bb5f3b"
+    },
+    {
+      "source": [
+        8,
+        33
+      ],
+      "destination": [
+        5,
+        17
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "d5976845f9935421e5e0467f3a4e89d4fa9356688c35437ac034d9a27f342680"
+    },
+    {
+      "source": [
+        8,
+        34
+      ],
+      "destination": [
+        5,
+        18
+      ],
+      "source_stride": 24,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "83c73e624a0c3ad496e119b26ce5c20601d4e2f6e6a3ddfbd290ef02306281bb"
+    },
+    {
+      "source": [
+        9,
+        3
+      ],
+      "destination": [
+        5,
+        2
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c5fef38727f903ecf9a295a6c92364b17ee89d99fb48bce2325b90b6bb7b1e38"
+    },
+    {
+      "source": [
+        9,
+        4
+      ],
+      "destination": [
+        5,
+        3
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "2f469b88003b95dda2dd3a97f079e4ad53684f75a0a9608dbd6ccea0dfd037a2"
+    },
+    {
+      "source": [
+        9,
+        5
+      ],
+      "destination": [
+        5,
+        3
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "32b5470f8045ee9f7cdff95d8711b8a507cb466a7182ae7befaeb05789590856"
+    },
+    {
+      "source": [
+        9,
+        6
+      ],
+      "destination": [
+        5,
+        4
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5043e2ee563d50335f423ae8b076498e2c95731203acbad1951a47d8d097e03b"
+    },
+    {
+      "source": [
+        9,
+        7
+      ],
+      "destination": [
+        5,
+        4
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "4a8ba7ab2b1d855959b09cf3930a39ca22d92d2f77a6e58311c82df62b467933"
+    },
+    {
+      "source": [
+        9,
+        8
+      ],
+      "destination": [
+        5,
+        5
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f10b8e962dff0e6db2ddd5601c3c9657ef1aeb7ee246f03266a3116722136ab0"
+    },
+    {
+      "source": [
+        9,
+        9
+      ],
+      "destination": [
+        5,
+        5
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a1cbe9971b1fbf0885cf9bb3a32973a03876408e8cfc6640321c64cc60015242"
+    },
+    {
+      "source": [
+        9,
+        15
+      ],
+      "destination": [
+        5,
+        8
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "aededb50dd3ba711fa3480c986a6f170c7d6281e1d7549924fc029fdc2a698b0"
+    },
+    {
+      "source": [
+        9,
+        16
+      ],
+      "destination": [
+        5,
+        9
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "1d06a06785ad17eb68484a5414c2d4ddda02e8c9e1420b28b135ae45064c535d"
+    },
+    {
+      "source": [
+        9,
+        17
+      ],
+      "destination": [
+        5,
+        9
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "86dee220e4e54d2c1f49d563f7920553c03d68ea8738f4b49966ced935157aed"
+    },
+    {
+      "source": [
+        9,
+        32
+      ],
+      "destination": [
+        5,
+        17
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "65062020dabb25452534f5a4b6cc5a22ff9b746fe9238c687391e5a907b3e759"
+    },
+    {
+      "source": [
+        9,
+        33
+      ],
+      "destination": [
+        5,
+        17
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b21a10afd2d0f7069168e01acaedd69553bbded8bf3b1ddc48a4fa1518a0f1d3"
+    },
+    {
+      "source": [
+        9,
+        34
+      ],
+      "destination": [
+        5,
+        18
+      ],
+      "source_stride": 26,
+      "destination_stride": 16,
+      "internal_allocations": [
+        {
+          "width": 5,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "934c07d7eff2e36d36de60feaa60d4d2371f6aac413cb09afc5b8ecc5a5b12f4"
+    },
+    {
+      "source": [
+        15,
+        3
+      ],
+      "destination": [
+        8,
+        2
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "291bb7a3bdf6ae77d9015ddbd7402c9e798c780f2ddec0d5da3e1b687bd41509"
+    },
+    {
+      "source": [
+        15,
+        4
+      ],
+      "destination": [
+        8,
+        3
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "873d902e3780c32d722bbdfd4338d13ca6f1eaa66f8c13c0224890f8d7b229f3"
+    },
+    {
+      "source": [
+        15,
+        5
+      ],
+      "destination": [
+        8,
+        3
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "6ce26127a89a41c51fade329a0cdbb6919df96c677a65b7935d0fc495a752748"
+    },
+    {
+      "source": [
+        15,
+        6
+      ],
+      "destination": [
+        8,
+        4
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "10916d6dbd3dff5623d93ca15259bc1f9e1ec9582867d8dc2394226c1d5a49a6"
+    },
+    {
+      "source": [
+        15,
+        7
+      ],
+      "destination": [
+        8,
+        4
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5f9b9bc73cb0b5fb393dc20d32dac9a0069a10e2404f8362bcf80d5a7673a443"
+    },
+    {
+      "source": [
+        15,
+        8
+      ],
+      "destination": [
+        8,
+        5
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "be092d2f418a7f6e2863a46184b20de0cd8cd5f4083cf85a9612b42dda5cb797"
+    },
+    {
+      "source": [
+        15,
+        9
+      ],
+      "destination": [
+        8,
+        5
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "9dd9cb51b8685cda993cc7429ebdce68ce437545433f00e2358527743d0e70ea"
+    },
+    {
+      "source": [
+        15,
+        15
+      ],
+      "destination": [
+        8,
+        8
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e4c73fdff898844879e94f2c903e6010682fd63b2984e92ecb06d23cfae142d6"
+    },
+    {
+      "source": [
+        15,
+        16
+      ],
+      "destination": [
+        8,
+        9
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "78d3447ad6fbe141991f6742aaa0cfef615a68094206186be2c72a1affad08d0"
+    },
+    {
+      "source": [
+        15,
+        17
+      ],
+      "destination": [
+        8,
+        9
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "eb924541c39fc8e76c7df36782777925dc9020ac690e47c42b938e319238a09a"
+    },
+    {
+      "source": [
+        15,
+        32
+      ],
+      "destination": [
+        8,
+        17
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c428d07e613e5869c6b8e82c92adb4fc70691e15ee2d73c3f6c39db7211dc501"
+    },
+    {
+      "source": [
+        15,
+        33
+      ],
+      "destination": [
+        8,
+        17
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "8e10311d5cbf8fa7aa1f78043b018863bce7f3b443fd3afc987445c0eb200d04"
+    },
+    {
+      "source": [
+        15,
+        34
+      ],
+      "destination": [
+        8,
+        18
+      ],
+      "source_stride": 38,
+      "destination_stride": 22,
+      "internal_allocations": [
+        {
+          "width": 8,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e6f7fbcde33ea8006f4fc540e9fcca0f2416351e00315f08ff12b61b461699c7"
+    },
+    {
+      "source": [
+        16,
+        3
+      ],
+      "destination": [
+        9,
+        2
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "67a1d27c255d452927da8fc98bd72fe28d8d68984fa244a28c21353756f00ecf"
+    },
+    {
+      "source": [
+        16,
+        4
+      ],
+      "destination": [
+        9,
+        3
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "9261b80fd91ce40dd93c69a55585027b308562881305b5389ec90bd63e54439c"
+    },
+    {
+      "source": [
+        16,
+        5
+      ],
+      "destination": [
+        9,
+        3
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "2b8d7663bac63bdeef69fdf2a60f96ec3a25445b84c685f2164f647727d8cfbb"
+    },
+    {
+      "source": [
+        16,
+        6
+      ],
+      "destination": [
+        9,
+        4
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "114a0f2ff27e2898f8946210f0ff7548fecdca84aec9559d9c6e06bb2eaa93f3"
+    },
+    {
+      "source": [
+        16,
+        7
+      ],
+      "destination": [
+        9,
+        4
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c91446f72bc874509ab233cdd7d3911116d21eb55c4eb33f628f10cb1dde9867"
+    },
+    {
+      "source": [
+        16,
+        8
+      ],
+      "destination": [
+        9,
+        5
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "43d489eeebdfee472fad7ab5228593f79ebc537c49496333e761cf8faa40b4c2"
+    },
+    {
+      "source": [
+        16,
+        9
+      ],
+      "destination": [
+        9,
+        5
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c44afaa361e74e938c3f1156220370d0e335307d8e976efec6b9678d79aaea19"
+    },
+    {
+      "source": [
+        16,
+        15
+      ],
+      "destination": [
+        9,
+        8
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "ef1eaec6187665fa41233a3f871d1cee44b260e445a6f18481084fbb4d6da4d4"
+    },
+    {
+      "source": [
+        16,
+        16
+      ],
+      "destination": [
+        9,
+        9
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "fc24c452046728e00a934574e6a94698353621cb80672f602ddab9e227f24d63"
+    },
+    {
+      "source": [
+        16,
+        17
+      ],
+      "destination": [
+        9,
+        9
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "ff4efa57ba83386eaa5cf4fb27eff86dbf80beec97eb34e7b755de1678157e56"
+    },
+    {
+      "source": [
+        16,
+        32
+      ],
+      "destination": [
+        9,
+        17
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "40c8432c3458075851638ebcac0f141d9351a36680a83ae2c99bbc370c23aeb4"
+    },
+    {
+      "source": [
+        16,
+        33
+      ],
+      "destination": [
+        9,
+        17
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "ecf977e584555807b09ddf937adad521d26f17f62c59a92ee164b9ead2edfc1e"
+    },
+    {
+      "source": [
+        16,
+        34
+      ],
+      "destination": [
+        9,
+        18
+      ],
+      "source_stride": 40,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "410224c71e0afc6d0c1a3c62a36cbaf497b3f01e2134dd841e691435ad65c8bf"
+    },
+    {
+      "source": [
+        17,
+        3
+      ],
+      "destination": [
+        9,
+        2
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "7e4bdf1129e179774fc27c648329d6646676e18b2293058e774516865f92a72a"
+    },
+    {
+      "source": [
+        17,
+        4
+      ],
+      "destination": [
+        9,
+        3
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b9da4babfd68976240c7ed50a393037dd59abb4da0f280c8a2ae78349b828651"
+    },
+    {
+      "source": [
+        17,
+        5
+      ],
+      "destination": [
+        9,
+        3
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "8254b4d6a7beb0b671151e5fca1f781ba2d9e6cca34f23f70c86943cd37e190a"
+    },
+    {
+      "source": [
+        17,
+        6
+      ],
+      "destination": [
+        9,
+        4
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "dd1f2d6e1c126a0e96993ba193eb90b7fb85aac99ac1f5c4c915838cbdea3b66"
+    },
+    {
+      "source": [
+        17,
+        7
+      ],
+      "destination": [
+        9,
+        4
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "4295b48d017ce36031d32129ece9e7847413e6e33b8ee7899e07b1852ef9f8b1"
+    },
+    {
+      "source": [
+        17,
+        8
+      ],
+      "destination": [
+        9,
+        5
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e1e56f385cf93ac7930e925b63e133e4020723b3a91fbfffb1854a919435830b"
+    },
+    {
+      "source": [
+        17,
+        9
+      ],
+      "destination": [
+        9,
+        5
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "12684794fde40b6ab86823b0fd2cb0aceb1cca3b5c9a7ed999e34bad4c669622"
+    },
+    {
+      "source": [
+        17,
+        15
+      ],
+      "destination": [
+        9,
+        8
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "8c0a92348bd9ea5a3cdee7e4586cf04b2fe48262c6bd14783205de5eea8ce011"
+    },
+    {
+      "source": [
+        17,
+        16
+      ],
+      "destination": [
+        9,
+        9
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a8201b42602e3f5bd6e3f16e6447ff78530cb3ea51e2e9b4ba9255e269af8f67"
+    },
+    {
+      "source": [
+        17,
+        17
+      ],
+      "destination": [
+        9,
+        9
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "7f11e0f6adc3bdb7d97747283e5a8128867a5376c0a74189437e1970a22b7f3c"
+    },
+    {
+      "source": [
+        17,
+        32
+      ],
+      "destination": [
+        9,
+        17
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c89a32f8aa06f862d49ea6eb06e5a6ba692a8c55b4acb088c4506f02bd10c8c7"
+    },
+    {
+      "source": [
+        17,
+        33
+      ],
+      "destination": [
+        9,
+        17
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "75532513c667979b4435ff3e931ace68f6373c1d472c9f2a10dd22dd8be79b8a"
+    },
+    {
+      "source": [
+        17,
+        34
+      ],
+      "destination": [
+        9,
+        18
+      ],
+      "source_stride": 42,
+      "destination_stride": 24,
+      "internal_allocations": [
+        {
+          "width": 9,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "15c9ee225f5baa79af542f46b539852a8d11fa2092884cc35f3c06c131602eb2"
+    },
+    {
+      "source": [
+        32,
+        3
+      ],
+      "destination": [
+        17,
+        2
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "0c7e05b14742ba53698becf7c27d01ebdd715d9082436b1f90c462e423e07078"
+    },
+    {
+      "source": [
+        32,
+        4
+      ],
+      "destination": [
+        17,
+        3
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "2466e7ff1e5e4a57c42c5771b8ef91f82c9e03effe99f972f48b1296d8170bf8"
+    },
+    {
+      "source": [
+        32,
+        5
+      ],
+      "destination": [
+        17,
+        3
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "d4f0d981c26830eb5a4114ff520da14cab10cbf4b390e716c0f218b9edf0a738"
+    },
+    {
+      "source": [
+        32,
+        6
+      ],
+      "destination": [
+        17,
+        4
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f14e5f572e03efc37edcecda12bc4165f7f147c499e170f09ea4166be1755f8b"
+    },
+    {
+      "source": [
+        32,
+        7
+      ],
+      "destination": [
+        17,
+        4
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "67000d93afdb5dc251781e9fff55a2d4508f45f7e4b990ce8cb70a5bbd9b9532"
+    },
+    {
+      "source": [
+        32,
+        8
+      ],
+      "destination": [
+        17,
+        5
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "e3a714cbbc365db30d2199a9dcc2f42449b5e7866134533710fbfb96d87ac82b"
+    },
+    {
+      "source": [
+        32,
+        9
+      ],
+      "destination": [
+        17,
+        5
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5fab35dd863870387b9d6e9f0650bced41c742985b5bff821ff195cae504d730"
+    },
+    {
+      "source": [
+        32,
+        15
+      ],
+      "destination": [
+        17,
+        8
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b7b4dfcee6c07a387c821392a70e924b846b8fcf2764b0b990808e43fa57201d"
+    },
+    {
+      "source": [
+        32,
+        16
+      ],
+      "destination": [
+        17,
+        9
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5b510efb87bf20b2f957557535ea883262b25d48264610fa49d4b7e02fc7b43f"
+    },
+    {
+      "source": [
+        32,
+        17
+      ],
+      "destination": [
+        17,
+        9
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "a8c89e7654c1bb9e550a7c074cff4f0e574d71e84e8ccc1bdc4ac33a5bc7aa24"
+    },
+    {
+      "source": [
+        32,
+        32
+      ],
+      "destination": [
+        17,
+        17
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5c4f75230474e62c4671d7638b718b06787309cf829d1d88d1cc99232a44a98d"
+    },
+    {
+      "source": [
+        32,
+        33
+      ],
+      "destination": [
+        17,
+        17
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "faea4d1d299d6bfdf2a49333b224387864a65efbfcdd6c20a8385af746636d14"
+    },
+    {
+      "source": [
+        32,
+        34
+      ],
+      "destination": [
+        17,
+        18
+      ],
+      "source_stride": 72,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f8e4b93e1b5e0e33375f9aa4d6f6738f9e2ff97e2e24c2398f930e9e5bb398a3"
+    },
+    {
+      "source": [
+        33,
+        3
+      ],
+      "destination": [
+        17,
+        2
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "afb01a098a0682e9b29e646bdf9c2459b203fb47cb14616bb9649d10ffa38672"
+    },
+    {
+      "source": [
+        33,
+        4
+      ],
+      "destination": [
+        17,
+        3
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b8ecaf27a4df13564593b0ccf69958859740562486e2ad7c42918712a622ac6f"
+    },
+    {
+      "source": [
+        33,
+        5
+      ],
+      "destination": [
+        17,
+        3
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "73d2429f61d14645b306f82156bb54de3cf8a5ab3d8c992aa3deea033d365d59"
+    },
+    {
+      "source": [
+        33,
+        6
+      ],
+      "destination": [
+        17,
+        4
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "7c11d9c6aef01262fda2ecc765df211696728835ada357d3e8c0cde91d68b94c"
+    },
+    {
+      "source": [
+        33,
+        7
+      ],
+      "destination": [
+        17,
+        4
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b29c402a8343f4249f65a96712ed24ee65f6b1e60fa6385742c74d7d28881d97"
+    },
+    {
+      "source": [
+        33,
+        8
+      ],
+      "destination": [
+        17,
+        5
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "8d7f95c2da20e72ad6d1a2448073c652193f701f042487a45d6a21345d703692"
+    },
+    {
+      "source": [
+        33,
+        9
+      ],
+      "destination": [
+        17,
+        5
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "82eb9999da75b9390df27cd8c76982364b09014a12e79f9394d12377f0a285f5"
+    },
+    {
+      "source": [
+        33,
+        15
+      ],
+      "destination": [
+        17,
+        8
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c1bf2218624cb948dd4189a9b003c1ef104e958b80ecd07676a416bedc14698d"
+    },
+    {
+      "source": [
+        33,
+        16
+      ],
+      "destination": [
+        17,
+        9
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "b28b1e6351c9ae73012cfa505a376c3ac05c47a7d7a3501b7ac5827075414e7a"
+    },
+    {
+      "source": [
+        33,
+        17
+      ],
+      "destination": [
+        17,
+        9
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c12b0ccba47b944d7092c8e215d4a39372a345d8e5d54c66fd509b9291f37e00"
+    },
+    {
+      "source": [
+        33,
+        32
+      ],
+      "destination": [
+        17,
+        17
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "929e9c6993a4c5137a4c516e7b71dfc6894ea76e8f21888b0dc66cca1fa3495b"
+    },
+    {
+      "source": [
+        33,
+        33
+      ],
+      "destination": [
+        17,
+        17
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "70f08e6d798f1f0820055019e1b22a43795466ba095e90e381d7d0c019deb175"
+    },
+    {
+      "source": [
+        33,
+        34
+      ],
+      "destination": [
+        17,
+        18
+      ],
+      "source_stride": 74,
+      "destination_stride": 40,
+      "internal_allocations": [
+        {
+          "width": 17,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "35a5c4af7df5457d638fbd0903dbc968db89fa84e767818c8c8273d2ff0046a4"
+    },
+    {
+      "source": [
+        34,
+        3
+      ],
+      "destination": [
+        18,
+        2
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 3,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "8d35a8b95c5b43d32d7cf4dc7d79607bb09a1e664a18e91c291b40cede293a54"
+    },
+    {
+      "source": [
+        34,
+        4
+      ],
+      "destination": [
+        18,
+        3
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "51a43a930f2889a21627a9c16ed8ed71074d3a8a2e0f14e7504b09663df7384b"
+    },
+    {
+      "source": [
+        34,
+        5
+      ],
+      "destination": [
+        18,
+        3
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 5,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "f2f7a88a0619ad8196b5720d290a031e3cd3ebcd951c5e5b6684c621ff033716"
+    },
+    {
+      "source": [
+        34,
+        6
+      ],
+      "destination": [
+        18,
+        4
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "861e9ce520b4dbcb4afc2a460191c46cce4e5769c1df26d3e5b97dfc27eef0a4"
+    },
+    {
+      "source": [
+        34,
+        7
+      ],
+      "destination": [
+        18,
+        4
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 7,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "c97bf1034ba40d7dabff92fdc66c15c70636bc81db50466734081ba8f25a2eb3"
+    },
+    {
+      "source": [
+        34,
+        8
+      ],
+      "destination": [
+        18,
+        5
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "5ea887671f30b8f3276082d2230d4eb394e5204646a865a1fd8a7eb18c9aa043"
+    },
+    {
+      "source": [
+        34,
+        9
+      ],
+      "destination": [
+        18,
+        5
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 9,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "0f13fa7225df09bd946ade0e12570cef95e181a1ea8281d4b4edd85d204f4f10"
+    },
+    {
+      "source": [
+        34,
+        15
+      ],
+      "destination": [
+        18,
+        8
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 15,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "d9bdda9a88549f1453f9a0f9aefd9466500ab23f46b5d74f82bdaf90afcfbf4a"
+    },
+    {
+      "source": [
+        34,
+        16
+      ],
+      "destination": [
+        18,
+        9
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "d7727481aeb612baf2636466f1ca99a31d5e7efca39b8f38dea753b4800a87b1"
+    },
+    {
+      "source": [
+        34,
+        17
+      ],
+      "destination": [
+        18,
+        9
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 17,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "50220305a208030f5abd871206078b3375b05d80d48fb67b3f55b6281a67ed76"
+    },
+    {
+      "source": [
+        34,
+        32
+      ],
+      "destination": [
+        18,
+        17
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "ed186fb70436a166b8a7e78d41dec5b8f83d9d4c537f65c3e1d8860b9d4c54de"
+    },
+    {
+      "source": [
+        34,
+        33
+      ],
+      "destination": [
+        18,
+        17
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 33,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "fe06eacbe4c58882c6f2d405d0f20e269f7683cef7a0097df018152f18a24c55"
+    },
+    {
+      "source": [
+        34,
+        34
+      ],
+      "destination": [
+        18,
+        18
+      ],
+      "source_stride": 76,
+      "destination_stride": 42,
+      "internal_allocations": [
+        {
+          "width": 18,
+          "height": 35,
+          "channels": 1,
+          "bits_arg": 2147483664
+        }
+      ],
+      "exact_vs_separable_reference": true,
+      "destination_padding_preserved": true,
+      "destination_sha256": "aa4bcbdfef49c458818f715bc4e52c9a8ce748746428f76b91f7ecc83d0a341b"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+warning: method `resized` is never used
+   --> src/camera_models.rs:102:12
+    |
+ 18 | impl LinearCamera {
+    | ----------------- method in this implementation
+...
+102 |     pub fn resized(&self, new_width: u32, new_height: u32) -> Option<Self> {
+    |            ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `resized_to_width` is never used
+   --> src/camera_models.rs:223:12
+    |
+133 | impl EquidistantFisheyeCamera {
+    | ----------------------------- method in this implementation
+...
+223 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: constant `FIELDS_PER_ROTATION` is never used
+  --> src/google_lightcycle.rs:18:7
+   |
+18 | const FIELDS_PER_ROTATION: usize = 10;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: field `graph_cuts` is never read
+   --> src/seam.rs:113:9
+    |
+106 | pub(crate) struct SeamMap {
+    |                   ------- field in this struct
+...
+113 |     pub graph_cuts: usize,
+    |         ^^^^^^^^^^
+    |
+    = note: `SeamMap` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `tile_near_boundary` is never used
+   --> src/seam.rs:243:19
+    |
+193 | impl SeamMap {
+    | ------------ method in this implementation
+...
+243 |     pub(crate) fn tile_near_boundary(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: function `stitch_to_jpeg` is never used
+   --> src/stitch.rs:359:8
+    |
+359 | pub fn stitch_to_jpeg(
+    |        ^^^^^^^^^^^^^^
+
+warning: `photosphere-cleanroom` (lib test) generated 6 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (/workspace/scratch/a2ee55373e22/target186-native/debug/deps/photosphere-54a2c051ce3261f7)
+
+running 19 tests
+test fixed_point::tests::alternate_edge_two_pass_matches_native_wrap_fixture_and_preserves_padding ... ok
+test fixed_point::tests::edge_average_truncates_toward_zero ... ok
+test fixed_point::tests::alternate_edge_rejects_short_buffers_and_skips_narrow_rows ... ok
+test fixed_point::tests::full_plane_rejects_invalid_inputs_without_modifying_destination ... ok
+test fixed_point::tests::final_byte_path_uses_signed_existing_base ... ok
+test fixed_point::tests::full_plane_byte_signed_base_and_q7_fixtures_match_native ... ok
+test fixed_point::tests::full_plane_signed_add_uses_native_padded_three_by_three_fixture ... ok
+test fixed_point::tests::inverse_interior_accepts_minimum_source_dimensions ... ok
+test fixed_point::tests::full_plane_signed_minimum_extents_match_native_fixtures ... ok
+test fixed_point::tests::inverse_interior_matches_native_padded_add_fixture ... ok
+test fixed_point::tests::inverse_interior_obeys_final_row_flag_and_saturation ... ok
+test fixed_point::tests::recovered_half_formula_preserves_signed_rounding ... ok
+test fixed_point::tests::signed_saturation_never_emits_native_sentinel_minimum ... ok
+test fixed_point::tests::source_reducer_matches_direct_native_oracle_fixtures ... ok
+test fixed_point::tests::inverse_interior_rejects_invalid_dimensions_strides_and_buffers ... ok
+test fixed_point::tests::recovered_90_10_formula_matches_integer_contract ... ok
+test fixed_point::tests::full_plane_signed_min_adds_raw_vertical_result_before_clamping ... ok
+test fixed_point::tests::recovered_80_10_10_formula_is_symmetric ... ok
+test fixed_point::tests::source_reducer_rejects_invalid_layouts_atomically ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 220 filtered out; finished in 0.00s
+
