@@ -35,7 +35,7 @@ Task 1: complete — sourcee6ae443a, fixture-first builder, raw expansion, root 
 
 Task 1B: complete — normal/alternate owned collapse,8 captured whole-caller fixtures and24 live original/Rust cases/N2–6 exact.
 
-Task 2: in progress — research checkpoint and exact-source public CI39803603034; Android validation pending.
+Task 2: complete — public CI39803603034 passed; private evidence, source ancestry and byte readback verified. Both PRs remain open/unmerged.
 
 
 ## Final implementation evidence
@@ -47,3 +47,5 @@ Task 2: in progress — research checkpoint and exact-source public CI3980360303
 - Direct0x3a32a0 attribution corrected: sparse horizontal intermediate. Full signed expansion is the composed caller contract;12 extreme/crop cases now verify531 samples.
 - Agent usage became unavailable after the parallel investigations. Remaining implementation, review and validation continued sequentially; no independent final-agent approval is claimed.
 - CI update changed only its own workflow and recorder on a freshly verified public main; source pin and strict counts are literal. No release/tag or public artifact upload is added.
+
+Final CI: fresh284/278/284Rust,58JVM/25Android, both JNI/16KB/lint/package and complete two-photo camera flow pass. Private evidencee92f8646 parentse6ae443a; final private docsdc27d8cb preserve all120 non-validation blobs. Full3 Rust logs,9 XML files,5 screenshots and summaries/report were byte-verified; source dimensions6308×6290,4:2:0, original JPEGs unchanged. Public artifacts0. No new release/tag.

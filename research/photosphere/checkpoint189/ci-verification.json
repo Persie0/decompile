@@ -1,0 +1,36 @@
+{
+  "source_sha": "e6ae443ab86b77a5ececd6a8573c2ee0e73b0378",
+  "source_parent": "47ff8006ec2d8fa33f6a54afde9b796f4d0f3782",
+  "workflow_sha": "cdc6d5484753b98caab1d065f5abb25c39e79563",
+  "run_id": 39803603034,
+  "job_id": 119910816107,
+  "conclusion": "success",
+  "rust": {
+    "default": 284,
+    "portable": 278,
+    "jni": 284
+  },
+  "rust_suites_per_mode": 17,
+  "jvm_tests": 58,
+  "instrumentation_tests": 25,
+  "jni_abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "elf_alignment_bytes": 16384,
+  "packaged_camera_source_count": 2,
+  "decoded_dimensions": [
+    6308,
+    6290
+  ],
+  "jpeg_sampling": "4:2:0",
+  "source_jpeg_hashes_unchanged": true,
+  "private_evidence_commit": "e92f86461f5b5ea7d5970fbd3c68501b4e5dcfba",
+  "private_final_head": "dc27d8cb95e367d659307587435acf84a9596e69",
+  "unchanged_non_validation_blobs": 120,
+  "private_evidence_files_downloaded_and_hashed": 20,
+  "local_evidence_files_downloaded_and_hashed": 12,
+  "public_artifact_count": 0,
+  "new_release_created": false,
+  "limits": "Emulator flow and bounded native numerical fixtures. No physical-camera or complete stock GCam pixel/timing parity."
+}

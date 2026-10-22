@@ -9,3 +9,5 @@ An initial agent search incorrectly reported that the earlier source-pinned work
 The new path-scoped push workflow checks all three fresh Rust feature modes, exact 284/278/284 counts, at least17 suites per mode, required new and existing regressions, 58 JVM/25 instrumentation tests, both rebuilt JNI ABIs/16KB alignment, lint/APK packaging and the packaged two-photo camera flow. Its success recorder preserves full raw Rust logs as `.txt` and checks that ignore rules do not exclude them. Generic failure diagnostics may be shortened; they are not represented as the full success logs.
 
 No original binary download or public artifact upload is added. No new release or tag is created for this isolated port. Successful evidence is written to a private CI branch parented by the exact tested source; later adoption must preserve that ancestry.
+
+Final result: public run39803603034 succeeded. Private evidencee92f8646 is a direct child of tested sourcee6ae443a and was adopted without changing120 non-validation blobs. Full raw Rust logs are retained and byte-verified, with allXML/screenshots. See [validation.md](validation.md).

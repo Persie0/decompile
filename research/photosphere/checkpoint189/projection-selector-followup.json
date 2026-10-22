@@ -1,0 +1,39 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "finish_capture_global": "0x4170d0",
+  "got_slot": "0x412030",
+  "confirmed_dispatch_offsets": [
+    "0x98",
+    "0x70"
+  ],
+  "session_impl_candidate_plus_0x98": "0x4118b8",
+  "candidate_is_executable": false,
+  "conclusion": "Do not extend the SessionImpl vtable using the adjacent relocation at +0x98. The global receiver and returned active selector remain dynamically untyped.",
+  "selected_evidence": [
+    {
+      "address": "0xee3f4",
+      "mnemonic": "adrp",
+      "operands": "x22, #0x417000"
+    },
+    {
+      "address": "0xee3f8",
+      "mnemonic": "add",
+      "operands": "x22, x22, #0xd0"
+    },
+    {
+      "address": "0xee3fc",
+      "mnemonic": "ldr",
+      "operands": "x0, [x22]"
+    },
+    {
+      "address": "0xee404",
+      "mnemonic": "ldr",
+      "operands": "x8, [x8, #0x98]"
+    },
+    {
+      "address": "0xee410",
+      "mnemonic": "ldr",
+      "operands": "x8, [x8, #0x70]"
+    }
+  ]
+}

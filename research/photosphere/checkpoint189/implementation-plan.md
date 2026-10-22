@@ -54,10 +54,10 @@
 
 **Files:** this checkpoint's numerical probes/reports, research index/progress/implementation docs, and private app parity documentation/validation.
 
-- [ ] Rerun current-source JVM capture/guidance/policy tests. The earlier local 15-test run used the stale 0.3 snapshot and is explicitly excluded from current-source evidence.
-- [ ] Independently rerun the camera-owner and high-loop blender probes; preserve unresolved dynamic types and NoMask reachability.
-- [ ] Publish bounded research with negative results and corrections under `research/photosphere/checkpoint189/`.
-- [ ] Validate the new private source pin in public Playground CI, preserving token fallback, private diagnostics, exact source assertions and zero public Actions artifacts.
-- [ ] Read back committed source/research blobs and CI results. Keep both existing PRs open and unmerged.
+- [x] Rerun current-source JVM capture/guidance/policy tests. The earlier local 15-test run used the stale 0.3 snapshot and is explicitly excluded from current-source evidence.
+- [x] Independently rerun the camera-owner and high-loop blender probes; preserve unresolved dynamic types and NoMask reachability.
+- [x] Publish bounded research with negative results and corrections under `research/photosphere/checkpoint189/`.
+- [x] Validate the new private source pin in public Playground CI, preserving token fallback, private diagnostics, exact source assertions and zero public Actions artifacts.
+- [x] Read back committed source/research blobs and CI results. Keep both existing PRs open and unmerged.
 
 No test in this plan establishes physical-camera capture quality, full stock-GCam pixel equality or a general phone-speed improvement.

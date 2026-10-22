@@ -2,6 +2,8 @@
 
 [Latest verified0.8.0 APK](https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-830a8efc077d/PhotoSphere-preview.apk), source830a8efc, full validation39763937685. Complete1:1 parity remains unverified.
 
+Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
+
 Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint189, plus independent compatibility regressions.
 
 - [Checkpoint189: source pyramids, render cameras and blend ownership](google-camera-photosphere-checkpoint-189-pyramid-camera-blender.md)

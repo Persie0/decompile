@@ -39,7 +39,7 @@ Root reviewed the final ownership/indexing, rounding/narrowing, saturation, crop
 
 The first builder-only matrix passed default281 / portable275. Its JNI compile overlapped addition of the deliberate collapse stub and correctly failed on that unimplemented test; it is retained as preliminary evidence and excluded from final-source passing counts. The final matrix reran all three modes after the full implementation was frozen and hashed.
 
-Fresh public CI [39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034), workflow commit `cdc6d5484753b98caab1d065f5abb25c39e79563`, pins the exact private source and verifies strict counts, required regressions and same-run camera evidence. Android completion is recorded separately after it finishes. It uses the three-secret token fallback, private full `.txt` Rust logs and no public Actions artifacts or new APK release.
+Fresh public CI [39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034), workflow commit `cdc6d5484753b98caab1d065f5abb25c39e79563`, pins the exact private source and verifies strict counts, required regressions and same-run camera evidence. The complete Android/native/camera checks passed; [final validation](validation.md) records fresh58JVM/25Android results, private full logs, unchanged source ancestry and zero public artifacts. It uses the three-secret token fallback, private full `.txt` Rust logs and no public Actions artifacts or new APK release.
 
 ## Remaining boundary
 
