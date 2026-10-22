@@ -1,5 +1,7 @@
 # Complete mask caller: clamped ROI neighborhoods and signed attenuation
 
+Scope correction from checkpoint191: the clamped binary model applies to selected smoothing regions at least 2×2. Additional synthetic one-pixel views exhibit padding-dependent original reads/counts; the checked port rejects those views. See [tiny-region qualification](../checkpoint191/native-mask-tiny-regions.md). All 380 original cases reported below remain within the established region domain.
+
 This checkpoint executes the complete original `0x32a6a4` source-pyramid mask caller with bounded synthetic owners and independent padded mask/coefficient planes. It executes hard gates `0x32ad24` / `0x32b114`, ROI view construction `0x3121bc`, boundary extraction `0x39b77c`, temporary mask marking, restoration and the signed attenuation stores. It uses the digest-pinned original ELF. All 320 primary cases and 60 fresh follow-up cases returned through the sentinel with no invalid native memory access. The selected cases needed no allocator or other scaffold interception at all.
 
 ## The recovered region contract

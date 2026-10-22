@@ -1,0 +1,115 @@
+{
+  "repository": "Persie0/PhotosphereCleanroom",
+  "commit": "bd161bd6480c1d4c6fa92f25a32226b191fd24f2",
+  "files": 20,
+  "bytes": 333333,
+  "all_verified": true,
+  "results": [
+    {
+      "path": "docs/validation/checkpoint191/boundary-records-red.txt",
+      "bytes": 2875,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/ci-readback.json",
+      "bytes": 559,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/local-report.md",
+      "bytes": 4817,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/local-rust-summary.json",
+      "bytes": 14487,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/mask-final-green.txt",
+      "bytes": 2418,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/mask-green.txt",
+      "bytes": 2418,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/mask-live-driver.txt",
+      "bytes": 16206,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/mask-records-green.txt",
+      "bytes": 2418,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/mask-red.txt",
+      "bytes": 2865,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/preliminary-coefficients-only-local-rust-summary.json",
+      "bytes": 14502,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/preliminary-coefficients-only-rust-default.txt",
+      "bytes": 39313,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/preliminary-coefficients-only-rust-jni.txt",
+      "bytes": 39229,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/preliminary-coefficients-only-rust-portable.txt",
+      "bytes": 40630,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/preliminary-coefficients-only-source-inventory-before.json",
+      "bytes": 13794,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/rust-default.txt",
+      "bytes": 39399,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/rust-jni.txt",
+      "bytes": 39398,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/rust-portable.txt",
+      "bytes": 40798,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/source-inventory-before.json",
+      "bytes": 13794,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/source-readback.json",
+      "bytes": 772,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint191/tiny-region-red.txt",
+      "bytes": 2641,
+      "verified": true
+    }
+  ],
+  "product_tree": {
+    "non_validation_blobs": 126,
+    "all_identical": true,
+    "source": "f66f1a06ed7505584be918ea1d3ef2958a68a8ef",
+    "evidence": "bd161bd6480c1d4c6fa92f25a32226b191fd24f2"
+  }
+}

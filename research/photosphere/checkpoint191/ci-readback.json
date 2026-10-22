@@ -1,0 +1,22 @@
+{
+  "repository": "Persie0/Playground",
+  "commit": "5bd7956acdfbe245f6c870ab61f22f6dcf2e1fa4",
+  "files": 2,
+  "bytes": 17499,
+  "all_verified": true,
+  "results": [
+    {
+      "path": ".github/workflows/photosphere-native-chroma-validation.yml",
+      "bytes": 6757,
+      "verified": true
+    },
+    {
+      "path": "scripts/record_photosphere_chroma_validation.py",
+      "bytes": 10742,
+      "verified": true
+    }
+  ],
+  "source_pin": "f66f1a06ed7505584be918ea1d3ef2958a68a8ef",
+  "observed_workflow_runs": 0,
+  "android_validation_complete": false
+}
