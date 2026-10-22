@@ -171,5 +171,60 @@
     },
     "public_artifacts": 0,
     "android_complete": true
+  },
+  "android_evidence_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "fb5efb5b8d20e7f47d40ca35bfdd3f4dca6aaa4e",
+    "files": 36,
+    "bytes": 1061362,
+    "all_verified": true,
+    "method": "Exact-commit downloads, Git blob SHA1 and byte-size checks by independent ci_readback192",
+    "manifest_sha256": "26b9e6598e8b8be36f0b9ff43cd179407688745a3b8ae20c2cbfe4fad60af921"
+  },
+  "android_closure_readback": {
+    "repository": "Persie0/decompile",
+    "commit": "2c3c4bdc85396b0e5342251b18269610ce61c6be",
+    "files": 7,
+    "bytes": 504946,
+    "all_verified": true,
+    "root_expected_contents_exact": true,
+    "manifest_sha256": "0ba9d98f4ee8d9910fd375d685e073d5ece08f777ebfc62e76084cf582b9f046",
+    "results": [
+      {
+        "path": "docs/photosphere/README.md",
+        "sha": "15f21d4b2bf5aa830b308f182992fd966ac81013",
+        "content_exact": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-progress.md",
+        "sha": "d2b729e11c6900d9f22f6ecd17b199a5888975bb",
+        "content_exact": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-implementation.md",
+        "sha": "1aa5bfdf50be4f5c77c8f59f781ec77459882a64",
+        "content_exact": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-checkpoint-192-parallel-native-phase.md",
+        "sha": "7a8eb7505b5fe82bc5cf4e2a333d6a996ba7edc7",
+        "content_exact": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/implementation-plan.md",
+        "sha": "d688aac0c1a9982ce7e3a9668216c26798ea8500",
+        "content_exact": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/progress-ledger.md",
+        "sha": "74f541d36bd6f753d704757959d483acfac7e49f",
+        "content_exact": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/source-and-validation-summary.json",
+        "sha": "7e79e1eaa8943ceddc7050661690af849b15ca64",
+        "content_exact": true
+      }
+    ]
   }
 }
