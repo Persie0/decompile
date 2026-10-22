@@ -1,0 +1,103 @@
+{
+  "status": "no_confirmed_capture_ui_defect",
+  "source_ref": "Persie0/PhotosphereCleanroom@47ff8006ec2d8fa33f6a54afde9b796f4d0f3782",
+  "local_head": "2a144d780723aadc49fa9a8a666f4975570e2abe (hydrated authoritative source snapshot)",
+  "application_source_changed": false,
+  "reviewed": [
+    "CaptureActivity",
+    "CameraCapture",
+    "CaptureGeometry",
+    "ScreenGuidance",
+    "GuidanceOverlay",
+    "CaptureStore",
+    "ExposureLockPolicy"
+  ],
+  "findings": {
+    "projection_orientation": "No defect found. Camera1 preview display orientation, raw-to-screen bearing, quarter-turn FOV swap, and preview aspect inversion agree for the rear-camera path.",
+    "capture_gate": "No bypass found. Live guidance and both pre-take and shutter-callback checks use the same Activity guidance validator; the shutter callback result gates JPEG acceptance.",
+    "header_and_corner_guidance": "No defect found in source or focused geometry tests. Status has fixed two-line height; selected edge guidance uses safe bounds and inset.",
+    "terminal_saving_notification": "No persistent success-path defect found. Checkpoint 187's publish window remains a brief static interleaving only.",
+    "exposure_after_camera_reopen": "Reachable re-metering risk: Camera release resets first-shutter AE/AWB lock state. No physical exposure difference was reproduced; not classified as a defect.",
+    "progress_ui": "Host maps service stages to localized labels and displays native completed/total and clamped percentage when available; it does not estimate remaining time. Native blending counts can advance on WillItBlend skips, so they are source-loop progress rather than proof of completed blend operations.",
+    "terminal_notification": "Complete/Failed is published before teardown and same-ID terminal guard rejects late updates; foreground ID 42 is removed, with terminal result on 43 after final queue cleanup. The Activity-open-before-publish interleaving remains brief only."
+  },
+  "checks": {
+    "focused_junit_tests": {
+      "status": "current_hydrated_source",
+      "suite": [
+        "CaptureGeometryTest",
+        "CaptureSequenceTest",
+        "CoverageOrientationPolicyTest",
+        "ExposureLockPolicyTest",
+        "OrientationFilterTest",
+        "RenderProgressTest",
+        "ScreenGuidanceTest",
+        "SensorPoseEstimatorTest"
+      ],
+      "passed": 58,
+      "compile_sources": [
+        "CaptureGeometry.kt",
+        "CaptureSequence.kt",
+        "CoverageOrientationPolicy.kt",
+        "ExposureLockPolicy.kt",
+        "OrientationFilter.kt",
+        "RenderProgress.kt",
+        "ScreenGuidance.kt",
+        "SensorPoseEstimator.kt"
+      ],
+      "all_local_test_and_production_blobs_match_app_ref": true
+    },
+    "gradle_task": {
+      "status": "blocked_by_unavailable_gradle_distribution",
+      "detail": "Wrapper JAR is present and hash-matched; Gradle 8.9 distribution download failed due network unavailable"
+    },
+    "red_check": null,
+    "device_capture": "not_run",
+    "stale_15_test_run": {
+      "status": "superseded_and_not_counted",
+      "old_head": "4b40cfd30c11b777521b4c5787f61161db6883ff"
+    },
+    "progress_service_source": {
+      "reviewed_files": [
+        "CaptureActivity.kt",
+        "RenderService.kt",
+        "RenderProgress.kt",
+        "strings.xml"
+      ],
+      "source_hashes_match_app_ref": true,
+      "device_notification_shade_test": "not_run"
+    }
+  },
+  "limitations": [
+    "No OEM camera sensor trace or paired JPEGs were available.",
+    "No live device layout test across font scales was run.",
+    "No persistent post-cleanup Saving notification was reproduced."
+  ],
+  "source_blobs": {
+    "CaptureActivity.kt": "b3a2966b1a612318ff45f313b6c0dfb2d4b6c2c3",
+    "CameraCapture.kt": "7d5186edff635fa21de7513d3e2dea6fef3d8eb3",
+    "CaptureGeometry.kt": "de7381414b5307bb8ccdeb4d1c2f6584d7eece0c",
+    "CaptureSequence.kt": "54208a0b89e7f5f010717c126fb9d506cb8791fc",
+    "CoverageOrientationPolicy.kt": "e0dcde2e79c4a3a3fcdc06222d56b67ca23cfa77",
+    "ExposureLockPolicy.kt": "7a3ce7eab32d4a5dc2cc77a9cff9c49ef07a0f4b",
+    "GuidanceOverlay.kt": "ccafb0d36635d6c4abf02df98c7f677c3da6765b",
+    "OrientationFilter.kt": "cf875166bada5df7d99d7bb76fa441ac73426980",
+    "RenderProgress.kt": "4e4c229f274bd57c0edafb390e609f3fb10290d4",
+    "ScreenGuidance.kt": "d35af393176978460ae3fc4118dd67ffd4d84ba2",
+    "SensorPose.kt": "a476064f57339768d31af9912c923b0bdb688229",
+    "SensorPoseEstimator.kt": "529e7fc6d4b27dd2cc892cb7f198eeb99293d57e",
+    "CaptureStore.kt": "57acc616b321e24cd56d8fad5b7c2bb599b46b79",
+    "RenderService.kt": "a4235e24784e4cf4eb96387f8e239418ef67a068",
+    "CaptureGeometryTest.kt": "81b55c891686092a183e684d0127a6d31111f6a0",
+    "CaptureSequenceTest.kt": "a5768aba7a5c6e1e1efdf99544a5fda174e5ad92",
+    "CoverageOrientationPolicyTest.kt": "c8cba707a80c0bac51d76f953c504dc0abe2dbb2",
+    "ExposureLockPolicyTest.kt": "b2b2ec5e27498172269d1b89406e602aab5cf370",
+    "OrientationFilterTest.kt": "adc860aee2ba61cd04a6cf537c172e34f62bcf0b",
+    "RenderProgressTest.kt": "db8f511f07079f3846084b2ac3f4d6a6c541c4bf",
+    "ScreenGuidanceTest.kt": "c15bc93900a9c0c1201453cf9e6c07b3e6ab6288",
+    "SensorPoseEstimatorTest.kt": "c1cab225de8480f6c8698978dd59727b3c2da620",
+    "gradle-wrapper.jar": "2c3521197d7c4586c843d1d3e9090525f1898cde"
+  },
+  "evidence_status": "Current 58-test pure JVM verification passes against source hashes matching app ref 47ff; Gradle task remains unverified due unavailable network.",
+  "source_status": "Audited local files match the authoritative 47ff app ref at the blob hashes recorded below."
+}

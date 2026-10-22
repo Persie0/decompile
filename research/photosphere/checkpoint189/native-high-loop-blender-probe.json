@@ -1,0 +1,42 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "address_space": "ARM64 little-endian ELF virtual addresses",
+  "factory": {
+    "mask_mode_config_offset": "0x34",
+    "processor_level_config_offset": "0x30",
+    "multiband_branch": "config+0x30 >= 1 calls 0x31f140; final vptr 0x40cff8",
+    "nonblending_branch": "config+0x30 < 1 calls 0x31f118; vptr 0x40cf80",
+    "provider_mode_branch": "config+0x34 independently selects GlobalVoronoi (0), NoMask (1), FullProjection (2)"
+  },
+  "processor": {
+    "state_field": "+0x10",
+    "multiband_rtti": "N9cityblock8portable12_GLOBAL__N_129YUVMonolithicMultibandBlenderE",
+    "multiband_vptr": "0x40cff8",
+    "slot_18": "0x31fdcc",
+    "slot_20": "0x320058",
+    "slot_18_method_assertion": "Init() must be called before WillItBlend().",
+    "slot_20_method_assertion": "Init() must be called before Blend().",
+    "nonblending_rtti": "N9cityblock8portable12_GLOBAL__N_118NonBlendingBlenderE",
+    "nonblending_slots_18_20": [
+      "0x31f334",
+      "0x31f360"
+    ]
+  },
+  "high_loop": {
+    "loop_gate": "renderer input config byte +0x28, masked to bit 0 at 0x31d348 before the call to 0x31e8ac",
+    "blender_will_it_blend_call": "0x31ec74-0x31ec84 via state+0x10 slot+0x18",
+    "false_result": "branches to the high-child per-index progress update at 0x31ed20 without fetching a mask or calling Blend",
+    "true_result_mask_callback": "0x31ecc4-0x31ecc8 via mask provider state+8 slot+0x28",
+    "blend_call": "0x31ece8-0x31ecec via state+0x10 slot+0x20",
+    "blend_impl_multiband": "0x320058 (YUVMonolithicMultibandBlender::Blend by vtable/RTTI and assertion string)",
+    "run_length_mask_provider_slots": {
+      "GlobalVoronoiMaskGenerator": "0x33262c",
+      "FullProjectionMaskGenerator": "0x334f20"
+    }
+  },
+  "negative_evidence": [
+    "The factory's config+0x34 provider mode and config+0x30 blender-level choice are separate fields; this probe does not connect the runtime high-loop flag at input config+0x28 to provider mode 1.",
+    "NoMaskGenerator slot+0x20 returns null while the high loop dereferences its returned pointer; mode-1 reachability remains unresolved unless an upstream guard prevents this loop.",
+    "The high-child denominator remains a camera-entry count and its numerator is vector position; identifying Blend calls does not make that callback a calibrated stage weight or prove every ID performs a Blend."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "native_commands_passed": [
+    "research/photosphere/checkpoint188/native_builder_corpus.py",
+    "research/photosphere/checkpoint188/native-builder-review.py",
+    "research/photosphere/checkpoint189/native_collapse_corpus.py",
+    "research/photosphere/checkpoint189/native_3269ac_extreme_probe.py",
+    "research/photosphere/checkpoint189/native_expand_extreme_probe.py",
+    "research/photosphere/checkpoint189/final-render-camera-owner.py",
+    "research/photosphere/checkpoint189/mode2-output-camera-owner.py",
+    "research/photosphere/checkpoint189/native-high-loop-blender-probe.py"
+  ],
+  "whole_builder_cases": 9,
+  "whole_builder_base_pixels": 3010,
+  "whole_builder_i16_planes": 17,
+  "whole_builder_i16_pixels": 1174,
+  "full_residual_expansion_cases": 12,
+  "expansion_i16_pixels": 531,
+  "independent_axis_crops": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "whole_collapse_cases": 8,
+  "whole_collapse_output_bytes": 2954,
+  "rust_fixture_sha256": {
+    "native_source_pyramid.json": "4b0f970a52b0847d127ca70039428bc8e2fe7adf2f0ce7d6ffb4379382711626",
+    "native_expand_source.json": "8d27179a7461b330c4b8a630c23ef90705f259f41ff1185c754d9ebd3844b093",
+    "native_pyramid_collapse.json": "f74b44b97f50d3a31bfc4631f2a4030fecf9ef1526e8ad270680a9817a0300a8"
+  },
+  "limits": "Numerical fixture provenance and bounded native probes; run Rust separately. No production YUV or original-device parity claim."
+}

@@ -1231,3 +1231,11 @@ Release follow-up:0.8.0 source830a8efc passed full public CI39763937685 (fresh27
 
 
 [Checkpoint188](google-camera-photosphere-checkpoint-188-whole-source-builder.md) directly executes whole0x3297ec for nine zero-origin grayscale cases/N2-4. Seventeen generated i16 planes/1,174 pixels plus all base residual planes match original-ELF component composition. Independent review verifies returned PC/native entry/scaffolding counts and corrects a temp-constructor count assumption. This is not yet an independent Rust builder differential, production chroma footprint, collapse/blender or original-device proof. No app code changes follow frozen830a8efc; verified0.8.0 remains the release. All probes, numeric fixtures, corrections and limits are retained.
+
+
+## 2026-10-22 — checkpoint 189: independent builder port and actual renderer owners
+
+[Checkpoint 189](google-camera-photosphere-checkpoint-189-pyramid-camera-blender.md) closes the finalizer-rosette consumer path into mode-2 DirectPixelMapper and identifies FinishCapture as the separate queued output-camera producer. Active projection selector/subtype remains bounded. Native high-loop processor is YUVMonolithicMultibandBlender; skipped source passes can advance progress. NoMask gate reachability remains unresolved. A private fixture-first whole-source builder port is in progress; direct probing corrects 0x3a32a0 to a sparse intermediate rather than a standalone full expansion. Current-source JVM tests pass58; the stale15-test result is superseded. Research/application visibility wording and private user-attachment recovery limits are explicitly recorded. No new APK or complete parity is claimed.
+
+
+Checkpoint189 port follow-up: private sourcee6ae443a independently implements the zero-origin source builder and both per-channel collapse paths. Local284/278/284 Rust checks (17 suites per mode) pass. Direct original/Rust whole-caller comparison covers24 cases/N2–6 and41,028 exact bytes; captured regression fixtures separately cover9 builders,12 signed-extreme/crop expansions and8 collapse paths. The complete expansion attribution is corrected to the composed callers, while0x3a32a0 alone is sparse. These helpers remain outside live RGB rendering. Fresh public CI39803603034 is validating Android; the current user-facing release remains verified0.8.0 from source830a8efc.

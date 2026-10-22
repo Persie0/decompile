@@ -1,0 +1,278 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "rust_source_sha256": {
+    "src/fixed_point.rs": "b77fbbcb1f61c7115ba15e4d8af10b62e62f4821445364cbec98f318b77920b4",
+    "src/source_pyramid.rs": "26578b33d21b1571e9ee950748ec0cf4a70045e636b8e0c54b5c7fd418c4ca48",
+    "src/pyramid_collapse.rs": "58e1fece0aae7cfe479d4d194e26056e12e9f5e6233aaf0fc25bc86b3b9c27bf"
+  },
+  "case_count": 24,
+  "compared_bytes": 41028,
+  "source_pattern": "(37*x+59*y+13)&255",
+  "cases": [
+    {
+      "width": 5,
+      "height": 4,
+      "levels": 2,
+      "alternate_edges": false,
+      "bytes": 20,
+      "native_sha256": "c0ee3489dad324a552b6912c9c077721386dfb37b120e51dcaa844f97c213b0a",
+      "rust_sha256": "c0ee3489dad324a552b6912c9c077721386dfb37b120e51dcaa844f97c213b0a",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 5,
+      "height": 4,
+      "levels": 2,
+      "alternate_edges": true,
+      "bytes": 20,
+      "native_sha256": "c0ee3489dad324a552b6912c9c077721386dfb37b120e51dcaa844f97c213b0a",
+      "rust_sha256": "c0ee3489dad324a552b6912c9c077721386dfb37b120e51dcaa844f97c213b0a",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "alternate_edges": false,
+      "bytes": 63,
+      "native_sha256": "08749c5ec4b95a797742520102a84bbde30cc4eaacd77b6705c61a656fe1c6c4",
+      "rust_sha256": "08749c5ec4b95a797742520102a84bbde30cc4eaacd77b6705c61a656fe1c6c4",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "alternate_edges": true,
+      "bytes": 63,
+      "native_sha256": "08749c5ec4b95a797742520102a84bbde30cc4eaacd77b6705c61a656fe1c6c4",
+      "rust_sha256": "08749c5ec4b95a797742520102a84bbde30cc4eaacd77b6705c61a656fe1c6c4",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 17,
+      "height": 16,
+      "levels": 4,
+      "alternate_edges": false,
+      "bytes": 272,
+      "native_sha256": "f2caafdf4d39477b31d605098ff86adea8869135e0d4a13cfc8dc82181e4a8da",
+      "rust_sha256": "f2caafdf4d39477b31d605098ff86adea8869135e0d4a13cfc8dc82181e4a8da",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 17,
+      "height": 16,
+      "levels": 4,
+      "alternate_edges": true,
+      "bytes": 272,
+      "native_sha256": "4d978f09cfb283f5df123518a17d5b5eb6fe6883ebcc55145e1a71e5d8495f97",
+      "rust_sha256": "4d978f09cfb283f5df123518a17d5b5eb6fe6883ebcc55145e1a71e5d8495f97",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 33,
+      "height": 34,
+      "levels": 4,
+      "alternate_edges": false,
+      "bytes": 1122,
+      "native_sha256": "05a3a9bf115586fb2794d3381b8656a340c6f1983b95f82b56bada753251602e",
+      "rust_sha256": "05a3a9bf115586fb2794d3381b8656a340c6f1983b95f82b56bada753251602e",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 33,
+      "height": 34,
+      "levels": 4,
+      "alternate_edges": true,
+      "bytes": 1122,
+      "native_sha256": "4ee6e12c5d9343f9af361e36cb8cc3e276e8dc00fa710c4211590f5dd7b5f69c",
+      "rust_sha256": "4ee6e12c5d9343f9af361e36cb8cc3e276e8dc00fa710c4211590f5dd7b5f69c",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 3,
+      "height": 3,
+      "levels": 2,
+      "alternate_edges": false,
+      "bytes": 9,
+      "native_sha256": "542f56b9fccc4980086e86e49de27fbeefec2c0c352a2cfccf8c41060f0f73b8",
+      "rust_sha256": "542f56b9fccc4980086e86e49de27fbeefec2c0c352a2cfccf8c41060f0f73b8",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 3,
+      "height": 3,
+      "levels": 2,
+      "alternate_edges": true,
+      "bytes": 9,
+      "native_sha256": "542f56b9fccc4980086e86e49de27fbeefec2c0c352a2cfccf8c41060f0f73b8",
+      "rust_sha256": "542f56b9fccc4980086e86e49de27fbeefec2c0c352a2cfccf8c41060f0f73b8",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "levels": 3,
+      "alternate_edges": false,
+      "bytes": 16,
+      "native_sha256": "b6551fc5ac1891cc16c0720b72ed813f7447d7266c8c06c7fe217650ae31f99d",
+      "rust_sha256": "b6551fc5ac1891cc16c0720b72ed813f7447d7266c8c06c7fe217650ae31f99d",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "levels": 3,
+      "alternate_edges": true,
+      "bytes": 16,
+      "native_sha256": "b6551fc5ac1891cc16c0720b72ed813f7447d7266c8c06c7fe217650ae31f99d",
+      "rust_sha256": "b6551fc5ac1891cc16c0720b72ed813f7447d7266c8c06c7fe217650ae31f99d",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 10,
+      "height": 8,
+      "levels": 3,
+      "alternate_edges": false,
+      "bytes": 80,
+      "native_sha256": "4dc0e4995c03a6e0332327b80f2d7737f1341e83eddda9a0d8719ab0571f4fa5",
+      "rust_sha256": "4dc0e4995c03a6e0332327b80f2d7737f1341e83eddda9a0d8719ab0571f4fa5",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 10,
+      "height": 8,
+      "levels": 3,
+      "alternate_edges": true,
+      "bytes": 80,
+      "native_sha256": "3352d35b9cff00f904398c12292e31e502c9a6dde774f579a5d6a6c908fd01f1",
+      "rust_sha256": "3352d35b9cff00f904398c12292e31e502c9a6dde774f579a5d6a6c908fd01f1",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 18,
+      "height": 17,
+      "levels": 4,
+      "alternate_edges": false,
+      "bytes": 306,
+      "native_sha256": "7e494eb95c2dfaccb0e14acf49df9df4908c44a1f5cf08bc0ea6535a2a7e7f3a",
+      "rust_sha256": "7e494eb95c2dfaccb0e14acf49df9df4908c44a1f5cf08bc0ea6535a2a7e7f3a",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 18,
+      "height": 17,
+      "levels": 4,
+      "alternate_edges": true,
+      "bytes": 306,
+      "native_sha256": "cc946d562f39832f5c7d28d9cd55f7d458fec99eacdd0085468cfb093682a79d",
+      "rust_sha256": "cc946d562f39832f5c7d28d9cd55f7d458fec99eacdd0085468cfb093682a79d",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 34,
+      "height": 33,
+      "levels": 4,
+      "alternate_edges": false,
+      "bytes": 1122,
+      "native_sha256": "c06c78ca77684c9d28844d58b320e21922d7d9c7a8659a8954a8aad3a4d3f85f",
+      "rust_sha256": "c06c78ca77684c9d28844d58b320e21922d7d9c7a8659a8954a8aad3a4d3f85f",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 34,
+      "height": 33,
+      "levels": 4,
+      "alternate_edges": true,
+      "bytes": 1122,
+      "native_sha256": "bfab4acffbda1844dd1c9672a0dc7d72aa32553d08f084820e7fe9c356878ce4",
+      "rust_sha256": "bfab4acffbda1844dd1c9672a0dc7d72aa32553d08f084820e7fe9c356878ce4",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 63,
+      "height": 64,
+      "levels": 5,
+      "alternate_edges": false,
+      "bytes": 4032,
+      "native_sha256": "1daf31eb9a9756f6de2463bd93b50f9aac54015e77427625272585235c365e60",
+      "rust_sha256": "1daf31eb9a9756f6de2463bd93b50f9aac54015e77427625272585235c365e60",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 63,
+      "height": 64,
+      "levels": 5,
+      "alternate_edges": true,
+      "bytes": 4032,
+      "native_sha256": "cc1449ec01ff365ae549b6e0378d1c643cd7c9999f12eceebbfd386d65ae489e",
+      "rust_sha256": "cc1449ec01ff365ae549b6e0378d1c643cd7c9999f12eceebbfd386d65ae489e",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 64,
+      "height": 65,
+      "levels": 5,
+      "alternate_edges": false,
+      "bytes": 4160,
+      "native_sha256": "0ce621be28573028d04601a7775fc4cd65bbf00b28fbfcedc33a4c58ec896c13",
+      "rust_sha256": "0ce621be28573028d04601a7775fc4cd65bbf00b28fbfcedc33a4c58ec896c13",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 64,
+      "height": 65,
+      "levels": 5,
+      "alternate_edges": true,
+      "bytes": 4160,
+      "native_sha256": "8a2c23dd7bd49466a9fcde0ba7d8ee57b57d7aa11a81644ac00b6f4430d9c497",
+      "rust_sha256": "8a2c23dd7bd49466a9fcde0ba7d8ee57b57d7aa11a81644ac00b6f4430d9c497",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 97,
+      "height": 96,
+      "levels": 6,
+      "alternate_edges": false,
+      "bytes": 9312,
+      "native_sha256": "221d87ecfb390ec0a2b7b305b19540a6c566bef84d1f1bdf7982499234524343",
+      "rust_sha256": "221d87ecfb390ec0a2b7b305b19540a6c566bef84d1f1bdf7982499234524343",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    },
+    {
+      "width": 97,
+      "height": 96,
+      "levels": 6,
+      "alternate_edges": true,
+      "bytes": 9312,
+      "native_sha256": "6d67a92b0cb64cb2187a5a59a278a16ac4ae1c7470d4b9b723c74180327ae869",
+      "rust_sha256": "6d67a92b0cb64cb2187a5a59a278a16ac4ae1c7470d4b9b723c74180327ae869",
+      "exact": true,
+      "native_return_pc": "0x70000000"
+    }
+  ],
+  "limits": "Zero-origin synthetic single channel, N2\u20136. No source mapping, YUV blend, physical camera or phone timing parity."
+}
