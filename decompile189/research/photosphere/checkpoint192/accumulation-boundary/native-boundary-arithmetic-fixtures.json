@@ -1,0 +1,108 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "scope": "original instruction blocks only; no full boundary-consumer call",
+  "coordinate_block": {
+    "entry": "0x323d50",
+    "end_before": "0x323d68",
+    "cases": [
+      {
+        "local_x": 5,
+        "local_y": 9,
+        "origin_x": 7,
+        "origin_y": 11,
+        "packed_key_hex": "0x000000140000000c",
+        "x_u32": 12,
+        "y_u32": 20,
+        "x_i32": 12,
+        "y_i32": 20
+      },
+      {
+        "local_x": 4294967295,
+        "local_y": 4294967295,
+        "origin_x": 1,
+        "origin_y": 2,
+        "packed_key_hex": "0x0000000100000000",
+        "x_u32": 0,
+        "y_u32": 1,
+        "x_i32": 0,
+        "y_i32": 1
+      },
+      {
+        "local_x": 2147483647,
+        "local_y": 2147483648,
+        "origin_x": 1,
+        "origin_y": 4294967295,
+        "packed_key_hex": "0x7fffffff80000000",
+        "x_u32": 2147483648,
+        "y_u32": 2147483647,
+        "x_i32": -2147483648,
+        "y_i32": 2147483647
+      },
+      {
+        "local_x": 2147483648,
+        "local_y": 2147483647,
+        "origin_x": 4294967295,
+        "origin_y": 1,
+        "packed_key_hex": "0x800000007fffffff",
+        "x_u32": 2147483647,
+        "y_u32": 2147483648,
+        "x_i32": 2147483647,
+        "y_i32": -2147483648
+      },
+      {
+        "local_x": 4294967295,
+        "local_y": 2147483648,
+        "origin_x": 4294967295,
+        "origin_y": 2147483648,
+        "packed_key_hex": "0x00000000fffffffe",
+        "x_u32": 4294967294,
+        "y_u32": 0,
+        "x_i32": -2,
+        "y_i32": 0
+      }
+    ],
+    "finding": "low and high 32-bit coordinate halves add modulo 2^32 and are packed as [y:u32][x:u32]"
+  },
+  "occupancy_block": {
+    "entry": "0x323e40",
+    "end_before": "0x323e54",
+    "cases": [
+      {
+        "existing_u32": 0,
+        "incoming_u32": 0,
+        "stored_u32": 0,
+        "stored_i32": 0
+      },
+      {
+        "existing_u32": 1,
+        "incoming_u32": 2,
+        "stored_u32": 3,
+        "stored_i32": 3
+      },
+      {
+        "existing_u32": 4294967295,
+        "incoming_u32": 1,
+        "stored_u32": 0,
+        "stored_i32": 0
+      },
+      {
+        "existing_u32": 2147483648,
+        "incoming_u32": 2147483648,
+        "stored_u32": 0,
+        "stored_i32": 0
+      },
+      {
+        "existing_u32": 4294967295,
+        "incoming_u32": 4294967295,
+        "stored_u32": 4294967294,
+        "stored_i32": -2
+      }
+    ],
+    "finding": "incoming and existing 32-bit occupancy add modulo 2^32; no saturation/check in this update block"
+  },
+  "key_match": "consumer compares stored x and y 32-bit words for equality; signedness is not involved in key equality",
+  "limits": [
+    "The map insertion/lookup call and complete source-owner ABI were not executed.",
+    "Spatial ROI bounds use signed condition codes elsewhere in the consumer; this probe does not claim arbitrary wrapped coordinates pass those bounds."
+  ]
+}

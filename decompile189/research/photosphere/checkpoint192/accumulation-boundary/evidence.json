@@ -1,0 +1,172 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "parent_calls": [
+    {
+      "address": "0x32139c",
+      "target": "0x323f2c",
+      "registers": "x0=x19, x1=sp, w2=1, x3=sp+0x88",
+      "channel_semantics": "not inferred"
+    },
+    {
+      "address": "0x32146c",
+      "target": "0x323bc4",
+      "registers": "x0=x19, x1=sp, w2=0",
+      "channel_semantics": "not inferred"
+    },
+    {
+      "address": "0x321480",
+      "target": "0x323f2c",
+      "registers": "x0=x19, x1=sp, w2=0, x3=sp+0x88",
+      "channel_semantics": "not inferred"
+    }
+  ],
+  "boundary_consumer_assertions": [
+    {
+      "address": "0x323be8",
+      "mnemonic": "mov",
+      "operands": "x20, x1",
+      "finding": "retains source receiver"
+    },
+    {
+      "address": "0x323ca8",
+      "mnemonic": "ldr",
+      "operands": "x19, [x20, #0x70]",
+      "finding": "loads receiver data field +0x70"
+    },
+    {
+      "address": "0x323e3c",
+      "mnemonic": "cbz",
+      "operands": "x10, #0x323e58",
+      "finding": "branches to insertion when coordinate key is absent"
+    },
+    {
+      "address": "0x323e4c",
+      "mnemonic": "add",
+      "operands": "w8, w9, w8",
+      "finding": "adds occupancy for an existing key"
+    },
+    {
+      "address": "0x323e50",
+      "mnemonic": "str",
+      "operands": "w8, [x17, #8]",
+      "finding": "stores summed occupancy"
+    },
+    {
+      "address": "0x323e6c",
+      "mnemonic": "bl",
+      "operands": "#0x32826c",
+      "finding": "inserts absent key and associated record"
+    }
+  ],
+  "image_merge_assertions": [
+    {
+      "address": "0x324260",
+      "mnemonic": "ldrsh",
+      "operands": "w0, [x15]",
+      "finding": "loads signed short incoming sample"
+    },
+    {
+      "address": "0x324264",
+      "mnemonic": "cbz",
+      "operands": "w0, #0x324250",
+      "finding": "zero incoming short contributes nothing"
+    },
+    {
+      "address": "0x324268",
+      "mnemonic": "ldrsh",
+      "operands": "w1, [x16]",
+      "finding": "loads signed short destination sample"
+    },
+    {
+      "address": "0x32426c",
+      "mnemonic": "add",
+      "operands": "w0, w1, w0",
+      "finding": "adds signed samples"
+    },
+    {
+      "address": "0x324280",
+      "mnemonic": "strh",
+      "operands": "w0, [x16]",
+      "finding": "stores clamped signed-short result"
+    },
+    {
+      "address": "0x324440",
+      "mnemonic": "ldrsb",
+      "operands": "w17, [x15, x16]",
+      "finding": "loads signed byte incoming sample"
+    },
+    {
+      "address": "0x324444",
+      "mnemonic": "cbz",
+      "operands": "w17, #0x324434",
+      "finding": "zero incoming byte contributes nothing"
+    },
+    {
+      "address": "0x32444c",
+      "mnemonic": "add",
+      "operands": "w13, w13, w17",
+      "finding": "adds signed bytes"
+    },
+    {
+      "address": "0x324460",
+      "mnemonic": "strb",
+      "operands": "w13, [x14, x16]",
+      "finding": "stores clamped signed-byte result"
+    },
+    {
+      "address": "0x324f80",
+      "mnemonic": "ldrb",
+      "operands": "w3, [x17]",
+      "finding": "separate path uses byte mask/state"
+    },
+    {
+      "address": "0x324fc8",
+      "mnemonic": "fcvtzs",
+      "operands": "w4, s0",
+      "finding": "separate weighted path truncates float to signed integer"
+    }
+  ],
+  "formulas_supported_for_observed_branch": {
+    "s16": "dst = clamp(dst + src, -32767, 32767) when src != 0; otherwise dst unchanged",
+    "s8": "dst = clamp(dst + src, -127, 127) when src != 0; otherwise dst unchanged",
+    "boundary_map": "map[pack_u64((origin_y + record_y) mod 2^32, (origin_x + record_x) mod 2^32)] += record_occupancy modulo 2^32; signed ROI bounds are applied elsewhere before lookup"
+  },
+  "native_numeric_execution": {
+    "source_mask_and_boundary_producer": "executed in checkpoint191; 10,124 ordered records and coefficient values checked against native",
+    "downstream_image_merge_0x323f2c": "not executed standalone; caller-side iterator and view ABI not yet reconstructed"
+  },
+  "limits": [
+    "No stable iteration ordering for coordinate-map entries established.",
+    "Weighted float path formula/state not resolved.",
+    "No device or complete-render parity claim.",
+    "Arbitrary wrapped coordinate acceptance is not established because signed ROI bounds precede lookup."
+  ],
+  "instruction_block_execution": {
+    "script": "native_arithmetic_probe.py",
+    "fixtures": "native-arithmetic-fixtures.json",
+    "s16_cross_product_cases": 49,
+    "s8_cross_product_cases": 49,
+    "exact_against_clamp_reference": true,
+    "includes_source_destination_extrema_and_zero": true,
+    "scope": "Original arithmetic instruction blocks only; no full 0x323f2c call."
+  },
+  "simd_scan": {
+    "range": [
+      "0x323f2c",
+      "0x3252b8"
+    ],
+    "decoded_instructions": 1251,
+    "vector_simd_instruction_count": 0,
+    "interpretation": "No vector path found in this function range; no scalar-vs-SIMD divergence was observed."
+  },
+  "boundary_coordinate_and_count_execution": {
+    "script": "boundary_arithmetic_probe.py",
+    "fixtures": "native-boundary-arithmetic-fixtures.json",
+    "coordinate_cases": 5,
+    "occupancy_cases": 5,
+    "all_exact": true,
+    "coordinate_operation": "packed [y:u32][x:u32]; add local+offset independently modulo 2^32",
+    "occupancy_operation": "add 32-bit existing and incoming values modulo 2^32",
+    "full_map_call_executed": false
+  }
+}

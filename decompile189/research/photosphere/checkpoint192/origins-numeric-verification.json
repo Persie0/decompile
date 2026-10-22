@@ -1,0 +1,6314 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "verified_cases": 48,
+  "all_phase_vectors_exact": true,
+  "all_phase_adjusted_extents_exact": true,
+  "all_native_upsample_add_deltas_match_reference": true,
+  "all_normal_collapses_reproduce_source": true,
+  "cases": [
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            4
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            3,
+            3
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            4
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            4
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            3,
+            3
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            4
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        2,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            4
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            4,
+            3
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            4
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        2,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            4
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            4,
+            3
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            4
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        0,
+        2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            3,
+            3
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            5
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        0,
+        2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            3,
+            3
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            5
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 14
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            4,
+            3
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            5
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 14
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            4,
+            3
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            5
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        4,
+        6
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            4,
+            4
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 10
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            5
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        4,
+        6
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            4,
+            4
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 10
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            5
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        -2,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            4
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            5,
+            3
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            4
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        -2,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            4
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            5,
+            3
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            4
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        0,
+        -2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            3,
+            4
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 6
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            5
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        0,
+        -2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            5,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            3,
+            4
+          ],
+          "view": [
+            3,
+            3
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 6
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            3,
+            3
+          ],
+          "parent": [
+            5,
+            5
+          ],
+          "expanded": [
+            5,
+            5
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        -2,
+        -2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 14
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            5,
+            4
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 12
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            5
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        9,
+        7
+      ],
+      "origin": [
+        -2,
+        -2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            5,
+            4
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 14
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            5,
+            4
+          ],
+          "view": [
+            4,
+            3
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 12
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            4,
+            3
+          ],
+          "parent": [
+            6,
+            5
+          ],
+          "expanded": [
+            7,
+            5
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            9
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            6,
+            5
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            5
+          ],
+          "parent": [
+            10,
+            9
+          ],
+          "expanded": [
+            11,
+            9
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            9
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            6,
+            5
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            5
+          ],
+          "parent": [
+            10,
+            9
+          ],
+          "expanded": [
+            11,
+            9
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        2,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            9
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            6,
+            5
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            5
+          ],
+          "parent": [
+            11,
+            9
+          ],
+          "expanded": [
+            11,
+            9
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        2,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            9
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            5
+          ],
+          "view": [
+            6,
+            5
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            5
+          ],
+          "parent": [
+            11,
+            9
+          ],
+          "expanded": [
+            11,
+            9
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        0,
+        2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 20
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        0,
+        2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 20
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 24
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 24
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        4,
+        6
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 20
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            7,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 16
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        4,
+        6
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 20
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            7,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 16
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        -2,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            9
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            7,
+            5
+          ],
+          "view": [
+            6,
+            5
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            5
+          ],
+          "parent": [
+            11,
+            9
+          ],
+          "expanded": [
+            11,
+            9
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        -2,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            9
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            7,
+            5
+          ],
+          "view": [
+            6,
+            5
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            5
+          ],
+          "parent": [
+            11,
+            9
+          ],
+          "expanded": [
+            11,
+            9
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        0,
+        -2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 20
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 12
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        0,
+        -2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 20
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            6,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 12
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        -2,
+        -2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 24
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            7,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 16
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        18,
+        17
+      ],
+      "origin": [
+        -2,
+        -2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            11,
+            10
+          ],
+          "view": [
+            10,
+            9
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 24
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            7,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 16
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            18
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            9,
+            10
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            5,
+            6
+          ],
+          "view": [
+            5,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            5,
+            6
+          ],
+          "parent": [
+            9,
+            10
+          ],
+          "expanded": [
+            9,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            18
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        0,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            18
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            9,
+            10
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            5,
+            6
+          ],
+          "view": [
+            5,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            5,
+            6
+          ],
+          "parent": [
+            9,
+            10
+          ],
+          "expanded": [
+            9,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            18
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        2,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            18
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            18
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        2,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            18
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            18
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        0,
+        2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 34
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            9,
+            10
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            5,
+            6
+          ],
+          "view": [
+            5,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            5,
+            6
+          ],
+          "parent": [
+            9,
+            10
+          ],
+          "expanded": [
+            9,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            19
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        0,
+        2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 34
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            9,
+            10
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            5,
+            6
+          ],
+          "view": [
+            5,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            5,
+            6
+          ],
+          "parent": [
+            9,
+            10
+          ],
+          "expanded": [
+            9,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            19
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 38
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            19
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        2,
+        2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 38
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            10,
+            10
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            19
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        4,
+        6
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 34
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            10,
+            11
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 22
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            11
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            19
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        4,
+        6
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 34
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            10,
+            11
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 22
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            6,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            0,
+            0
+          ],
+          "data_byte_offset": 0
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            10,
+            11
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            19
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        -2,
+        0
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            18
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            11,
+            10
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            7,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            18
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        -2,
+        0
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          6
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            18
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            11,
+            10
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            7,
+            6
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            0
+          ],
+          "data_byte_offset": 2
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            10
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            1
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            18
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            1
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            0
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        0,
+        -2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 34
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            9,
+            11
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 18
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            5,
+            7
+          ],
+          "view": [
+            5,
+            6
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            5,
+            6
+          ],
+          "parent": [
+            9,
+            11
+          ],
+          "expanded": [
+            9,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            19
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        0,
+        -2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            17,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 34
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            9,
+            11
+          ],
+          "view": [
+            9,
+            10
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 18
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            5,
+            7
+          ],
+          "view": [
+            5,
+            6
+          ],
+          "leading_offset": [
+            0,
+            1
+          ],
+          "data_byte_offset": 10
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            5,
+            6
+          ],
+          "parent": [
+            9,
+            11
+          ],
+          "expanded": [
+            9,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            9,
+            10
+          ],
+          "parent": [
+            17,
+            19
+          ],
+          "expanded": [
+            17,
+            19
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            0,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        -2,
+        -2
+      ],
+      "mode": 0,
+      "aligned_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 38
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            11,
+            11
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 24
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            7,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 16
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            11
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            19
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": true
+    },
+    {
+      "size": [
+        33,
+        34
+      ],
+      "origin": [
+        -2,
+        -2
+      ],
+      "mode": 1,
+      "aligned_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_pairs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "level_dimensions": [
+        [
+          33,
+          34
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_phase_views": [
+        {
+          "slot": 1,
+          "allocated": [
+            18,
+            19
+          ],
+          "view": [
+            17,
+            18
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 38
+        },
+        {
+          "slot": 2,
+          "allocated": [
+            11,
+            11
+          ],
+          "view": [
+            10,
+            10
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 24
+        },
+        {
+          "slot": 3,
+          "allocated": [
+            7,
+            7
+          ],
+          "view": [
+            6,
+            6
+          ],
+          "leading_offset": [
+            1,
+            1
+          ],
+          "data_byte_offset": 16
+        }
+      ],
+      "upsample_joins": [
+        {
+          "child": [
+            6,
+            6
+          ],
+          "parent": [
+            11,
+            11
+          ],
+          "expanded": [
+            11,
+            11
+          ],
+          "trailing_crop": [
+            0,
+            0
+          ],
+          "source_slot": 3,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        },
+        {
+          "child": [
+            10,
+            10
+          ],
+          "parent": [
+            18,
+            19
+          ],
+          "expanded": [
+            19,
+            19
+          ],
+          "trailing_crop": [
+            1,
+            0
+          ],
+          "source_slot": 2,
+          "source_leading_offset": [
+            1,
+            1
+          ],
+          "top_left_crop_exact": true
+        }
+      ],
+      "normal_source_roundtrip": false
+    }
+  ]
+}

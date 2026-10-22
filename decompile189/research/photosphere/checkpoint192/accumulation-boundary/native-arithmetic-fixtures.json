@@ -1,0 +1,511 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "scope": "native instruction blocks only; not a call to 0x323f2c",
+  "native_entry_blocks": {
+    "s16": "0x324260",
+    "s8": "0x324440"
+  },
+  "execution": "original ARM64 instructions under Unicorn; branch backedges land at a stop hook",
+  "s16_cases": 49,
+  "s16_exact": true,
+  "s8_cases": 49,
+  "s8_exact": true,
+  "s16_fixture": [
+    {
+      "src": -32768,
+      "dst": -32768,
+      "actual": -32767
+    },
+    {
+      "src": -32768,
+      "dst": -32767,
+      "actual": -32767
+    },
+    {
+      "src": -32768,
+      "dst": -1,
+      "actual": -32767
+    },
+    {
+      "src": -32768,
+      "dst": 0,
+      "actual": -32767
+    },
+    {
+      "src": -32768,
+      "dst": 1,
+      "actual": -32767
+    },
+    {
+      "src": -32768,
+      "dst": 32766,
+      "actual": -2
+    },
+    {
+      "src": -32768,
+      "dst": 32767,
+      "actual": -1
+    },
+    {
+      "src": -32767,
+      "dst": -32768,
+      "actual": -32767
+    },
+    {
+      "src": -32767,
+      "dst": -32767,
+      "actual": -32767
+    },
+    {
+      "src": -32767,
+      "dst": -1,
+      "actual": -32767
+    },
+    {
+      "src": -32767,
+      "dst": 0,
+      "actual": -32767
+    },
+    {
+      "src": -32767,
+      "dst": 1,
+      "actual": -32766
+    },
+    {
+      "src": -32767,
+      "dst": 32766,
+      "actual": -1
+    },
+    {
+      "src": -32767,
+      "dst": 32767,
+      "actual": 0
+    },
+    {
+      "src": -1,
+      "dst": -32768,
+      "actual": -32767
+    },
+    {
+      "src": -1,
+      "dst": -32767,
+      "actual": -32767
+    },
+    {
+      "src": -1,
+      "dst": -1,
+      "actual": -2
+    },
+    {
+      "src": -1,
+      "dst": 0,
+      "actual": -1
+    },
+    {
+      "src": -1,
+      "dst": 1,
+      "actual": 0
+    },
+    {
+      "src": -1,
+      "dst": 32766,
+      "actual": 32765
+    },
+    {
+      "src": -1,
+      "dst": 32767,
+      "actual": 32766
+    },
+    {
+      "src": 0,
+      "dst": -32768,
+      "actual": -32768
+    },
+    {
+      "src": 0,
+      "dst": -32767,
+      "actual": -32767
+    },
+    {
+      "src": 0,
+      "dst": -1,
+      "actual": -1
+    },
+    {
+      "src": 0,
+      "dst": 0,
+      "actual": 0
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "actual": 1
+    },
+    {
+      "src": 0,
+      "dst": 32766,
+      "actual": 32766
+    },
+    {
+      "src": 0,
+      "dst": 32767,
+      "actual": 32767
+    },
+    {
+      "src": 1,
+      "dst": -32768,
+      "actual": -32767
+    },
+    {
+      "src": 1,
+      "dst": -32767,
+      "actual": -32766
+    },
+    {
+      "src": 1,
+      "dst": -1,
+      "actual": 0
+    },
+    {
+      "src": 1,
+      "dst": 0,
+      "actual": 1
+    },
+    {
+      "src": 1,
+      "dst": 1,
+      "actual": 2
+    },
+    {
+      "src": 1,
+      "dst": 32766,
+      "actual": 32767
+    },
+    {
+      "src": 1,
+      "dst": 32767,
+      "actual": 32767
+    },
+    {
+      "src": 32766,
+      "dst": -32768,
+      "actual": -2
+    },
+    {
+      "src": 32766,
+      "dst": -32767,
+      "actual": -1
+    },
+    {
+      "src": 32766,
+      "dst": -1,
+      "actual": 32765
+    },
+    {
+      "src": 32766,
+      "dst": 0,
+      "actual": 32766
+    },
+    {
+      "src": 32766,
+      "dst": 1,
+      "actual": 32767
+    },
+    {
+      "src": 32766,
+      "dst": 32766,
+      "actual": 32767
+    },
+    {
+      "src": 32766,
+      "dst": 32767,
+      "actual": 32767
+    },
+    {
+      "src": 32767,
+      "dst": -32768,
+      "actual": -1
+    },
+    {
+      "src": 32767,
+      "dst": -32767,
+      "actual": 0
+    },
+    {
+      "src": 32767,
+      "dst": -1,
+      "actual": 32766
+    },
+    {
+      "src": 32767,
+      "dst": 0,
+      "actual": 32767
+    },
+    {
+      "src": 32767,
+      "dst": 1,
+      "actual": 32767
+    },
+    {
+      "src": 32767,
+      "dst": 32766,
+      "actual": 32767
+    },
+    {
+      "src": 32767,
+      "dst": 32767,
+      "actual": 32767
+    }
+  ],
+  "s8_fixture": [
+    {
+      "src": -128,
+      "dst": -128,
+      "actual": -127
+    },
+    {
+      "src": -128,
+      "dst": -127,
+      "actual": -127
+    },
+    {
+      "src": -128,
+      "dst": -1,
+      "actual": -127
+    },
+    {
+      "src": -128,
+      "dst": 0,
+      "actual": -127
+    },
+    {
+      "src": -128,
+      "dst": 1,
+      "actual": -127
+    },
+    {
+      "src": -128,
+      "dst": 126,
+      "actual": -2
+    },
+    {
+      "src": -128,
+      "dst": 127,
+      "actual": -1
+    },
+    {
+      "src": -127,
+      "dst": -128,
+      "actual": -127
+    },
+    {
+      "src": -127,
+      "dst": -127,
+      "actual": -127
+    },
+    {
+      "src": -127,
+      "dst": -1,
+      "actual": -127
+    },
+    {
+      "src": -127,
+      "dst": 0,
+      "actual": -127
+    },
+    {
+      "src": -127,
+      "dst": 1,
+      "actual": -126
+    },
+    {
+      "src": -127,
+      "dst": 126,
+      "actual": -1
+    },
+    {
+      "src": -127,
+      "dst": 127,
+      "actual": 0
+    },
+    {
+      "src": -1,
+      "dst": -128,
+      "actual": -127
+    },
+    {
+      "src": -1,
+      "dst": -127,
+      "actual": -127
+    },
+    {
+      "src": -1,
+      "dst": -1,
+      "actual": -2
+    },
+    {
+      "src": -1,
+      "dst": 0,
+      "actual": -1
+    },
+    {
+      "src": -1,
+      "dst": 1,
+      "actual": 0
+    },
+    {
+      "src": -1,
+      "dst": 126,
+      "actual": 125
+    },
+    {
+      "src": -1,
+      "dst": 127,
+      "actual": 126
+    },
+    {
+      "src": 0,
+      "dst": -128,
+      "actual": -128
+    },
+    {
+      "src": 0,
+      "dst": -127,
+      "actual": -127
+    },
+    {
+      "src": 0,
+      "dst": -1,
+      "actual": -1
+    },
+    {
+      "src": 0,
+      "dst": 0,
+      "actual": 0
+    },
+    {
+      "src": 0,
+      "dst": 1,
+      "actual": 1
+    },
+    {
+      "src": 0,
+      "dst": 126,
+      "actual": 126
+    },
+    {
+      "src": 0,
+      "dst": 127,
+      "actual": 127
+    },
+    {
+      "src": 1,
+      "dst": -128,
+      "actual": -127
+    },
+    {
+      "src": 1,
+      "dst": -127,
+      "actual": -126
+    },
+    {
+      "src": 1,
+      "dst": -1,
+      "actual": 0
+    },
+    {
+      "src": 1,
+      "dst": 0,
+      "actual": 1
+    },
+    {
+      "src": 1,
+      "dst": 1,
+      "actual": 2
+    },
+    {
+      "src": 1,
+      "dst": 126,
+      "actual": 127
+    },
+    {
+      "src": 1,
+      "dst": 127,
+      "actual": 127
+    },
+    {
+      "src": 126,
+      "dst": -128,
+      "actual": -2
+    },
+    {
+      "src": 126,
+      "dst": -127,
+      "actual": -1
+    },
+    {
+      "src": 126,
+      "dst": -1,
+      "actual": 125
+    },
+    {
+      "src": 126,
+      "dst": 0,
+      "actual": 126
+    },
+    {
+      "src": 126,
+      "dst": 1,
+      "actual": 127
+    },
+    {
+      "src": 126,
+      "dst": 126,
+      "actual": 127
+    },
+    {
+      "src": 126,
+      "dst": 127,
+      "actual": 127
+    },
+    {
+      "src": 127,
+      "dst": -128,
+      "actual": -1
+    },
+    {
+      "src": 127,
+      "dst": -127,
+      "actual": 0
+    },
+    {
+      "src": 127,
+      "dst": -1,
+      "actual": 126
+    },
+    {
+      "src": 127,
+      "dst": 0,
+      "actual": 127
+    },
+    {
+      "src": 127,
+      "dst": 1,
+      "actual": 127
+    },
+    {
+      "src": 127,
+      "dst": 126,
+      "actual": 127
+    },
+    {
+      "src": 127,
+      "dst": 127,
+      "actual": 127
+    }
+  ],
+  "whole_function_decode_count": 1251,
+  "vector_simd_instruction_count": 0,
+  "vector_simd_mnemonics": [],
+  "note": "The observed add/clamp branches are scalar. No SIMD-vs-scalar divergence is demonstrated; this probe only validates these scalar blocks."
+}
