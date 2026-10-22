@@ -41,7 +41,7 @@ the test checks all output samples and confirms destination padding stays at
 its sentinel value.
 
 The self-contained Rust fixture is
-[`engine186/tests/fixtures/native_source_reduce.json`](../../../engine186/tests/fixtures/native_source_reduce.json).
+[`tests/fixtures/native_source_reduce.json`](https://github.com/Persie0/PhotosphereCleanroom/blob/830a8efc077dfc7ed763d0f8a7a93299b7466ffa/tests/fixtures/native_source_reduce.json).
 It contains only numeric dimensions and input/output pixels, with no ELF
 metadata or build-time dependency on the private research tree. Its SHA-256 is
 `a9fe06cf66860686a3078293c8552c5f29aa94f62ee5d9fc283401c9336e6be7`.

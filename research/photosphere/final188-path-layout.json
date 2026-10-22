@@ -1,0 +1,12 @@
+{
+  "layout_commit": "8a088cf2893db70212856a3cbe9bbe1fbc5d06a6",
+  "source_audit_commit": "58d5d575fe9730fdb0accb9a61bee3cf094bf041",
+  "original_byte_readback_commit": "fc3f9ea1d0dcfb1f0a88aee364098218e0d5bfd9",
+  "relocated_file_count": 101,
+  "destination_blob_sha_mismatches": 0,
+  "old_top_level_photosphere_removed": true,
+  "canonical_prefix": "research/photosphere/",
+  "fixture_link_only_doc": "research/photosphere/checkpoint186/native-reducer-port.md",
+  "fixture_link_only_doc_blob_sha": "2fdf36714c79df83a7cff515040876d4695acfa7",
+  "app_source_unchanged": "830a8efc077dfc7ed763d0f8a7a93299b7466ffa"
+}
