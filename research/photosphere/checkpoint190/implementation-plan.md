@@ -44,4 +44,4 @@
 - [x] Publish source and full private local evidence under the existing feature branches; verify committed bytes and unchanged non-validation source tree.
 - [ ] Validate the exact qualified pin using public Playground CI, with Android tests/flow and both JNI builds. Prepared workflow/recorder are byte-verified; no new run has appeared and the Git/tunnel fallbacks are unavailable. This check stays incomplete.
 - [x] Save positive/negative mask and coordinate/phase findings, including the clamped ROI and phase-dependent chroma-footprint corrections, alongside the chroma port evidence.
-- [ ] Finish index/PR updates and committed-byte/ancestry readback. No current-source CI result may be inferred from older runs.
+- [x] Finish index/PR updates and committed-byte/ancestry readback. Both PRs remain open/unmerged and both application/research main branches unchanged. No current-source CI result is inferred from older runs.

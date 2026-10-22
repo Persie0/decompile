@@ -30,7 +30,7 @@ The next bounded question is whether the descriptor-level one-channel resize at 
 
 Task 1: complete — 373 whole dispatcher calls / 8,466 bytes exact; 256+1,025 transfer table entries exact; all source/padding and call/return assertions pass.
 Task 2: complete — 28 native image fixtures / 599 samples plus 256 identity mappings; fixture-first RED/GREEN, additional 96-case live comparison, author review and final 289/283/289 local matrix.
-Task 3: partial — source/local evidence published and byte-verified; current-source Android CI has not started and remains incomplete. Final index/PR readback follows.
+Task 3: partial — source/local evidence, indexes and PR descriptions are published and byte-verified; both PRs remain open/unmerged, main branches unchanged. Current-source Android CI has not started and remains incomplete.
 
 - Corrected the partial probe's row-core hit assertion from destination height to source height. This was a harness assertion error; the original wrapper loops over all source rows. The final complete run passes the corrected assertion.
 - Equal-size original resize is quantized by the transfer pair: input `0,1,2,3,4,5` returns `0,0,3,3,5,5`. The independent helper must not short-circuit identity sizes.
@@ -43,3 +43,11 @@ Task 3: partial — source/local evidence published and byte-verified; current-s
 - Eighteen complete original builders establish `+0x40` aligned coordinate pairs, `+0x58` 0/1 phases and phase-dependent extents. Eighteen original parent arithmetic-block executions independently agree on chroma dimensions and aligned origins. The fifth builder argument is a signed even coordinate pair, superseding the provisional options/flags label; zero-phase footprint wording has been qualified.
 - Public validation workflow and recorder are committed and byte-verified, preserving the exact token fallback, source pin, strict counts, both JNI builds and complete private Android evidence. No Actions run has appeared for the new API commits at the current check. A contents-API update likewise has no observed run. Git transport was attempted from an isolated worktree but cannot authenticate; the remote tunnel client is disconnected. No current-source Android CI success is claimed, and no credential is printed or requested.
 - Final private local-evidence commit `dc63b36357f965fb95630204c08491f35e669f85` is a direct child of qualified source b1258979. All 13 files / 205,215 bytes are downloaded and Git-blob verified; all 123 non-validation blobs are identical. The final public workflow f6e201d1 supports manual dispatch, and both CI files / 16,915 bytes are downloaded and verified. Both feature branches advance together; application main stays unchanged.
+- Final findings commit e402ee1c: all 26 selected files / 1,260,247 bytes downloaded and Git-blob verified. Both updated PRs are open, unmerged, mergeable and clean. Research/application main hashes remain unchanged. The final bookkeeping/readback files describe that immutable findings commit and preserve the incomplete CI status.
+
+## Remaining work
+
+- Execute the prepared current-source Android CI; no run is available in this session.
+- Independently implement the established source-space clamped-mask and signed phase-aware builder contracts, then join per-level accumulation/normalization and complete YUV ownership.
+- Resolve the active projection-selector/camera producer, NoMask/high-loop reachability and remaining calibration/solver/mode choices.
+- Obtain original-device sessions with source JPEGs, camera calibration, poses and final output for full pixel/capture/timing comparisons. The isolated helpers and final JPEG alone cannot establish that parity.

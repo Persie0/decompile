@@ -1,0 +1,270 @@
+{
+  "state": {
+    "prs": [
+      {
+        "url": "https://github.com/Persie0/PhotosphereCleanroom/pull/1",
+        "state": "open",
+        "merged": false,
+        "head": "dc63b36357f965fb95630204c08491f35e669f85",
+        "mergeable": true,
+        "mergeable_state": "clean"
+      },
+      {
+        "url": "https://github.com/Persie0/decompile/pull/2",
+        "state": "open",
+        "merged": false,
+        "head": "e402ee1c24432547bdb4d1f8f326f50d4a76af60",
+        "mergeable": true,
+        "mergeable_state": "clean"
+      }
+    ],
+    "app_main_unchanged": true,
+    "research_main_unchanged": true,
+    "both_app_feature_heads_equal": true,
+    "current_ci_runs": 0,
+    "workflow_commit": "f6e201d1a328ecb254c2508cc31db15a49fc3d3e",
+    "workflow_source": "b12589791e4ea9f2c70569ababe879efb8c67964",
+    "research_files_verified": 26,
+    "research_bytes_verified": 1260247,
+    "public_ci_scope": {
+      "files": [
+        ".github/workflows/photosphere-native-chroma-validation.yml",
+        "scripts/record_photosphere_chroma_validation.py"
+      ],
+      "commits": 4
+    },
+    "luna_status": "six requested workers quota blocked; author review only"
+  },
+  "research": {
+    "repository": "Persie0/decompile",
+    "commit": "e402ee1c24432547bdb4d1f8f326f50d4a76af60",
+    "files": 26,
+    "bytes": 1260247,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "docs/photosphere/README.md",
+        "bytes": 6766,
+        "verified": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-progress.md",
+        "bytes": 210875,
+        "verified": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-implementation.md",
+        "bytes": 241877,
+        "verified": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-checkpoint-190-chroma-mask-origins.md",
+        "bytes": 6119,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/implementation-plan.md",
+        "bytes": 4147,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/progress-ledger.md",
+        "bytes": 7209,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-chroma-resize.md",
+        "bytes": 4184,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native_chroma_resize_probe.py",
+        "bytes": 10748,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-chroma-summary.json",
+        "bytes": 170804,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-chroma-fixtures.json",
+        "bytes": 42386,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/chroma-live-differential.py",
+        "bytes": 4662,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/chroma-live-differential.json",
+        "bytes": 29123,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-caller-probe.py",
+        "bytes": 7419,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-caller-corpus.py",
+        "bytes": 5923,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-clamped-roi-comparison.json",
+        "bytes": 168877,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-clamped-roi-fresh.json",
+        "bytes": 30842,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-zero-padding-rejected.json",
+        "bytes": 169509,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-selected-fixtures.json",
+        "bytes": 101376,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-mask-region-boundaries.md",
+        "bytes": 4327,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/source-origin-builder-join.py",
+        "bytes": 4335,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/source-origin-builder-join.json",
+        "bytes": 16217,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/source-origin-and-chroma-footprint.md",
+        "bytes": 3471,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/ci-preparation.md",
+        "bytes": 1959,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/artifacts.md",
+        "bytes": 2013,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/source-readback.json",
+        "bytes": 3235,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/private-evidence-readback.json",
+        "bytes": 1844,
+        "verified": true
+      }
+    ]
+  },
+  "private_local_evidence": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "dc63b36357f965fb95630204c08491f35e669f85",
+    "files": 13,
+    "bytes": 205215,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "docs/validation/checkpoint190/chroma-domain-red.txt",
+        "bytes": 2728,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/chroma-green.txt",
+        "bytes": 2463,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/chroma-live-driver.txt",
+        "bytes": 10887,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/chroma-red.txt",
+        "bytes": 4392,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/local-report.md",
+        "bytes": 3147,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/local-rust-summary.json",
+        "bytes": 14493,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/preliminary-default-with-temporary-driver.txt",
+        "bytes": 40201,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/preliminary-portable-incomplete.txt",
+        "bytes": 1766,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/rust-default.txt",
+        "bytes": 38438,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/rust-jni.txt",
+        "bytes": 38840,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/rust-portable.txt",
+        "bytes": 31135,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/source-inventory-before-jni.json",
+        "bytes": 13490,
+        "verified": true
+      },
+      {
+        "path": "docs/validation/checkpoint190/source-readback.json",
+        "bytes": 3235,
+        "verified": true
+      }
+    ]
+  },
+  "workflow": {
+    "repository": "Persie0/Playground",
+    "commit": "f6e201d1a328ecb254c2508cc31db15a49fc3d3e",
+    "files": 2,
+    "bytes": 16915,
+    "all_verified": true,
+    "results": [
+      {
+        "path": ".github/workflows/photosphere-native-chroma-validation.yml",
+        "bytes": 6749,
+        "verified": true
+      },
+      {
+        "path": "scripts/record_photosphere_chroma_validation.py",
+        "bytes": 10166,
+        "verified": true
+      }
+    ]
+  }
+}
