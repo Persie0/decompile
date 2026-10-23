@@ -1,0 +1,5 @@
+# Checkpoint 206 review findings
+
+1. **Undo autofocus retry is lost when the camera is released (medium).** `AutofocusPolicy.resetForCameraRelease()` clears both the remembered pitch and `forceRetry`, and `CameraCapture.close()` calls it unconditionally. `close()` runs on activity pause and surface destruction, while `open()` itself begins by calling `close()`. Therefore a successful Undo followed by a pause/surface recreation before the next accepted JPEG silently loses the forced retry. This contradicts the intended persistence across rejected/failed capture and the documented lifecycle behavior. Preserve the pending force bit across camera release; reset only the pitch, and consume the retry only at the accepted-JPEG boundary (or whichever explicitly chosen boundary is intended).
+
+Evidence: `engine189/android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt` (`open`, `close`, accepted JPEG path), `AutofocusPolicy.kt` (`resetForCameraRelease`), and `CaptureActivity.kt` (`onPause` / `surfaceDestroyed` close the camera). No tests were run, per review instructions.
