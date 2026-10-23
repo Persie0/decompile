@@ -34,6 +34,10 @@
 
 ## Task 3: Integrate and record
 
-- [ ] Review final changes and exact file hashes; publish app branch and merge its PR.
-- [ ] Save the probe, fixture, plan, corrected findings and verification in the decompile repo; merge its PR.
-- [ ] Use public Playground only if Actions validation is needed, with the existing token fallback.
+- [x] Review final changes and exact file hashes; publish app branch and merge its PR (application PRs 6–7).
+- [x] Save the probe, fixture, plan, corrected findings and verification on the research branch; prepare its indexed PR.
+- [x] Use public Playground only for Actions validation, with the existing token fallback (run 39942220006 passed).
+
+Additional evidence: the original constructors zero matrix/RHS after an 0xa5 allocator prefill, and the original decomposition/solve completes for all ten systems. Seven solution vectors match Rust LU; three differ by one ULP with no LUT byte differences in the recorded cases. Solver replacement remains outside this measured equation port.
+
+Review: self-review performed against the plan and full diff. Camera capture quality and real handset timings are unresolved; no native solver equality claim follows from the bounded fixture.
