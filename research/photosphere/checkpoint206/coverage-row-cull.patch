@@ -1,0 +1,109 @@
+--- a/src/seam.rs
++++ b/src/seam.rs
+@@ -749,6 +749,77 @@
+     valid: Vec<bool>,
+ }
+ 
++/// Conservative whole-row rejection for the existing equirectangular
++/// source projection. A row is skipped only when no longitude in it can
++/// satisfy the source rectangle's camera-forward requirement.
++#[derive(Clone, Copy)]
++struct ProjectionRowCull {
++    forward: [f64; 3],
++    minimum_forward_dot: f64,
++}
++
++impl ProjectionRowCull {
++    fn new(
++        forward: [f64; 3],
++        tan_h: f64,
++        tan_v: f64,
++        max_x: f64,
++        max_y: f64,
++        center_offset_normalized: [f64; 2],
++    ) -> Option<Self> {
++        // With a one-pixel source dimension, that axis has no image-space
++        // extent and the symmetric tangent bound below does not apply.
++        if max_x <= 0.0 || max_y <= 0.0
++            || !tan_h.is_finite()
++            || !tan_v.is_finite()
++            || tan_h <= 0.0
++            || tan_v <= 0.0
++            || !center_offset_normalized.iter().all(|v| v.is_finite())
++            || !forward.iter().all(|v| v.is_finite())
++        {
++            return None;
++        }
++
++        let norm = (forward[0] * forward[0]
++            + forward[1] * forward[1]
++            + forward[2] * forward[2])
++            .sqrt();
++        if !norm.is_finite() || norm <= 0.0 {
++            return None;
++        }
++        let forward = [forward[0] / norm, forward[1] / norm, forward[2] / norm];
++
++        // Current projection equations map
++        // nx to sx=(nx+1)/2+offset_x and ny to
++        // sy=(1-ny)/2+offset_y. Thus valid source pixels obey
++        // |nx| <= 1+2|offset_x| and |ny| <= 1+2|offset_y|.
++        let max_x_slope = tan_h * (1.0 + 2.0 * center_offset_normalized[0].abs());
++        let max_y_slope = tan_v * (1.0 + 2.0 * center_offset_normalized[1].abs());
++        if !max_x_slope.is_finite() || !max_y_slope.is_finite() {
++            return None;
++        }
++        let minimum_forward_dot =
++            1.0 / (1.0 + max_x_slope * max_x_slope + max_y_slope * max_y_slope).sqrt();
++        if !minimum_forward_dot.is_finite() {
++            return None;
++        }
++
++        Some(Self {
++            forward,
++            minimum_forward_dot,
++        })
++    }
++
++    #[inline]
++    fn may_intersect_row(self, sin_lat: f64, cos_lat: f64) -> bool {
++        // cos_lat is nonnegative for all equirectangular rows. Maximizing
++        // forward·ray over longitude gives this closed-form upper bound.
++        let max_z = sin_lat * self.forward[1]
++            + cos_lat * self.forward[0].hypot(self.forward[2]);
++        max_z >= self.minimum_forward_dot - 1e-9
++    }
++}
++
+ fn project_source(
+     source: &SourceImage,
+     width: usize,
+@@ -797,6 +868,15 @@
+     let tan_v = (source.pose.vertical_fov_deg.to_radians() * 0.5).tan();
+     let max_x = image.width().saturating_sub(1) as f64;
+     let max_y = image.height().saturating_sub(1) as f64;
++    let forward = camera_to_world.transform_vector(&nalgebra::Vector3::z());
++    let row_cull = ProjectionRowCull::new(
++        [forward.x, forward.y, forward.z],
++        tan_h,
++        tan_v,
++        max_x,
++        max_y,
++        center_offset_normalized,
++    );
+ 
+     let mut rgb = vec![[0u8; 3]; width * height];
+     let mut valid = vec![false; width * height];
+@@ -816,6 +896,12 @@
+         let lat = std::f64::consts::FRAC_PI_2
+             - ((y as f64 + 0.5) / height as f64) * std::f64::consts::PI;
+         let (sin_lat, cos_lat) = lat.sin_cos();
++        if row_cull
++            .map(|cull| !cull.may_intersect_row(sin_lat, cos_lat))
++            .unwrap_or(false)
++        {
++            continue;
++        }
+ 
+         for x in 0..width {
+             let world = nalgebra::Vector3::new(
