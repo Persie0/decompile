@@ -2759,3 +2759,10 @@ The default native target path matches app logic; the conservative host coverage
 ## Checkpoint 200 handoff (2026-10-23)
 
 See [checkpoint 200](google-camera-photosphere-checkpoint-200-luna-continuation-mask-arithmetic-and-app-fixes.md) for the latest Luna follow-up and merged app ports. The signed mask `/9` operation is isolated and exhaustively tested, but final coefficient-plane ownership and normalization remain unresolved. Current v2 world-axis coverage is distinguished from the legacy portrait-axis gap. The same checkpoint records unresolved source-pair exposure evidence, gallery-provider timeout limits, on-device latency evidence, and the letterboxed-preview cue correction. Do not claim complete 1:1 behavior from these isolated results.
+
+
+## Checkpoint 201 update — mask and selected-plane trace
+
+The checkpoint 201 probe at research/photosphere/checkpoint201/native-mask-plane-join.py pins the LightCycle ELF and asserts the parent passes at 0x32114c, selector-to-record formula in 0x323f2c, per-level input/selected-plane views, mask-byte gate, and collapse records at parent+0x50/+0xd8/+0x160. This closes the static join from a mask vector to a selected plane view that is later collapsed. It does not resolve plane channel semantics, all mutated-buffer ownership, final normalization or final image bytes. Keep the helper and YUV/i16 pipeline separate from the RGB renderer until a native runtime plane capture and output fixture exist.
+
+Checkpoint 201 also records that GCam's AddImage pose and JPEG-callback sidecar matrix are separate snapshots; the app's shutter callback and quaternion-derived sidecar are not proven equivalent. The app's nearest-active overlay can diverge from native nearest-over-all-state gating. Exposure policy and the gallery stall still require paired JPEG/device reproduction, and no phone timing supports another performance change.

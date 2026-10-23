@@ -1,0 +1,51 @@
+{
+  "native_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "address_space": "ARM64 little-endian ELF virtual addresses",
+  "asserted_instruction_count": 56,
+  "parent_passes": {
+    "selector_1": {
+      "mask_preparation": "0x32a6a4",
+      "accumulator": "0x323f2c"
+    },
+    "selector_0": {
+      "mask_preparation": "0x32a6a4",
+      "pre_accumulator": "0x323bc4",
+      "accumulator": "0x323f2c"
+    },
+    "selector_2": {
+      "mask_preparation": "0x32a6a4",
+      "accumulator": "0x323f2c"
+    },
+    "temporary_mask_vector": "sp+0x88; passed as argument x3 and destroyed after each pass"
+  },
+  "selected_plane": {
+    "formula": "parent + selector*0x88 + 0x50",
+    "selected_state_register": "x27",
+    "selected_level_view": "0x32a404(x27, level)",
+    "source_context_level_view": "0x32a400(x29, level)"
+  },
+  "mask_gate": {
+    "per_level_object": "*(mask_vector.begin + level*8), loaded to x20",
+    "pixel_data": "mask object data is accessed through [x20+8]",
+    "zero_byte": "0x324f80-0x324f84 branches over this pixel update",
+    "enabled_byte": "reads source-context and selected-plane i16 samples and can write the adjusted sample to source-context [x0]"
+  },
+  "collapse": {
+    "entry": "0x32169c",
+    "records": [
+      "parent+0x50",
+      "parent+0xd8",
+      "parent+0x160"
+    ],
+    "stride": "0x88",
+    "normal": "0x32b348",
+    "special": "0x32cb18",
+    "selection": "each record's byte +0xa and collapse selector bit 0"
+  },
+  "scope": "static instruction/dataflow evidence only; no native image render was executed",
+  "limits": [
+    "does not identify the semantic channel represented by every plane",
+    "does not recover final normalization or byte-for-byte stitched output",
+    "does not make this YUV/i16 path interchangeable with the app's RGB renderer"
+  ]
+}
