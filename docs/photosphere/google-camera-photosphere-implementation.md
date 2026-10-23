@@ -2731,3 +2731,8 @@ See [checkpoint 195](google-camera-photosphere-checkpoint-195-native-planar-inte
 ## Checkpoint 196 — packed region-coordinate lookup
 
 [Checkpoint196](google-camera-photosphere-checkpoint-196-packed-region-accessor.md) supersedes the earlier name for 0x32a474. It indexes a special owner field for index0 or an eight-byte vector slot for positive indices, follows the selected entry's +8 pointer chain, and returns the final +8 64-bit value. Three synthetic native executions confirm unchanged packed pair transport; callers' split low/high words imply coordinates but the C++ type and meaning remain unknown. This is a metadata accessor, not a normalizer. It has no app port and does not advance image or device parity by itself.
+
+
+### Checkpoint195 app-port validation
+
+The checked `0x321718` byte-plane crop/interleave helper is merged to PhotosphereCleanroom main at `ae3a6495f6cdb1a318a3405eed94a1cbbd7fc91a`. Public exact-source run [39878611413](https://github.com/Persie0/Playground/actions/runs/39878611413) passed the six original-native fixture regression,303/297/303 Rust tests,58 JVM tests,25 emulator tests, lint, both release JNI builds, APK packaging and16KB ELF alignment. The two-source packaged camera/lifecycle/notification/gallery flow passed; private diagnostics and same-run logs are retained. This is integration safety evidence only: the primitive stays out of the production RGB renderer, so it makes no image equality, seam repair or APK-release claim.
