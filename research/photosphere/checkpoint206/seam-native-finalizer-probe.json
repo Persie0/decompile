@@ -1,0 +1,66 @@
+{
+  "binary": {
+    "path": "decompile189/research/native/liblightcycle.so",
+    "sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "machine_code_entry_raw": "0x33dc58",
+    "purpose": "IBFS post-solve sink-side residual label finalizer"
+  },
+  "execution": {
+    "harness": "seam-native-finalizer-unicorn.py",
+    "runtime": "Unicorn ARM64 emulation of original ELF instructions",
+    "intercepted_imports": ["malloc at 0x3f19f4", "free at 0x3f1a98", "memmove at 0x3fbb60"],
+    "solver_fields": {
+      "node_count": "+0x08",
+      "source_id": "+0x0c",
+      "sink_id": "+0x10",
+      "adjacency_vector_table": "+0x18",
+      "residual_capacity_array": "+0x30",
+      "labels_std_vector": "+0x158"
+    },
+    "adjacency_record_bytes": 12,
+    "adjacency_vector_descriptor_bytes": 24,
+    "terminal_capacity_index": {
+      "source_to_pixel_i": "2*i",
+      "pixel_i_to_sink": "2*(node_count+i)"
+    }
+  },
+  "cases": [
+    {
+      "name": "one-node-no-terminals",
+      "node_count": 1,
+      "residual_capacities": {},
+      "pixel_labels": [0],
+      "meaning": "Unreached node defaults to native label 0."
+    },
+    {
+      "name": "one-node-old-terminal",
+      "node_count": 1,
+      "residual_capacities": {"0": 10000000000000},
+      "pixel_labels": [0],
+      "meaning": "Positive source-to-pixel residual does not put the pixel in the sink flood; label 0 remains."
+    },
+    {
+      "name": "one-node-new-terminal",
+      "node_count": 1,
+      "residual_capacities": {"2": 10000000000000},
+      "pixel_labels": [1],
+      "meaning": "Positive pixel-to-sink residual reaches the pixel in the sink flood."
+    },
+    {
+      "name": "two-node-connected-neutral",
+      "node_count": 2,
+      "residual_capacities": {"8": 10000, "9": 10000},
+      "pair_arcs": [[0, 1, 8, 9]],
+      "pixel_labels": [0, 0],
+      "meaning": "A positive bidirectional pairwise residual edge connects the two pixels, but neither reaches sink; both retain default label 0."
+    },
+    {
+      "name": "two-node-connected-new-terminal",
+      "node_count": 2,
+      "residual_capacities": {"4": 10000000000000, "8": 10000, "9": 10000},
+      "pair_arcs": [[0, 1, 8, 9]],
+      "pixel_labels": [1, 1],
+      "meaning": "A positive pixel-1-to-sink residual and connected pairwise residual cause the sink flood to label both pixels 1."
+    }
+  ]
+}
