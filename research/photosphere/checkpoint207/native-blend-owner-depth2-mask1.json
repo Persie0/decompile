@@ -4,8 +4,118 @@
   "depth": 2,
   "mask_fill": 1,
   "pixel_store_counts": {
-    "0x324fe0": 20
+    "0x324fe0": 20,
+    "0x324680": 62
   },
+  "contrast_trace": [
+    {
+      "pc": "0x32511c",
+      "gain": 1.0,
+      "gain_f32_le": "0000803f"
+    }
+  ],
+  "weighted_gain_f32_counts": {
+    "0x324f80:0000803f": 20,
+    "0x324620:0000803f": 63
+  },
+  "byte_examples": [
+    {
+      "destination": 33,
+      "source": -51,
+      "result": -18,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": 76,
+      "source": -35,
+      "result": 41,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": 125,
+      "source": -23,
+      "result": 102,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -79,
+      "source": -6,
+      "result": -85,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -37,
+      "source": 18,
+      "result": -19,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -22,
+      "source": 61,
+      "result": 39,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -18,
+      "source": 112,
+      "result": 94,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -14,
+      "source": -86,
+      "result": -100,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -7,
+      "source": -31,
+      "result": -38,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": 106,
+      "source": -24,
+      "result": 82,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -78,
+      "source": 24,
+      "result": -54,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -44,
+      "source": 54,
+      "result": 10,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -18,
+      "source": 89,
+      "result": 71,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -9,
+      "source": -125,
+      "result": -127,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -6,
+      "source": -81,
+      "result": -87,
+      "gain_f32_le": "0000803f"
+    },
+    {
+      "destination": -3,
+      "source": -39,
+      "result": -42,
+      "gain_f32_le": "0000803f"
+    }
+  ],
   "source_before": [
     {
       "level": 0,
@@ -900,5 +1010,14 @@
         177
       ]
     ]
-  }
+  },
+  "builder1_error": null,
+  "bad_memory": [],
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_size": [
+    9,
+    7
+  ],
+  "pattern": "ramps",
+  "mask_pattern": "full"
 }
