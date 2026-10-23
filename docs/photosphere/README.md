@@ -4,8 +4,9 @@
 
 Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
 
-Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–204. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
+Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–205. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
 
+- [Checkpoint 205: original gamma equations and restored capture ports](google-camera-photosphere-checkpoint-205-native-gamma-system.md)
 - [Checkpoint 204: deeper capture, tracking, and render joins](google-camera-photosphere-checkpoint-204-deep-capture-render.md)
 - [Checkpoint 203: GCam parity follow-up and verified app ports](google-camera-photosphere-checkpoint-203-gcam-parity-followup.md)
 - [Checkpoint 202: pose producer, guidance, alignment, and gallery parity](google-camera-photosphere-checkpoint-202-pose-guidance-gallery.md)
