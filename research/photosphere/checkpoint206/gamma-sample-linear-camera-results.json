@@ -1,0 +1,229 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "addresses": {
+    "LinearCamera_Project": "0x331b54",
+    "LinearCamera_Unproject": "0x331c38"
+  },
+  "synthetic_camera": {
+    "width": 320,
+    "height": 240,
+    "fov_degrees": 70.0,
+    "focal_px_f32": 228.50367736816406,
+    "center_xy_f32": [
+      159.5,
+      119.5
+    ],
+    "distortion_pointer": null
+  },
+  "project_cases_camera_space_xyz": [
+    [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    [
+      -0.25,
+      0.125,
+      -1.0
+    ],
+    [
+      0.6,
+      -0.3,
+      -1.0
+    ],
+    [
+      0.6980193896528044,
+      0.0,
+      -1.0
+    ],
+    [
+      0.702395686766615,
+      0.0,
+      -1.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "project_results": [
+    {
+      "return": 1,
+      "output_f32": [
+        159.5,
+        119.5,
+        0.0
+      ],
+      "output_bits": [
+        "00801f43",
+        "0000ef42",
+        "00000000"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        102.37408447265625,
+        90.93704223632812,
+        0.0
+      ],
+      "output_bits": [
+        "88bfcc42",
+        "c4dfb542",
+        "00000000"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        296.60223388671875,
+        188.05111694335938,
+        0.0
+      ],
+      "output_bits": [
+        "164d9443",
+        "160d3c43",
+        "00000000"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        319.0,
+        119.5,
+        0.0
+      ],
+      "output_bits": [
+        "00809f43",
+        "0000ef42",
+        "00000000"
+      ]
+    },
+    {
+      "return": 0,
+      "output_f32": [
+        320.0,
+        119.5,
+        0.0
+      ],
+      "output_bits": [
+        "0000a043",
+        "0000ef42",
+        "00000000"
+      ]
+    },
+    {
+      "return": 0,
+      "output_f32": [
+        159.5,
+        119.5,
+        0.0
+      ],
+      "output_bits": [
+        "00801f43",
+        "0000ef42",
+        "00000000"
+      ]
+    }
+  ],
+  "project_expected_acceptance": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "unproject_cases_pixel_xy": [
+    [
+      159.5,
+      119.5
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      319.0,
+      239.0
+    ],
+    [
+      -0.25,
+      3.75
+    ],
+    [
+      319.25,
+      239.0
+    ]
+  ],
+  "unproject_results": [
+    {
+      "return": 1,
+      "output_f32": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "output_bits": [
+        "00000000",
+        "00000080",
+        "000080bf"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        -0.6980193257331848,
+        0.5229674577713013,
+        -1.0
+      ],
+      "output_bits": [
+        "65b132bf",
+        "32e1053f",
+        "000080bf"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        0.6980193257331848,
+        -0.5229674577713013,
+        -1.0
+      ],
+      "output_bits": [
+        "65b1323f",
+        "32e105bf",
+        "000080bf"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        -0.6991134285926819,
+        0.5065563917160034,
+        -1.0
+      ],
+      "output_bits": [
+        "19f932bf",
+        "aead013f",
+        "000080bf"
+      ]
+    },
+    {
+      "return": 1,
+      "output_f32": [
+        0.6991134285926819,
+        -0.5229674577713013,
+        -1.0
+      ],
+      "output_bits": [
+        "19f9323f",
+        "32e105bf",
+        "000080bf"
+      ]
+    }
+  ],
+  "contract": "Raw LinearCamera slots use float32 math; project computes centered perspective coordinates and rejects out-of-frame/forward-facing rays; unproject maps pixel offsets by reciprocal focal scale and sets z=-1. The Gamma lattice sampler then normalizes unprojected rays and converts projected float coordinates with FCVTZS (truncate toward zero).",
+  "limit": "Synthetic object has no lens-correction model; this verifies the raw LinearCamera implementation only. It does not prove that the production Gamma thumbnail accessor dispatches to LinearCamera at runtime."
+}

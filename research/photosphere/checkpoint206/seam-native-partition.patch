@@ -1,0 +1,40 @@
+--- a/engine/src/seam.rs
++++ b/engine/src/seam.rs
+@@
+-    let reachable = graph.reachable_from(source_node);
++    let reaches_sink = graph.can_reach(sink_node);
+     for &pixel in &overlap_pixels {
+         let node = node_of[pixel] as usize;
+-        // Nodes reachable from source belong to the old/source side.
+-        choose_new[pixel] = !reachable[node];
++        // Native labels only the sink-reachable residual partition as label 1;
++        // residual nodes reaching neither terminal retain label 0 (first/old mask).
++        choose_new[pixel] = reaches_sink[node];
+@@
+     fn reachable_from(&self, source: usize) -> Vec<bool> {
+@@
+         seen
+     }
++
++    fn can_reach(&self, sink: usize) -> Vec<bool> {
++        let mut seen = vec![false; self.head.len()];
++        let mut queue = VecDeque::new();
++        seen[sink] = true;
++        queue.push_back(sink);
++
++        while let Some(v) = queue.pop_front() {
++            let mut edge_index = self.head[v];
++            while edge_index != NO_EDGE {
++                let edge = self.edges[edge_index as usize];
++                let predecessor = edge.to as usize;
++                // The paired residual arc is the predecessor's edge into v.
++                if self.edges[edge.rev as usize].cap > 0 && !seen[predecessor] {
++                    seen[predecessor] = true;
++                    queue.push_back(predecessor);
++                }
++                edge_index = edge.next;
++            }
++        }
++
++        seen
++    }

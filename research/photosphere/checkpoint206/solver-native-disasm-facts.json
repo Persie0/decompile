@@ -1,0 +1,27 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "address_basis": "ELF virtual addresses, load bias 0",
+  "caller_edges": {
+    "0x3418e4": "0x341dd4",
+    "0x341968": "0x342fec",
+    "0x34314c": "0x3432a0",
+    "0x343160": "0x34347c",
+    "0x3431f8": "0x3438c4",
+    "0x343288": "0x343b44",
+    "0x343548": "0x343598",
+    "0x343a08": "0x12f2c4",
+    "0x34389c": "0x18be90"
+  },
+  "proven_patterns": [
+    "Gamma caller invokes 0x341dd4 then invokes 0x342fec.",
+    "0x342fec tail-dispatches to 0x3430a0; wrapper path reaches 0x34347c.",
+    "0x34347c invokes 0x343598, the matrix factorization kernel.",
+    "Pivot-indexed row/vector permutation helpers exchange double elements.",
+    "Factorization includes double multiply/subtract updates and calls an FMA-capable native update helper.",
+    "Solve path includes double division/subtraction and permutation-indexed operations."
+  ],
+  "not_proven": [
+    "C++ source/library class identity (Eigen is an algorithm-shape inference, not a surviving symbol).",
+    "Exact pivot comparison predicate, including whether max-absolute magnitude is selected."
+  ]
+}

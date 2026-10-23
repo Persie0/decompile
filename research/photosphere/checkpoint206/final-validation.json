@@ -1,0 +1,35 @@
+{
+  "source": "e5f187e2dcc33ad7dd4dcfc66c51627ef3fdbf9e",
+  "merged_application_main": "a2a521fbb7b48b4038eebe7fc5bd8c378fdc7947",
+  "application_pr": 8,
+  "diagnostics_pr": 9,
+  "rust": {
+    "command": "cargo test --locked --offline --all-targets",
+    "features": "default",
+    "targets": 17,
+    "passed": 314,
+    "failed": 0
+  },
+  "kotlin_new_policy_tests": 4,
+  "implementation_readback": {
+    "files": 106,
+    "mismatches": []
+  },
+  "android": {
+    "workflow_run": 39961650052,
+    "public_workflow_commit": "02bea06db89cd8e48efcf1f7cf3db74ec1684bf1",
+    "conclusion": "success",
+    "jvm": "passed",
+    "lint": "passed",
+    "release_jni": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "native_elf_alignment": 16384,
+    "debug_apks": "built",
+    "emulator_tests": 28,
+    "private_diagnostic_files": 11
+  },
+  "full_original_device_parity": false,
+  "handset_performance_measured": false
+}

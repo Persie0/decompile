@@ -1,0 +1,47 @@
+--- a/android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt
++++ b/android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt
+@@ -24,6 +24,11 @@
+     private val main=android.os.Handler(android.os.Looper.getMainLooper())
+     private var pending: ((ByteArray?,Throwable?)->Unit)?=null
+     private var lastFocusPitch: Double?=null
++    private var forceAutofocusRetry=false
++
++    /** A successful Undo invalidates the focus assumption for the next still. */
++    fun requestAutofocusRetry() { forceAutofocusRetry=true }
++
+     fun open(holder: SurfaceHolder): Info {
+         close()
+         val id=(0 until Camera.getNumberOfCameras()).firstOrNull {
+@@ -88,6 +93,9 @@
+             pending=null
+             watchdog?.let { main.removeCallbacks(it) }
+             runCatching { c.startPreview() }
++            // Keep the retry pending through shutter rejection, camera errors,
++            // timeouts, and close. Only an accepted JPEG consumes it.
++            if(bytes!=null && error==null) forceAutofocusRetry=false
+             callback(bytes,error)
+         }
+         fun take() {
+@@ -111,7 +119,7 @@
+         watchdog=Runnable { complete(null,IllegalStateException("Camera capture timed out")) }
+         main.postDelayed(watchdog!!,30_000)
+         val auto=runCatching { c.parameters.focusMode==Camera.Parameters.FOCUS_MODE_AUTO &&
+-            (lastFocusPitch==null || abs(pitch-lastFocusPitch!!)>8) }.getOrDefault(false)
++            (forceAutofocusRetry || lastFocusPitch==null || abs(pitch-lastFocusPitch!!)>8) }.getOrDefault(false)
+         if(!auto) { take(); return }
+         fun focus(attempt: Int) {
+             if(generation!=epoch || request!=captureSerial || pending==null) return
+--- a/android/app/src/main/java/at/persie0/photosphere/CaptureActivity.kt
++++ b/android/app/src/main/java/at/persie0/photosphere/CaptureActivity.kt
+@@ -418,7 +418,10 @@
+             }
+             result.onFailure { runCatching { engine?.close() }; engine=null }
+             runOnUiThread { if(!destroyed) {
+-                if(result.isSuccess) sequence.undo() else { reloadSavedCapture(session); toast(R.string.source_recovery_failed) }
++                if(result.isSuccess) {
++                    sequence.undo()
++                    camera.requestAutofocusRetry()
++                } else { reloadSavedCapture(session); toast(R.string.source_recovery_failed) }
+                 busy=false; updateControls()
+             } }
+         }
