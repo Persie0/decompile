@@ -1,0 +1,50 @@
+{
+  "all_returned_and_matched": true,
+  "case_count": 3,
+  "cases": [
+    {
+      "expected_signed_pair": [
+        7,
+        -11
+      ],
+      "index": 0,
+      "instructions_executed": 17,
+      "return_pc": "0x700000",
+      "returned_u64_hex": "0xfffffff500000007"
+    },
+    {
+      "expected_signed_pair": [
+        -23,
+        41
+      ],
+      "index": 1,
+      "instructions_executed": 18,
+      "return_pc": "0x700000",
+      "returned_u64_hex": "0x29ffffffe9"
+    },
+    {
+      "expected_signed_pair": [
+        305419896,
+        -2
+      ],
+      "index": 2,
+      "instructions_executed": 18,
+      "return_pc": "0x700000",
+      "returned_u64_hex": "0xfffffffe12345678"
+    }
+  ],
+  "direct_callers": [
+    "0x3238b4",
+    "0x323cc0",
+    "0x324004",
+    "0x324060",
+    "0x329a14",
+    "0x32d060",
+    "0x32d250",
+    "0x32d260"
+  ],
+  "entry": "0x32a474",
+  "interpretation": "callers split the returned low/high 32-bit words and combine them with region bounds, so treating the pair as signed x/y coordinates is a strong inference; the probe confirms raw pair transport, not a captured Google object graph.",
+  "native_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "observed_contract": "index zero reads the dedicated owner field at +8; a positive index reads the vector at +0x10 using that zero-based index. Each selected entry follows its +8 pointer chain and returns the 64-bit value at the final node +8."
+}
