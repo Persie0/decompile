@@ -1,0 +1,400 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "bounded_functions": {
+    "0x33262c": {
+      "bounded_bytes": 124,
+      "calls": [
+        {
+          "pc": "0x332658",
+          "target": "#0x3364ac"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x334f20": {
+      "bounded_bytes": 152,
+      "calls": [
+        {
+          "pc": "0x334f54",
+          "target": "#0x3364ac"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x337378": {
+      "bounded_bytes": 288,
+      "calls": [
+        {
+          "pc": "0x3373c4",
+          "target": "x8"
+        },
+        {
+          "pc": "0x337434",
+          "target": "#0x3b57fc"
+        },
+        {
+          "pc": "0x337440",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x337468",
+          "target": "#0x111a50"
+        },
+        {
+          "pc": "0x337474",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x33748c",
+          "target": "#0x3b7378"
+        },
+        {
+          "pc": "0x337494",
+          "target": "#0x3b73e0"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x3373b8",
+          "op": "mov",
+          "args": "w2, #1"
+        },
+        {
+          "pc": "0x3373c0",
+          "op": "ldr",
+          "args": "x8, [x8, #0x58]"
+        }
+      ]
+    },
+    "0x337498": {
+      "bounded_bytes": 672,
+      "calls": [
+        {
+          "pc": "0x3374e0",
+          "target": "#0x337378"
+        },
+        {
+          "pc": "0x337514",
+          "target": "x8"
+        },
+        {
+          "pc": "0x337548",
+          "target": "x8"
+        },
+        {
+          "pc": "0x3375b0",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x3375e8",
+          "target": "#0x3fbba0"
+        },
+        {
+          "pc": "0x337608",
+          "target": "#0x3fbba0"
+        },
+        {
+          "pc": "0x337670",
+          "target": "#0x337378"
+        },
+        {
+          "pc": "0x337698",
+          "target": "x8"
+        },
+        {
+          "pc": "0x3376b0",
+          "target": "x8"
+        },
+        {
+          "pc": "0x337718",
+          "target": "x8"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x337550",
+          "op": "dup",
+          "args": "v0.2s, w25"
+        },
+        {
+          "pc": "0x33756c",
+          "op": "cmp",
+          "args": "w11, #0"
+        },
+        {
+          "pc": "0x337588",
+          "op": "tbz",
+          "args": "w10, #0, #0x337678"
+        },
+        {
+          "pc": "0x33759c",
+          "op": "mov",
+          "args": "w0, #4"
+        },
+        {
+          "pc": "0x3375a0",
+          "op": "mov",
+          "args": "w1, #4"
+        },
+        {
+          "pc": "0x337628",
+          "op": "movi",
+          "args": "v0.2s, #3"
+        },
+        {
+          "pc": "0x337678",
+          "op": "tbz",
+          "args": "w8, #0, #0x337684"
+        },
+        {
+          "pc": "0x3376a4",
+          "op": "mov",
+          "args": "w2, #1"
+        }
+      ]
+    },
+    "0x39ca90": {
+      "bounded_bytes": 980,
+      "calls": [
+        {
+          "pc": "0x39caf4",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x39cb38",
+          "target": "#0x11f4f0"
+        },
+        {
+          "pc": "0x39cb74",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x39cc64",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x39cc98",
+          "target": "#0x3fbb60"
+        },
+        {
+          "pc": "0x39ccb4",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x39cd88",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x39cdbc",
+          "target": "#0x3fbb60"
+        },
+        {
+          "pc": "0x39cdd8",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x39ce00",
+          "target": "#0x1374e4"
+        },
+        {
+          "pc": "0x39ce30",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x39ce58",
+          "target": "#0x3f40fc"
+        },
+        {
+          "pc": "0x39ce5c",
+          "target": "#0x3fbbb0"
+        },
+        {
+          "pc": "0x39ce60",
+          "target": "#0x3fbbb0"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x39ce64": {
+      "bounded_bytes": 320,
+      "calls": [
+        {
+          "pc": "0x39ce98",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x39cecc",
+          "target": "#0x3fbba0"
+        },
+        {
+          "pc": "0x39ceec",
+          "target": "#0x3fbba0"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x331f78": {
+      "bounded_bytes": 88,
+      "calls": [
+        {
+          "pc": "0x331f7c",
+          "target": "x8"
+        },
+        {
+          "pc": "0x331f94",
+          "target": "x8"
+        },
+        {
+          "pc": "0x331fa8",
+          "target": "x8"
+        },
+        {
+          "pc": "0x331fbc",
+          "target": "x8"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x331f88",
+          "op": "strb",
+          "args": "w20, [x23, #0x4c]"
+        },
+        {
+          "pc": "0x331fcc",
+          "op": "str",
+          "args": "w21, [x23, #0x50]"
+        }
+      ]
+    },
+    "0x33350c": {
+      "bounded_bytes": 20,
+      "calls": [],
+      "selected_operations": [
+        {
+          "pc": "0x333514",
+          "op": "str",
+          "args": "w19, [x21, #8]"
+        },
+        {
+          "pc": "0x333518",
+          "op": "strb",
+          "args": "w20, [x21, #0x80]"
+        }
+      ]
+    },
+    "0x31eb38": {
+      "bounded_bytes": 68,
+      "calls": [
+        {
+          "pc": "0x31eb44",
+          "target": "x8"
+        },
+        {
+          "pc": "0x31eb5c",
+          "target": "x8"
+        },
+        {
+          "pc": "0x31eb78",
+          "target": "x8"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x31eb40",
+          "op": "ldr",
+          "args": "x8, [x8, #0x38]"
+        },
+        {
+          "pc": "0x31eb48",
+          "op": "mov",
+          "args": "w19, w0"
+        },
+        {
+          "pc": "0x31eb64",
+          "op": "mov",
+          "args": "w2, w19"
+        },
+        {
+          "pc": "0x31eb6c",
+          "op": "mov",
+          "args": "w3, #1"
+        },
+        {
+          "pc": "0x31eb74",
+          "op": "ldr",
+          "args": "x8, [x8, #0x18]"
+        }
+      ]
+    },
+    "0x31ecb0": {
+      "bounded_bytes": 64,
+      "calls": [
+        {
+          "pc": "0x31ecc8",
+          "target": "x8"
+        },
+        {
+          "pc": "0x31ecec",
+          "target": "x8"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x31ecc4",
+          "op": "ldr",
+          "args": "x8, [x8, #0x28]"
+        },
+        {
+          "pc": "0x31eccc",
+          "op": "ldp",
+          "args": "x0, x3, [x21, #0x10]"
+        },
+        {
+          "pc": "0x31ecd4",
+          "op": "add",
+          "args": "x4, sp, #0x88"
+        },
+        {
+          "pc": "0x31ecd8",
+          "op": "add",
+          "args": "x5, sp, #0x78"
+        },
+        {
+          "pc": "0x31ece8",
+          "op": "ldr",
+          "args": "x8, [x8, #0x20]"
+        }
+      ]
+    },
+    "0x320dec": {
+      "bounded_bytes": 32,
+      "calls": [],
+      "selected_operations": []
+    }
+  },
+  "provider_fields": {
+    "global": {
+      "crop_flag": "+0x4c",
+      "padding": "+0x50"
+    },
+    "full": {
+      "crop_flag": "+0x80",
+      "padding": "+0x8"
+    }
+  },
+  "facts": {
+    "unit_fill_byte": 1,
+    "graphcut_scratch_fill_byte_is_not_unit_weight": 100,
+    "empty_cropped_dimensions": [
+      4,
+      4
+    ],
+    "leading_local_coordinates": "clamped nonnegative then rounded down to even",
+    "provider_init_crop_flag": "w3 low bit",
+    "provider_init_padding": "w2",
+    "outer_init_crop_flag": 1,
+    "outer_padding_source": "processor virtual +0x38",
+    "multiband_virtual_38": "0x320dec: 1 << (max(N,3)-1), native W-register shift"
+  },
+  "scope": "Provider methods are dynamically executed from valid indexed state. Init option and outer handoff are statically traced; actual camera/seam initialization and pixel/timing equality remain open."
+}

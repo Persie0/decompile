@@ -1,0 +1,72 @@
+{
+  "checkpoint": 212,
+  "date": "2026-10-23",
+  "app_base": "15a976558d359ee62ab584b11191540ecf0da319",
+  "app_main": "b60b879a7d6403aec2213a65084f4fb0c520b1f5",
+  "app_pr": 17,
+  "tested_implementation": "467b34fbfa9ffbb4b70264845587caabc927d998",
+  "local_commit": "488e02c",
+  "research_base": "5198a71a979a01c880869913541376f1cc442d85",
+  "rust": {
+    "command": "cargo test --locked --offline --all-targets",
+    "features": "default: fast-jpeg, mmap-output",
+    "passed": 338,
+    "failed": 0,
+    "targets": 17
+  },
+  "original": {
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "provider_cases": 22,
+    "provider_classes": 2,
+    "provider_to_worker_cases": 6,
+    "cumulative_canvas_plane_hashes": 42,
+    "final_rgb_hashes": 6,
+    "packages": {
+      "unicorn": "2.1.4",
+      "capstone": "5.0.9",
+      "pyelftools": "0.33"
+    }
+  },
+  "source_readback": {
+    "non_markdown_blobs_outside_docs": 128,
+    "mismatches": 0
+  },
+  "android": {
+    "fresh_run": false,
+    "reason": "Private unselected helper only; live rendering/Android/Kotlin/FFI unchanged",
+    "reused_checkpoint": 209,
+    "reused_run_id": 40010510000,
+    "reused_run_url": "https://github.com/Persie0/Playground/actions/runs/40010510000",
+    "reused_tested_source": "8db5fc8e6fe79fad9eb12e08076a6268dca6af6e",
+    "previous_emulator_tests": 28,
+    "previous_jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "previous_elf_alignment_bytes": 16384
+  },
+  "review": "Sequential author whole-diff review; no separate reviewer",
+  "findings": [
+    "Original dense RLE ingestion retains nonzero positions, while both provider callbacks materialize with explicit fill byte 1",
+    "Cropped unit-mask bounds expand/clamp the nonzero bbox and round local leading coordinates down to even without dilating occupied pixels",
+    "Empty cropped masks produce zero 4x4 at source origin; empty uncropped masks retain source size",
+    "Provider init takes crop mode from w3 low bit and padding from w2; outer helper sets crop mode 1 and passes processor virtual +0x38 result",
+    "Mapped Multiband +0x38 is 0x320dec, returning 1 << (max(N,3)-1) with native W shift behavior",
+    "Outer provider mask/rectangle outputs are passed unchanged as processor x5/x4",
+    "Six complete same-VM provider-to-worker outputs match independent dense-input Rust materialization and existing worker arithmetic"
+  ],
+  "limits": [
+    "Valid indexed provider state supplied; complete provider/seam/camera initialization and invalid-ID behavior not newly emulated",
+    "Controlled RGB mapper remains; actual camera projection, upstream seam labels/bounds and selected live YUV renderer remain open",
+    "Positive top-down source stride and representable i32 dimensions/geometry/padded endpoints; negative padding and native wrapping/overflow excluded",
+    "Native hash-table capacity supplied; established nonfatal contrast diagnostic skip retained; storage services and defined ELF relocations provided",
+    "The host directly materializes dense bytes rather than allocate RLE; no native allocation/phone-speed equality is claimed",
+    "Outer loop skips empty RLE items before normal processing, so provider empty fallback is not claimed as the ordinary render path",
+    "No new Android run/APK release, physical exposure/pixel/sensor/timing/encoding equality or full 1:1 claim"
+  ],
+  "validation_notes": [
+    "All implementation changes completed before one final grouped Rust run",
+    "Original provider/worker probes rerun with input/unit-mask preservation assertions; compact trace rerun after correcting a selected-PC typo",
+    "No new failed arithmetic case or product-code workaround"
+  ]
+}
