@@ -6,6 +6,9 @@
   "pixel_store_counts": {
     "0x324460": 62
   },
+  "contrast_trace": [],
+  "weighted_gain_f32_counts": {},
+  "byte_examples": [],
   "source_before": [
     {
       "level": 0,
@@ -900,5 +903,14 @@
         177
       ]
     ]
-  }
+  },
+  "builder1_error": null,
+  "bad_memory": [],
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_size": [
+    9,
+    7
+  ],
+  "pattern": "ramps",
+  "mask_pattern": "full"
 }
