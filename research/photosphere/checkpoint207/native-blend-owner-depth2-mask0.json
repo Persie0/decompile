@@ -4,6 +4,18 @@
   "depth": 2,
   "mask_fill": 0,
   "pixel_store_counts": {},
+  "contrast_trace": [
+    {
+      "pc": "0x32511c",
+      "gain": 1.0,
+      "gain_f32_le": "0000803f"
+    }
+  ],
+  "weighted_gain_f32_counts": {
+    "0x324f80:0000803f": 20,
+    "0x324620:0000803f": 63
+  },
+  "byte_examples": [],
   "source_before": [
     {
       "level": 0,
@@ -898,5 +910,14 @@
         144
       ]
     ]
-  }
+  },
+  "builder1_error": null,
+  "bad_memory": [],
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_size": [
+    9,
+    7
+  ],
+  "pattern": "ramps",
+  "mask_pattern": "full"
 }
