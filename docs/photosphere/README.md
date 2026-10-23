@@ -6,7 +6,8 @@ Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https
 
 Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–199. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
 
-- [Checkpoint 199: orientation, image-adjustment, blend, and app parity joins](google-camera-photosphere-checkpoint-199-orientation-sentinel-and-render-joins.md)\n- [Checkpoint 198: parallel capture, target, overlap, and port review](google-camera-photosphere-checkpoint-198-parallel-native-followup.md)
+- [Checkpoint 199: orientation, image-adjustment, blend, and app parity joins](google-camera-photosphere-checkpoint-199-orientation-sentinel-and-render-joins.md)
+- [Checkpoint 198: parallel capture, target, overlap, and port review](google-camera-photosphere-checkpoint-198-parallel-native-followup.md)
 - [Checkpoint 197: region overlap, orientation, gamma LUT, and parity audit](../../research/photosphere/checkpoint197/google-camera-photosphere-checkpoint-197-region-overlap-and-parity-audit.md)
 
 - [Checkpoint196: packed region-coordinate accessor at 0x32a474](google-camera-photosphere-checkpoint-196-packed-region-accessor.md)
