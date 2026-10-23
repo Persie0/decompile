@@ -1,0 +1,46 @@
+{
+  "checkpoint": 207,
+  "app_baseline": "a2a521fbb7b48b4038eebe7fc5bd8c378fdc7947",
+  "implementation_source": "a27d6ab7894ff834e4360e19527244d414fecd18",
+  "app_main_merge": "3d7e665146abfc22d6775b597b4cbfe7e2ca4e4d",
+  "app_pr": 10,
+  "evidence_pr": 11,
+  "rust": {
+    "passed": 315,
+    "failed": 0,
+    "targets": 17,
+    "modes": "default only; grouped final batch"
+  },
+  "android": {
+    "public_repo": "Persie0/Playground",
+    "run_id": 39982077784,
+    "workflow_commit": "f35d3a49bdf3c0c407aabee4b404ad5ab4dcdd6c",
+    "result": "success",
+    "emulator_passed": 28,
+    "jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "elf_alignment": 16384,
+    "jvm_lint": "reused passing checkpoint206; Android source unchanged"
+  },
+  "native_original_cases": {
+    "flow_rows": 14,
+    "flow_sample_coordinates": 34,
+    "blend_small_complete_calls": 3,
+    "blend_large_complete_calls": 5,
+    "retained_gain_f32_le": [
+      "af8d1840",
+      "00002040",
+      "0000803f"
+    ]
+  },
+  "full_parity": false,
+  "remaining": [
+    "production YUV integration and original seam mask provenance",
+    "full optimizer/caller/pose trajectory equivalence",
+    "preview-frame tracking integration",
+    "source session image and handset timing comparison",
+    "exact encoding/optional metadata configuration"
+  ]
+}

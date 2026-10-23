@@ -1,10 +1,12 @@
 # Photo Sphere mapping index
 
+[Checkpoint207](google-camera-photosphere-checkpoint-207-retained-flow-and-blend-owner.md) merges retained-source flow coordinates/gradients and native f32 sampling into app main3d7e6651. Final315 Rust checks and28 Android emulator tests pass; both JNI ABIs/APKs and16KB alignment pass in [run39982077784](https://github.com/Persie0/Playground/actions/runs/39982077784). Complete original accumulation/collapse calls correct the old owner offset and always-unit contrast-gain claims. Full renderer/device parity remains open.
+
 [Latest verified0.8.0 APK](https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-830a8efc077d/PhotoSphere-preview.apk), source830a8efc, full validation39763937685. Complete1:1 parity remains unverified.
 
 Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
 
-Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–206. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
+Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–207. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
 
 - [Checkpoint 206: native seam defaults, flow basis, Undo focus and reduced work](google-camera-photosphere-checkpoint-206-native-flow-seams-autofocus.md)
 - [Checkpoint 205: original gamma equations and restored capture ports](google-camera-photosphere-checkpoint-205-native-gamma-system.md)

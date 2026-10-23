@@ -1,0 +1,357 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_entry": "0xff7dc",
+  "controlled_camera": "fx=fy=1,cx=cy=0,ordinary pinhole branch",
+  "fixtures": [
+    {
+      "width": 6,
+      "height": 5,
+      "native_stride": 9,
+      "pixels": [
+        13,
+        50,
+        87,
+        124,
+        161,
+        198,
+        72,
+        109,
+        146,
+        183,
+        220,
+        1,
+        131,
+        168,
+        205,
+        242,
+        23,
+        60,
+        190,
+        227,
+        8,
+        45,
+        82,
+        119,
+        249,
+        30,
+        67,
+        104,
+        141,
+        178
+      ],
+      "cases": [
+        {
+          "pixel_f32_le": [
+            "0000803f",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "0100803f",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "01002843"
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "0000803f"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "0100803f"
+          ],
+          "valid": true,
+          "sample_f32_le": "01001243"
+        },
+        {
+          "pixel_f32_le": [
+            "00008040",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "0000b841"
+        },
+        {
+          "pixel_f32_le": [
+            "ffff7f40",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "1b00b841"
+        },
+        {
+          "pixel_f32_le": [
+            "00001040",
+            "00003040"
+          ],
+          "valid": true,
+          "sample_f32_le": "00008542"
+        },
+        {
+          "pixel_f32_le": [
+            "00006040",
+            "00005040"
+          ],
+          "valid": true,
+          "sample_f32_le": "00809c42"
+        },
+        {
+          "pixel_f32_le": [
+            "0000a040",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "ffff9f40",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "fbff6f42"
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "00008040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "ffff7f40"
+          ],
+          "valid": true,
+          "sample_f32_le": "feff8542"
+        },
+        {
+          "pixel_f32_le": [
+            "000000bf",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000000",
+            "00000000"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "0000c07f",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "0000807f",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "000080ff"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        }
+      ]
+    },
+    {
+      "width": 6,
+      "height": 5,
+      "native_stride": 6,
+      "pixels": [
+        13,
+        50,
+        87,
+        124,
+        161,
+        198,
+        72,
+        109,
+        146,
+        183,
+        220,
+        1,
+        131,
+        168,
+        205,
+        242,
+        23,
+        60,
+        190,
+        227,
+        8,
+        45,
+        82,
+        119,
+        249,
+        30,
+        67,
+        104,
+        141,
+        178
+      ],
+      "cases": [
+        {
+          "pixel_f32_le": [
+            "0000803f",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "0100803f",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "01002843"
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "0000803f"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "0100803f"
+          ],
+          "valid": true,
+          "sample_f32_le": "01001243"
+        },
+        {
+          "pixel_f32_le": [
+            "00008040",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "0000b841"
+        },
+        {
+          "pixel_f32_le": [
+            "ffff7f40",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "1b00b841"
+        },
+        {
+          "pixel_f32_le": [
+            "00001040",
+            "00003040"
+          ],
+          "valid": true,
+          "sample_f32_le": "00008542"
+        },
+        {
+          "pixel_f32_le": [
+            "00006040",
+            "00005040"
+          ],
+          "valid": true,
+          "sample_f32_le": "00809c42"
+        },
+        {
+          "pixel_f32_le": [
+            "0000a040",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "ffff9f40",
+            "00000040"
+          ],
+          "valid": true,
+          "sample_f32_le": "fbff6f42"
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "00008040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "ffff7f40"
+          ],
+          "valid": true,
+          "sample_f32_le": "feff8542"
+        },
+        {
+          "pixel_f32_le": [
+            "000000bf",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000000",
+            "00000000"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "0000c07f",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "0000807f",
+            "00000040"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        },
+        {
+          "pixel_f32_le": [
+            "00000040",
+            "000080ff"
+          ],
+          "valid": false,
+          "sample_f32_le": null
+        }
+      ]
+    }
+  ]
+}

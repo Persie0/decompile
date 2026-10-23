@@ -1,0 +1,792 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_entries": [
+    "0xffab0",
+    "0xfdcc0"
+  ],
+  "scope": "original compaction/Jacobian, image-sampling and storage-resize callbacks controlled",
+  "cases": [
+    {
+      "name": "all-valid",
+      "points": [
+        [
+          -0.35,
+          0.22,
+          -1.0
+        ],
+        [
+          0.2,
+          -0.4,
+          -1.0
+        ],
+        [
+          0.125,
+          0.375,
+          -1.0
+        ],
+        [
+          -0.43,
+          -0.29,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          13.25,
+          -22.5
+        ],
+        [
+          -71.125,
+          18.25
+        ],
+        [
+          0.5,
+          92.75
+        ],
+        [
+          51.25,
+          -0.25
+        ]
+      ],
+      "source_intensities": [
+        100.0,
+        21.75,
+        220.5,
+        93.125
+      ],
+      "target_intensities": [
+        101.25,
+        20.125,
+        219.75,
+        100.625
+      ],
+      "projected_target_pixels": [
+        [
+          3.25,
+          5.75
+        ],
+        [
+          9.125,
+          7.375
+        ],
+        [
+          15.5,
+          11.25
+        ],
+        [
+          19.75,
+          13.5
+        ]
+      ],
+      "valid": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "compacted_source_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "input_index": 0,
+          "input_f32_le": [
+            "3333b3be",
+            "ae47613e",
+            "00005441",
+            "0000b4c1",
+            "0000a03f"
+          ],
+          "row_f32_le": [
+            "9a59b241",
+            "ff3f5941",
+            "d7a32c41"
+          ],
+          "rhs_f32_le": "0000a0bf"
+        },
+        {
+          "input_index": 1,
+          "input_f32_le": [
+            "cdcc4c3e",
+            "cdccccbe",
+            "00408ec2",
+            "00009241",
+            "0000d0bf"
+          ],
+          "row_f32_le": [
+            "3d0a81c1",
+            "b85e90c2",
+            "67660042"
+          ],
+          "rhs_f32_le": "0000d03f"
+        },
+        {
+          "input_index": 2,
+          "input_f32_le": [
+            "0000003e",
+            "0000c03e",
+            "0000003f",
+            "0080b942",
+            "000040bf"
+          ],
+          "row_f32_le": [
+            "00fad2c2",
+            "00c06fc0",
+            "00803c41"
+          ],
+          "rhs_f32_le": "0000403f"
+        },
+        {
+          "input_index": 3,
+          "input_f32_le": [
+            "f628dcbe",
+            "e17a94be",
+            "00004d42",
+            "000080be",
+            "0000f040"
+          ],
+          "row_f32_le": [
+            "f1630d41",
+            "e0ed7f42",
+            "7a146cc1"
+          ],
+          "rhs_f32_le": "0000f0c0"
+        }
+      ],
+      "source_points_unchanged": true,
+      "return_success": true,
+      "controlled_callbacks": [
+        "controlled_image_samples",
+        "preallocated_matrix_resize",
+        "preallocated_matrix_resize"
+      ]
+    },
+    {
+      "name": "sparse",
+      "points": [
+        [
+          -0.35,
+          0.22,
+          -1.0
+        ],
+        [
+          0.2,
+          -0.4,
+          -1.0
+        ],
+        [
+          0.125,
+          0.375,
+          -1.0
+        ],
+        [
+          -0.43,
+          -0.29,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          13.25,
+          -22.5
+        ],
+        [
+          -71.125,
+          18.25
+        ],
+        [
+          0.5,
+          92.75
+        ],
+        [
+          51.25,
+          -0.25
+        ]
+      ],
+      "source_intensities": [
+        100.0,
+        21.75,
+        220.5,
+        93.125
+      ],
+      "target_intensities": [
+        101.25,
+        20.125,
+        219.75,
+        100.625
+      ],
+      "projected_target_pixels": [
+        [
+          3.25,
+          5.75
+        ],
+        [
+          9.125,
+          7.375
+        ],
+        [
+          15.5,
+          11.25
+        ],
+        [
+          19.75,
+          13.5
+        ]
+      ],
+      "valid": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "compacted_source_indices": [
+        1,
+        3
+      ],
+      "rows": [
+        {
+          "input_index": 1,
+          "input_f32_le": [
+            "cdcc4c3e",
+            "cdccccbe",
+            "00408ec2",
+            "00009241",
+            "0000d0bf"
+          ],
+          "row_f32_le": [
+            "3d0a81c1",
+            "b85e90c2",
+            "67660042"
+          ],
+          "rhs_f32_le": "0000d03f"
+        },
+        {
+          "input_index": 3,
+          "input_f32_le": [
+            "f628dcbe",
+            "e17a94be",
+            "00004d42",
+            "000080be",
+            "0000f040"
+          ],
+          "row_f32_le": [
+            "f1630d41",
+            "e0ed7f42",
+            "7a146cc1"
+          ],
+          "rhs_f32_le": "0000f0c0"
+        }
+      ],
+      "source_points_unchanged": true,
+      "return_success": true,
+      "controlled_callbacks": [
+        "controlled_image_samples",
+        "preallocated_matrix_resize",
+        "preallocated_matrix_resize"
+      ]
+    },
+    {
+      "name": "one-valid",
+      "points": [
+        [
+          -0.35,
+          0.22,
+          -1.0
+        ],
+        [
+          0.2,
+          -0.4,
+          -1.0
+        ],
+        [
+          0.125,
+          0.375,
+          -1.0
+        ],
+        [
+          -0.43,
+          -0.29,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          13.25,
+          -22.5
+        ],
+        [
+          -71.125,
+          18.25
+        ],
+        [
+          0.5,
+          92.75
+        ],
+        [
+          51.25,
+          -0.25
+        ]
+      ],
+      "source_intensities": [
+        100.0,
+        21.75,
+        220.5,
+        93.125
+      ],
+      "target_intensities": [
+        101.25,
+        20.125,
+        219.75,
+        100.625
+      ],
+      "projected_target_pixels": [
+        [
+          3.25,
+          5.75
+        ],
+        [
+          9.125,
+          7.375
+        ],
+        [
+          15.5,
+          11.25
+        ],
+        [
+          19.75,
+          13.5
+        ]
+      ],
+      "valid": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "compacted_source_indices": [
+        2
+      ],
+      "rows": [
+        {
+          "input_index": 2,
+          "input_f32_le": [
+            "0000003e",
+            "0000c03e",
+            "0000003f",
+            "0080b942",
+            "000040bf"
+          ],
+          "row_f32_le": [
+            "00fad2c2",
+            "00c06fc0",
+            "00803c41"
+          ],
+          "rhs_f32_le": "0000403f"
+        }
+      ],
+      "source_points_unchanged": true,
+      "return_success": true,
+      "controlled_callbacks": [
+        "controlled_image_samples",
+        "preallocated_matrix_resize"
+      ]
+    },
+    {
+      "name": "all-invalid",
+      "points": [
+        [
+          -0.35,
+          0.22,
+          -1.0
+        ],
+        [
+          0.2,
+          -0.4,
+          -1.0
+        ],
+        [
+          0.125,
+          0.375,
+          -1.0
+        ],
+        [
+          -0.43,
+          -0.29,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          13.25,
+          -22.5
+        ],
+        [
+          -71.125,
+          18.25
+        ],
+        [
+          0.5,
+          92.75
+        ],
+        [
+          51.25,
+          -0.25
+        ]
+      ],
+      "source_intensities": [
+        100.0,
+        21.75,
+        220.5,
+        93.125
+      ],
+      "target_intensities": [
+        101.25,
+        20.125,
+        219.75,
+        100.625
+      ],
+      "projected_target_pixels": [
+        [
+          3.25,
+          5.75
+        ],
+        [
+          9.125,
+          7.375
+        ],
+        [
+          15.5,
+          11.25
+        ],
+        [
+          19.75,
+          13.5
+        ]
+      ],
+      "valid": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "compacted_source_indices": [],
+      "rows": [],
+      "source_points_unchanged": true,
+      "return_success": false,
+      "controlled_callbacks": [
+        "controlled_image_samples"
+      ]
+    },
+    {
+      "name": "changed-target-projection",
+      "points": [
+        [
+          -0.35,
+          0.22,
+          -1.0
+        ],
+        [
+          0.2,
+          -0.4,
+          -1.0
+        ],
+        [
+          0.125,
+          0.375,
+          -1.0
+        ],
+        [
+          -0.43,
+          -0.29,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          13.25,
+          -22.5
+        ],
+        [
+          -71.125,
+          18.25
+        ],
+        [
+          0.5,
+          92.75
+        ],
+        [
+          51.25,
+          -0.25
+        ]
+      ],
+      "source_intensities": [
+        100.0,
+        21.75,
+        220.5,
+        93.125
+      ],
+      "target_intensities": [
+        101.25,
+        20.125,
+        219.75,
+        100.625
+      ],
+      "projected_target_pixels": [
+        [
+          30.0,
+          40.0
+        ],
+        [
+          35.5,
+          2.5
+        ],
+        [
+          8.75,
+          21.125
+        ],
+        [
+          1.01,
+          4.0
+        ]
+      ],
+      "valid": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "compacted_source_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "input_index": 0,
+          "input_f32_le": [
+            "3333b3be",
+            "ae47613e",
+            "00005441",
+            "0000b4c1",
+            "0000a03f"
+          ],
+          "row_f32_le": [
+            "9a59b241",
+            "ff3f5941",
+            "d7a32c41"
+          ],
+          "rhs_f32_le": "0000a0bf"
+        },
+        {
+          "input_index": 1,
+          "input_f32_le": [
+            "cdcc4c3e",
+            "cdccccbe",
+            "00408ec2",
+            "00009241",
+            "0000d0bf"
+          ],
+          "row_f32_le": [
+            "3d0a81c1",
+            "b85e90c2",
+            "67660042"
+          ],
+          "rhs_f32_le": "0000d03f"
+        },
+        {
+          "input_index": 2,
+          "input_f32_le": [
+            "0000003e",
+            "0000c03e",
+            "0000003f",
+            "0080b942",
+            "000040bf"
+          ],
+          "row_f32_le": [
+            "00fad2c2",
+            "00c06fc0",
+            "00803c41"
+          ],
+          "rhs_f32_le": "0000403f"
+        },
+        {
+          "input_index": 3,
+          "input_f32_le": [
+            "f628dcbe",
+            "e17a94be",
+            "00004d42",
+            "000080be",
+            "0000f040"
+          ],
+          "row_f32_le": [
+            "f1630d41",
+            "e0ed7f42",
+            "7a146cc1"
+          ],
+          "rhs_f32_le": "0000f0c0"
+        }
+      ],
+      "source_points_unchanged": true,
+      "return_success": true,
+      "controlled_callbacks": [
+        "controlled_image_samples",
+        "preallocated_matrix_resize",
+        "preallocated_matrix_resize"
+      ]
+    },
+    {
+      "name": "checkpoint39-row",
+      "points": [
+        [
+          0.25,
+          -0.4,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          3.0,
+          -2.0
+        ]
+      ],
+      "source_intensities": [
+        0.0
+      ],
+      "target_intensities": [
+        1.5
+      ],
+      "projected_target_pixels": [
+        [
+          7.25,
+          9.5
+        ]
+      ],
+      "valid": [
+        1
+      ],
+      "compacted_source_indices": [
+        0
+      ],
+      "rows": [
+        {
+          "input_index": 0,
+          "input_f32_le": [
+            "0000803e",
+            "cdccccbe",
+            "00004040",
+            "000000c0",
+            "0000c03f"
+          ],
+          "row_f32_le": [
+            "14ae2740",
+            "33332740",
+            "9a99d9bf"
+          ],
+          "rhs_f32_le": "0000c0bf"
+        }
+      ],
+      "source_points_unchanged": true,
+      "return_success": true,
+      "controlled_callbacks": [
+        "controlled_image_samples",
+        "preallocated_matrix_resize"
+      ]
+    },
+    {
+      "name": "signed-zero",
+      "points": [
+        [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        [
+          -0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "source_gradients": [
+        [
+          0.0,
+          -0.0
+        ],
+        [
+          -0.0,
+          0.0
+        ]
+      ],
+      "source_intensities": [
+        0.0,
+        -0.0
+      ],
+      "target_intensities": [
+        -0.0,
+        0.0
+      ],
+      "projected_target_pixels": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          3.0,
+          3.0
+        ]
+      ],
+      "valid": [
+        1,
+        1
+      ],
+      "compacted_source_indices": [
+        0,
+        1
+      ],
+      "rows": [
+        {
+          "input_index": 0,
+          "input_f32_le": [
+            "00000000",
+            "00000080",
+            "00000000",
+            "00000080",
+            "00000080"
+          ],
+          "row_f32_le": [
+            "00000000",
+            "00000000",
+            "00000080"
+          ],
+          "rhs_f32_le": "00000000"
+        },
+        {
+          "input_index": 1,
+          "input_f32_le": [
+            "00000080",
+            "00000000",
+            "00000080",
+            "00000000",
+            "00000000"
+          ],
+          "row_f32_le": [
+            "00000000",
+            "00000000",
+            "00000080"
+          ],
+          "rhs_f32_le": "00000080"
+        }
+      ],
+      "source_points_unchanged": true,
+      "return_success": true,
+      "controlled_callbacks": [
+        "controlled_image_samples",
+        "preallocated_matrix_resize",
+        "preallocated_matrix_resize"
+      ]
+    }
+  ]
+}

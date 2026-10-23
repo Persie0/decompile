@@ -1,5 +1,7 @@
 # Checkpoint 206: native seams, flow, Undo focus and reduced work
 
+**Correction from checkpoint207:** the owner offset, store direction and unit-gain conclusions below are superseded where indicated. Complete original builder/accumulation/collapse calls now succeed; the selected canvas receives contributions and s9 can change. See [checkpoint207](google-camera-photosphere-checkpoint-207-retained-flow-and-blend-owner.md).
+
 Date: 2026-10-23. Target: Google Camera 8.8.225.510547499.09. Original ARM64 ELF SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
 
 This continuation used six parallel Luna investigations, with a further independent review. App baseline was merged main `32d4b521b55362c7a7088a3628ee258a4c7252ed`. Product source for the final Android batch is `e5f187e2dcc33ad7dd4dcfc66c51627ef3fdbf9e`; readback found 106 implementation files equal to the tested local checkout. [App PR8](https://github.com/Persie0/PhotosphereCleanroom/pull/8) merged to main as `a2a521fbb7b48b4038eebe7fc5bd8c378fdc7947`, including private diagnostics from PR9. Full GCam parity is not established.
@@ -32,7 +34,7 @@ The separable max filter uses one fewer full float scratch plane and omits the f
 
 - Native gamma assembly/solve now covers 40 systems. Native versus existing nalgebra solutions differ by up to 9 ULP, but all double-exponent LUT bytes match in this corpus. Production already keeps f64 through LUT generation; a hypothetical f32 mismatch is not an app bug. No solver replacement was made.
 - Original no-correction LinearCamera project/unproject ran on 11 cases and confirms f32 math, width-based focal and pixel-center principal point. Its final dynamic join into the Gamma thumbnail accessor remains unproved; no calibration/projection formula was guessed into the app.
-- The live signed accumulation path fixes both ratio inputs to 1, reducing its masked i16 update to sentinel-aware saturating addition. The three-plane join executes, but a direct higher-level accumulation attempt cannot yet supply upstream origin/extent state. Reusing source-builder owners is insufficient: additional +0x40/+0x58/+0x70 records are absent. These failed attempts and exact boundaries are retained rather than counted as a completed native blend port.
+- Superseded by checkpoint207: s9 changes through a positive-median ratio when both eligible vectors have at least256 samples, with clamp[1,2.5]. Original complete calls record gain2.3836476802825928 and both clamps. The failed owner-reuse probe selected the wrong pointer by0x50; corrected original builder→accumulator→collapse calls succeed. Source storage is unchanged and the selected canvas receives contributions. Real seam masks, session contrast settings and full YUV integration remain open.
 - Native even ROI bounds belong to per-source mask generation, not final export cropping. The suspected crop mismatch was retracted and no crop change was made.
 - The app still lacks the original preview-frame ProcessFrame/tracking-validity integration. A sensor-fed pose does not prove optical-flow pose correction. Output encoding quality/quantization and optional metadata producers remain unresolved.
 
