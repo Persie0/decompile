@@ -1335,7 +1335,8 @@ The live GCam AddImage pose, later callback sidecar pose, and fitted render rose
 
 - Checkpoint189 native collapse corpus passed with the pinned liblightcycle hash.
 - Android strings XML parsing and git diff checks passed.
-- Android build/instrumentation remain unverified: the Gradle 8.9 wrapper distribution was not cached and network access blocked download.
+- Full Android build/instrumentation remain unverified: the Gradle 8.9 wrapper distribution was not cached and network access blocked download.
+- A standalone Kotlin 2.0.21 harness compiled the production GalleryPublisher.kt against minimal API stubs and passed a 2,097,275-byte copy with three increasing byte checkpoints, exact payload equality, and retry URI reuse. It does not validate Android MediaStore or service notifications.
 - Gallery byte progress clarifies the long saving stage; a MediaStore call that blocks before copy still needs on-device diagnosis. The stale notification fix is not considered complete.
 - No new evidence closes final renderer normalization, three-plane semantics, exact camera-matrix frame convention, or 1:1 output parity.
 
