@@ -2736,3 +2736,12 @@ See [checkpoint 195](google-camera-photosphere-checkpoint-195-native-planar-inte
 ### Checkpoint195 app-port validation
 
 The checked `0x321718` byte-plane crop/interleave helper is merged to PhotosphereCleanroom main at `ae3a6495f6cdb1a318a3405eed94a1cbbd7fc91a`. Public exact-source run [39878611413](https://github.com/Persie0/Playground/actions/runs/39878611413) passed the six original-native fixture regression,303/297/303 Rust tests,58 JVM tests,25 emulator tests, lint, both release JNI builds, APK packaging and16KB ELF alignment. The two-source packaged camera/lifecycle/notification/gallery flow passed; private diagnostics and same-run logs are retained. This is integration safety evidence only: the primitive stays out of the production RGB renderer, so it makes no image equality, seam repair or APK-release claim.
+
+
+## Checkpoints 197–198 — native capture, coverage, overlap, and gamma
+
+[Checkpoint 197](../../research/photosphere/checkpoint197/google-camera-photosphere-checkpoint-197-region-overlap-and-parity-audit.md) extends the inclusive-region trace through 16-bit/byte borrowed views, parent accumulation, collapse, and planar interleave. The reserved i16 value −32768 is tested as a special invalid/no-sample state, but its producer and full consumer lineage remain unresolved. Native gamma-table generation and in-place application are joined; five bounded original-instruction LUT probes match the formula. The app now preserves gamma as f64 through seam and final rendering, with only report-time narrowing; this verified precision port is merged to app main as 705cc911.
+
+[Checkpoint 198](google-camera-photosphere-checkpoint-198-parallel-native-followup.md) records parallel review of the one-frame capture mailbox, two distinct pose snapshots, raw-matrix orientation limitations, scan-target lattice, registration, and speed. The app already consumes capture decisions with one request outstanding, pairs the shutter pose with the committed JPEG, mirrors the target lattice, and reuses incremental registration. The current coverage policy already addresses a bounded native-accepted gap witness. No further target, optimizer, sentinel, exposure, or performance port is supported.
+
+Remaining 1:1 work requires joining sentinel-plane initialization to collapse inputs, recovering the exact raw orientation normalization and downstream pose precedence, and comparing stock-device source JPEGs/render output and timing. Static analysis, bounded fixtures, and host benchmarks do not establish image equality or device performance.

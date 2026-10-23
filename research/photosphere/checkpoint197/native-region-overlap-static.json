@@ -1,0 +1,24 @@
+{
+  "asserted_instruction_count": 23,
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "execution_scope": "hash-pinned static selected-instruction checks; no parent-object or pixel runtime execution",
+  "function": "0x323f2c",
+  "inclusive_endpoint_evidence": [
+    "per-index coordinate/extent sums store endpoint as sum - 1",
+    "clipped dimensions use endpoint - origin + 1"
+  ],
+  "indexed_coordinate_accessors": [
+    "0x324004",
+    "0x324060"
+  ],
+  "neighbor_scan_evidence": {
+    "byte_gate_offset": 3,
+    "first_sentinel_check": "0x324924-0x324928",
+    "halfword_sentinel": -32768,
+    "minimum_width": 7
+  },
+  "view_helper_calls": [
+    "0x32418c",
+    "0x32419c"
+  ]
+}
