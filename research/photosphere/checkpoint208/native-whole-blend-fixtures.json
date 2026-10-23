@@ -1,0 +1,685 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "hash": "FNV-1a64 over active little-endian plane samples, including signed base bytes",
+  "cases": [
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 0,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "490e1d6fef8c86dc",
+        "fe8d42b3915182b7",
+        "8d2eae866d6aa0fd"
+      ],
+      "collapsed": "0332eb6d03c01a0f",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "490e1d6fef8c86dc",
+        "fe8d42b3915182b7",
+        "8d2eae866d6aa0fd"
+      ],
+      "collapsed": "0332eb6d03c01a0f",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 0,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "8d2eae866d6aa0fd"
+      ],
+      "collapsed": "dfa7481689364221",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 255,
+      "pattern": "ramps",
+      "mask_pattern": "split",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "55f8e0ade728a6c3",
+        "ed9e70b8ea8d6663",
+        "8d2eae866d6aa0fd"
+      ],
+      "collapsed": "4a92e65ffcda328b",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 0,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        8,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "14773ff66be8d550",
+        "a6c7e111f12e3d25",
+        "417e7badba5dcfbe"
+      ],
+      "collapsed": "888e50cefea17c4d",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        -8,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "2661fa64ba369901",
+        "8293a38fde021e03",
+        "6237c0791ca59f2e"
+      ],
+      "collapsed": "58e10a49e1910ff6",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        16,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "collapsed": "3c1d635fb2975bdb",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        0,
+        -8
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "ae070ae126a00810"
+      ],
+      "canvas_after": [
+        "1c259fcc0ada8984",
+        "7e040cecaea61880",
+        "8fac47fb1e0ce257"
+      ],
+      "collapsed": "7f467f4d142e094f",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "ramps",
+      "mask_pattern": "full",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "empty",
+      "source_before": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "source_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "a33f510e2b61a310"
+      ],
+      "canvas_before": [
+        "8d813931f1867247",
+        "2145007ea69bb945",
+        "f48374e9b946ffad"
+      ],
+      "canvas_after": [
+        "1a03e70df7afc75f",
+        "a8e8cf6448922cfc",
+        "53abebe7a721e090"
+      ],
+      "collapsed": "4e2fd09b7fde72c7",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "gain2",
+      "mask_pattern": "stripes",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "source_after": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "canvas_before": [
+        "0aac5ecc44119b6c",
+        "aa39e1cdea4e273f",
+        "03b734fe6332ea7e"
+      ],
+      "canvas_after": [
+        "2668f568b0d33538",
+        "78b99edfe9d7e4f5",
+        "8cb8faba978812b3"
+      ],
+      "collapsed": "d503afae592963ea",
+      "gain_f32_bits": 1075350959,
+      "contrast_level": 1,
+      "sample_counts": [
+        1290,
+        903
+      ],
+      "median_abs": [
+        318,
+        758
+      ]
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "gain3",
+      "mask_pattern": "stripes",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "source_after": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "canvas_before": [
+        "b70523d57ea6143d",
+        "1f30bcaea1b737ed",
+        "4d2381445bd45db4"
+      ],
+      "canvas_after": [
+        "d1b89de9f4b66525",
+        "8c68dfb7363f9d55",
+        "7d4269be012cac60"
+      ],
+      "collapsed": "f3326e9246c03be1",
+      "gain_f32_bits": 1075838976,
+      "contrast_level": 1,
+      "sample_counts": [
+        1290,
+        903
+      ],
+      "median_abs": [
+        318,
+        1071
+      ]
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "gainthird",
+      "mask_pattern": "stripes",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "b70523d57ea6143d",
+        "1f30bcaea1b737ed",
+        "4d2381445bd45db4"
+      ],
+      "source_after": [
+        "b70523d57ea6143d",
+        "1f30bcaea1b737ed",
+        "4d2381445bd45db4"
+      ],
+      "canvas_before": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "canvas_after": [
+        "3e9944f27a9cfd02",
+        "7141ccc871ef820f",
+        "7d4269be012cac60"
+      ],
+      "collapsed": "7d20496faaef2920",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": 1,
+      "sample_counts": [
+        1290,
+        903
+      ],
+      "median_abs": [
+        1080,
+        314
+      ]
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "gain2",
+      "mask_pattern": "stripes",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "holes",
+      "source_before": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "source_after": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "canvas_before": [
+        "15e8da4041c89bf9",
+        "aa6dd5f605bd3a53",
+        "06a2251e2f916f62"
+      ],
+      "canvas_after": [
+        "c1eeffd49d8df953",
+        "b8fb917ef5cf0651",
+        "943db8e899e56453"
+      ],
+      "collapsed": "3b171d57cd08b6b9",
+      "gain_f32_bits": 1075403718,
+      "contrast_level": 1,
+      "sample_counts": [
+        1195,
+        598
+      ],
+      "median_abs": [
+        318,
+        762
+      ]
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "levels": 3,
+      "contrast_levels": 2,
+      "mask_fill": 1,
+      "pattern": "gain2",
+      "mask_pattern": "stripes",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "empty",
+      "source_before": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "source_after": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "1777283785881004"
+      ],
+      "canvas_before": [
+        "b455acb6b2027adf",
+        "1a3cc8475fb5b6ed",
+        "758f733fd57e922d"
+      ],
+      "canvas_after": [
+        "652d9fa52c7a3cc9",
+        "d3ea7d9b4c9292bd",
+        "8eac716f9ef39b84"
+      ],
+      "collapsed": "a82a562cc79b845f",
+      "gain_f32_bits": 1065353216,
+      "contrast_level": null,
+      "sample_counts": [
+        0,
+        0
+      ],
+      "median_abs": [
+        0,
+        0
+      ]
+    },
+    {
+      "width": 129,
+      "height": 97,
+      "levels": 4,
+      "contrast_levels": 3,
+      "mask_fill": 1,
+      "pattern": "gain2",
+      "mask_pattern": "stripes",
+      "source_origin": [
+        0,
+        0
+      ],
+      "canvas_mode": "built",
+      "source_before": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "396f929d38be2886",
+        "00cc8091f60e532a"
+      ],
+      "source_after": [
+        "888c87ebb06917ff",
+        "ac7f685af5a088b9",
+        "396f929d38be2886",
+        "00cc8091f60e532a"
+      ],
+      "canvas_before": [
+        "0aac5ecc44119b6c",
+        "aa39e1cdea4e273f",
+        "ea311a62d6417c68",
+        "50e2a515d493df02"
+      ],
+      "canvas_after": [
+        "2668f568b0d33538",
+        "78b99edfe9d7e4f5",
+        "4c16a437a250c911",
+        "22607213935660e9"
+      ],
+      "collapsed": "17939ff768e2acac",
+      "gain_f32_bits": 1075350959,
+      "contrast_level": 1,
+      "sample_counts": [
+        1290,
+        903
+      ],
+      "median_abs": [
+        318,
+        758
+      ]
+    }
+  ]
+}
