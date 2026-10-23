@@ -1319,3 +1319,31 @@ The live GCam AddImage pose, later callback sidecar pose, and fitted render rose
 ## 2026-10-23 — Checkpoint 201: mask-to-plane dataflow and capture/app parity
 
 [Checkpoint 201](google-camera-photosphere-checkpoint-201-mask-plane-join-and-app-parity.md) adds a hash-pinned 56-instruction static trace from the mask-vector/selector path through per-level selected-plane views to the three records processed by collapse. This supersedes checkpoint 200's unjoined-view conclusion, while final YUV normalization, runtime plane ownership and exact output bytes remain open. Six Luna tracks also audited the sidecar matrix timing, cue/capture target distinction, AE/AWB policy, gallery-provider lifecycle and seam/render timing. No new production RGB blend, exposure, target or service change is supported without device fixtures. Locally, gamma branch 9ab2e76 was fast-forward merged and the isolated source-pyramid/letterbox work was committed as dfb027a. The available compiled Rust unit-test executable passes 244 tests; fresh Cargo and Android runs are unavailable here.
+
+## 2026-10-23 — checkpoint 202: pose producer and app parity
+
+### Completed
+
+- Parallel Luna traces recovered the p000.eyi filtered-pose producer through the p000.exk JPEG sidecar writer. The fixed +90° X rotation, display-angle Z multiplication, column-major indexing, and checksum are now recorded in the consolidated map and checkpoint report.
+- Compared native all-state nearest/in-range targeting with engine189's nearest-active overlay cue. The possible cue mismatch is documented, with the original Java arrow selector still unresolved.
+- Rechecked Camera1 size/FOV and AE/AWB policy. No source-photo/EXIF evidence supports a capture-policy change.
+- Traced engine189 incremental alignment re-solves against native indexed camera-rosette storage. Native pose seeding/update semantics remain unproven; an Android/JNI fixture is the next useful oracle.
+- Re-ran the pinned native collapse corpus successfully across four synthetic dimensions. This confirms the existing isolated collapse port, not end-to-end color-plane or panorama parity.
+- Ported stage-level gallery notification progress in the local continuation branch: metadata, item creation, actual copied bytes, and final publication. Added regression assertions and strengthened lifecycle image validation to decode the published JPEG.
+
+### Verification and limits
+
+- Checkpoint189 native collapse corpus passed with the pinned liblightcycle hash.
+- Android strings XML parsing and git diff checks passed.
+- Android build/instrumentation remain unverified: the Gradle 8.9 wrapper distribution was not cached and network access blocked download.
+- Gallery byte progress clarifies the long saving stage; a MediaStore call that blocks before copy still needs on-device diagnosis. The stale notification fix is not considered complete.
+- No new evidence closes final renderer normalization, three-plane semantics, exact camera-matrix frame convention, or 1:1 output parity.
+
+### Next targets
+
+1. Join the pose producer with the exact final-render pose consumer.
+2. Recover the original Java corner-arrow target selector.
+3. Compare reported FOV with the still JPEG crop using a chart fixture.
+4. Expose native per-step alignment pose estimates in an Android/JNI harness.
+5. Capture all three collapse-entry planes and compare the final output.
+6. Exercise gallery publication with large files and a slow/failing provider.
