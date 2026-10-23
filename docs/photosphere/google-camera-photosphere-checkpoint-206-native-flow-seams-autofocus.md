@@ -2,9 +2,9 @@
 
 Date: 2026-10-23. Target: Google Camera 8.8.225.510547499.09. Original ARM64 ELF SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
 
-This continuation used six parallel Luna investigations, with a further independent review. App baseline was merged main `32d4b521b55362c7a7088a3628ee258a4c7252ed`. Product source for the final Android batch is `e5f187e2dcc33ad7dd4dcfc66c51627ef3fdbf9e`; readback found 106 implementation files equal to the tested local checkout. Full GCam parity is not established.
+This continuation used six parallel Luna investigations, with a further independent review. App baseline was merged main `32d4b521b55362c7a7088a3628ee258a4c7252ed`. Product source for the final Android batch is `e5f187e2dcc33ad7dd4dcfc66c51627ef3fdbf9e`; readback found 106 implementation files equal to the tested local checkout. [App PR8](https://github.com/Persie0/PhotosphereCleanroom/pull/8) merged to main as `a2a521fbb7b48b4038eebe7fc5bd8c378fdc7947`, including private diagnostics from PR9. Full GCam parity is not established.
 
-## Changes being integrated
+## Changes integrated
 
 ### Native seam default
 
@@ -42,7 +42,7 @@ The user requested one final validation batch, with no per-feature suite repetit
 
 - Rust default features, `cargo test --locked --offline --all-targets`: 314 passed, 0 failed across 17 targets, Rust 1.99.1.
 - New Kotlin autofocus policy: 4 JUnit tests passed.
-- Android package/JVM/lint/native/emulator validation is running through public Playground PR13 at a pinned app source. The workflow skips duplicate Rust suites and retains private diagnostics privately.
+- Public [Playground run39961650052](https://github.com/Persie0/Playground/actions/runs/39961650052), workflow merge `02bea06db89cd8e48efcf1f7cf3db74ec1684bf1`, completed successfully: Android JVM tests and lint, arm64-v8a/x86_64 release JNI, debug APK/instrumentation, 16 KB ELF alignment and all 28 emulator tests. The workflow skips duplicate Rust suites. Its 11 private diagnostic files were merged through app PR9 into PR8.
 - No original handset capture/EXIF/source-session bundle or timing comparison was obtained. The reported black gaps are not claimed resolved by these changes.
 
 ## Evidence
