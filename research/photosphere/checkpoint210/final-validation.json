@@ -1,0 +1,73 @@
+{
+  "checkpoint": 210,
+  "date": "2026-10-23",
+  "app_base": "98d2f25fc6c7444d20c04f6dc9ae4cadd4e68611",
+  "app_main": "5ed46544b2310f27e443a0d5c262e511593a76b5",
+  "app_pr": 15,
+  "tested_implementation": "d9ecabd1ba002b697dcd48955fd376380062f6b1",
+  "rust": {
+    "command": "cargo test --locked --offline --all-targets",
+    "features": "default: fast-jpeg, mmap-output",
+    "passed": 332,
+    "targets": 17,
+    "failed": 0
+  },
+  "original": {
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "cases": {
+      "direct_aggregation": 8,
+      "y_aggregation_port_comparisons": 7,
+      "generic_selector_mapping_only": 1,
+      "unit_mask_pyramids": 5,
+      "output_mask_planes": 20,
+      "whole_masked_color": 5,
+      "whole_chains_from_base_unit_mask": 2
+    },
+    "total_cases": 18,
+    "packages": {
+      "unicorn": "2.1.4",
+      "capstone": "5.0.9",
+      "pyelftools": "0.33"
+    }
+  },
+  "source_readback": {
+    "non_markdown_blobs_outside_docs": 123,
+    "mismatches": 0
+  },
+  "android": {
+    "fresh_run": false,
+    "reason": "Only private helpers unselected by live RGB rendering changed; Android/Kotlin/FFI and live render call sites unchanged",
+    "reused_checkpoint": 209,
+    "reused_run_id": 40010510000,
+    "reused_run_url": "https://github.com/Persie0/Playground/actions/runs/40010510000",
+    "reused_tested_source": "8db5fc8e6fe79fad9eb12e08076a6268dca6af6e",
+    "previous_emulator_tests": 28,
+    "previous_jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "previous_elf_alignment_bytes": 16384
+  },
+  "review": "Author whole-diff review, sequential execution; no separate reviewer",
+  "investigation_findings": [
+    "Y records translate by raw per-level origin and duplicate occupancies wrap as signed i32",
+    "The first invalid canvas point returns from the entire aggregation call after committing its prefix",
+    "Observed source worker aggregates only Y; generic selector-1 local indexing is separately mapped, not generalized",
+    "Every mask level directly samples base bytes on a shifted world grid, zeroing out-of-base coordinates without filtering or thresholding",
+    "Full single-VM chains connect RGB/chroma, builders, mask preparation/application, occupancy aggregation, accumulation, normalization/fill/collapse and RGB"
+  ],
+  "limits": [
+    "Native hash table capacity supplied; native growth/rehash not exercised",
+    "One-level contrast diagnostic block 0x325150..0x325188 skipped; image arithmetic unchanged",
+    "Checked aggregator limits exclusive owner endpoints to representable i32",
+    "Mask producer preserves arbitrary bytes; subsequent source-mask application still requires binary bytes",
+    "Live renderer remains independent RGB; camera/seam-derived warped patch/unit-mask provenance and camera/wrap/worker integration remain open",
+    "Physical exposure/seams/pixels/speed equality, preview/optimizer acceptance and exact JPEG remain open",
+    "No new APK release, fresh Android run or complete 1:1 claim"
+  ],
+  "build_notes": [
+    "First archive-mapping failure resolved by regenerating package artifacts with cargo clean --package photosphere-cleanroom, without product source workaround",
+    "First grouped suite passed 331; adjacent directly proven mask producer was added, then final grouped suite passed 332"
+  ],
+  "research_base": "b9ae8c71faf81181273166e3548c8d9895f8b69f"
+}
