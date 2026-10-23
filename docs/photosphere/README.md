@@ -1,5 +1,7 @@
 # Photo Sphere mapping index
 
+[Checkpoint 209](google-camera-photosphere-checkpoint-209-native-canvas-output.md) adds native canvas preparation and actual reduced-chroma output, plus the live compatibility JPEG even-extent crop rule. App main `98d2f25fc6c7`; final 327 Rust checks, 28 Android tests, both JNI/APKs and 16 KB alignment pass. Production warp/mask/occupancy joins and original-device equality remain open.
+
 [Checkpoint208](google-camera-photosphere-checkpoint-208-native-pyramid-composition.md) adds composed native color owners and complete masked canvas accumulation into app mainccd877ab. The single final batch passes320 Rust checks, with15 original accumulation/collapse cases and8 color joins. Native production warp/mask/channel/output integration remains open; the live renderer has not switched.
 
 [Checkpoint207](google-camera-photosphere-checkpoint-207-retained-flow-and-blend-owner.md) merges retained-source flow coordinates/gradients and native f32 sampling into app main3d7e6651. Final315 Rust checks and28 Android emulator tests pass; both JNI ABIs/APKs and16KB alignment pass in [run39982077784](https://github.com/Persie0/Playground/actions/runs/39982077784). Complete original accumulation/collapse calls correct the old owner offset and always-unit contrast-gain claims. Full renderer/device parity remains open.

@@ -1,0 +1,71 @@
+{
+  "checkpoint": 209,
+  "date": "2026-10-23",
+  "app_base": "ccd877ab77597400909574484b443261ac9df977",
+  "tested_implementation": "8db5fc8e6fe79fad9eb12e08076a6268dca6af6e",
+  "app_main": "98d2f25fc6c7444d20c04f6dc9ae4cadd4e68611",
+  "app_pr": 13,
+  "rust": {
+    "passed": 327,
+    "targets": 17,
+    "command": "cargo test --locked --offline --all-targets",
+    "features": "default: fast-jpeg, mmap-output"
+  },
+  "original": {
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "cases": {
+      "canvas": 4,
+      "normalize": 3,
+      "fill": 6,
+      "rgb": 4,
+      "jpeg_handoff": 3,
+      "composed": 3
+    },
+    "total": 23
+  },
+  "source_readback": {
+    "non_markdown_blobs_outside_docs": 120,
+    "mismatches": 0
+  },
+  "android": {
+    "run_id": 40010510000,
+    "url": "https://github.com/Persie0/Playground/actions/runs/40010510000",
+    "workflow_commit": "010658bcbb66759c6b20a4ab98d0e0e96491ee79",
+    "job_id": 120609364701,
+    "conclusion": "success",
+    "jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "apk_builds": true,
+    "elf_alignment_bytes": 16384,
+    "tests": 28,
+    "evidence_commit": "94e78b297373e3ece9d836660c349bbe97148ad7",
+    "evidence_pr": 14,
+    "evidence_merge": "53bfaafa7f7d62989758f611912424efd5410922",
+    "evidence_files": 9,
+    "public_artifacts": 0
+  },
+  "prior_evidence": {
+    "jvm_lint": "Checkpoint 206; unchanged Kotlin not rerun"
+  },
+  "scope": {
+    "live": "Compatibility profile applies native final JPEG even extents before rendering, coverage and GPano accounting",
+    "private": "Canvas initialization, world occupancy normalization, coarsest fill, reduced-chroma RGB crop, JPEG black-block neutralization and composed finish",
+    "pending": [
+      "Native camera-derived warped patches",
+      "Seam-to-source-mask provenance",
+      "World occupancy aggregation (next bridge 0x323bc4)",
+      "Camera/wrap callback dispatch",
+      "Physical capture/exposure/pixel/timing comparisons",
+      "Full native worker and exact encoding"
+    ]
+  },
+  "limits": [
+    "Composed cases use controlled full masks and empty occupancy tables",
+    "JPEG fixtures bypass finalization with already collapsed planes, use no-op modifier, and capture encoder input",
+    "Canvas constructor shares collapse-compatible geometry limits; composed finish currently zero-origin",
+    "Portable feature matrix and speed benchmarks were not repeated",
+    "No original-device parity or new APK release claim"
+  ]
+}
