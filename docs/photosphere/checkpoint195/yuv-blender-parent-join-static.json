@@ -1,0 +1,23 @@
+{
+  "asserted_instruction_count": 34,
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "execution_scope": "static selected-instruction and relocation assertions; no runtime object/image execution",
+  "parent_path": [
+    "Blend virtual +0x50 -> 0x32114c",
+    "region/crop validation -> 0x323310",
+    "input crop/view setup -> 0x31fb10",
+    "plane preparation -> 0x3a7d28",
+    "source pyramid -> 0x3297ec",
+    "mask -> 0x32a6a4",
+    "weighted/additive accumulation -> 0x323bc4 / 0x323f2c",
+    "three-plane normal/special collapse -> 0x32169c -> 0x32b348 / 0x32cb18",
+    "three-byte planar interleave -> 0x321718"
+  ],
+  "vtable": {
+    "address_point": "0x40cff8",
+    "blend_offset_20": "0x320058",
+    "collapse_offset_58": "0x32169c",
+    "interleave_offset_60": "0x321718",
+    "parent_offset_50": "0x32114c"
+  }
+}

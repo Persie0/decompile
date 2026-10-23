@@ -1,0 +1,153 @@
+{
+  "all_returned_and_matched": true,
+  "case_count": 6,
+  "cases": [
+    {
+      "destination_hex": "194e8320558a275c91a5a52a5f9431669b386da2a5a5a5a5a5a5a5a5a5",
+      "destination_length": 29,
+      "dst_stride": 11,
+      "height": 4,
+      "instructions_executed": 150,
+      "name": "offset_crop_5x4",
+      "output_height": 2,
+      "output_width": 3,
+      "reference_match": true,
+      "region": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "return_pc": "0x700000",
+      "strides": [
+        7,
+        8,
+        9
+      ],
+      "width": 5
+    },
+    {
+      "destination_hex": "01366b083d720f4479a5a5a512477c194e8320558aa5a5a5a5a5a5a5a5a5a5",
+      "destination_length": 31,
+      "dst_stride": 12,
+      "height": 2,
+      "instructions_executed": 150,
+      "name": "full_3x2",
+      "output_height": 2,
+      "output_width": 3,
+      "reference_match": true,
+      "region": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "return_pc": "0x700000",
+      "strides": [
+        5,
+        6,
+        7
+      ],
+      "width": 3
+    },
+    {
+      "destination_hex": "20558aa5a5a5a5a5a5a5a5a5",
+      "destination_length": 12,
+      "dst_stride": 5,
+      "height": 3,
+      "instructions_executed": 62,
+      "name": "single_pixel",
+      "output_height": 1,
+      "output_width": 1,
+      "reference_match": true,
+      "region": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "return_pc": "0x700000",
+      "strides": [
+        6,
+        7,
+        8
+      ],
+      "width": 4
+    },
+    {
+      "destination_hex": "083d720f4479164b801d528724598ea5a5194e8320558a275c912e6398356a9fa5a52a5f9431669b386da23f74a9467bb0a5a53b70a54277ac497eb35085ba578cc1a5a54c81b65388bd5a8fc46196cb689dd2a5a5a5a5a5a5a5a5a5",
+      "destination_length": 92,
+      "dst_stride": 17,
+      "height": 5,
+      "instructions_executed": 462,
+      "name": "odd_region_7x5",
+      "output_height": 5,
+      "output_width": 5,
+      "reference_match": true,
+      "region": [
+        1,
+        0,
+        5,
+        4
+      ],
+      "return_pc": "0x700000",
+      "strides": [
+        8,
+        10,
+        11
+      ],
+      "width": 7
+    },
+    {
+      "destination_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+      "destination_length": 28,
+      "dst_stride": 7,
+      "height": 3,
+      "instructions_executed": 55,
+      "name": "empty_width",
+      "output_height": 3,
+      "output_width": 0,
+      "reference_match": true,
+      "region": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "return_pc": "0x700000",
+      "strides": [
+        5,
+        6,
+        7
+      ],
+      "width": 4
+    },
+    {
+      "destination_hex": "a5a5a5a5a5a5a5",
+      "destination_length": 7,
+      "dst_stride": 9,
+      "height": 3,
+      "instructions_executed": 26,
+      "name": "empty_height",
+      "output_height": 0,
+      "output_width": 2,
+      "reference_match": true,
+      "region": [
+        1,
+        3,
+        2,
+        2
+      ],
+      "return_pc": "0x700000",
+      "strides": [
+        5,
+        6,
+        7
+      ],
+      "width": 4
+    }
+  ],
+  "entry": "0x321718",
+  "native_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "semantics": "copy the inclusive-coordinate region from three equal-sized byte planes into interleaved triplets in argument order; destination row stride is honored and row padding remains unchanged"
+}
