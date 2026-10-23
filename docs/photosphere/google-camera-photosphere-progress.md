@@ -1279,3 +1279,8 @@ Checkpoint192 Android closure: [Playground run39831708960](https://github.com/Pe
 ## 2026-10-23 — checkpoint 195: native planar interleave
 
 [Checkpoint 195](google-camera-photosphere-checkpoint-195-native-planar-interleave.md) pins the original LightCycle ELF and checks the YUV blender vtable/call path with 34 disassembly assertions. A fresh Unicorn run executes native routine 0x321718 in six layouts; all bytes and sentinel returns match. It confirms inclusive right/bottom crop coordinates, argument-ordered three-plane interleave, byte destination pitch, and untouched row padding/canaries. The corrected probe explicitly records that the initial half-open expectation was wrong. The app port is a bounded helper only; it does not change the RGB production renderer. Full parent/normalizer, seam choice, image equality, device performance and 1:1 parity remain open.
+
+
+## 2026-10-23 — checkpoint 196: packed region accessor
+
+[Checkpoint 196](google-camera-photosphere-checkpoint-196-packed-region-accessor.md) corrects the recovered checkpoint193–194 label for 0x32a474: static instructions and direct call sites identify an indexed container accessor, not a normalizer. A fresh Unicorn run executes the original routine for index0's dedicated field and indices1/2 from its vector, transporting three distinctive packed 64-bit pairs unchanged. Callers split the halves and combine them with bounds, supporting (but not proving) signed x/y coordinates. The object layout is synthetic; no Google heap or panorama was executed. No app getter was added. Downstream normalization, parent lifecycle, YCbCr ownership, seam choice and device equality remain open.
