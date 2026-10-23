@@ -24,7 +24,7 @@ HEAP_BASE = 0x800000
 STOP = 0x900000
 MALLOC = 0x3F19F4
 FREE = 0x3F1A98
-MEMMOVE = 0x3FBB60
+MEMCPY = 0x3FBB60
 FINALIZER = 0x33DC58
 
 with ELF.open("rb") as f:
@@ -102,7 +102,7 @@ def run_case(name, node_count, residual_caps, pair_arcs=()):
             emu.reg_write(UC_ARM64_REG_PC, emu.reg_read(UC_ARM64_REG_X30))
         elif address == FREE:
             emu.reg_write(UC_ARM64_REG_PC, emu.reg_read(UC_ARM64_REG_X30))
-        elif address == MEMMOVE:
+        elif address == MEMCPY:
             dst = emu.reg_read(UC_ARM64_REG_X0)
             src = emu.reg_read(UC_ARM64_REG_X1)
             n = emu.reg_read(UC_ARM64_REG_X2)
@@ -112,7 +112,7 @@ def run_case(name, node_count, residual_caps, pair_arcs=()):
 
     uc.hook_add(UC_HOOK_CODE, allocator, begin=MALLOC, end=MALLOC)
     uc.hook_add(UC_HOOK_CODE, allocator, begin=FREE, end=FREE)
-    uc.hook_add(UC_HOOK_CODE, allocator, begin=MEMMOVE, end=MEMMOVE)
+    uc.hook_add(UC_HOOK_CODE, allocator, begin=MEMCPY, end=MEMCPY)
     uc.reg_write(UC_ARM64_REG_SP, STACK_BASE + 0xF000)
     uc.reg_write(UC_ARM64_REG_X0, obj)
     uc.reg_write(UC_ARM64_REG_X30, STOP)
