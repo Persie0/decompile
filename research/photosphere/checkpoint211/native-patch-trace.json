@@ -1,0 +1,672 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "mapper_factory": "0x33e930",
+  "mapper_vptr": "0x40da08",
+  "mapper_slots": {
+    "0x0": "0x33e970",
+    "0x8": "0x33e9e0",
+    "0x10": "0x33ea50"
+  },
+  "functions": {
+    "0x31fb10": {
+      "bounded_bytes": 212,
+      "calls": [
+        {
+          "pc": "0x31fb7c",
+          "target": "#0x3b57fc"
+        },
+        {
+          "pc": "0x31fb88",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x31fbb4",
+          "target": "#0x3b57fc"
+        },
+        {
+          "pc": "0x31fbc0",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x31fbd8",
+          "target": "#0x3b7378"
+        },
+        {
+          "pc": "0x31fbe0",
+          "target": "#0x3b73e0"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x323310": {
+      "bounded_bytes": 896,
+      "calls": [
+        {
+          "pc": "0x323444",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x323480",
+          "target": "#0x3fbba0"
+        },
+        {
+          "pc": "0x3234a0",
+          "target": "#0x3fbba0"
+        },
+        {
+          "pc": "0x3234b8",
+          "target": "#0x33e930"
+        },
+        {
+          "pc": "0x3234e8",
+          "target": "x8"
+        },
+        {
+          "pc": "0x323504",
+          "target": "#0x325770"
+        },
+        {
+          "pc": "0x323524",
+          "target": "#0x3121bc"
+        },
+        {
+          "pc": "0x323530",
+          "target": "#0x3252b0"
+        },
+        {
+          "pc": "0x323540",
+          "target": "x8"
+        },
+        {
+          "pc": "0x323574",
+          "target": "#0x3b69a4"
+        },
+        {
+          "pc": "0x32358c",
+          "target": "#0x3b6e30"
+        },
+        {
+          "pc": "0x323594",
+          "target": "#0x3b6b58"
+        },
+        {
+          "pc": "0x3235a8",
+          "target": "#0x3b57fc"
+        },
+        {
+          "pc": "0x3235b4",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x3235dc",
+          "target": "#0x3b57fc"
+        },
+        {
+          "pc": "0x3235e8",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x323640",
+          "target": "#0x3b7378"
+        },
+        {
+          "pc": "0x323648",
+          "target": "#0x3b73e0"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x32334c",
+          "op": "b.ne",
+          "args": "#0x32359c"
+        },
+        {
+          "pc": "0x32336c",
+          "op": "b.ne",
+          "args": "#0x3235d0"
+        },
+        {
+          "pc": "0x3233b8",
+          "op": "stp",
+          "args": "xzr, xzr, [x20]"
+        },
+        {
+          "pc": "0x323404",
+          "op": "cmp",
+          "args": "w23, #1"
+        },
+        {
+          "pc": "0x323418",
+          "op": "b.le",
+          "args": "#0x323560"
+        },
+        {
+          "pc": "0x3234cc",
+          "op": "mov",
+          "args": "w1, #0xa"
+        },
+        {
+          "pc": "0x32351c",
+          "op": "sub",
+          "args": "w2, w8, w10"
+        },
+        {
+          "pc": "0x323520",
+          "op": "sub",
+          "args": "w3, w9, w11"
+        }
+      ]
+    },
+    "0x3252b0": {
+      "bounded_bytes": 1216,
+      "calls": [
+        {
+          "pc": "0x325310",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x325528",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x325564",
+          "target": "#0x3fbb60"
+        },
+        {
+          "pc": "0x32558c",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3255e4",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x325614",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x325620",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3256c8",
+          "target": "#0x325808"
+        },
+        {
+          "pc": "0x3256f8",
+          "target": "#0x325808"
+        },
+        {
+          "pc": "0x325724",
+          "target": "#0x325808"
+        },
+        {
+          "pc": "0x325754",
+          "target": "#0x325808"
+        },
+        {
+          "pc": "0x325760",
+          "target": "#0x3f40fc"
+        },
+        {
+          "pc": "0x325764",
+          "target": "#0x3fbbb0"
+        },
+        {
+          "pc": "0x325768",
+          "target": "#0x3fbbb0"
+        },
+        {
+          "pc": "0x32576c",
+          "target": "#0x3fbbb0"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x3253d4",
+          "op": "cbz",
+          "args": "w8, #0x3253c0"
+        },
+        {
+          "pc": "0x3253dc",
+          "op": "cbz",
+          "args": "w8, #0x3253c0"
+        },
+        {
+          "pc": "0x3253e4",
+          "op": "cbz",
+          "args": "w8, #0x3253c0"
+        }
+      ]
+    },
+    "0x325808": {
+      "bounded_bytes": 368,
+      "calls": [
+        {
+          "pc": "0x325910",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x325944",
+          "target": "#0x3fbb60"
+        },
+        {
+          "pc": "0x325970",
+          "target": "#0x3f40fc"
+        },
+        {
+          "pc": "0x325974",
+          "target": "#0x3fbbb0"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x325834",
+          "op": "cbnz",
+          "args": "w9, #0x3258b8"
+        },
+        {
+          "pc": "0x325860",
+          "op": "cbz",
+          "args": "w11, #0x325874"
+        },
+        {
+          "pc": "0x325868",
+          "op": "cbz",
+          "args": "w11, #0x325874"
+        },
+        {
+          "pc": "0x325870",
+          "op": "cbnz",
+          "args": "w11, #0x3258b8"
+        }
+      ]
+    },
+    "0x325770": {
+      "bounded_bytes": 152,
+      "calls": [
+        {
+          "pc": "0x3257d8",
+          "target": "#0x3b57fc"
+        },
+        {
+          "pc": "0x3257e4",
+          "target": "#0xf27d8"
+        },
+        {
+          "pc": "0x3257fc",
+          "target": "#0x3b7378"
+        },
+        {
+          "pc": "0x325804",
+          "target": "#0x3b73e0"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x33e930": {
+      "bounded_bytes": 64,
+      "calls": [
+        {
+          "pc": "0x33e93c",
+          "target": "#0x3f19f4"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x33ea50": {
+      "bounded_bytes": 852,
+      "calls": [
+        {
+          "pc": "0x33eaac",
+          "target": "#0x11771c"
+        },
+        {
+          "pc": "0x33eb14",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x33eb3c",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x33ebe4",
+          "target": "x8"
+        },
+        {
+          "pc": "0x33ec78",
+          "target": "#0x33eda4"
+        },
+        {
+          "pc": "0x33ec9c",
+          "target": "#0x3482f0"
+        },
+        {
+          "pc": "0x33eca4",
+          "target": "#0x3488d8"
+        },
+        {
+          "pc": "0x33ecdc",
+          "target": "#0x3f19f4"
+        },
+        {
+          "pc": "0x33ed08",
+          "target": "#0x348978"
+        },
+        {
+          "pc": "0x33ed1c",
+          "target": "x8"
+        },
+        {
+          "pc": "0x33ed38",
+          "target": "#0x34834c"
+        },
+        {
+          "pc": "0x33ed98",
+          "target": "#0x3b7378"
+        },
+        {
+          "pc": "0x33eda0",
+          "target": "#0x3b73e0"
+        }
+      ],
+      "selected_operations": []
+    },
+    "0x32114c": {
+      "bounded_bytes": 1360,
+      "calls": [
+        {
+          "pc": "0x32118c",
+          "target": "#0x323310"
+        },
+        {
+          "pc": "0x3211a4",
+          "target": "#0x31fb10"
+        },
+        {
+          "pc": "0x321204",
+          "target": "#0x3a7d28"
+        },
+        {
+          "pc": "0x32121c",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321224",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3212a4",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x3212c8",
+          "target": "#0x11fb6c"
+        },
+        {
+          "pc": "0x3212d8",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3212e0",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3212fc",
+          "target": "#0xf0b28"
+        },
+        {
+          "pc": "0x321318",
+          "target": "#0x11fb6c"
+        },
+        {
+          "pc": "0x321328",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321330",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321348",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321350",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321388",
+          "target": "#0x32a6a4"
+        },
+        {
+          "pc": "0x32139c",
+          "target": "#0x323f2c"
+        },
+        {
+          "pc": "0x3213a4",
+          "target": "#0x32a24c"
+        },
+        {
+          "pc": "0x3213e8",
+          "target": "#0x3297ec"
+        },
+        {
+          "pc": "0x3213f8",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321400",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321420",
+          "target": "#0x3297ec"
+        },
+        {
+          "pc": "0x321430",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321438",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x32144c",
+          "target": "#0x32a4fc"
+        },
+        {
+          "pc": "0x32145c",
+          "target": "#0x32a6a4"
+        },
+        {
+          "pc": "0x32146c",
+          "target": "#0x323bc4"
+        },
+        {
+          "pc": "0x321480",
+          "target": "#0x323f2c"
+        },
+        {
+          "pc": "0x3214a0",
+          "target": "x8"
+        },
+        {
+          "pc": "0x3214bc",
+          "target": "#0x3fbca0"
+        },
+        {
+          "pc": "0x3214ec",
+          "target": "#0x3297ec"
+        },
+        {
+          "pc": "0x3214fc",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321504",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321518",
+          "target": "#0x32a6a4"
+        },
+        {
+          "pc": "0x32152c",
+          "target": "#0x323f2c"
+        },
+        {
+          "pc": "0x321534",
+          "target": "#0x32a24c"
+        },
+        {
+          "pc": "0x32157c",
+          "target": "x8"
+        },
+        {
+          "pc": "0x32158c",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215a4",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215ac",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215c0",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215c8",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215e0",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215e8",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x3215fc",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321604",
+          "target": "#0x3f1a98"
+        },
+        {
+          "pc": "0x321664",
+          "target": "#0x3b7378"
+        },
+        {
+          "pc": "0x32166c",
+          "target": "#0x3b73e0"
+        },
+        {
+          "pc": "0x321680",
+          "target": "#0x3b7370"
+        },
+        {
+          "pc": "0x321690",
+          "target": "#0xed9c8"
+        },
+        {
+          "pc": "0x321698",
+          "target": "#0x3b73e0"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x32126c",
+          "op": "and",
+          "args": "w12, w8, #1"
+        },
+        {
+          "pc": "0x321270",
+          "op": "and",
+          "args": "w13, w9, #1"
+        },
+        {
+          "pc": "0x321274",
+          "op": "add",
+          "args": "w10, w12, w10, asr #1"
+        },
+        {
+          "pc": "0x321278",
+          "op": "add",
+          "args": "w11, w13, w11, asr #1"
+        },
+        {
+          "pc": "0x321284",
+          "op": "and",
+          "args": "w8, w8, #0xfffffffe"
+        },
+        {
+          "pc": "0x321288",
+          "op": "and",
+          "args": "w9, w9, #0xfffffffe"
+        }
+      ]
+    },
+    "0x329064": {
+      "bounded_bytes": 652,
+      "calls": [
+        {
+          "pc": "0x329084",
+          "target": "#0x140eac"
+        },
+        {
+          "pc": "0x329090",
+          "target": "#0x140eac"
+        },
+        {
+          "pc": "0x32909c",
+          "target": "#0x140eac"
+        },
+        {
+          "pc": "0x3290fc",
+          "target": "#0xf0b28"
+        }
+      ],
+      "selected_operations": [
+        {
+          "pc": "0x32915c",
+          "op": "sub",
+          "args": "w12, w11, w0"
+        },
+        {
+          "pc": "0x329168",
+          "op": "sub",
+          "args": "w13, w16, w17"
+        },
+        {
+          "pc": "0x32920c",
+          "op": "sbfx",
+          "args": "x7, x7, #1, #0x1f"
+        },
+        {
+          "pc": "0x329258",
+          "op": "sbfx",
+          "args": "x5, x5, #1, #0x1f"
+        }
+      ]
+    }
+  },
+  "mapper_consumer": {
+    "step": 10,
+    "context_storage": "+0x8",
+    "source_index": "original x1",
+    "source_rgb_wrapper": "original x2 passed as mapper x5",
+    "output_offset": [
+      0,
+      0
+    ],
+    "thread_count": "parent+0x200, serial when <=1"
+  },
+  "scope": "The concrete FastPixelMapper entry is statically resolved. Runtime fixtures replace its virtual call, so camera mapping and threaded execution remain unproven."
+}
