@@ -1,0 +1,58 @@
+{
+  "native_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "processor_vtable": "0x40cff8",
+  "native_addresses": {
+    "Blend": "0x320058",
+    "per_channel_worker": "0x32114c",
+    "collapse_three_planes": "0x32169c",
+    "channel_join": "0x321718",
+    "pyramid_accumulator": "0x323f2c",
+    "weighted_i16_block": "0x324f80"
+  },
+  "verified_live_call_chain": [
+    "0x320058 Blend is vtable slot +0x20",
+    "Blend dispatches three per-channel operations through slot +0x50 (0x32114c)",
+    "0x32114c enters 0x323f2c for per-band source accumulation; 0x324f80 is its weighted signed-i16 block",
+    "same vtable slot +0x58 is the three-plane collapse; +0x60 is byte-plane interleave"
+  ],
+  "runtime_probe": {
+    "entry_dispatch": "vtable[+0x60] -> 0x321718",
+    "region_inclusive": [
+      1,
+      1,
+      4,
+      3
+    ],
+    "plane_shape": [
+      5,
+      4
+    ],
+    "plane_strides_bytes": [
+      8,
+      9,
+      10
+    ],
+    "destination_stride_bytes": 19,
+    "return_pc": "0x70000000",
+    "dispatches": [
+      {
+        "pc": "0x321718",
+        "x0_this": "0x72000000",
+        "x1": "0x72002000",
+        "x2": "0x72002020",
+        "x3": "0x72002040",
+        "x4": "0x72001000",
+        "x5": "0x72002060"
+      }
+    ],
+    "native_output_hex": "11579d145aa0175da31a60a6cccccccccccccc1e64aa2167ad246ab0276db3cccccccccccccc2b71b72e74ba3177bd347ac0cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "expected_output_hex": "11579d145aa0175da31a60a6cccccccccccccc1e64aa2167ad246ab0276db3cccccccccccccc2b71b72e74ba3177bd347ac0cccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "all_bytes_match": true,
+    "invalid_memory_accesses": []
+  },
+  "limits": [
+    "The runtime invocation exercises the native class-vtable channel join, while the upstream Blend->worker->accumulator relation is established by original-ELF callsite/vtable checks.",
+    "The native weighted block's saved coefficient registers are both fixed at 1.0; the engine helper's generalized scale range is not evidenced as a production input.",
+    "This probe does not run a full camera render or prove which external caller invokes the channel join after collapse."
+  ]
+}
