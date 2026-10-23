@@ -1,0 +1,78 @@
+{
+  "checkpoint": 211,
+  "date": "2026-10-23",
+  "app_base": "5ed46544b2310f27e443a0d5c262e511593a76b5",
+  "app_main": "15a976558d359ee62ab584b11191540ecf0da319",
+  "app_pr": 16,
+  "tested_implementation": "d93a5033b8b38ac624ae97109700c98d7cf822fd",
+  "local_commit": "c1b4a4a",
+  "rust": {
+    "command": "cargo test --locked --offline --all-targets",
+    "features": "default: fast-jpeg, mmap-output",
+    "passed": 335,
+    "targets": 17,
+    "failed": 0
+  },
+  "original": {
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "fixture_cases": 26,
+    "extension_cases": 10,
+    "crop_cases": 4,
+    "handoff_cases": 6,
+    "whole_worker_cases": 6,
+    "whole_worker_sources": 7,
+    "built_owners": 21,
+    "built_plane_hashes": 70,
+    "cumulative_canvas_plane_hashes": 70,
+    "cumulative_canvas_samples": 8505,
+    "final_rgb_hashes": 6,
+    "packages": {
+      "unicorn": "2.1.4",
+      "capstone": "5.0.9",
+      "pyelftools": "0.33"
+    }
+  },
+  "source_readback": {
+    "non_markdown_blobs_outside_docs": 126,
+    "mismatches": 0
+  },
+  "android": {
+    "fresh_run": false,
+    "reason": "Only private unselected helpers changed; Android/Kotlin/FFI/live render call sites unchanged",
+    "reused_checkpoint": 209,
+    "reused_run_id": 40010510000,
+    "reused_run_url": "https://github.com/Persie0/Playground/actions/runs/40010510000",
+    "reused_tested_source": "8db5fc8e6fe79fad9eb12e08076a6268dca6af6e",
+    "previous_emulator_tests": 28,
+    "previous_jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "previous_elf_alignment_bytes": 16384
+  },
+  "review": "Author whole-diff review, sequential execution; no separate reviewer",
+  "investigation_findings": [
+    "0x323310 clips inclusive source bounds, zeroes a new RGB patch and invokes concrete FastPixelMapper 0x33ea50 via factory vptr 0x40da08",
+    "0x31fb10 returns an immutable strided byte-mask view with clipped-minus-source offsets",
+    "0x3252b0 extends whole valid RGB triplets into mask-zero partial-black holes in row-major/FIFO L/R/U/D order; it does not multiply RGB by a mask",
+    "0x32114c uses signed even Y origins and phase-augmented chroma extents with truncating half-origin aligned to even",
+    "0x329064 subtracts the Y canvas origin before crop-local Y/half-chroma indexing",
+    "Complete original source worker executes in one VM with a declared controlled mapper; Rust source/canvas planes, occupancy and output match"
+  ],
+  "harness_notes": [
+    "The inherited synthetic descriptor initially lacked bit depth 8 at +0x18; supplying the correct field resolved the native descriptor assertion without bypassing fatal checks",
+    "Defined GLOB_DAT/JUMP_SLOT symbols are now resolved to local ELF symbols for native vtables/destructor dispatch; storage constructor retains channels/bit depth/sample bytes",
+    "Thin-ROI cases skip only nonfatal logging from 0x323560 to 0x323548 and execute original status predicates",
+    "Existing one-level-contrast diagnostic skip 0x325150..0x325188 retained; image arithmetic unchanged",
+    "A preliminary grouped run covered five worker cases; final complete run adds phased canvas and odd-offset crop"
+  ],
+  "limits": [
+    "Mapper virtual 0x33ea50 supplies controlled RGB; actual camera projection and threads are not executed",
+    "Production seam/RLE-to-binary unit-mask provenance remains open; graphcut value 100 is not assumed to equal unit-mask byte 1",
+    "Top-down positive strides, existing color minimum dimensions/depth, signed even origins, binary coefficient masks and representable-i32 owner endpoints remain host contracts",
+    "RGB extension reserves one linear index per pixel; native uses two frontier vectors, so memory/allocation behavior and phone speed are not claimed",
+    "Live renderer remains independent RGB; native YUV selection, actual camera/JPEG producer, wrap selection, physical images/exposure/sensors/timing and exact encoding remain open",
+    "No fresh Android/Actions run, new APK release or complete 1:1 claim"
+  ],
+  "research_base": "f57ec97b6274ff5ca86dbfc7a50e6aefd8e01dad"
+}
