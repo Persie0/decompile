@@ -1,0 +1,447 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entries": [
+    "0x3a7d28",
+    "0x11fb6c",
+    "0x3297ec"
+  ],
+  "cases": [
+    {
+      "width": 4,
+      "height": 4,
+      "levels": 3,
+      "pattern": "black",
+      "owners": [
+        [
+          {
+            "width": 4,
+            "height": 4,
+            "hash": "88201fb960ff6465"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "77e875b1c7b6a32d"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "a8c7f832281a39c5"
+          }
+        ],
+        [
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "e604823a249029bf"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "fe114afd254ad2c5"
+          }
+        ],
+        [
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "e604823a249029bf"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "fe114afd254ad2c5"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 4,
+      "height": 4,
+      "levels": 3,
+      "pattern": "white",
+      "owners": [
+        [
+          {
+            "width": 4,
+            "height": 4,
+            "hash": "88201fb960ff6465"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "77e875b1c7b6a32d"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "98b9ac6e8608a335"
+          }
+        ],
+        [
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "e604823a249029bf"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "fe114afd254ad2c5"
+          }
+        ],
+        [
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "e604823a249029bf"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "fe114afd254ad2c5"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 7,
+      "height": 5,
+      "levels": 3,
+      "pattern": "red",
+      "owners": [
+        [
+          {
+            "width": 7,
+            "height": 5,
+            "hash": "3aefc885e76ecb37"
+          },
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "81d23fd7003c2305"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "f042d64878a06925"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "5467b0da1d106495"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "34641a7aaff239f5"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "5467b0da1d106495"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "3e3d6f7ad00beafd"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 7,
+      "height": 5,
+      "levels": 3,
+      "pattern": "green",
+      "owners": [
+        [
+          {
+            "width": 7,
+            "height": 5,
+            "hash": "3aefc885e76ecb37"
+          },
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "81d23fd7003c2305"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "cf728e3cdce4c11d"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "5467b0da1d106495"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "2fd5d6531c22e085"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "5467b0da1d106495"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "c647a3b9acd4a1f5"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 7,
+      "height": 5,
+      "levels": 3,
+      "pattern": "blue",
+      "owners": [
+        [
+          {
+            "width": 7,
+            "height": 5,
+            "hash": "3aefc885e76ecb37"
+          },
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "81d23fd7003c2305"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "39b4573ab3a6a355"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "5467b0da1d106495"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "3e3d6f7ad00beafd"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 3,
+            "hash": "5467b0da1d106495"
+          },
+          {
+            "width": 3,
+            "height": 2,
+            "hash": "5fce417185a7a4ed"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 9,
+      "height": 7,
+      "levels": 3,
+      "pattern": "ramps",
+      "owners": [
+        [
+          {
+            "width": 9,
+            "height": 7,
+            "hash": "f5766f5a6a3964ac"
+          },
+          {
+            "width": 5,
+            "height": 4,
+            "hash": "9e6ff382bcd3a309"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "913bc5c81ed290dd"
+          }
+        ],
+        [
+          {
+            "width": 5,
+            "height": 4,
+            "hash": "52552dc6178f79fc"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "7463e3c804e5e13f"
+          }
+        ],
+        [
+          {
+            "width": 5,
+            "height": 4,
+            "hash": "c80e2e30f39bcd51"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "7f2120212e175799"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 6,
+      "height": 8,
+      "levels": 4,
+      "pattern": "ramps",
+      "owners": [
+        [
+          {
+            "width": 6,
+            "height": 8,
+            "hash": "14fcccbbe9fbf189"
+          },
+          {
+            "width": 4,
+            "height": 5,
+            "hash": "c4cf99187c8d0fe3"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "3da37d6a8319996c"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "6a52263de20ce2e4"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 5,
+            "hash": "61306256a7da42aa"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "b9627f3e1c7589af"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "0f3a2c11b0f9a92f"
+          }
+        ],
+        [
+          {
+            "width": 4,
+            "height": 5,
+            "hash": "78437e41383fe1e9"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "944fad734acefc8a"
+          },
+          {
+            "width": 2,
+            "height": 2,
+            "hash": "bb29ae2d0f316d58"
+          }
+        ]
+      ]
+    },
+    {
+      "width": 33,
+      "height": 31,
+      "levels": 5,
+      "pattern": "ramps",
+      "owners": [
+        [
+          {
+            "width": 33,
+            "height": 31,
+            "hash": "7c4e2431a3150360"
+          },
+          {
+            "width": 17,
+            "height": 16,
+            "hash": "2fed4fbe2d9ff752"
+          },
+          {
+            "width": 9,
+            "height": 9,
+            "hash": "6ec1b4cd7fb29fae"
+          },
+          {
+            "width": 5,
+            "height": 5,
+            "hash": "4ef782062c7b5a14"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "6ccafd48e8e39621"
+          }
+        ],
+        [
+          {
+            "width": 17,
+            "height": 16,
+            "hash": "c3bd3ac3c4683cd2"
+          },
+          {
+            "width": 9,
+            "height": 9,
+            "hash": "ab61df89a5ce6f19"
+          },
+          {
+            "width": 5,
+            "height": 5,
+            "hash": "ec84f7f9c2e9aba2"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "f8ae73ba9c427d40"
+          }
+        ],
+        [
+          {
+            "width": 17,
+            "height": 16,
+            "hash": "4dadfd004636f466"
+          },
+          {
+            "width": 9,
+            "height": 9,
+            "hash": "aa9756187426c070"
+          },
+          {
+            "width": 5,
+            "height": 5,
+            "hash": "01dd7273dcca1b2e"
+          },
+          {
+            "width": 3,
+            "height": 3,
+            "hash": "fab68081f2ad90b0"
+          }
+        ]
+      ]
+    }
+  ]
+}

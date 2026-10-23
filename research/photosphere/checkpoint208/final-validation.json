@@ -1,0 +1,33 @@
+{
+  "checkpoint": 208,
+  "app_baseline": "3d7e665146abfc22d6775b597b4cbfe7e2ca4e4d",
+  "tested_source": "7305eb978ed34c679112d73a30503d8c4e5ace31",
+  "app_main": "ccd877ab77597400909574484b443261ac9df977",
+  "app_pr": 12,
+  "rust": {
+    "passed": 320,
+    "failed": 0,
+    "targets": 17,
+    "command": "cargo test --locked --offline --all-targets",
+    "batches": 1
+  },
+  "native": {
+    "whole_accumulation_collapse_cases": 15,
+    "color_cases": 8,
+    "color_builder_calls": 24,
+    "color_planes": 65,
+    "static_instruction_assertions": 22
+  },
+  "readback": {
+    "non_documentation_blobs": 123,
+    "mismatches": []
+  },
+  "android": {
+    "fresh_run": false,
+    "reused_run": 39982077784,
+    "reason": "Private native composition only; Android/FFI/capture/UI and renderer call sites unchanged"
+  },
+  "review": "separate self-review",
+  "production_renderer_switched": false,
+  "full_parity": false
+}
