@@ -8,7 +8,7 @@
   "execution": {
     "harness": "seam-native-finalizer-unicorn.py",
     "runtime": "Unicorn ARM64 emulation of original ELF instructions",
-    "intercepted_imports": ["malloc at 0x3f19f4", "free at 0x3f1a98", "memmove at 0x3fbb60"],
+    "intercepted_imports": ["malloc at 0x3f19f4", "free at 0x3f1a98", "memcpy at 0x3fbb60"],
     "solver_fields": {
       "node_count": "+0x08",
       "source_id": "+0x0c",
@@ -60,7 +60,7 @@
       "residual_capacities": {"4": 10000000000000, "8": 10000, "9": 10000},
       "pair_arcs": [[0, 1, 8, 9]],
       "pixel_labels": [1, 1],
-      "meaning": "A positive pixel-1-to-sink residual and connected pairwise residual cause the sink flood to label both pixels 1."
+      "meaning": "A positive pixel-0-to-sink residual and connected pairwise residual cause the sink flood to label both pixels 1."
     }
   ]
 }
