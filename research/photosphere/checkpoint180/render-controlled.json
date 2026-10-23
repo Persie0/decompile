@@ -1,0 +1,125 @@
+{
+  "order": "ABBA",
+  "results": [
+    {
+      "capture_alignment_ms": 374.880877,
+      "decoded_pixel_hashes": [
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a"
+      ],
+      "duplicate_restore_ms": 365.099039,
+      "jpeg_quality": 95,
+      "multiband_levels": 10,
+      "output_width": 4096,
+      "source_count": 6,
+      "source_size": [
+        1024,
+        768
+      ],
+      "threads": 2,
+      "trials_ms": [
+        7852.693246000001,
+        7700.493095,
+        8463.031324,
+        7720.2532,
+        7643.50552
+      ],
+      "label": "before",
+      "binary_sha256": "9f619823c9d5297ab099635f14d87cd60f5d46e94b350dce9e02e1e40df0fafd",
+      "wall_seconds": 41.010528564453125
+    },
+    {
+      "capture_alignment_ms": 936.473107,
+      "decoded_pixel_hashes": [
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a"
+      ],
+      "duplicate_restore_ms": 456.782797,
+      "jpeg_quality": 95,
+      "multiband_levels": 10,
+      "output_width": 4096,
+      "source_count": 6,
+      "source_size": [
+        1024,
+        768
+      ],
+      "threads": 2,
+      "trials_ms": [
+        6855.194475,
+        9219.147741,
+        9749.411624,
+        9621.782659,
+        16861.93749
+      ],
+      "label": "after",
+      "binary_sha256": "d08f58cd4e6de6016bff0265f041d670a24c9310ff4013c0e856777c88a79498",
+      "wall_seconds": 54.752943992614746
+    },
+    {
+      "capture_alignment_ms": 345.245951,
+      "decoded_pixel_hashes": [
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a"
+      ],
+      "duplicate_restore_ms": 352.625663,
+      "jpeg_quality": 95,
+      "multiband_levels": 10,
+      "output_width": 4096,
+      "source_count": 6,
+      "source_size": [
+        1024,
+        768
+      ],
+      "threads": 2,
+      "trials_ms": [
+        23793.775057000003,
+        5729.423323,
+        6416.159375,
+        5923.318681,
+        5780.121933
+      ],
+      "label": "after",
+      "binary_sha256": "d08f58cd4e6de6016bff0265f041d670a24c9310ff4013c0e856777c88a79498",
+      "wall_seconds": 49.263243436813354
+    },
+    {
+      "capture_alignment_ms": 340.61899,
+      "decoded_pixel_hashes": [
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a",
+        "f5e0e098beae509a"
+      ],
+      "duplicate_restore_ms": 348.73289600000004,
+      "jpeg_quality": 95,
+      "multiband_levels": 10,
+      "output_width": 4096,
+      "source_count": 6,
+      "source_size": [
+        1024,
+        768
+      ],
+      "threads": 2,
+      "trials_ms": [
+        8795.351676999999,
+        11941.820703,
+        11229.851762999999,
+        7456.331192000001,
+        7367.390827
+      ],
+      "label": "before",
+      "binary_sha256": "9f619823c9d5297ab099635f14d87cd60f5d46e94b350dce9e02e1e40df0fafd",
+      "wall_seconds": 48.43690037727356
+    }
+  ]
+}

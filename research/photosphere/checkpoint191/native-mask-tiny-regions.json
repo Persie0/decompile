@@ -1,0 +1,3961 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "native_calls": 32,
+  "note": "Only post-read record bound and synthetic padding differ; native instructions are unchanged.",
+  "padding_dependence_confirmed": true,
+  "cases": [
+    {
+      "padding": 167,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [
+        [
+          "allocation",
+          24
+        ],
+        [
+          "memmove",
+          12
+        ],
+        [
+          "free"
+        ]
+      ],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              25561
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              507
+            ],
+            [
+              0,
+              0,
+              1005
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [
+        [
+          "allocation",
+          24
+        ],
+        [
+          "memmove",
+          12
+        ],
+        [
+          "free"
+        ]
+      ],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -29090
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              501
+            ],
+            [
+              0,
+              0,
+              1002
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        2,
+        2
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50
+            ],
+            [
+              72,
+              109
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50
+            ],
+            [
+              72,
+              109
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        2,
+        2
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50
+            ],
+            [
+              72,
+              109
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50
+            ],
+            [
+              72,
+              109
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              2668
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              507
+            ],
+            [
+              1,
+              1,
+              1005
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        2,
+        2
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 4
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50
+            ],
+            [
+              72,
+              109
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50
+            ],
+            [
+              72,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -14563,
+              -18203
+            ],
+            [
+              -10,
+              -4
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              1,
+              4
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        2,
+        2
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50
+            ],
+            [
+              72,
+              109
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50
+            ],
+            [
+              72,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              -32767
+            ],
+            [
+              -19,
+              3635
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              501
+            ],
+            [
+              1,
+              1,
+              1002
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              2668
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              507
+            ],
+            [
+              1,
+              1,
+              1005
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 4
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              72,
+              0,
+              146
+            ],
+            [
+              0,
+              168,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -14563,
+              -18203
+            ],
+            [
+              -10,
+              -4
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              1,
+              4
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              72,
+              0,
+              146
+            ],
+            [
+              0,
+              168,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              -32767
+            ],
+            [
+              -19,
+              3635
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              501
+            ],
+            [
+              1,
+              1,
+              1002
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        4,
+        4
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            4,
+            4
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87,
+              124
+            ],
+            [
+              72,
+              109,
+              146,
+              183
+            ],
+            [
+              131,
+              168,
+              205,
+              242
+            ],
+            [
+              190,
+              227,
+              8,
+              45
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87,
+              124
+            ],
+            [
+              72,
+              109,
+              146,
+              183
+            ],
+            [
+              131,
+              168,
+              205,
+              242
+            ],
+            [
+              190,
+              227,
+              8,
+              45
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767,
+              -19
+            ],
+            [
+              -10,
+              -9,
+              -8
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767,
+              -19
+            ],
+            [
+              -10,
+              -9,
+              -8
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        4,
+        4
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            4,
+            4
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87,
+              124
+            ],
+            [
+              72,
+              109,
+              146,
+              183
+            ],
+            [
+              131,
+              168,
+              205,
+              242
+            ],
+            [
+              190,
+              227,
+              8,
+              45
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87,
+              124
+            ],
+            [
+              72,
+              109,
+              146,
+              183
+            ],
+            [
+              131,
+              168,
+              205,
+              242
+            ],
+            [
+              190,
+              227,
+              8,
+              45
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767,
+              -19
+            ],
+            [
+              -10,
+              -9,
+              -8
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767,
+              -19
+            ],
+            [
+              -10,
+              -9,
+              -8
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        4,
+        4
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 9
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            4,
+            4
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87,
+              124
+            ],
+            [
+              72,
+              109,
+              146,
+              183
+            ],
+            [
+              131,
+              168,
+              205,
+              242
+            ],
+            [
+              190,
+              227,
+              8,
+              45
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0,
+              124
+            ],
+            [
+              72,
+              0,
+              146,
+              0
+            ],
+            [
+              0,
+              168,
+              0,
+              242
+            ],
+            [
+              190,
+              0,
+              8,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767,
+              -19
+            ],
+            [
+              -10,
+              -9,
+              -8
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -14563,
+              -14563,
+              -8
+            ],
+            [
+              -4,
+              -4,
+              -3
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              1,
+              0,
+              4
+            ],
+            [
+              2,
+              0,
+              4
+            ],
+            [
+              0,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              2,
+              1,
+              4
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              4
+            ],
+            [
+              2,
+              2,
+              4
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 167,
+      "source_size": [
+        4,
+        4
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 4
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            4,
+            4
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87,
+              124
+            ],
+            [
+              72,
+              109,
+              146,
+              183
+            ],
+            [
+              131,
+              168,
+              205,
+              242
+            ],
+            [
+              190,
+              227,
+              8,
+              45
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0,
+              124
+            ],
+            [
+              72,
+              0,
+              146,
+              0
+            ],
+            [
+              0,
+              168,
+              0,
+              242
+            ],
+            [
+              190,
+              0,
+              8,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767,
+              -19
+            ],
+            [
+              -10,
+              -9,
+              -8
+            ],
+            [
+              -1,
+              0,
+              1
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              -32767,
+              0
+            ],
+            [
+              -10,
+              -4,
+              -4
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              2,
+              1,
+              5
+            ],
+            [
+              1,
+              2,
+              5
+            ],
+            [
+              2,
+              2,
+              4
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [
+        [
+          "allocation",
+          24
+        ],
+        [
+          "memmove",
+          12
+        ],
+        [
+          "free"
+        ]
+      ],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -7281
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              6
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -2
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              6
+            ],
+            [
+              1,
+              1,
+              3
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 4
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              72,
+              0,
+              146
+            ],
+            [
+              0,
+              168,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -14563,
+              -18203
+            ],
+            [
+              -10,
+              -4
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              1,
+              4
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 0,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              72,
+              0,
+              146
+            ],
+            [
+              0,
+              168,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              -32767
+            ],
+            [
+              -19,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [
+        [
+          "allocation",
+          24
+        ],
+        [
+          "memmove",
+          12
+        ],
+        [
+          "free"
+        ]
+      ],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              3649
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              57
+            ],
+            [
+              0,
+              0,
+              105
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768
+            ]
+          ],
+          "mask": [
+            [
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [
+        [
+          "allocation",
+          24
+        ],
+        [
+          "memmove",
+          12
+        ],
+        [
+          "free"
+        ]
+      ],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -7278
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              51
+            ],
+            [
+              0,
+              0,
+              102
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        1,
+        1
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              13
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            1,
+            1
+          ],
+          "coefficients_before": [
+            [
+              -32768
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "all",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -735
+            ]
+          ],
+          "mask": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              57
+            ],
+            [
+              1,
+              1,
+              105
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        0,
+        0
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 4
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              72,
+              0,
+              146
+            ],
+            [
+              0,
+              168,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              -14563,
+              -18203
+            ],
+            [
+              -10,
+              -4
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              0,
+              0,
+              4
+            ],
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              0,
+              1,
+              5
+            ],
+            [
+              1,
+              1,
+              4
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    },
+    {
+      "padding": 17,
+      "source_size": [
+        3,
+        3
+      ],
+      "levels": 2,
+      "threshold": 1,
+      "pattern": "checker",
+      "origin": [
+        1,
+        1
+      ],
+      "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+      "error": null,
+      "return_pc": "0x70000000",
+      "invalid_accesses": [],
+      "hits": {
+        "0x32a6a4": 1,
+        "0x32ad24": 1,
+        "0x3121bc": 1,
+        "0x39b77c": 1,
+        "0x32ab58": 2
+      },
+      "scaffolding": [],
+      "outputs": [
+        {
+          "level": 0,
+          "size": [
+            3,
+            3
+          ],
+          "coefficients_before": [
+            [
+              13,
+              50,
+              87
+            ],
+            [
+              72,
+              109,
+              146
+            ],
+            [
+              131,
+              168,
+              205
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              50,
+              0
+            ],
+            [
+              72,
+              0,
+              146
+            ],
+            [
+              0,
+              168,
+              0
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [],
+          "mask_restored": true,
+          "padding_unchanged": true
+        },
+        {
+          "level": 1,
+          "size": [
+            2,
+            2
+          ],
+          "coefficients_before": [
+            [
+              -32768,
+              -32767
+            ],
+            [
+              -19,
+              -10
+            ]
+          ],
+          "coefficients_after": [
+            [
+              0,
+              -32767
+            ],
+            [
+              -19,
+              -634
+            ]
+          ],
+          "mask": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "boundary_records": [
+            [
+              1,
+              1,
+              51
+            ],
+            [
+              1,
+              1,
+              102
+            ]
+          ],
+          "mask_restored": true,
+          "padding_unchanged": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[package]
+name = "gamma-order-reproduction"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+photosphere-cleanroom = { path = "../../../../engine" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+serde_json = "1"

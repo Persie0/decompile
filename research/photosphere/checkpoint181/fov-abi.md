@@ -1,0 +1,19 @@
+# Checkpoint 181: reset FOV ABI trace
+
+## Result
+
+The reset FOV is **not proven unused**. The incoming scalar is carried in callee-saved `s8` through the JNI wrapper and common helper, and the helper writes it to BSS `0x4170f8` before making the session-builder virtual call. At that call, the scalar is not placed in the AArch64 floating-point argument bank (`s0`–`s7`) or spilled as a stack argument. However, `s8` still holds the scalar at the call boundary, and the indirect callee can also observe owner/global state. A callee-saved register is not an ABI parameter, and its live value alone is not evidence of semantic consumption. The ABI evidence rules out an ordinary explicit FOV parameter to this call; it does not rule out an implementation-specific read of `s8`, the BSS slot, or other shared state by the virtual target.
+
+## Trace evidence
+
+ELF: `research/native/liblightcycle.so`, 4,286,776 bytes, SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. The hash-guarded disassembly/assertion probe is `tools/photosphere/checkpoint181/fov_abi_trace.py`.
+
+- Reset JNI wrapper `0xedb8c` saves incoming `s0` into callee-saved `s8` at `0xedbb4`. After string/session setup and a virtual call at `0xedc40`, it restores `s8` to `s0` at `0xedc50` and calls common helper `0xed84c` at `0xedc60`.
+- Common helper `0xed84c` copies `s0` to `s8` (`0xed888`) and writes `s8` through the GOT slot loaded at `0xed89c` (`0xed8a0`). The prior relocation map identifies that slot as `0x412018` → BSS `0x4170f8`.
+- Before the builder call, the helper constructs integer/pointer arguments in `x0`–`x7`; it loads the receiver from the singleton at `0xed8fc`, then the virtual target from vtable offset `+0x10` at `0xed920` and calls it at `0xed924`. Immediately before that call, there is no `s8`→`s0`–`s7` move and no stack spill of `s8`. `s0`–`s7` are caller-saved under AArch64 PCS and have been exposed to intervening calls; `s8` is callee-saved and still contains the FOV, but is outside the normal floating-point argument bank.
+- Float setup for an earlier call is explicit: `d0` is cleared and `s1` is loaded with `0x3e4ccccd` (0.2f) at `0xed8cc`/`0xed8dc` before `0x340560`. This is not the reset FOV. The helper's stack slot at `[sp,#0x1c]` stores `w0` (an integer/mode value), not the FOV. The `d8` stack save is the caller's preserved register value, not a store of the current `s8` FOV.
+- Init uses the same singleton storage location: `0xeda50` loads the GOT `0x412010` slot, and if empty, `0xeda84` calls owner/camera constructor `0x10efd0`; its result is stored back at `0xeda90`. Reset's builder receiver is loaded from that same slot at `0xed8fc`. Thus Init's owner is also the reset helper's builder receiver. The existing source-camera join shows JPEG registration separately obtaining a per-image model through a virtual `+0x10` call on its `x22` session/image object (`0x0f1e9c`–`0x0f1eb0`), then using that model's `+0x70`/`+0x68` setup and aligner `+0x28` registration. The shared vtable offset does not establish that the receiver, target, or returned object is the Init owner; that identity/data edge remains unproven.
+
+## Limits and next decisive evidence
+
+This pass establishes the ABI boundary and the BSS write, not the downstream semantic use of the value. No conclusion that the reset FOV is ignored is justified: the builder target is indirect, and this trace does not resolve its implementation or subsequent reads of the BSS state. Nor does the common `+0x10` slot establish that Init's owner supplies the JPEG source-camera model. Resolving those questions requires identifying the concrete virtual targets/object identities and tracing the per-image model's FOV producer. No engine or GitHub source was changed; no physical calibration claim follows from this trace.

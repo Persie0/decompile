@@ -1,0 +1,74 @@
+{
+  "repository": "Persie0/PhotosphereCleanroom",
+  "commit": "dc63b36357f965fb95630204c08491f35e669f85",
+  "files": 13,
+  "bytes": 205215,
+  "all_verified": true,
+  "results": [
+    {
+      "path": "docs/validation/checkpoint190/chroma-domain-red.txt",
+      "bytes": 2728,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/chroma-green.txt",
+      "bytes": 2463,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/chroma-live-driver.txt",
+      "bytes": 10887,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/chroma-red.txt",
+      "bytes": 4392,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/local-report.md",
+      "bytes": 3147,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/local-rust-summary.json",
+      "bytes": 14493,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/preliminary-default-with-temporary-driver.txt",
+      "bytes": 40201,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/preliminary-portable-incomplete.txt",
+      "bytes": 1766,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/rust-default.txt",
+      "bytes": 38438,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/rust-jni.txt",
+      "bytes": 38840,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/rust-portable.txt",
+      "bytes": 31135,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/source-inventory-before-jni.json",
+      "bytes": 13490,
+      "verified": true
+    },
+    {
+      "path": "docs/validation/checkpoint190/source-readback.json",
+      "bytes": 3235,
+      "verified": true
+    }
+  ]
+}

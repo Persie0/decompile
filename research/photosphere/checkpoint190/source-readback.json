@@ -1,0 +1,118 @@
+{
+  "app_numerical_source": "092c8db122172bbe095d86c160d451c1e99e6804",
+  "app_qualified_source": "b12589791e4ea9f2c70569ababe879efb8c67964",
+  "app_source_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "b12589791e4ea9f2c70569ababe879efb8c67964",
+    "files": 7,
+    "bytes": 103581,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "src/lib.rs",
+        "bytes": 3389,
+        "verified": true
+      },
+      {
+        "path": "src/native_thumbnail.rs",
+        "bytes": 20233,
+        "verified": true
+      },
+      {
+        "path": "src/native_chroma.rs",
+        "bytes": 10024,
+        "verified": true
+      },
+      {
+        "path": "tests/fixtures/native_chroma_resize.json",
+        "bytes": 42386,
+        "verified": true
+      },
+      {
+        "path": "docs/NATIVE_CHROMA_RESIZE.md",
+        "bytes": 3603,
+        "verified": true
+      },
+      {
+        "path": "docs/NATIVE_SOURCE_PYRAMID.md",
+        "bytes": 4128,
+        "verified": true
+      },
+      {
+        "path": "docs/PARITY.md",
+        "bytes": 19818,
+        "verified": true
+      }
+    ]
+  },
+  "research_initial_readback": {
+    "repository": "Persie0/decompile",
+    "commit": "cef538e498dee0c2b35257fc4ec7135d1282d26d",
+    "files": 8,
+    "bytes": 268742,
+    "all_verified": true,
+    "results": [
+      {
+        "path": "research/photosphere/checkpoint190/implementation-plan.md",
+        "bytes": 3695,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/progress-ledger.md",
+        "bytes": 3956,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-chroma-resize.md",
+        "bytes": 3927,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native_chroma_resize_probe.py",
+        "bytes": 10189,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-chroma-summary.json",
+        "bytes": 170804,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/native-chroma-fixtures.json",
+        "bytes": 42386,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/chroma-live-differential.py",
+        "bytes": 4662,
+        "verified": true
+      },
+      {
+        "path": "research/photosphere/checkpoint190/chroma-live-differential.json",
+        "bytes": 29123,
+        "verified": true
+      }
+    ]
+  },
+  "ci_workflow_readback": {
+    "repository": "Persie0/Playground",
+    "commit": "f6e201d1a328ecb254c2508cc31db15a49fc3d3e",
+    "files": 2,
+    "bytes": 16915,
+    "all_verified": true,
+    "results": [
+      {
+        "path": ".github/workflows/photosphere-native-chroma-validation.yml",
+        "bytes": 6749,
+        "verified": true
+      },
+      {
+        "path": "scripts/record_photosphere_chroma_validation.py",
+        "bytes": 10166,
+        "verified": true
+      }
+    ]
+  },
+  "ci_status": "Prepared and byte-verified; no run has been observed. Current-source Android checks remain incomplete.",
+  "luna_status": "All six requested workers quota blocked; sequential implementation and author review."
+}

@@ -1,0 +1,1144 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "builder_entry": "0x3297ec",
+  "base_probe_sha256": "be75c3e12d00b1f481e8da8687171a42971f9f4cd33a47990fae097d1fe1091a",
+  "whole_builder_calls": 18,
+  "parent_chroma_straightline_cases": 18,
+  "all_origin_vectors_exact": true,
+  "cases": [
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        0,
+        0
+      ],
+      "world_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        5,
+        4
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        2,
+        0
+      ],
+      "world_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        6,
+        4
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        0,
+        2
+      ],
+      "world_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        5,
+        5
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        2,
+        2
+      ],
+      "world_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        6,
+        5
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        4,
+        6
+      ],
+      "world_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        5,
+        5
+      ],
+      "parent_aligned_chroma_origin_block": [
+        2,
+        2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        -2,
+        0
+      ],
+      "world_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        6,
+        4
+      ],
+      "parent_aligned_chroma_origin_block": [
+        -2,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        0,
+        -2
+      ],
+      "world_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        5,
+        5
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        -2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        -2,
+        -2
+      ],
+      "world_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        6,
+        5
+      ],
+      "parent_aligned_chroma_origin_block": [
+        -2,
+        -2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        9,
+        7
+      ],
+      "base_origin": [
+        -4,
+        6
+      ],
+      "world_origins": [
+        [
+          -4,
+          6
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        5,
+        5
+      ],
+      "parent_aligned_chroma_origin_block": [
+        -2,
+        2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        0,
+        0
+      ],
+      "world_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        10,
+        9
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        2,
+        0
+      ],
+      "world_origins": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        11,
+        9
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        0,
+        2
+      ],
+      "world_origins": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        10,
+        10
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        2,
+        2
+      ],
+      "world_origins": [
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          6,
+          6
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        11,
+        10
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        4,
+        6
+      ],
+      "world_origins": [
+        [
+          4,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        10,
+        10
+      ],
+      "parent_aligned_chroma_origin_block": [
+        2,
+        2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        -2,
+        0
+      ],
+      "world_origins": [
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        11,
+        9
+      ],
+      "parent_aligned_chroma_origin_block": [
+        -2,
+        0
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        0,
+        -2
+      ],
+      "world_origins": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -2
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        10,
+        10
+      ],
+      "parent_aligned_chroma_origin_block": [
+        0,
+        -2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        -2,
+        -2
+      ],
+      "world_origins": [
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        11,
+        10
+      ],
+      "parent_aligned_chroma_origin_block": [
+        -2,
+        -2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    },
+    {
+      "source_size": [
+        18,
+        17
+      ],
+      "base_origin": [
+        -4,
+        6
+      ],
+      "world_origins": [
+        [
+          -4,
+          6
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          0
+        ]
+      ],
+      "phase_origins": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "plane_dimensions": [
+        [
+          18,
+          17
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "builder_returned": true,
+      "parent_chroma_footprint_block": [
+        10,
+        10
+      ],
+      "parent_aligned_chroma_origin_block": [
+        -2,
+        2
+      ],
+      "invalid_accesses": 0,
+      "exact_origin_model": true
+    }
+  ]
+}

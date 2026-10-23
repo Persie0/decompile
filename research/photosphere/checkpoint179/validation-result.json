@@ -1,0 +1,39 @@
+{
+  "validated_source_sha": "64d80e23c38361e176a818bbfa34145714d43f8a",
+  "implementation_head": "c34530897c4a44173b26073a1502a046798c379d",
+  "evidence_commit": "e06b7c6d4e011914e8583456f278e5707f494b58",
+  "run_id": 39616414940,
+  "rust": {
+    "default": 259,
+    "portable": 253,
+    "jni": 259
+  },
+  "jvm_tests": 45,
+  "instrumentation_tests": 22,
+  "camera": {
+    "camera_ui_capture": true,
+    "process_death_recovery": true,
+    "undo_and_recapture": true,
+    "foreground_render": true,
+    "native_session_reused": true,
+    "notification_measured_progress": true,
+    "coverage_guidance": true,
+    "edge_guidance_accessible": true,
+    "gallery_publication": true,
+    "original_source_hashes_unchanged": true,
+    "decoded_dimensions": [
+      6308,
+      6290
+    ],
+    "jpeg_sampling": "4:2:0",
+    "source_count": 2,
+    "capture_id": "e9b73114-56fb-4aae-aab8-0b1a0b7873e3"
+  },
+  "apk": {
+    "tag": "capture-start-pose-64d80e23c383",
+    "bytes": 8106700,
+    "sha256": "7a9ee3dfafce6d57e441b869c483a07df90ffb826c0db2450f358fd58cb6863e"
+  },
+  "screenshots_reviewed": true,
+  "public_actions_artifacts": 0
+}

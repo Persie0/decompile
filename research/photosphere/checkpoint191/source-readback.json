@@ -1,0 +1,39 @@
+{
+  "repository": "Persie0/PhotosphereCleanroom",
+  "commit": "f66f1a06ed7505584be918ea1d3ef2958a68a8ef",
+  "files": 6,
+  "bytes": 151499,
+  "all_verified": true,
+  "results": [
+    {
+      "path": "src/lib.rs",
+      "bytes": 3406,
+      "verified": true
+    },
+    {
+      "path": "src/source_mask.rs",
+      "bytes": 16094,
+      "verified": true
+    },
+    {
+      "path": "tests/fixtures/native_source_mask.json",
+      "bytes": 103054,
+      "verified": true
+    },
+    {
+      "path": "docs/NATIVE_SOURCE_MASK.md",
+      "bytes": 3934,
+      "verified": true
+    },
+    {
+      "path": "docs/NATIVE_SOURCE_PYRAMID.md",
+      "bytes": 4421,
+      "verified": true
+    },
+    {
+      "path": "docs/PARITY.md",
+      "bytes": 20590,
+      "verified": true
+    }
+  ]
+}

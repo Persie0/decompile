@@ -1,0 +1,1 @@
+PASS: source/checkout pins; fresh three all-targets Rust configurations; exact private token fallback; NDK27.2; zero artifact uploads; no reused Rust env; recorder syntax.

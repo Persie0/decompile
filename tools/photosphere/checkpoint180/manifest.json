@@ -1,0 +1,53 @@
+{
+  "native_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "scripts": {
+    "centering_native_probe.py": {
+      "sha256": "8514012e8a422ecadcba01468817cf03c5cb0a2d4f584da35b701e8349007de7",
+      "bytes": 6192
+    },
+    "color_rust_differential.py": {
+      "sha256": "3efe3eccb3f6cb2e4ed05cc245473493e52c7683f46fc0454f5aa273ec06169c",
+      "bytes": 6287
+    },
+    "flow_disasm.py": {
+      "sha256": "ce92d33befbc8e7262575b3ab44a2242270924e04cda45db941457137c93612d",
+      "bytes": 699
+    },
+    "flow_equation_probe.py": {
+      "sha256": "5c92106de66dbeadac6954b827be4ebf563ad5b1e31b3941114b7aa5ce2627de",
+      "bytes": 1328
+    },
+    "flow_fdcc0_unicorn.py": {
+      "sha256": "885a945fcb9078024d78b0a14e6f81373810ad6b0a4e787edc0898823d1ca70c",
+      "bytes": 3966
+    },
+    "forward_mask_pyramid_oracle.py": {
+      "sha256": "7e23d7d2db8904aa3186b596c2f96c1c348c4cc5897e2dd95191153841f1fcfb",
+      "bytes": 6335
+    },
+    "forward_pyramid_oracle.py": {
+      "sha256": "c7f2f54d81dff68d17103ce06294f0c0374bf13ff324ae62dcf1b9f74c2d2f5b",
+      "bytes": 9333
+    },
+    "mask_feather_fixture.py": {
+      "sha256": "46f5ee2d2a1f83d601c40d98dd2e11214837d55f8332007f01b1d1681ab8aebe",
+      "bytes": 2077
+    },
+    "mask_native_trace.py": {
+      "sha256": "1a9acdc92a493f827ad26431157c0f7e5084682042e9149cb5197300afb7f00f",
+      "bytes": 4750
+    },
+    "mask_weight_bench.py": {
+      "sha256": "fa2161d8766731f0a85723582cdcdfaef43d71c9aacbb0bfa0d32406cfbae532",
+      "bytes": 1830
+    },
+    "render_mask_bench.py": {
+      "sha256": "fc823199301bd9b55fbd8f2dc9047e25a7f4e5f9fb46bf7e2bf80e86d3f0d3f3",
+      "bytes": 1412
+    },
+    "source_planes_oracle.py": {
+      "sha256": "1c8695038d1933235fa690bb777f7cdebb2d13f03b1d82799cf00a4db5f16e19",
+      "bytes": 8041
+    }
+  }
+}

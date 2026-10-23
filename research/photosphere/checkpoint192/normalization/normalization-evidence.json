@@ -1,0 +1,65 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "address_space": "ARM64 little-endian ELF virtual addresses",
+  "finalize": {
+    "entry": "0x32169c",
+    "multiband_vtable_slot": "0x40d050 (+0x58 from 0x40cff8)",
+    "components": [
+      "+0x50",
+      "+0xd8",
+      "+0x160"
+    ],
+    "special_gate": "component byte +0x0a != 0 AND argument bit0 != 0",
+    "special_entry": "0x32cb18",
+    "normal_entry": "0x32b348",
+    "shared_reconstruction": "0x32b438",
+    "caller": {
+      "entry": "0x321c80",
+      "source_output_provider_query": "arg1 x22 vcall +0x60 -> returned object vcall +0x48",
+      "mode_argument": "low bit of returned w0; `and w1,w0,#1` at 0x321d30",
+      "finalize_vcall": "receiver x19 vcall +0x58 at 0x321d38-0x321d3c",
+      "after_finalize": "receiver x19 vcall +0x68, then arg2 x21 vcall +0x10",
+      "loop_order": "outer call ordering relative to 0x31e8ac return not established"
+    }
+  },
+  "common_byte_conversion": {
+    "source_loads": "two signed 16-bit samples",
+    "weights_q15": {
+      "a": 29491,
+      "b": 3277,
+      "sum": 32768
+    },
+    "base_load": "signed 8-bit",
+    "round_narrow": "wrap_i32(s<<1); add 0x8000; arithmetic shift 16; add 127; arithmetic shift 7",
+    "output": "base_i8 + delta, clamp [0,255], store u8",
+    "format2_branch": "a separate guarded case averages two signed i16 samples before byte reconstruction; production reachability/plane mapping not established"
+  },
+  "native_numeric_evidence_from_checkpoint189": [
+    {
+      "fixture": "5x4, 2 levels, normal and special",
+      "final_quantize_hits_each": 1,
+      "output_bytes": 20,
+      "normal_special_equal": true,
+      "sha256": "c0ee3489dad324a552b6912c9c077721386dfb37b120e51dcaa844f97c213b0a"
+    },
+    {
+      "fixture": "9x7, 3 levels, normal and special",
+      "final_quantize_hits_each": 1,
+      "output_bytes": 63,
+      "normal_special_equal": true,
+      "sha256": "08749c5ec4b95a797742520102a84bbde30cc4eaacd77b6705c61a656fe1c6c4"
+    },
+    {
+      "fixture": "17x16, 4 levels, normal vs special",
+      "changed_output_bytes": 127,
+      "total_output_bytes": 272,
+      "interpretation": "native alternate edge processing affects final reconstructed bytes"
+    }
+  ],
+  "limits": [
+    "The collapse numerical fixtures are synthetic single-channel builder-owned pyramids, not full multi-source YUV blender renders.",
+    "No RGB-to-YUV matrix or proof mapping the three internal component offsets to upstream Y/Cb/Cr allocations was found in this helper.",
+    "No final end-to-end accumulation-to-output native numerical execution was performed in this checkpoint.",
+    "A concrete inner caller and mode-bit derivation are known, but the outer source-loop-to-caller ordering remains unproven."
+  ]
+}

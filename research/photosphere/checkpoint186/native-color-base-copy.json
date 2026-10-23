@@ -1,0 +1,205 @@
+{
+  "function": "0x329d24",
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "cases": 22,
+  "results": [
+    {
+      "width": 1,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 12,
+      "destination_stride": 8,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 1,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 14,
+      "destination_stride": 8,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 3,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 14,
+      "destination_stride": 10,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 3,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 16,
+      "destination_stride": 10,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 7,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 18,
+      "destination_stride": 14,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 7,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 20,
+      "destination_stride": 14,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 8,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 19,
+      "destination_stride": 15,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 8,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 21,
+      "destination_stride": 15,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 9,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 20,
+      "destination_stride": 16,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 9,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 22,
+      "destination_stride": 16,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 15,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 26,
+      "destination_stride": 22,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 15,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 28,
+      "destination_stride": 22,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 16,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 27,
+      "destination_stride": 23,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 16,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 29,
+      "destination_stride": 23,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 17,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 28,
+      "destination_stride": 24,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 17,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 30,
+      "destination_stride": 24,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 31,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 42,
+      "destination_stride": 38,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 31,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 44,
+      "destination_stride": 38,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 32,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 43,
+      "destination_stride": 39,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 32,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 45,
+      "destination_stride": 39,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 33,
+      "height": 3,
+      "x_offset": 0,
+      "source_stride": 44,
+      "destination_stride": 40,
+      "exact": true,
+      "destination_padding_preserved": true
+    },
+    {
+      "width": 33,
+      "height": 3,
+      "x_offset": 2,
+      "source_stride": 46,
+      "destination_stride": 40,
+      "exact": true,
+      "destination_padding_preserved": true
+    }
+  ]
+}

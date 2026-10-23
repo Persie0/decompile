@@ -1,0 +1,95 @@
+{
+  "status": "accepted_pose_nominal_gap_found",
+  "plan_fov_deg": [
+    70.0,
+    55.0
+  ],
+  "source_raw_fov_deg": [
+    70.0,
+    55.0
+  ],
+  "start_pitch_deg": 50.0,
+  "targets": 31,
+  "first_source_axis_shift_90": true,
+  "first_source_axis_classified_as_shift_90": true,
+  "adaptive_hit_angle_deg": 2.75,
+  "maximum_offset_deg_used": 2.740000000000174,
+  "shared_uncovered_ray": {
+    "lat_deg": -15.5,
+    "lon_deg": -25.5
+  },
+  "uncovered_after_accepted_poses": true,
+  "nominal_uncovered_1deg_grid_rays_after_set": 14,
+  "roll0_nominal_uncovered_1deg_grid": 0,
+  "roll90_nominal_uncovered_1deg_grid": 0,
+  "captured_target_order": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    2,
+    8,
+    9,
+    3,
+    12,
+    13,
+    6,
+    14,
+    10,
+    15,
+    16,
+    11,
+    19,
+    20,
+    21,
+    17,
+    22,
+    23,
+    18,
+    25,
+    26,
+    27,
+    24,
+    28,
+    29,
+    30
+  ],
+  "all_target_hits_nearest_active_and_orientation_accepted": true,
+  "all_target_ids_reachable_from_initial_active_target": true,
+  "kicked_sources": [
+    {
+      "target_id": 14,
+      "target_lat_deg": -7.600000000000004,
+      "target_lon_deg": 0.0,
+      "pointing_offset_deg": 2.7400000000000406,
+      "pose_pitch_deg": -7.884237753176977,
+      "pose_roll_deg": 90.37057604586019,
+      "orientation_status": 0
+    },
+    {
+      "target_id": 20,
+      "target_lat_deg": -7.600000000000004,
+      "target_lon_deg": 308.57142857142856,
+      "pointing_offset_deg": 2.740000000000174,
+      "pose_pitch_deg": -6.672140954579349,
+      "pose_roll_deg": 89.6771612522078,
+      "orientation_status": 0
+    },
+    {
+      "target_id": 21,
+      "target_lat_deg": -36.400000000000006,
+      "target_lon_deg": 0.0,
+      "pointing_offset_deg": 2.740000000000174,
+      "pose_pitch_deg": -37.976496920086234,
+      "pose_roll_deg": 91.70090365520016,
+      "orientation_status": 0
+    }
+  ],
+  "method_limits": [
+    "1-degree sky-ray raster",
+    "2-degree direction search around each away-from-ray tangent",
+    "one shared counterexample ray",
+    "not a continuous full-sphere proof"
+  ]
+}

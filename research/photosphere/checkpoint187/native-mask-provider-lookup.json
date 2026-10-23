@@ -1,0 +1,73 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "address_space": "ELF virtual addresses, ARM64 little-endian",
+  "provider_types": {
+    "GlobalVoronoiMaskGenerator": {
+      "vptr": "0x40d5f8",
+      "rtti_name_va": "0x8b81f",
+      "slot_20": "0x3325e4",
+      "slot_28": "0x33262c",
+      "slot_40": "0x3327dc"
+    },
+    "NoMaskGenerator": {
+      "vptr": "0x40d680",
+      "rtti_name_va": "0x8b884",
+      "slot_20": "0x332f64",
+      "slot_20_behavior": "returns null",
+      "slot_40": "0x3327dc"
+    },
+    "FullProjectionMaskGenerator": {
+      "vptr": "0x40d760",
+      "rtti_name_va": "0x8b8b9",
+      "constructor": "0x333294",
+      "slot_20": "0x334ed8",
+      "slot_28": "0x334f20"
+    },
+    "RunLengthImage": {
+      "vptr": "0x40ed00",
+      "rtti_name_va": "0x8eb4d",
+      "slot_40": "0x39c908"
+    }
+  },
+  "global_provider_lookup": {
+    "implementation": "0x3325e4",
+    "count_vector": "this+0x88, pointer stride 8",
+    "metadata_vector": "this+0x18, copied 16 bytes per index to caller output",
+    "bounds_check": "0x33638c(index, (end-begin)/8, out) before element access",
+    "return": "this+0x88[index] as RunLengthImage*"
+  },
+  "full_projection_provider_lookup": {
+    "factory": "config+0x34 == 2 branch at 0x31c6ec constructs the configured camera mapper, then FullProjectionMaskGenerator at 0x333294",
+    "implementation": "0x334ed8",
+    "count_vector": "this+0x60, pointer stride 8",
+    "metadata_vector": "this+0x30, copied 16 bytes per index to caller output",
+    "bounds_check": "0x33638c(index, (end-begin)/8, out) before element access",
+    "return": "this+0x60[index] as RunLengthImage*"
+  },
+  "run_length_empty_predicate": {
+    "implementation": "0x39c908",
+    "records": "this+8 vector, 0x18-byte stride",
+    "result": "true for zero records or when each record's first two pointer fields are equal; false on first unequal pair",
+    "effect_in_high_loop": "true takes empty-data fast path to progress update; it bypasses image fetch and blender calls"
+  },
+  "high_loop": {
+    "index": "int32 source ID at state+0x38 plus vector position x27",
+    "provider_call": "0x31ec5c-0x31ec60: state+8 slot+0x20(index,&metadata)",
+    "returned_predicate": "0x31ec64-0x31ec6c: returned object's slot+0x40",
+    "loop_gate": "0x31e9d8: low bit of helper argument w3 must be set to reach per-index loop",
+    "progress": "0x31ed20-0x31ed3c updates (x27+1)/count",
+    "helper_result": "w24 initializes to 0 at 0x31ec24, becomes 1 only after provider+0x28 and processor+0x20 at 0x31ecf0, and is returned at 0x31ef2c"
+  },
+  "path_outcomes": {
+    "empty_run_length_image": "continues to per-index progress callback; not an error",
+    "nonempty_then_processor_slot_18_false": "also continues to per-index progress callback; false means later stages are bypassed, exact reason unresolved",
+    "image_fetch_false": "log text `Couldn't fetch image: <index>` at 0x31ed44-0x31ed94, zeros caller result tuple, bypasses high child update",
+    "mapping_and_processing_true": "provider slot+0x28 materializes mask data, processor slot+0x20 runs, then per-index progress callback",
+    "bad_provider_index": "0x33638c bounds failure occurs before returned-object dispatch; no local progress update is on that failure path"
+  },
+  "negative_evidence": [
+    "NoMaskGenerator slot+0x20 returns null; the high-loop body dereferences that return, so its runtime reachability must be guarded upstream. This probe does not join the w3 gate to factory mode 1.",
+    "The boolean result from processor slot+0x18 has an early-progress branch, but its semantic contract is not named by RTTI or a recovered string.",
+    "The per-entry denominator and RunLengthImage count do not imply a per-image blend completion percentage or a seam/blend weight."
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "research_commit": "d00950ef1013ccaebd2e0f5828e894ca5ad2bef7",
+  "files": [
+    {
+      "path": "docs/photosphere/README.md",
+      "bytes": 6286,
+      "sha1": "0286d8d106e578ab157a8184bf0b59e506f39541"
+    },
+    {
+      "path": "docs/photosphere/google-camera-photosphere-progress.md",
+      "bytes": 208213,
+      "sha1": "48bf281c8637eeaa4148b0bf0ca3a2b6d331a243"
+    },
+    {
+      "path": "docs/photosphere/google-camera-photosphere-implementation.md",
+      "bytes": 239215,
+      "sha1": "976036813e51bcefcb6a7a2a17c809edd1818709"
+    },
+    {
+      "path": "docs/photosphere/google-camera-photosphere-checkpoint-189-pyramid-camera-blender.md",
+      "bytes": 5089,
+      "sha1": "8fe39c47b461b9d1d838002024945fc09ee1f2c1"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/implementation-plan.md",
+      "bytes": 5519,
+      "sha1": "f49954e69a17bb9e55d628dd2fc9d1ff6fcc2b1a"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/progress-ledger.md",
+      "bytes": 4931,
+      "sha1": "b6a35d4036c2c9315d6bf3ab8a246e7ae19d42e2"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/artifacts.md",
+      "bytes": 1716,
+      "sha1": "234c3edbb3c482c10e0f6b12cead7d6e93a2aec4"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/capture-audit.md",
+      "bytes": 7863,
+      "sha1": "b62fe1d9cdecd2f6baaeebd2c479a506bcc8073e"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/capture-audit.json",
+      "bytes": 5626,
+      "sha1": "497e6b6390fac30ea8264331ef04ea940a32c73e"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/final-render-camera-owner.md",
+      "bytes": 5370,
+      "sha1": "8e37a2c26a6dd7dad61b651addb866b998cfb2c3"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/final-render-camera-owner.py",
+      "bytes": 8015,
+      "sha1": "e13ed97236479bfa64a79652f14bdc32d89280f9"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/final-render-camera-owner.json",
+      "bytes": 4016,
+      "sha1": "082aaae3e8a24c265e812274286b2b03f534f063"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/mode2-output-camera-owner.md",
+      "bytes": 3627,
+      "sha1": "403d019cc6acb60180e83829633b055f2a219895"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/mode2-output-camera-owner.py",
+      "bytes": 8990,
+      "sha1": "3b8648392a68c117993df11558283a179f79cfe0"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/mode2-output-camera-owner.json",
+      "bytes": 5356,
+      "sha1": "bd72f0de57017bd78dc209bd5b03bc1edc2c68c7"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-high-loop-blender.md",
+      "bytes": 4336,
+      "sha1": "c8ca3898ebb8b9b7abd673059aad2b44dfff9453"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-high-loop-blender-probe.py",
+      "bytes": 8323,
+      "sha1": "6132c7d9e20cc63ba895d86f3abc980f170c915a"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-high-loop-blender-probe.json",
+      "bytes": 2445,
+      "sha1": "c84a81441ccfcf45d033194a28b1a71bab21796c"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-nomask-gate-review.md",
+      "bytes": 2253,
+      "sha1": "a3f5d5c34cf0b9e5321f0c0446660856ee8bd302"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-collapse.md",
+      "bytes": 5984,
+      "sha1": "b236befdaa3f94a0bccc96ccf302afce4e072f20"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native_collapse_probe.py",
+      "bytes": 4126,
+      "sha1": "4df2170de2699ab9440bef2fb4b34018c92991c7"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native_collapse_corpus.py",
+      "bytes": 7010,
+      "sha1": "06ed875c1c052c3b0ef0534e15509ab62a906f65"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-collapse-cases.json",
+      "bytes": 86292,
+      "sha1": "871e6c6c81afcb9623cb181d0933b2a6c195b6e6"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native_expand_extreme_probe.py",
+      "bytes": 9542,
+      "sha1": "8180463a7b781e1a1c635711713c5b2ab6e4b9ee"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-expand-extreme.json",
+      "bytes": 56843,
+      "sha1": "241518e18319d3b00c556b24eb220208fbc5b533"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native_3269ac_extreme_probe.py",
+      "bytes": 7722,
+      "sha1": "92df9e7383aadad9f4817f273f4b4cef847191c4"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/native-3269ac-extreme.json",
+      "bytes": 50814,
+      "sha1": "1d3ba886230e09b58507ad0b08902ceb383d2f36"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/port-fixture-verification.py",
+      "bytes": 5093,
+      "sha1": "d742894fd32f28f41093df77dc68751fbc7b2075"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/port-fixture-verification.json",
+      "bytes": 1595,
+      "sha1": "37253c3048b16c796afc8c00975f875ea3563865"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/whole-pyramid-differential.py",
+      "bytes": 5277,
+      "sha1": "2b18c8002c4e473023c4cf365cb066150c3cfea6"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/whole-pyramid-differential.json",
+      "bytes": 9327,
+      "sha1": "2faaf30bec2c80ce06129c1dda73cc75687bbc3a"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/builder-port.md",
+      "bytes": 5734,
+      "sha1": "ac25667eddc9f9ecd2464b1a4447b537bb18fc12"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/ci-preparation.md",
+      "bytes": 1709,
+      "sha1": "8b10d9fb2b546b648704f5ec458f54ccdb72c798"
+    },
+    {
+      "path": "research/photosphere/checkpoint189/app-source-readback.json",
+      "bytes": 1576,
+      "sha1": "111f2a0bff3253fda22f618de7fe6cf773931f3d"
+    }
+  ],
+  "verified_bytes": 795833,
+  "app_source": "e6ae443ab86b77a5ececd6a8573c2ee0e73b0378",
+  "app_files_verified": 9,
+  "workflow_commit": "cdc6d5484753b98caab1d065f5abb25c39e79563",
+  "run_id": 39803603034,
+  "status": "Initial research34/app9 byte readback verified; final CI and private evidence verified separately.",
+  "ci_conclusion": "success",
+  "private_evidence_files_verified": 20,
+  "private_local_files_verified": 12,
+  "non_validation_blobs_unchanged": 120
+}

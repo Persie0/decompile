@@ -1,0 +1,230 @@
+{
+  "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+  "evidence": "c12223d39df667c68d1cd8263268014dbfe842e4",
+  "source_readback": [
+    {
+      "path": "src/source_pyramid.rs",
+      "expected_blob_sha": "b756cdf0db9889d8902551841170663dab9675f7",
+      "compiled_working_source_blob_sha": "b756cdf0db9889d8902551841170663dab9675f7",
+      "downloaded_commit_blob_sha": "b756cdf0db9889d8902551841170663dab9675f7",
+      "bytes": 25166,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/src/source_pyramid.rs"
+    },
+    {
+      "path": "src/pyramid_collapse.rs",
+      "expected_blob_sha": "5ccf1c3e3243d859c7c8b1d50f6e6c4ac2250380",
+      "compiled_working_source_blob_sha": "5ccf1c3e3243d859c7c8b1d50f6e6c4ac2250380",
+      "downloaded_commit_blob_sha": "5ccf1c3e3243d859c7c8b1d50f6e6c4ac2250380",
+      "bytes": 8800,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/src/pyramid_collapse.rs"
+    },
+    {
+      "path": "src/source_mask.rs",
+      "expected_blob_sha": "2a8132ed85cd3f193f553b03a0c3731da5fecdc9",
+      "compiled_working_source_blob_sha": "2a8132ed85cd3f193f553b03a0c3731da5fecdc9",
+      "downloaded_commit_blob_sha": "2a8132ed85cd3f193f553b03a0c3731da5fecdc9",
+      "bytes": 16266,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/src/source_mask.rs"
+    },
+    {
+      "path": "docs/NATIVE_SOURCE_PYRAMID.md",
+      "expected_blob_sha": "ebd16f6a54f08ac0503a5f1769c2af082d1fe0ea",
+      "compiled_working_source_blob_sha": "ebd16f6a54f08ac0503a5f1769c2af082d1fe0ea",
+      "downloaded_commit_blob_sha": "ebd16f6a54f08ac0503a5f1769c2af082d1fe0ea",
+      "bytes": 5794,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/docs/NATIVE_SOURCE_PYRAMID.md"
+    },
+    {
+      "path": "docs/PARITY.md",
+      "expected_blob_sha": "c7c55b29a1988d512159a4a1c985e8e0cf8888c2",
+      "compiled_working_source_blob_sha": "c7c55b29a1988d512159a4a1c985e8e0cf8888c2",
+      "downloaded_commit_blob_sha": "c7c55b29a1988d512159a4a1c985e8e0cf8888c2",
+      "bytes": 21680,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/docs/PARITY.md"
+    },
+    {
+      "path": "tests/fixtures/native_origin_pyramid.json",
+      "expected_blob_sha": "68b7ae328655a94f134095610c4d55de619d41de",
+      "compiled_working_source_blob_sha": "68b7ae328655a94f134095610c4d55de619d41de",
+      "downloaded_commit_blob_sha": "68b7ae328655a94f134095610c4d55de619d41de",
+      "bytes": 226667,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/app-source/tests/fixtures/native_origin_pyramid.json"
+    }
+  ],
+  "ci_readback": [
+    {
+      "path": ".github/workflows/photosphere-native-chroma-validation.yml",
+      "expected_blob_sha": "60a089cb18ae880641d808b37aaaec216b518839",
+      "downloaded_blob_sha": "60a089cb18ae880641d808b37aaaec216b518839",
+      "bytes": 6760,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/ci/photosphere-native-chroma-validation.yml"
+    },
+    {
+      "path": "scripts/record_photosphere_chroma_validation.py",
+      "expected_blob_sha": "669ff4228439c9cc7e290ba1db038f956c4fd246",
+      "downloaded_blob_sha": "669ff4228439c9cc7e290ba1db038f956c4fd246",
+      "bytes": 11344,
+      "readback_path": "/workspace/scratch/a2ee55373e22/readback192/ci/record_photosphere_chroma_validation.py"
+    }
+  ],
+  "matrix": {
+    "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+    "evidence": "c12223d39df667c68d1cd8263268014dbfe842e4",
+    "source_files": 127,
+    "rows": [
+      {
+        "mode": "default",
+        "passed": 297,
+        "suites": 17,
+        "failed": 0,
+        "ignored": 0,
+        "log_sha": "19ecda5c1647f8cae8895dc9324bb77e2fc4b46a",
+        "independently_parsed": true
+      },
+      {
+        "mode": "portable",
+        "passed": 291,
+        "suites": 17,
+        "failed": 0,
+        "ignored": 0,
+        "log_sha": "8114d705680e3b861ae30d94009b9127e007c249",
+        "independently_parsed": true
+      },
+      {
+        "mode": "jni",
+        "passed": 297,
+        "suites": 17,
+        "failed": 0,
+        "ignored": 0,
+        "log_sha": "b0feba58f0f76215ef84972a1650c9315fbef832",
+        "independently_parsed": true
+      }
+    ],
+    "raw_private_logs_independently_parsed": true
+  },
+  "product_tree": {
+    "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+    "evidence": "c12223d39df667c68d1cd8263268014dbfe842e4",
+    "non_validation_blobs": 127,
+    "all_identical": true
+  },
+  "research_readback": {
+    "repository": "Persie0/decompile",
+    "commit": "b65f75d1b7ee4025f76d914ac38e7d9504f206c1",
+    "files": 36,
+    "bytes": 3075689,
+    "all_verified": true,
+    "methods": "35 corrected-path downloads and Git-blob hashes verified by origins192; corpus independently downloaded/hashed earlier by root",
+    "path_correction": {
+      "wrong_prefix": "decompile189/",
+      "correct_prefix": "research/photosphere/checkpoint192/",
+      "contents_preserved": true
+    }
+  },
+  "android_complete": true,
+  "latest_apk": "0.8.0/code9",
+  "private_evidence_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "c12223d39df667c68d1cd8263268014dbfe842e4",
+    "files": 19,
+    "bytes": 213329,
+    "all_verified": true,
+    "method": "All exact-commit downloads compared to golden Git blob SHA and byte count by validation192"
+  },
+  "android_validation": {
+    "run": {
+      "id": 39831708960,
+      "url": "https://github.com/Persie0/Playground/actions/runs/39831708960",
+      "head_sha": "2bf6fa7e1d352240fdada62d5c85670da866809d",
+      "status": "completed",
+      "conclusion": "success",
+      "updated_at": "2026-10-22T18:45:05Z"
+    },
+    "source": "968a83ab05975c462baaa7aa8f085933b7c9bb11",
+    "ci_commit": "2bf6fa7e1d352240fdada62d5c85670da866809d",
+    "private_ci_commit": "a591e6625cc732b58162c13dee5a05d665e2a7e7",
+    "private_evidence_commit": "fb5efb5b8d20e7f47d40ca35bfdd3f4dca6aaa4e",
+    "files": 36,
+    "bytes": 1061362,
+    "source_tree_identical": true,
+    "rust": {
+      "default": 297,
+      "portable": 291,
+      "jni": 297,
+      "suites_per_mode": 17
+    },
+    "jvm_tests": 58,
+    "instrumentation_tests": 25,
+    "camera_checks": {
+      "camera_ui_capture": true,
+      "process_death_recovery": true,
+      "undo_and_recapture": true,
+      "foreground_render": true,
+      "native_session_reused": true,
+      "notification_measured_progress": true,
+      "notification_measured_seam_progress": true,
+      "notification_terminal_cleanup": true,
+      "coverage_guidance": true,
+      "edge_guidance_accessible": true,
+      "gallery_publication": true,
+      "original_source_hashes_unchanged": true
+    },
+    "public_artifacts": 0,
+    "android_complete": true
+  },
+  "android_evidence_readback": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "fb5efb5b8d20e7f47d40ca35bfdd3f4dca6aaa4e",
+    "files": 36,
+    "bytes": 1061362,
+    "all_verified": true,
+    "method": "Exact-commit downloads, Git blob SHA1 and byte-size checks by independent ci_readback192",
+    "manifest_sha256": "26b9e6598e8b8be36f0b9ff43cd179407688745a3b8ae20c2cbfe4fad60af921"
+  },
+  "android_closure_readback": {
+    "repository": "Persie0/decompile",
+    "commit": "2c3c4bdc85396b0e5342251b18269610ce61c6be",
+    "files": 7,
+    "bytes": 504946,
+    "all_verified": true,
+    "root_expected_contents_exact": true,
+    "manifest_sha256": "0ba9d98f4ee8d9910fd375d685e073d5ece08f777ebfc62e76084cf582b9f046",
+    "results": [
+      {
+        "path": "docs/photosphere/README.md",
+        "sha": "15f21d4b2bf5aa830b308f182992fd966ac81013",
+        "content_exact": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-progress.md",
+        "sha": "d2b729e11c6900d9f22f6ecd17b199a5888975bb",
+        "content_exact": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-implementation.md",
+        "sha": "1aa5bfdf50be4f5c77c8f59f781ec77459882a64",
+        "content_exact": true
+      },
+      {
+        "path": "docs/photosphere/google-camera-photosphere-checkpoint-192-parallel-native-phase.md",
+        "sha": "7a8eb7505b5fe82bc5cf4e2a333d6a996ba7edc7",
+        "content_exact": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/implementation-plan.md",
+        "sha": "d688aac0c1a9982ce7e3a9668216c26798ea8500",
+        "content_exact": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/progress-ledger.md",
+        "sha": "74f541d36bd6f753d704757959d483acfac7e49f",
+        "content_exact": true
+      },
+      {
+        "path": "research/photosphere/checkpoint192/source-and-validation-summary.json",
+        "sha": "7e79e1eaa8943ceddc7050661690af849b15ca64",
+        "content_exact": true
+      }
+    ]
+  }
+}

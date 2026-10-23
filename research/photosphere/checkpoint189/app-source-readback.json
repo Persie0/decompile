@@ -1,0 +1,54 @@
+{
+  "source": "e6ae443ab86b77a5ececd6a8573c2ee0e73b0378",
+  "parent": "47ff8006ec2d8fa33f6a54afde9b796f4d0f3782",
+  "files": [
+    {
+      "path": "src/fixed_point.rs",
+      "bytes": 38055,
+      "sha1": "85f04239701641fd024a2dc890e02135683bd2cc"
+    },
+    {
+      "path": "src/source_pyramid.rs",
+      "bytes": 11035,
+      "sha1": "632e89a6dff9b70f7e9ad2cca45352c734ff7b47"
+    },
+    {
+      "path": "src/pyramid_collapse.rs",
+      "bytes": 4344,
+      "sha1": "17c863947e042f4a6c8faaf389cd45b2cb33db51"
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 3370,
+      "sha1": "48a889a8261fdfe9a1c8c2637cfda46768d2b5f9"
+    },
+    {
+      "path": "tests/fixtures/native_source_pyramid.json",
+      "bytes": 123989,
+      "sha1": "ca9aeb104ead2696522c0db52737a49291dd586f"
+    },
+    {
+      "path": "tests/fixtures/native_expand_source.json",
+      "bytes": 16603,
+      "sha1": "1b65fcbb24419c9839a1a7d1606c66539b69fc10"
+    },
+    {
+      "path": "tests/fixtures/native_pyramid_collapse.json",
+      "bytes": 39109,
+      "sha1": "c449e267e043d288cf76a3b8fc76f1bd37cb6155"
+    },
+    {
+      "path": "docs/PARITY.md",
+      "bytes": 18990,
+      "sha1": "eef2c2234eb62677c4a7d3b17b04f46e00bc573e"
+    },
+    {
+      "path": "docs/NATIVE_SOURCE_PYRAMID.md",
+      "bytes": 3581,
+      "sha1": "146067a289a2679cd816cc9e29238c53444fc72d"
+    }
+  ],
+  "verified": "Downloaded pinned file bytes and recomputed Git blob SHA-1; all nine match local frozen source.",
+  "public_workflow_commit": "cdc6d5484753b98caab1d065f5abb25c39e79563",
+  "public_run_id": 39803603034
+}

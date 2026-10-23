@@ -1,0 +1,17 @@
+[
+  {
+    "script": "live-rosette-camera-calibration.py",
+    "exit_code": 0,
+    "stdout_sha256": "6628275beceab906129752aeb5b6719d2bbe999e3f92c332a092f8c5c6448cf5"
+  },
+  {
+    "script": "live-rosette-calibration-review.py",
+    "exit_code": 0,
+    "stdout_sha256": "808ca783ae87feece13be0c89754779a91aa31f30d334c5bcdac80e8945ddacd"
+  },
+  {
+    "script": "camera-interface-subtype.py",
+    "exit_code": 0,
+    "stdout_sha256": "33c2b339e1c4395b3161285eec2bfee1afaf3a0aaa26975aa6a16dfcc5ea8068"
+  }
+]

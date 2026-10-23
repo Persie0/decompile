@@ -1,0 +1,98 @@
+   Compiling autocfg v1.5.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling simd-adler32 v0.3.10
+   Compiling cfg-if v1.0.5
+   Compiling crossbeam-utils v0.8.23
+   Compiling crc32fast v1.5.3
+   Compiling bytemuck v1.25.2
+   Compiling crossbeam-epoch v0.9.21
+   Compiling libc v0.2.191
+   Compiling adler2 v2.0.1
+   Compiling paste v1.0.15
+   Compiling crossbeam-deque v0.8.8
+   Compiling bitflags v2.13.2
+   Compiling serde_core v1.0.229
+   Compiling num-traits v0.2.19
+   Compiling matrixmultiply v0.3.11
+   Compiling safe_arch v0.7.4
+   Compiling miniz_oxide v0.9.1
+   Compiling thiserror v2.0.21
+   Compiling rayon-core v1.13.0
+   Compiling getrandom v0.4.3
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.9
+   Compiling rustix v1.1.5
+   Compiling flate2 v1.1.10
+   Compiling wide v0.7.33
+   Compiling approx v0.5.1
+   Compiling num-integer v0.1.47
+   Compiling num-complex v0.4.6
+   Compiling miniz_oxide v0.8.9
+   Compiling fdeflate v0.3.7
+   Compiling pxfm v0.1.30
+   Compiling rawpointer v0.2.1
+   Compiling serde_json v1.0.154
+   Compiling zune-core v0.5.3
+   Compiling linux-raw-sys v0.12.1
+   Compiling serde v1.0.229
+   Compiling png v0.18.1
+   Compiling zune-jpeg v0.5.15
+   Compiling simba v0.9.1
+   Compiling num-rational v0.4.2
+   Compiling byteorder-lite v0.1.0
+   Compiling once_cell v1.21.4
+   Compiling itoa v1.0.18
+   Compiling either v1.19.0
+   Compiling fastrand v2.5.0
+   Compiling memchr v2.8.3
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling typenum v1.20.1
+   Compiling tempfile v3.27.0
+   Compiling rayon v1.12.0
+   Compiling moxcms v0.8.1
+   Compiling memmap2 v0.9.11
+   Compiling libjpeg-turbo-rs v0.8.0
+   Compiling nalgebra v0.33.3
+   Compiling image v0.25.10
+   Compiling photosphere-cleanroom v0.1.0 (/workspace/scratch/a2ee55373e22/engine186)
+error[E0425]: cannot find function `reduce_source_plane_i16` in this scope
+   --> src/fixed_point.rs:472:13
+    |
+472 |             reduce_source_plane_i16(
+    |             ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `reduce_source_plane_i16` in this scope
+   --> src/fixed_point.rs:503:17
+    |
+503 |         assert!(reduce_source_plane_i16(&source, 2, 4, 2, &mut destination, 2, 3, 2).is_err());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `reduce_source_plane_i16` in this scope
+   --> src/fixed_point.rs:504:17
+    |
+504 |         assert!(reduce_source_plane_i16(&source, 4, 4, 3, &mut destination, 3, 3, 3).is_err());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `reduce_source_plane_i16` in this scope
+   --> src/fixed_point.rs:505:17
+    |
+505 |         assert!(reduce_source_plane_i16(&source, 4, 4, 4, &mut destination, 2, 3, 2).is_err());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `reduce_source_plane_i16` in this scope
+   --> src/fixed_point.rs:506:17
+    |
+506 |         assert!(reduce_source_plane_i16(&source[..15], 4, 4, 4, &mut destination, 3, 3, 3).is_err());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find function `reduce_source_plane_i16` in this scope
+   --> src/fixed_point.rs:507:17
+    |
+507 |         assert!(reduce_source_plane_i16(&source, 4, 4, 4, &mut destination[..8], 3, 3, 3).is_err());
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `photosphere-cleanroom` (lib test) due to 6 previous errors

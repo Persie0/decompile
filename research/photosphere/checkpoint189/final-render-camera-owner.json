@@ -1,0 +1,163 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "address_space": "ELF virtual addresses; AArch64 little-endian",
+  "session_impl": {
+    "vtable_address_point": "0x3fdb10",
+    "slot_0x40": "0x11bc14",
+    "render_pair_getter_evidence": [
+      {
+        "address": "0x11bc58",
+        "mnemonic": "ldr",
+        "operands": "x8, [x19, #0x60]"
+      },
+      {
+        "address": "0x11bc70",
+        "mnemonic": "str",
+        "operands": "x8, [x20, #8]"
+      },
+      {
+        "address": "0x11bc78",
+        "mnemonic": "ldr",
+        "operands": "x9, [x9, #0x50]"
+      },
+      {
+        "address": "0x11bc84",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0x11bc98",
+        "mnemonic": "str",
+        "operands": "x8, [x20]"
+      }
+    ],
+    "pair_contract": {
+      "+0x00": "clone returned by SessionImpl+0x48 virtual +0x50 (AlignmentEstimator aligned StandardRosette getter), then virtual +0x10",
+      "+0x08": "current SessionImpl+0x60 preview_rosette_ pointer"
+    }
+  },
+  "queue_worker": {
+    "entry": "0x11976c",
+    "evidence": [
+      {
+        "address": "0x119a34",
+        "mnemonic": "ldr",
+        "operands": "x0, [x29]"
+      },
+      {
+        "address": "0x119a3c",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x40]"
+      },
+      {
+        "address": "0x119a40",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x119b1c",
+        "mnemonic": "mov",
+        "operands": "x1, x24"
+      }
+    ]
+  },
+  "renderer": {
+    "entry": "0x11a0e8",
+    "evidence": [
+      {
+        "address": "0x11a100",
+        "mnemonic": "ldp",
+        "operands": "x21, x26, [x1]"
+      },
+      {
+        "address": "0x11a138",
+        "mnemonic": "mov",
+        "operands": "x1, x21"
+      },
+      {
+        "address": "0x11a13c",
+        "mnemonic": "mov",
+        "operands": "x2, x26"
+      },
+      {
+        "address": "0x11a140",
+        "mnemonic": "bl",
+        "operands": "#0x31c614"
+      }
+    ]
+  },
+  "factory_mode2": {
+    "entry": "0x31c6ec",
+    "evidence": [
+      {
+        "address": "0x31c6f4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0x31c6f8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x31c704",
+        "mnemonic": "ldr",
+        "operands": "w1, [x20, #0x38]"
+      },
+      {
+        "address": "0x31c708",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x68]"
+      },
+      {
+        "address": "0x31c710",
+        "mnemonic": "mov",
+        "operands": "x0, x24"
+      },
+      {
+        "address": "0x31c714",
+        "mnemonic": "mov",
+        "operands": "x1, x22"
+      },
+      {
+        "address": "0x31c718",
+        "mnemonic": "bl",
+        "operands": "#0x33f3e0"
+      }
+    ]
+  },
+  "direct_pixel_mapper": {
+    "rtti": "cityblock::portable::{anonymous}::DirectPixelMapper",
+    "vtable_address_point": "0x40da58",
+    "constructor_evidence": [
+      {
+        "address": "0x33f414",
+        "mnemonic": "str",
+        "operands": "x19, [x0, #0x10]"
+      },
+      {
+        "address": "0x33f41c",
+        "mnemonic": "stp",
+        "operands": "x9, x20, [x0]"
+      }
+    ],
+    "forward_projection_evidence_addresses": [
+      "0x33f544 method body",
+      "camera virtual +0x88",
+      "rosette virtual +0x98"
+    ]
+  },
+  "standard_rosette_projection": {
+    "rtti": "cityblock::portable::{anonymous}::StandardRosette",
+    "vtable_address_point": "0x40dc10",
+    "indexed_camera_projection_evidence_addresses": [
+      "0x345798 method body",
+      "selected camera virtual +0x80"
+    ]
+  },
+  "limits": [
+    "Static AArch64 data-flow and RTTI evidence; no runtime vptr/sample was observed.",
+    "The mode-2 camera-interface receiver from work-item+0x20 remains dynamically untyped.",
+    "The finalizer's per-entry source camera subtype/FOV is not established by this join."
+  ]
+}

@@ -1,0 +1,93 @@
+--- a/src/alignment.rs
++++ b/src/alignment.rs
+@@ -2818,11 +2818,11 @@
+         return None;
+     }
+ 
+-    let (target_gx, target_gy) = native_flow_gradients(target);
+-    let target_w = target.width() as usize;
+-    let target_h = target.height() as usize;
+-    let target_fx = target.width() as f64 / (2.0 * (target_hfov * 0.5).tan());
+-    let target_fy = target.height() as f64 / (2.0 * (target_vfov * 0.5).tan());
++    let (source_gx, source_gy) = native_flow_gradients(reference);
++    let source_w = reference.width() as usize;
++    let source_h = reference.height() as usize;
++    let source_fx = reference.width() as f64 / (2.0 * (reference_hfov * 0.5).tan());
++    let source_fy = reference.height() as f64 / (2.0 * (reference_vfov * 0.5).tan());
+ 
+     let residual = |rotation: &UnitQuaternion<f64>| -> (f64, usize) {
+         let mut sum = 0.0;
+@@ -2914,15 +2914,14 @@
+             let x = predicted.x / predicted.z;
+             let y = -predicted.y / predicted.z;
+ 
+-            let ix = u.round().clamp(1.0, (target_w - 2) as f64) as usize;
+-            let iy = v.round().clamp(1.0, (target_h - 2) as f64) as usize;
+-            let index = iy * target_w + ix;
+-
+-            // Native flow constraints convert pixel gradients into normalized
+-            // camera-plane gradients: scale by focal length after removing
+-            // the gradient producer's factor of 16.
+-            let gx = target_gx[index] as f64 / GLOBAL_FLOW_GRADIENT_SCALE * target_fx;
+-            let gy = target_gy[index] as f64 / GLOBAL_FLOW_GRADIENT_SCALE * target_fy;
++            let ix = px.min(source_w.saturating_sub(1));
++            let iy = py.min(source_h.saturating_sub(1));
++            let index = iy * source_w + ix;
++
++            // Research variant: keep the native source-plane coefficients fixed
++            // across iterations and use the source camera's positive focal factors.
++            let gx = source_gx[index] as f64 / GLOBAL_FLOW_GRADIENT_SCALE * source_fx;
++            let gy = source_gy[index] as f64 / GLOBAL_FLOW_GRADIENT_SCALE * source_fy;
+             let temporal =
+                 gray_bilinear(target, u, v)
+                     - gray_bilinear(reference, px as f64, py as f64);
+@@ -4291,4 +4290,49 @@
+         assert_eq!(selected.last().copied(), Some((18, 1)));
+     }
+ 
++    #[test]
++    fn flow_gradient_source_target_comparison_report() {
++        let width = 192;
++        let height = 160;
++        let hfov = 78.0f64.to_radians();
++        let vfov = 64.0f64.to_radians();
++        let mut reference = GrayImage::new(width, height);
++        for y in 0..height {
++            for x in 0..width {
++                let (xf, yf) = (x as f64, y as f64);
++                let value = 126.0
++                    + 34.0 * (0.071 * xf + 0.018 * yf).sin()
++                    + 29.0 * (0.023 * xf - 0.083 * yf).cos()
++                    + 22.0 * (0.049 * xf + 0.057 * yf).sin()
++                    + 13.0 * (0.103 * xf - 0.031 * yf).cos();
++                reference.put_pixel(x, y, Luma([value.round().clamp(0.0, 255.0) as u8]));
++            }
++        }
++        let selected = (24..144)
++            .step_by(8)
++            .flat_map(|y| (24..160).step_by(8).map(move |x| (x, y)))
++            .collect::<Vec<_>>();
++        for (name, truth) in [
++            ("pure_roll", UnitQuaternion::from_axis_angle(&Vector3::z_axis(), 0.012)),
++            ("mixed_axes", UnitQuaternion::from_euler_angles(0.009, -0.007, 0.012)),
++        ] {
++            let mut target = GrayImage::new(width, height);
++            for y in 0..height {
++                for x in 0..width {
++                    let target_ray = pixel_to_ray(x as f64, y as f64, width, height, hfov, vfov);
++                    let source_ray = truth.inverse().transform_vector(&target_ray);
++                    let value = ray_to_pixel(source_ray, width, height, hfov, vfov)
++                        .map(|(sx, sy)| gray_bilinear(&reference, sx, sy))
++                        .unwrap_or(0.0);
++                    target.put_pixel(x, y, Luma([value.round().clamp(0.0, 255.0) as u8]));
++                }
++            }
++            let estimate = refine_camera_rotation_model(
++                &reference, &target, &selected, UnitQuaternion::identity(), hfov, vfov, hfov, vfov,
++            );
++            let error = estimate.map(|q| (q.inverse() * truth).angle());
++            println!("gradient_mode=FROZEN_SOURCE name={name} truth_rad={:.9} estimate_error_rad={error:?}", truth.angle());
++        }
++    }
++
+ }

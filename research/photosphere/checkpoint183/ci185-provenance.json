@@ -1,0 +1,66 @@
+{
+  "source_sha": "fd53435c233dd29dc2c3a9fc357940065c39a3fa",
+  "run_id": 39706561356,
+  "workflow_commit": "7a07f0e40e3b9c173fa55e1811ecb639c2ce20b8",
+  "workflow_path": ".github/workflows/photosphere-start-pose-parity.yml",
+  "job_id": 119587850885,
+  "conclusion": "success",
+  "rust_run_id": 39704390980,
+  "rust_workflow_commit": "c0146c441761e51b6fcde9ebfe358b89462edc0c",
+  "rust_evidence_commit": "17406e2486f871ef54e00ff01d1db03ecfcba66c",
+  "successful_evidence_commit": "26c22b4a8492d93325ebdbbabc41f0acbee6c207",
+  "evidence_parent": "fd53435c233dd29dc2c3a9fc357940065c39a3fa",
+  "evidence_scope": "docs/validation/ only",
+  "rust": {
+    "default": 272,
+    "portable": 266,
+    "jni": 272
+  },
+  "jvm_tests": 50,
+  "instrumentation_tests": 25,
+  "release": {
+    "tag": "capture-start-pose-fd53435c233d",
+    "target": "fd53435c233dd29dc2c3a9fc357940065c39a3fa",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "PhotoSphere-preview.apk",
+        "bytes": 8111128,
+        "digest": "sha256:8febe4f8a9a82af05e60551532aeedd72e09ae749ae3a8b11dac7632767d7e55",
+        "url": "https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-fd53435c233d/PhotoSphere-preview.apk"
+      }
+    ]
+  },
+  "public_artifacts": 0,
+  "camera": {
+    "camera_ui_capture": true,
+    "process_death_recovery": true,
+    "undo_and_recapture": true,
+    "foreground_render": true,
+    "native_session_reused": true,
+    "notification_measured_progress": true,
+    "notification_measured_seam_progress": true,
+    "notification_terminal_cleanup": true,
+    "coverage_guidance": true,
+    "edge_guidance_accessible": true,
+    "gallery_publication": true,
+    "original_source_hashes_unchanged": true,
+    "decoded_dimensions": [
+      5876,
+      6407
+    ],
+    "jpeg_sampling": "4:2:0",
+    "source_count": 2,
+    "capture_id": "f7218dc0-f9b3-4c55-8c81-d66b7f28329a"
+  },
+  "checked_screenshots": [
+    {
+      "name": "capture",
+      "git_blob_sha": "816701e9bd8b406e130834215baf8683e21c3094"
+    },
+    {
+      "name": "saved",
+      "git_blob_sha": "339967be02a9c6441af7c02f63f0da281a4cf5f5"
+    }
+  ]
+}

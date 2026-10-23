@@ -1,0 +1,70 @@
+# Photo Sphere mapping index
+
+[Latest verified0.8.0 APK](https://github.com/Persie0/PhotosphereCleanroom/releases/download/capture-start-pose-830a8efc077d/PhotoSphere-preview.apk), source830a8efc, full validation39763937685. Complete1:1 parity remains unverified.
+
+Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
+
+Target: Google Camera 8.8.225.510547499.09. Latest work: 2026-10-22, through checkpoint192, plus independent compatibility regressions.
+
+- [Checkpoint192: phase-aware pyramids, ordinary projection and corrected ROI work bounds](google-camera-photosphere-checkpoint-192-parallel-native-phase.md)
+
+- [Checkpoint191: source-mask port, ordered boundaries and safe tiny-region domain](google-camera-photosphere-checkpoint-191-source-mask-port.md)
+
+- [Checkpoint190: native chroma port, clamped mask regions and coordinate phases](google-camera-photosphere-checkpoint-190-chroma-mask-origins.md)
+
+- [Checkpoint189: source pyramids, render cameras and blend ownership](google-camera-photosphere-checkpoint-189-pyramid-camera-blender.md)
+
+- [Checkpoint188: whole source-pyramid execution and independent review](google-camera-photosphere-checkpoint-188-whole-source-builder.md)
+
+- [Checkpoint187: live camera producers, native base predictor and policy validation](google-camera-photosphere-checkpoint-187-native-producers-and-policy.md)
+
+- [Checkpoint186: coverage safeguard, cropped render workspace and deeper native joins](google-camera-photosphere-checkpoint-186-coverage-workspace-native.md)
+
+- [Checkpoint185: verified0.7.1 APK, final parallel findings and evidence limits](google-camera-photosphere-checkpoint-185-verified-release-and-limits.md)
+
+- [Checkpoint184: native source ownership, gamma brightness fix and complete validation](google-camera-photosphere-checkpoint-184-gamma-source-order.md)
+
+- [Checkpoints182–183: capture gaps, metering, terminal notifications, native color and corrected FOV scope](google-camera-photosphere-checkpoint-182-183-capture-quality.md)
+
+- [Android host and independent compatibility regressions](google-camera-photosphere-cleanroom-contract-checks-2026-10-20.md)
+- [Checkpoint 167: covariance transport and Android orientation frames](google-camera-photosphere-checkpoint-167-covariance-frames.md)
+- [Checkpoint 166: Java sensor, gyro timing and 3-DOF orientation filter](google-camera-photosphere-checkpoint-166-sensor-ekf.md)
+- [Checkpoint 165: native-to-Java integer progress and terminal lifecycle](google-camera-photosphere-checkpoint-165-java-progress.md)
+- [Checkpoint 164: consuming capture handoff and exact yaw multiplier](google-camera-photosphere-checkpoint-164-capture-handoff.md)
+- [Checkpoint 163: typed post-render metadata writer](google-camera-photosphere-checkpoint-163-typed-metadata-writer.md)
+- [Checkpoints 160–162: concrete manager, render queue and renderer](google-camera-photosphere-checkpoint-160-162-render-manager.md)
+- [Consolidated implementation map](google-camera-photosphere-implementation.md)
+- [Progress history](google-camera-photosphere-progress.md)
+- [Java metadata, XMP and DEX corrections, checkpoints 155–159](google-camera-photosphere-checkpoint-155-159-java-metadata-xmp-dex.md)
+- [Camera correction ownership, checkpoints 148–149](google-camera-photosphere-checkpoint-148-149-correction-clone.md)
+- [Independent Rust implementation](https://github.com/Persie0/PhotosphereCleanroom)
+
+The consolidated map and historical “completion summary” contain findings from different investigation dates. Newer checkpoint evidence supersedes older inferences where explicitly corrected. Neither static coverage nor successful Rust tests establishes complete Google Camera behavior or image equality.
+
+Checkpoint 163 establishes the typed post-render writer chain through 0x119ff0. Remaining targets include optional metadata production, other lifecycle/error paths, runtime calibration, original-device fixtures and numerical comparisons for 1:1 parity.
+
+
+## Parallel investigation (2026-10-21)
+
+[Checkpoint 168: full evidence index and corrections](google-camera-photosphere-checkpoint-168-parallel-native-audit.md) links checkpoints 169–174 for gyro calibration, live pose, initial target geometry, GPano metadata, optical flow, and inverse pyramids. Earlier checkpoints are retained; the index identifies the statements superseded by new direct Java/native evidence. Research probes are preserved in `tools/photosphere/checkpoint168/`.
+
+
+Checkpoints [175](google-camera-photosphere-checkpoint-175-gyro-residual-refinement.md)–[177](google-camera-photosphere-checkpoint-177-port-and-oracle-results.md) add resolved calibration/FOV ownership, independent review, executed native oracles, port outcomes and validation provenance.
+
+### Ongoing investigation record
+
+Record every further discovery in a Markdown checkpoint in this directory, update the implementation map and ledger, and preserve the source/build hashes, addresses, reproduction commands, tests, port status and remaining uncertainty. Keep corrected assumptions visible as superseded findings. Preserve research originals/probes here and independently written implementation in PhotosphereCleanroom; do not claim full 1:1 behavior from isolated kernels or synthetic tests.
+
+
+[Checkpoint178: continued native oracles, pitched starts, producer audit and Android verification](google-camera-photosphere-checkpoint-178-continuation-audit.md) preserves the subsequent six-track investigation, full-plane signed/byte caller probes, frozen-gradient negative result, aligned-provider ancestry, corrected recovery fixtures and passing20-test packaged Android validation. Later implementation/performance work is appended with separate pins and evidence.
+
+[Checkpoint179: guidance cache, persistent corner cue and full-plane port](google-camera-photosphere-checkpoint-179-guidance-corner-plane-port.md) records implementation64d80e23, complete local259/253/259 Rust checks, measured production-policy host handler timings, reviewed UI corrections and passing source-pinned Android validation (45 JVM/22 Android plus the complete camera flow).
+
+
+[Checkpoint180: parallel native pipeline, target visibility and independent ports](google-camera-photosphere-checkpoint-180-native-pipeline-audit.md) preserves all subsequent Luna reports, oracle scripts, reviews, unresolved joins, source9a6c86e1 and source-pinned validation. Its APK verification result is tracked separately.
+
+
+[Checkpoint181: corrected native joins and verified0.6 APK](google-camera-photosphere-checkpoint-181-final-native-joins-and-validation.md) records the additional six-track Luna investigation, corrected color/resampler attributions,146-case base residual, final265/259/265 Rust +47 JVM/23 Android/camera validation, APK digest and evidence ancestry.
+
+
+Checkpoint192 Android closure: [Playground run39831708960](https://github.com/Persie0/Playground/actions/runs/39831708960) completed successfully at exact public CI commit `2bf6fa7e1d352240fdada62d5c85670da866809d`, pinning private source `968a83ab05975c462baaa7aa8f085933b7c9bb11`. Fresh same-run Rust counts are297/291/297 across17suites per mode;58JVM and25emulator tests pass. Both native ABIs and16KB ELF alignment pass. The packaged two-photo flow passes capture, process-death recovery, undo/recapture, foreground rendering, session reuse, measured stitch/seam progress, terminal notification cleanup, coverage/edge guidance, gallery publication and unchanged original source hashes. The36private CI evidence files (1,061,362bytes) are retained at `fb5efb5b8d20e7f47d40ca35bfdd3f4dca6aaa4e`; all127product blobs still equal the source pin. Public artifact count is0. Earlier “no run observed” entries describe their observation time and are superseded by this closure. The0.8.0/code9 user APK is unchanged; production native-pipeline integration and original-device image/capture/speed equality remain open.

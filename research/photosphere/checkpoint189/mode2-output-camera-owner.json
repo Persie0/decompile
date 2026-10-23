@@ -1,0 +1,225 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "finish_capture": {
+    "entry": "0x0ee3f4",
+    "evidence": [
+      {
+        "address": "0xee404",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x98]"
+      },
+      {
+        "address": "0xee408",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0xee410",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x70]"
+      },
+      {
+        "address": "0xee414",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0xee4b8",
+        "mnemonic": "bl",
+        "operands": "#0x1189d8"
+      },
+      {
+        "address": "0xee4bc",
+        "mnemonic": "mov",
+        "operands": "x19, x0"
+      },
+      {
+        "address": "0xee500",
+        "mnemonic": "mov",
+        "operands": "x2, x19"
+      }
+    ]
+  },
+  "manager_enqueue": {
+    "entry": "0x10f270",
+    "evidence": [
+      {
+        "address": "0x10f294",
+        "mnemonic": "mov",
+        "operands": "x20, x2"
+      },
+      {
+        "address": "0x10f2a8",
+        "mnemonic": "mov",
+        "operands": "x2, x20"
+      },
+      {
+        "address": "0x10f2b4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      }
+    ]
+  },
+  "queue_constructor": {
+    "entry": "0x118d54",
+    "evidence": [
+      {
+        "address": "0x118d80",
+        "mnemonic": "mov",
+        "operands": "x21, x2"
+      },
+      {
+        "address": "0x118e28",
+        "mnemonic": "str",
+        "operands": "x21, [x23, #0x20]"
+      },
+      {
+        "address": "0x118e84",
+        "mnemonic": "ldur",
+        "operands": "q0, [x22, #0x88]"
+      },
+      {
+        "address": "0x118e98",
+        "mnemonic": "str",
+        "operands": "q0, [x23, #0xb0]"
+      }
+    ]
+  },
+  "worker": {
+    "entry": "0x11976c",
+    "evidence": [
+      {
+        "address": "0x119870",
+        "mnemonic": "ldr",
+        "operands": "x22, [x29, #0x20]"
+      },
+      {
+        "address": "0x119b10",
+        "mnemonic": "add",
+        "operands": "x2, x29, #0x80"
+      },
+      {
+        "address": "0x119b24",
+        "mnemonic": "mov",
+        "operands": "x3, x22"
+      }
+    ]
+  },
+  "renderer": {
+    "entry": "0x11a0e8",
+    "evidence": [
+      {
+        "address": "0x11a124",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0x11a12c",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a130",
+        "mnemonic": "mov",
+        "operands": "x3, x0"
+      },
+      {
+        "address": "0x11a140",
+        "mnemonic": "bl",
+        "operands": "#0x31c614"
+      }
+    ]
+  },
+  "factory_mode2": {
+    "entry": "0x31c6c8",
+    "evidence": [
+      {
+        "address": "0x31c6c8",
+        "mnemonic": "ldr",
+        "operands": "w8, [x20, #0x34]"
+      },
+      {
+        "address": "0x31c6d0",
+        "mnemonic": "b.eq",
+        "operands": "#0x31c6ec"
+      },
+      {
+        "address": "0x31c6f4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0x31c708",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x68]"
+      },
+      {
+        "address": "0x31c714",
+        "mnemonic": "mov",
+        "operands": "x1, x22"
+      },
+      {
+        "address": "0x31c718",
+        "mnemonic": "bl",
+        "operands": "#0x33f3e0"
+      }
+    ]
+  },
+  "projection_factory": {
+    "entry": "0x1189d8",
+    "selector_table_va": "0x62e27",
+    "selector_table_bytes": "0000060c1e00",
+    "selector_to_case_targets": [
+      "0x118a0c",
+      "0x118a0c",
+      "0x118a24",
+      "0x118a3c",
+      "0x118a84",
+      "0x118a0c"
+    ],
+    "evidence": [
+      {
+        "address": "0x1189e8",
+        "mnemonic": "ldr",
+        "operands": "w8, [x0]"
+      },
+      {
+        "address": "0x1189ec",
+        "mnemonic": "cmp",
+        "operands": "w8, #5"
+      },
+      {
+        "address": "0x118a1c",
+        "mnemonic": "bl",
+        "operands": "#0x3305bc"
+      },
+      {
+        "address": "0x118a34",
+        "mnemonic": "bl",
+        "operands": "#0x31b154"
+      },
+      {
+        "address": "0x118a78",
+        "mnemonic": "bl",
+        "operands": "#0x331344"
+      },
+      {
+        "address": "0x118aa0",
+        "mnemonic": "bl",
+        "operands": "#0x330978"
+      }
+    ]
+  },
+  "mode2_reachability": {
+    "config_owner": "work-item+0x80 inline render context",
+    "config_plus_0x34_alias": "work-item+0xb4, second 32-bit lane copied from enqueue parameter+0x8c",
+    "photosphere_value": 2,
+    "evidence": "checkpoint180 mask-dispatch.md reports the Photo Sphere parameter builder seeds queue-entry+0xb4 with 2; this probe rechecks FinishCapture option construction and the queue lane copy",
+    "distinction": "factory config mode 2 is not the output-camera selector passed to 0x1189d8"
+  },
+  "limits": [
+    "The active selector returned by the FinishCapture global +0x98/+0x70 chain is not joined to ResetForPhotoSphereCapture's capture ID in this checkpoint.",
+    "Therefore the output projection subtype for a specific ordinary Photo Sphere session is not asserted here, even though selector 0 maps to the equirectangular constructor in this factory.",
+    "No runtime vptr, real capture context, or rendered pixel was sampled."
+  ]
+}

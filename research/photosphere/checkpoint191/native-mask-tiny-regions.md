@@ -1,0 +1,7 @@
+# Tiny smoothing-region qualification
+
+Additional complete native mask calls show that the clamped-region model must not be generalized to selected regions only one pixel wide or high. The original boundary extractor reads outside that logical view in the bounded synthetic setup: for an all-one 1×1 view, it emits repeated `(0,0)` records with S=507 and S=1005, influenced by the surrounding `0xa7` padded storage. These are not 3×3 binary occupancy counts. A 2×2 coefficient plane with phase `(1,1)` produces the same one-pixel-view effect. Ordinary 2×2 views and 3×3 planes with phase `(1,1)` agree with the clamped model.
+
+The first tiny probe hit its post-emulation assumption that record count cannot exceed coefficient area. The follow-up relaxes only that inspection bound, leaving native instructions unchanged. All inspected calls reach the native return sentinel; no physical-device failure or application crash is inferred. Results and the synthetic layouts are retained in `native-mask-tiny-regions.json`.
+
+The independent operation therefore deliberately rejects selected smoothing regions smaller than 2×2 before any coefficient mutation. Hard-gate-only levels remain supported with positive dimensions. This safe subset matches the existing constructor's reducer-input minimum of three: a generated child's extent is `floor(previous_extent/2)+1+phase`, so subtracting its phase leaves at least two. The port does not attempt to reproduce out-of-view/padding-dependent native reads for synthetic owners outside that construction domain.

@@ -1,0 +1,303 @@
+ELF sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1 bytes=4286776
+
+[Photo Sphere reset calls shared reset helper with id 0] Ghidra 0x001edc44..0x001edc64
+  001edc44: mov      x0, sp
+  001edc48: add      x1, sp, #0x18
+  001edc4c: bl       #0x3f1e70
+  001edc50: fmov     s0, s8
+  001edc54: mov      x1, sp
+  001edc58: mov      w0, wzr
+  001edc5c: mov      w2, #1
+  001edc60: bl       #0xed84c
+
+[shared reset helper passes mode into builder] Ghidra 0x001ed84c..0x001ed938
+  001ed84c: sub      sp, sp, #0x60
+  001ed850: str      d8, [sp, #0x10]
+  001ed854: stp      x30, x25, [sp, #0x20]
+  001ed858: stp      x24, x23, [sp, #0x30]
+  001ed85c: stp      x22, x21, [sp, #0x40]
+  001ed860: stp      x20, x19, [sp, #0x50]
+  001ed864: adrp     x25, #0x412000
+  001ed868: mov      w8, w0
+  001ed86c: ldr      x25, [x25, #0x10]
+  001ed870: str      w8, [sp, #0x1c]
+  001ed874: ldr      x0, [x25]
+  001ed878: cbz      x0, #0xed990
+  001ed87c: ldr      x8, [x0]
+  001ed880: mov      w19, w2
+  001ed884: mov      x20, x1
+  001ed888: fmov     s8, s0
+  001ed88c: ldr      x8, [x8, #0x30]
+  001ed890: blr      x8
+  001ed894: adrp     x8, #0x412000
+  001ed898: add      x0, sp, #0x1c
+  001ed89c: ldr      x8, [x8, #0x18]
+  001ed8a0: str      s8, [x8]
+  001ed8a4: bl       #0x1188b8
+  001ed8a8: adrp     x8, #0x412000
+  001ed8ac: mov      x21, x0
+  001ed8b0: mov      x22, x1
+  001ed8b4: ldr      x8, [x8, #0x20]
+  001ed8b8: ldr      x0, [x8]
+  001ed8bc: ldr      x8, [x0]
+  001ed8c0: ldr      x8, [x8, #0x20]
+  001ed8c4: blr      x8
+  001ed8c8: mov      w8, #0xcccd
+  001ed8cc: movi     d0, #0000000000000000
+  001ed8d0: movk     w8, #0x3e4c, lsl #16
+  001ed8d4: mov      x1, x0
+  001ed8d8: mov      w0, wzr
+  001ed8dc: fmov     s1, w8
+  001ed8e0: bl       #0x340560
+  001ed8e4: adrp     x24, #0x412000
+  001ed8e8: mov      x23, x0
+  001ed8ec: mov      x1, x20
+  001ed8f0: ldr      x24, [x24, #0x28]
+  001ed8f4: mov      x0, x24
+  001ed8f8: bl       #0x3f2b70
+  001ed8fc: ldr      x0, [x25]
+  001ed900: and      x3, x22, #0xffffffff
+  001ed904: and      w6, w19, #1
+  001ed908: mov      w1, wzr
+  001ed90c: mov      x2, x21
+  001ed910: mov      x4, x24
+  001ed914: ldr      x8, [x0]
+  001ed918: mov      w5, #0x640
+  001ed91c: mov      x7, x23
+  001ed920: ldr      x8, [x8, #0x10]
+  001ed924: blr      x8
+  001ed928: adrp     x9, #0x412000
+  001ed92c: mov      x8, x0
+  001ed930: ldr      x9, [x9, #0x30]
+  001ed934: ldr      x0, [x9]
+
+[generic reset dispatch forwards mode] Ghidra 0x0020f0fc..0x0020f228
+  0020f0fc: sub      sp, sp, #0x70
+  0020f100: stp      x30, x27, [sp, #0x20]
+  0020f104: stp      x26, x25, [sp, #0x30]
+  0020f108: stp      x24, x23, [sp, #0x40]
+  0020f10c: stp      x22, x21, [sp, #0x50]
+  0020f110: stp      x20, x19, [sp, #0x60]
+  0020f114: mov      x27, x0
+  0020f118: ldr      x0, [x0, #0x10]
+  0020f11c: mov      x19, x7
+  0020f120: mov      w22, w6
+  0020f124: mov      w21, w5
+  0020f128: mov      x20, x4
+  0020f12c: ldr      x8, [x0]
+  0020f130: mov      x25, x3
+  0020f134: mov      x23, x2
+  0020f138: mov      w24, w1
+  0020f13c: ldr      x8, [x8, #0x10]
+  0020f140: blr      x8
+  0020f144: cmp      w23, #5
+  0020f148: b.hi     #0x10f244
+  0020f14c: adrp     x9, #0x62000
+  0020f150: and      x8, x23, #0xffffffff
+  0020f154: add      x9, x9, #0x908
+  0020f158: mov      x26, x0
+  0020f15c: adr      x10, #0x10f16c
+  0020f160: ldrb     w11, [x9, x8]
+  0020f164: add      x10, x10, x11, lsl #2
+  0020f168: br       x10
+  0020f16c: mov      w8, #0xcccd
+  0020f170: mov      w9, #0x6666
+  0020f174: movk     w8, #0x3ecc, lsl #16
+  0020f178: movk     w9, #0x3ea6, lsl #16
+  0020f17c: ldr      x0, [x27, #0x10]
+  0020f180: fmov     s0, w8
+  0020f184: fmov     s1, w9
+  0020f188: fmov     s2, s0
+  0020f18c: bl       #0x1109d8
+  0020f190: b        #0x10f200
+  0020f194: mov      w8, #0x6666
+  0020f198: ldr      x0, [x27, #0x10]
+  0020f19c: movk     w8, #0x3f26, lsl #16
+  0020f1a0: fmov     s0, w8
+  0020f1a4: bl       #0x110b60
+  0020f1a8: b        #0x10f200
+  0020f1ac: mov      w8, #0x6666
+  0020f1b0: ldr      x0, [x27, #0x10]
+  0020f1b4: movk     w8, #0x3f26, lsl #16
+  0020f1b8: fmov     s0, w8
+  0020f1bc: bl       #0x110c24
+  0020f1c0: b        #0x10f200
+  0020f1c4: ldr      x0, [x27, #0x10]
+  0020f1c8: ldr      s0, [x27, #0x18]
+  0020f1cc: bl       #0x110ce8
+  0020f1d0: b        #0x10f200
+  0020f1d4: mov      w8, #0xcccd
+  0020f1d8: mov      w9, #0x6666
+  0020f1dc: movk     w8, #0x3ecc, lsl #16
+  0020f1e0: movk     w9, #0x3ea6, lsl #16
+  0020f1e4: ldr      x0, [x27, #0x10]
+  0020f1e8: fmov     s0, w8
+  0020f1ec: fmov     s1, w9
+  0020f1f0: fmov     s2, s0
+  0020f1f4: bl       #0x110dac
+  0020f1f8: b        #0x10f200
+  0020f1fc: bl       #0x110ab4
+  0020f200: mov      x5, x0
+  0020f204: and      x2, x25, #0xffffffff
+  0020f208: and      w6, w22, #1
+  0020f20c: mov      w0, w24
+  0020f210: mov      x1, x23
+  0020f214: mov      w3, w21
+  0020f218: mov      x4, x26
+  0020f21c: mov      x7, x20
+  0020f220: str      x19, [sp]
+  0020f224: bl       #0x10f310
+
+[builder factory mode arguments] Ghidra 0x0020f310..0x0020f3d0
+  0020f310: sub      sp, sp, #0xa0
+  0020f314: str      x30, [sp, #0x40]
+  0020f318: stp      x28, x27, [sp, #0x50]
+  0020f31c: stp      x26, x25, [sp, #0x60]
+  0020f320: stp      x24, x23, [sp, #0x70]
+  0020f324: stp      x22, x21, [sp, #0x80]
+  0020f328: stp      x20, x19, [sp, #0x90]
+  0020f32c: mov      w27, w0
+  0020f330: mov      w0, #0x60
+  0020f334: ldr      x28, [sp, #0xa0]
+  0020f338: mov      x21, x7
+  0020f33c: mov      w20, w6
+  0020f340: mov      x22, x5
+  0020f344: mov      x23, x4
+  0020f348: mov      w24, w3
+  0020f34c: mov      x25, x2
+  0020f350: mov      x26, x1
+  0020f354: bl       #0x3f19f4
+  0020f358: adrp     x8, #0x3fd000
+  0020f35c: mov      x19, x0
+  0020f360: add      x8, x8, #0x478
+  0020f364: add      x0, x0, #0x18
+  0020f368: mov      x1, x21
+  0020f36c: str      x26, [sp, #0x30]
+  0020f370: str      w25, [sp, #0x38]
+  0020f374: str      x8, [x19]
+  0020f378: strb     wzr, [x19, #8]
+  0020f37c: str      x23, [x19, #0x10]
+  0020f380: bl       #0x3f1e70
+  0020f384: mov      x8, x19
+  0020f388: ldr      x0, [x19, #0x10]
+  0020f38c: stp      xzr, xzr, [x19, #0x30]
+  0020f390: str      xzr, [x19, #0x58]
+  0020f394: str      xzr, [x8, #0x50]!
+  0020f398: stp      x22, x8, [x19, #0x40]
+  0020f39c: ldr      x8, [x0]
+  0020f3a0: ldr      x8, [x8, #0x10]
+  0020f3a4: blr      x8
+  0020f3a8: mov      x22, x0
+  0020f3ac: mov      w0, w24
+  0020f3b0: bl       #0x11ccf4
+  0020f3b4: mov      x4, x0
+  0020f3b8: add      x2, sp, #0x30
+  0020f3bc: mov      w0, w27
+  0020f3c0: mov      x1, x21
+  0020f3c4: mov      x3, x22
+  0020f3c8: mov      x5, x28
+  0020f3cc: bl       #0x11a204
+
+[session object constructor stores mode/config fields] Ghidra 0x0021a204..0x0021a2f8
+  0021a204: sub      sp, sp, #0x60
+  0021a208: stp      x30, x25, [sp, #0x20]
+  0021a20c: stp      x24, x23, [sp, #0x30]
+  0021a210: stp      x22, x21, [sp, #0x40]
+  0021a214: stp      x20, x19, [sp, #0x50]
+  0021a218: mov      w21, w0
+  0021a21c: mov      x0, x1
+  0021a220: mov      x23, x5
+  0021a224: mov      x20, x4
+  0021a228: mov      x24, x3
+  0021a22c: mov      x19, x2
+  0021a230: mov      x25, x1
+  0021a234: bl       #0x347884
+  0021a238: tbnz     w0, #0, #0x11a244
+  0021a23c: mov      x0, x25
+  0021a240: bl       #0x347a28
+  0021a244: mov      w0, #0xa0
+  0021a248: bl       #0x3f19f4
+  0021a24c: adrp     x9, #0x3fd000
+  0021a250: ldr      x8, [x19]
+  0021a254: add      x9, x9, #0xb10
+  0021a258: ldr      w10, [x19, #8]
+  0021a25c: mov      w11, #2
+  0021a260: mov      x22, x0
+  0021a264: movi     v0.2d, #0000000000000000
+  0021a268: stp      x20, xzr, [x0, #0x48]
+  0021a26c: stp      x9, x8, [x0]
+  0021a270: ldrb     w8, [x25]
+  0021a274: stp      w10, w11, [x0, #0x10]
+  0021a278: ldp      x10, x9, [x25, #8]
+  0021a27c: tst      w8, #1
+  0021a280: lsr      x8, x8, #1
+  0021a284: stur     q0, [x0, #0x18]
+  0021a288: stur     q0, [x0, #0x28]
+  0021a28c: stur     q0, [x0, #0x38]
+  0021a290: csel     x1, x8, x10, eq
+  0021a294: stur     xzr, [x0, #0x7c]
+  0021a298: str      x24, [x0, #0x58]
+  0021a29c: csinc    x0, x9, x25, ne
+  0021a2a0: stp      xzr, xzr, [x22, #0x60]
+  0021a2a4: str      xzr, [x22, #0x70]
+  0021a2a8: strb     wzr, [x22, #0x78]
+  0021a2ac: str      x23, [x22, #0x88]
+  0021a2b0: bl       #0x3195c8
+  0021a2b4: ldr      x8, [x20]
+  0021a2b8: str      x0, [x22, #0x90]
+  0021a2bc: mov      x0, x20
+  0021a2c0: str      w21, [x22, #0x98]
+  0021a2c4: ldr      x8, [x8, #0x38]
+  0021a2c8: blr      x8
+  0021a2cc: cbnz     w0, #0x11a2fc
+  0021a2d0: ldr      w0, [x19, #4]
+  0021a2d4: bl       #0x319308
+  0021a2d8: mov      x8, x0
+  0021a2dc: mov      x0, x22
+  0021a2e0: ldp      x20, x19, [sp, #0x50]
+  0021a2e4: str      x8, [x22, #0x50]
+  0021a2e8: ldp      x22, x21, [sp, #0x40]
+  0021a2ec: ldp      x24, x23, [sp, #0x30]
+  0021a2f0: ldp      x30, x25, [sp, #0x20]
+  0021a2f4: add      sp, sp, #0x60
+
+[candidate mode getter slot target] Ghidra 0x0021be20..0x0021be38
+  0021be20: ldr      w0, [x0, #8]
+  0021be24: ret      
+  0021be28: ldr      w0, [x0, #0x14]
+  0021be2c: ret      
+  0021be30: ldr      x0, [x0, #0x90]
+  0021be34: ret      
+
+[FinishCapture global +0x98 then result +0x70] Ghidra 0x001ee3f4..0x001ee43c
+  001ee3f4: adrp     x22, #0x417000
+  001ee3f8: add      x22, x22, #0xd0
+  001ee3fc: ldr      x0, [x22]
+  001ee400: ldr      x8, [x0]
+  001ee404: ldr      x8, [x8, #0x98]
+  001ee408: blr      x8
+  001ee40c: ldr      x8, [x0]
+  001ee410: ldr      x8, [x8, #0x70]
+  001ee414: blr      x8
+  001ee418: adrp     x8, #0x412000
+  001ee41c: mov      w2, w19
+  001ee420: add      x19, sp, #0x48
+  001ee424: ldr      x8, [x8, #0x50]
+  001ee428: str      w0, [sp, #0xec]
+  001ee42c: add      x0, sp, #0xec
+  001ee430: ldr      w1, [x8]
+  001ee434: add      x8, sp, #0x48
+  001ee438: bl       #0x1188cc
+
+[global current-object reset/clear nearby] Ghidra 0x001ee51c..0x001ee548
+  001ee51c: ldr      x0, [x22]
+  001ee520: str      xzr, [x22]
+  001ee524: cbz      x0, #0xee534
+  001ee528: ldr      x8, [x0]
+  001ee52c: ldr      x8, [x8, #8]
+  001ee530: blr      x8
+  001ee534: ldrb     w8, [sp, #0xb0]
+  001ee538: tbnz     w8, #0, #0xee580
+  001ee53c: ldrb     w8, [sp, #0x78]
+  001ee540: tbnz     w8, #0, #0xee590
+  001ee544: ldrb     w8, [sp, #0x50]

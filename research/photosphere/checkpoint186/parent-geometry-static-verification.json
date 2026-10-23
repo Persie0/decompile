@@ -1,0 +1,20 @@
+[
+  {
+    "script": "render-camera-intrinsics.py",
+    "exit_code": 0,
+    "stdout_sha256": "365fa3c41a806c89a16d2bb0ab67f68895747af965ffbf98e8afb5c5745c3212",
+    "stderr": ""
+  },
+  {
+    "script": "render-mapper-live-join.py",
+    "exit_code": 0,
+    "stdout_sha256": "b52026e8b71405663a0a26131599e1215b9b2c7f7e42a5e5fa19a4faac6ff4d5",
+    "stderr": ""
+  },
+  {
+    "script": "accepted-pose-coverage.py",
+    "exit_code": 0,
+    "stdout_sha256": "a85cfdd341c7d597faf8592b77b78a89e236a48f3647151c201f16ee7710e6f1",
+    "stderr": ""
+  }
+]

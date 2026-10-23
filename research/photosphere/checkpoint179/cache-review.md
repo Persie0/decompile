@@ -1,0 +1,7 @@
+# Independent review
+
+**Spec compliance: approve. Code quality, error atomicity, live gates, and legacy output: approve.** The cache is a single `thread_local` entry keyed by exact FOV/pitch bits, policy, and the complete captured-ID sequence. It builds a fresh manager, validates every ID, then evaluates and commits; failures leave the old entry untouched. Direction and gate data are evaluated per call. No process-wide lock or unbounded map is introduced. The legacy top-level angular-speed fallback and error paths remain in the same order, and the baseline file's final tail is byte-identical to the current source.
+
+The added tests exercise full parsed response parity for repeated inputs, changing live inputs, capture sequence edits, both policies, geometry changes, invalid IDs/geometry/direction followed by valid input, and cache construction behavior. The stated 12 focused test passes are consistent with the coverage in the diff. No correctness or atomicity defect found.
+
+**Minor benchmark limitation:** the benchmark requests omit `coverage_guidance`, so serde defaults them to `false` and they time the legacy layout. If production uses coverage guidance, add a `coverage_guidance: true` benchmark case (or report it separately) before treating these figures as representative. The existing figures are valid for the measured legacy-policy requests; they make no phone-performance claim.

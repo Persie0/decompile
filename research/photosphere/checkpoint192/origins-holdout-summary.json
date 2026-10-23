@@ -1,0 +1,52 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "full_corpus": "origins-holdout-cases.json",
+  "source_case_count": 12,
+  "native_build_and_collapse_runs": 24,
+  "native_build_errors": 0,
+  "native_collapse_errors": 0,
+  "invalid_memory_reports": 0,
+  "owner_i16_coefficients_checked": 1282,
+  "base_residual_bytes_checked": 2314,
+  "precollapse_native_matches_independent_reference": true,
+  "normal_source_exact_cases": 4,
+  "normal_source_nonexact_cases": 8,
+  "normal_difference_pixels_min_nonexact": 1,
+  "normal_difference_pixels_max": 54,
+  "canonical_sha256": {
+    "inputs": "307dc92d33012be85345442c25d3ad12ae9c198d029d8b046fb41d220ec1328b",
+    "precollapse_owner_and_base": "b7046a9e3b07402ee059dff9bec4d2051442f7135cb65d2e658d46e4b7833b14",
+    "normal_and_special_outputs": "69d77f48302540c3884c342618a4f6853dfe4e7a01301d2a1bbab5d1b0ccac27",
+    "serialization": "UTF-8 json.dumps(value, sort_keys=True, separators=(',',':')); case/mode order preserved"
+  },
+  "alternate_edge_0x32cc34": {
+    "original_special_collapse_cases": 24,
+    "captured_edge_calls": 112,
+    "calls_by_level_slot": {"1": 48, "2": 48, "3": 16},
+    "calls_with_nonzero_phase_pair": 72,
+    "view_formula_verified_for_all_calls": "data=allocation_data+2*phase_x+phase_y*stride_bytes; width=floor(parent_width/2)+1; height=floor(parent_height/2)+1; stride=allocation_stride",
+    "coarsest_example": {
+      "shape": [33, 34],
+      "origin": [-2, -2],
+      "allocated_child": [7, 7],
+      "stride_bytes": 14,
+      "phase": [1, 1],
+      "observed_interior_view": [6, 6],
+      "observed_pointer_offset_bytes": 16
+    }
+  },
+  "holdout_case_mismatch_pixels": [
+    {"case_id": 1, "pattern": "zero", "pixels": 0},
+    {"case_id": 2, "pattern": "all255", "pixels": 0},
+    {"case_id": 3, "pattern": "checker", "pixels": 39},
+    {"case_id": 4, "pattern": "impulse", "pixels": 1},
+    {"case_id": 5, "pattern": "random", "pixels": 2},
+    {"case_id": 6, "pattern": "zero", "pixels": 0},
+    {"case_id": 7, "pattern": "all255", "pixels": 0},
+    {"case_id": 8, "pattern": "checker", "pixels": 52},
+    {"case_id": 9, "pattern": "impulse", "pixels": 1},
+    {"case_id": 10, "pattern": "checker", "pixels": 54},
+    {"case_id": 11, "pattern": "random", "pixels": 2},
+    {"case_id": 12, "pattern": "random", "pixels": 3}
+  ]
+}

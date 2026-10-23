@@ -1,0 +1,143 @@
+ELF sha256 878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1; size 4286776
+
+Reset wrapper: incoming S0 preserved as S8 and forwarded [0xedb8c..0xedc64)
+000edb8c: sub      sp, sp, #0x70
+000edb90: str      d8, [sp, #0x30]
+000edb94: str      x30, [sp, #0x38]
+000edb98: stp      x24, x23, [sp, #0x40]
+000edb9c: stp      x22, x21, [sp, #0x50]
+000edba0: stp      x20, x19, [sp, #0x60]
+000edba4: ldr      x8, [x0]
+000edba8: mov      x19, x2
+000edbac: mov      x1, x2
+000edbb0: mov      x2, xzr
+000edbb4: fmov     s8, s0
+000edbb8: mov      x20, x0
+000edbbc: ldr      x8, [x8, #0x548]
+000edbc0: blr      x8
+000edbc4: mov      x21, x0
+000edbc8: bl       #0x3fbb50
+000edbcc: cmn      x0, #0x10
+000edbd0: b.hs     #0xedca0
+000edbd4: mov      x22, x0
+000edbd8: cmp      x0, #0x17
+000edbdc: b.hs     #0xedbf8
+000edbe0: add      x9, sp, #0x18
+000edbe4: lsl      w8, w22, #1
+000edbe8: orr      x23, x9, #1
+000edbec: strb     w8, [sp, #0x18]
+000edbf0: cbnz     x22, #0xedc18
+000edbf4: b        #0xedc28
+000edbf8: add      x8, x22, #0x10
+000edbfc: and      x24, x8, #0xfffffffffffffff0
+000edc00: mov      x0, x24
+000edc04: bl       #0x3f19f4
+000edc08: orr      x8, x24, #1
+000edc0c: mov      x23, x0
+000edc10: stp      x22, x0, [sp, #0x20]
+000edc14: str      x8, [sp, #0x18]
+000edc18: mov      x0, x23
+000edc1c: mov      x1, x21
+000edc20: mov      x2, x22
+000edc24: bl       #0x3fbb60
+000edc28: strb     wzr, [x23, x22]
+000edc2c: mov      x0, x20
+000edc30: ldr      x8, [x20]
+000edc34: mov      x1, x19
+000edc38: mov      x2, x21
+000edc3c: ldr      x8, [x8, #0x550]
+000edc40: blr      x8
+000edc44: mov      x0, sp
+000edc48: add      x1, sp, #0x18
+000edc4c: bl       #0x3f1e70
+000edc50: fmov     s0, s8
+000edc54: mov      x1, sp
+000edc58: mov      w0, wzr
+000edc5c: mov      w2, #1
+000edc60: bl       #0xed84c
+
+Common helper: BSS scalar store and virtual +0x10 call [0xed84c..0xed938)
+000ed84c: sub      sp, sp, #0x60
+000ed850: str      d8, [sp, #0x10]
+000ed854: stp      x30, x25, [sp, #0x20]
+000ed858: stp      x24, x23, [sp, #0x30]
+000ed85c: stp      x22, x21, [sp, #0x40]
+000ed860: stp      x20, x19, [sp, #0x50]
+000ed864: adrp     x25, #0x412000
+000ed868: mov      w8, w0
+000ed86c: ldr      x25, [x25, #0x10]
+000ed870: str      w8, [sp, #0x1c]
+000ed874: ldr      x0, [x25]
+000ed878: cbz      x0, #0xed990
+000ed87c: ldr      x8, [x0]
+000ed880: mov      w19, w2
+000ed884: mov      x20, x1
+000ed888: fmov     s8, s0
+000ed88c: ldr      x8, [x8, #0x30]
+000ed890: blr      x8
+000ed894: adrp     x8, #0x412000
+000ed898: add      x0, sp, #0x1c
+000ed89c: ldr      x8, [x8, #0x18]
+000ed8a0: str      s8, [x8]
+000ed8a4: bl       #0x1188b8
+000ed8a8: adrp     x8, #0x412000
+000ed8ac: mov      x21, x0
+000ed8b0: mov      x22, x1
+000ed8b4: ldr      x8, [x8, #0x20]
+000ed8b8: ldr      x0, [x8]
+000ed8bc: ldr      x8, [x0]
+000ed8c0: ldr      x8, [x8, #0x20]
+000ed8c4: blr      x8
+000ed8c8: mov      w8, #0xcccd
+000ed8cc: movi     d0, #0000000000000000
+000ed8d0: movk     w8, #0x3e4c, lsl #16
+000ed8d4: mov      x1, x0
+000ed8d8: mov      w0, wzr
+000ed8dc: fmov     s1, w8
+000ed8e0: bl       #0x340560
+000ed8e4: adrp     x24, #0x412000
+000ed8e8: mov      x23, x0
+000ed8ec: mov      x1, x20
+000ed8f0: ldr      x24, [x24, #0x28]
+000ed8f4: mov      x0, x24
+000ed8f8: bl       #0x3f2b70
+000ed8fc: ldr      x0, [x25]
+000ed900: and      x3, x22, #0xffffffff
+000ed904: and      w6, w19, #1
+000ed908: mov      w1, wzr
+000ed90c: mov      x2, x21
+000ed910: mov      x4, x24
+000ed914: ldr      x8, [x0]
+000ed918: mov      w5, #0x640
+000ed91c: mov      x7, x23
+000ed920: ldr      x8, [x8, #0x10]
+000ed924: blr      x8
+000ed928: adrp     x9, #0x412000
+000ed92c: mov      x8, x0
+000ed930: ldr      x9, [x9, #0x30]
+000ed934: ldr      x0, [x9]
+
+Init: singleton creation/replace path [0xeda48..0xedaa4)
+000eda48: bl       #0x118888
+000eda4c: adrp     x21, #0x412000
+000eda50: ldr      x21, [x21, #0x10]
+000eda54: ldr      x0, [x21]
+000eda58: cbz      x0, #0xeda70
+000eda5c: ldr      x8, [x0]
+000eda60: fmov     s0, s8
+000eda64: ldr      x8, [x8, #0x30]
+000eda68: blr      x8
+000eda6c: b        #0xedaa4
+000eda70: fmov     s1, s0
+000eda74: adrp     x0, #0x5d000
+000eda78: fmov     s0, s8
+000eda7c: add      x0, x0, #0x748
+000eda80: mov      x1, xzr
+000eda84: bl       #0x10efd0
+000eda88: mov      x8, x0
+000eda8c: ldr      x0, [x21]
+000eda90: str      x8, [x21]
+000eda94: cbz      x0, #0xedaa4
+000eda98: ldr      x8, [x0]
+000eda9c: ldr      x8, [x8, #8]
+000edaa0: blr      x8

@@ -1,0 +1,522 @@
+{
+  "repository": "Persie0/decompile",
+  "commit": "18d5cfddf3c8752dac81ac5f881b43a3ba7d2951",
+  "method": "Fetched each commit-changed file with github_fetch_file encoding=base64; decoded bytes in memory; verified Git blob SHA-1 and byte length against local files.",
+  "expected_files": 51,
+  "checked_files": 51,
+  "matched_files": 51,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "files": [
+    {
+      "remote_path": "docs/photosphere/README.md",
+      "local_path": "research/docs/photosphere/README.md",
+      "sha": "1f1b405e39e962c1c2ea777c0991d02c202ea52e",
+      "decoded_sha": "1f1b405e39e962c1c2ea777c0991d02c202ea52e",
+      "local_sha": "1f1b405e39e962c1c2ea777c0991d02c202ea52e",
+      "bytes": 5611,
+      "local_bytes": 5611,
+      "status": "match"
+    },
+    {
+      "remote_path": "docs/photosphere/google-camera-photosphere-checkpoint-186-coverage-workspace-native.md",
+      "local_path": "research/docs/photosphere/google-camera-photosphere-checkpoint-186-coverage-workspace-native.md",
+      "sha": "a22810a7dde2b2eac4602c6615f9cdfd4d35855b",
+      "decoded_sha": "a22810a7dde2b2eac4602c6615f9cdfd4d35855b",
+      "local_sha": "a22810a7dde2b2eac4602c6615f9cdfd4d35855b",
+      "bytes": 8164,
+      "local_bytes": 8164,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/accepted-pose-coverage.json",
+      "local_path": "research/photosphere/checkpoint186/accepted-pose-coverage.json",
+      "sha": "bee10fbe56bb65759b0e260a0b42162d170a44f8",
+      "decoded_sha": "bee10fbe56bb65759b0e260a0b42162d170a44f8",
+      "local_sha": "bee10fbe56bb65759b0e260a0b42162d170a44f8",
+      "bytes": 2080,
+      "local_bytes": 2080,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/accepted-pose-coverage.md",
+      "local_path": "research/photosphere/checkpoint186/accepted-pose-coverage.md",
+      "sha": "dae0ba27067fdf68be6a55447b5b6b57d28d2057",
+      "decoded_sha": "dae0ba27067fdf68be6a55447b5b6b57d28d2057",
+      "local_sha": "dae0ba27067fdf68be6a55447b5b6b57d28d2057",
+      "bytes": 4778,
+      "local_bytes": 4778,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/accepted-pose-coverage.py",
+      "local_path": "research/photosphere/checkpoint186/accepted-pose-coverage.py",
+      "sha": "f5c3ab76d7c7694279d3d0566159bf8ff74b7bc8",
+      "decoded_sha": "f5c3ab76d7c7694279d3d0566159bf8ff74b7bc8",
+      "local_sha": "f5c3ab76d7c7694279d3d0566159bf8ff74b7bc8",
+      "bytes": 14106,
+      "local_bytes": 14106,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/artifacts.md",
+      "local_path": "research/photosphere/checkpoint186/artifacts.md",
+      "sha": "1d94fb9cc490cc489f31cb4dce478ea992e7b3f7",
+      "decoded_sha": "1d94fb9cc490cc489f31cb4dce478ea992e7b3f7",
+      "local_sha": "1d94fb9cc490cc489f31cb4dce478ea992e7b3f7",
+      "bytes": 1404,
+      "local_bytes": 1404,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/capture-ui-review.md",
+      "local_path": "research/photosphere/checkpoint186/capture-ui-review.md",
+      "sha": "16357bb2e9b835890aa285ed6ae08612d0242532",
+      "decoded_sha": "16357bb2e9b835890aa285ed6ae08612d0242532",
+      "local_sha": "16357bb2e9b835890aa285ed6ae08612d0242532",
+      "bytes": 3535,
+      "local_bytes": 3535,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/ci-preparation.md",
+      "local_path": "research/photosphere/checkpoint186/ci-preparation.md",
+      "sha": "30b140bad448e61cdb20785393196583ede0f50f",
+      "decoded_sha": "30b140bad448e61cdb20785393196583ede0f50f",
+      "local_sha": "30b140bad448e61cdb20785393196583ede0f50f",
+      "bytes": 4117,
+      "local_bytes": 4117,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/coverage-orientation-policy-review.md",
+      "local_path": "research/photosphere/checkpoint186/coverage-orientation-policy-review.md",
+      "sha": "9ce68a6166f7aa2c1ce0bf1774f7cafea4a14e80",
+      "decoded_sha": "9ce68a6166f7aa2c1ce0bf1774f7cafea4a14e80",
+      "local_sha": "9ce68a6166f7aa2c1ce0bf1774f7cafea4a14e80",
+      "bytes": 6934,
+      "local_bytes": 6934,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-internal-green.log",
+      "local_path": "research/photosphere/checkpoint186/crop-internal-green.log",
+      "sha": "d6a3aa553bbbada69a7133ce736434a6f4ef7c92",
+      "decoded_sha": "d6a3aa553bbbada69a7133ce736434a6f4ef7c92",
+      "local_sha": "d6a3aa553bbbada69a7133ce736434a6f4ef7c92",
+      "bytes": 2205,
+      "local_bytes": 2205,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-internal-red.log",
+      "local_path": "research/photosphere/checkpoint186/crop-internal-red.log",
+      "sha": "ce6906d2cb6b2b095596b24792ec016a2458ead7",
+      "decoded_sha": "ce6906d2cb6b2b095596b24792ec016a2458ead7",
+      "local_sha": "ce6906d2cb6b2b095596b24792ec016a2458ead7",
+      "bytes": 4015,
+      "local_bytes": 4015,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/baseline-report.md",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/baseline-report.md",
+      "sha": "4ff594fac7f387e4ed4122cbf26c9374731fd0e0",
+      "decoded_sha": "4ff594fac7f387e4ed4122cbf26c9374731fd0e0",
+      "local_sha": "4ff594fac7f387e4ed4122cbf26c9374731fd0e0",
+      "bytes": 2993,
+      "local_bytes": 2993,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/baseline.stdout.jsonl",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/baseline.stdout.jsonl",
+      "sha": "beae66c96649be97e7f58e04f2b6369d23bf07e7",
+      "decoded_sha": "beae66c96649be97e7f58e04f2b6369d23bf07e7",
+      "local_sha": "beae66c96649be97e7f58e04f2b6369d23bf07e7",
+      "bytes": 25405,
+      "local_bytes": 25405,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/baseline/results.json",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/baseline/results.json",
+      "sha": "99e9803d7f4e1ae14244ae218758ce0a569e3b55",
+      "decoded_sha": "99e9803d7f4e1ae14244ae218758ce0a569e3b55",
+      "local_sha": "99e9803d7f4e1ae14244ae218758ce0a569e3b55",
+      "bytes": 33208,
+      "local_bytes": 33208,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/builds.json",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/builds.json",
+      "sha": "4e6cb4551a680e236728e57550a55b42ea84d133",
+      "decoded_sha": "4e6cb4551a680e236728e57550a55b42ea84d133",
+      "local_sha": "4e6cb4551a680e236728e57550a55b42ea84d133",
+      "bytes": 1487,
+      "local_bytes": 1487,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/controlled-report.md",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/controlled-report.md",
+      "sha": "f79c491f2fd9293e8ebb18f76712c7cef4b85647",
+      "decoded_sha": "f79c491f2fd9293e8ebb18f76712c7cef4b85647",
+      "local_sha": "f79c491f2fd9293e8ebb18f76712c7cef4b85647",
+      "bytes": 5654,
+      "local_bytes": 5654,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/controlled.stdout.jsonl",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/controlled.stdout.jsonl",
+      "sha": "e13e24e1dd240b777daa48428a292ae53a52d7bb",
+      "decoded_sha": "e13e24e1dd240b777daa48428a292ae53a52d7bb",
+      "local_sha": "e13e24e1dd240b777daa48428a292ae53a52d7bb",
+      "bytes": 35948,
+      "local_bytes": 35948,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/controlled/hash-comparison.json",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/controlled/hash-comparison.json",
+      "sha": "375e0265fdf6a6d591c8a0aa5e527a44160fb975",
+      "decoded_sha": "375e0265fdf6a6d591c8a0aa5e527a44160fb975",
+      "local_sha": "375e0265fdf6a6d591c8a0aa5e527a44160fb975",
+      "bytes": 2267,
+      "local_bytes": 2267,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/controlled/results.json",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/controlled/results.json",
+      "sha": "eade1d52e5804afbf83764c238b3d1196b2096d5",
+      "decoded_sha": "eade1d52e5804afbf83764c238b3d1196b2096d5",
+      "local_sha": "eade1d52e5804afbf83764c238b3d1196b2096d5",
+      "bytes": 44637,
+      "local_bytes": 44637,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/run_abba.py",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/run_abba.py",
+      "sha": "3eb2e4569743814102a36589072272f7e5eff113",
+      "decoded_sha": "3eb2e4569743814102a36589072272f7e5eff113",
+      "local_sha": "3eb2e4569743814102a36589072272f7e5eff113",
+      "bytes": 3250,
+      "local_bytes": 3250,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-perf/run_probe.py",
+      "local_path": "research/photosphere/checkpoint186/crop-perf/run_probe.py",
+      "sha": "4b8f237a436c8d6a08cb69d906fcedb4b6cdb8e2",
+      "decoded_sha": "4b8f237a436c8d6a08cb69d906fcedb4b6cdb8e2",
+      "local_sha": "4b8f237a436c8d6a08cb69d906fcedb4b6cdb8e2",
+      "bytes": 2013,
+      "local_bytes": 2013,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-review.md",
+      "local_path": "research/photosphere/checkpoint186/crop-review.md",
+      "sha": "28a1778bc22ebbb69ac73aa91196d4bd035787ed",
+      "decoded_sha": "28a1778bc22ebbb69ac73aa91196d4bd035787ed",
+      "local_sha": "28a1778bc22ebbb69ac73aa91196d4bd035787ed",
+      "bytes": 5658,
+      "local_bytes": 5658,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/crop-workspace-probe.rs",
+      "local_path": "research/photosphere/checkpoint186/crop-workspace-probe.rs",
+      "sha": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "decoded_sha": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "local_sha": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "bytes": 6342,
+      "local_bytes": 6342,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/cropped-coverage.md",
+      "local_path": "research/photosphere/checkpoint186/cropped-coverage.md",
+      "sha": "04e59a26136f7fcc1664bce2c8c7007924e9e263",
+      "decoded_sha": "04e59a26136f7fcc1664bce2c8c7007924e9e263",
+      "local_sha": "04e59a26136f7fcc1664bce2c8c7007924e9e263",
+      "bytes": 3602,
+      "local_bytes": 3602,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/jvm-full.log",
+      "local_path": "research/photosphere/checkpoint186/jvm-full.log",
+      "sha": "8abdd24f8ecbb91ee54a3de80752c2edabaf2d8c",
+      "decoded_sha": "8abdd24f8ecbb91ee54a3de80752c2edabaf2d8c",
+      "local_sha": "8abdd24f8ecbb91ee54a3de80752c2edabaf2d8c",
+      "bytes": 108,
+      "local_bytes": 108,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-color-base-copy.json",
+      "local_path": "research/photosphere/checkpoint186/native-color-base-copy.json",
+      "sha": "af4f13ea873c09422bc104867e4707b3e4702688",
+      "decoded_sha": "af4f13ea873c09422bc104867e4707b3e4702688",
+      "local_sha": "af4f13ea873c09422bc104867e4707b3e4702688",
+      "bytes": 4447,
+      "local_bytes": 4447,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-color-builder.md",
+      "local_path": "research/photosphere/checkpoint186/native-color-builder.md",
+      "sha": "1e26ab0e1c290eff51f1a856f2efec97f5c4d98d",
+      "decoded_sha": "1e26ab0e1c290eff51f1a856f2efec97f5c4d98d",
+      "local_sha": "1e26ab0e1c290eff51f1a856f2efec97f5c4d98d",
+      "bytes": 8281,
+      "local_bytes": 8281,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-color-reduce-fixtures.json",
+      "local_path": "research/photosphere/checkpoint186/native-color-reduce-fixtures.json",
+      "sha": "e4042f1327d764aa72185fc75cc904c1c056d691",
+      "decoded_sha": "e4042f1327d764aa72185fc75cc904c1c056d691",
+      "local_sha": "e4042f1327d764aa72185fc75cc904c1c056d691",
+      "bytes": 20217,
+      "local_bytes": 20217,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-color-reduce.json",
+      "local_path": "research/photosphere/checkpoint186/native-color-reduce.json",
+      "sha": "72e01cf150a303498469b0262a979d03e2843753",
+      "decoded_sha": "72e01cf150a303498469b0262a979d03e2843753",
+      "local_sha": "72e01cf150a303498469b0262a979d03e2843753",
+      "bytes": 88672,
+      "local_bytes": 88672,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-high-child-source-index.md",
+      "local_path": "research/photosphere/checkpoint186/native-high-child-source-index.md",
+      "sha": "455eb0d58d727edbd516bf7c8aa6e4c060795527",
+      "decoded_sha": "455eb0d58d727edbd516bf7c8aa6e4c060795527",
+      "local_sha": "455eb0d58d727edbd516bf7c8aa6e4c060795527",
+      "bytes": 5120,
+      "local_bytes": 5120,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-progress-consumers.md",
+      "local_path": "research/photosphere/checkpoint186/native-progress-consumers.md",
+      "sha": "09c3a79440e1b7d2a0d77cd95fd013d16b4d5bb7",
+      "decoded_sha": "09c3a79440e1b7d2a0d77cd95fd013d16b4d5bb7",
+      "local_sha": "09c3a79440e1b7d2a0d77cd95fd013d16b4d5bb7",
+      "bytes": 5513,
+      "local_bytes": 5513,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-reducer-green.log",
+      "local_path": "research/photosphere/checkpoint186/native-reducer-green.log",
+      "sha": "4453666ef2a0ca5104630e89fb5b2ecf49ea6d4f",
+      "decoded_sha": "4453666ef2a0ca5104630e89fb5b2ecf49ea6d4f",
+      "local_sha": "4453666ef2a0ca5104630e89fb5b2ecf49ea6d4f",
+      "bytes": 2203,
+      "local_bytes": 2203,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-reducer-module-tests.log",
+      "local_path": "research/photosphere/checkpoint186/native-reducer-module-tests.log",
+      "sha": "a5081afb9a027c017fa28a515705c23bbc1f05a2",
+      "decoded_sha": "a5081afb9a027c017fa28a515705c23bbc1f05a2",
+      "local_sha": "a5081afb9a027c017fa28a515705c23bbc1f05a2",
+      "bytes": 3588,
+      "local_bytes": 3588,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-reducer-port.md",
+      "local_path": "research/photosphere/checkpoint186/native-reducer-port.md",
+      "sha": "ca3b1fd585c82f9721a5a1c59978e7dd6cc59625",
+      "decoded_sha": "ca3b1fd585c82f9721a5a1c59978e7dd6cc59625",
+      "local_sha": "ca3b1fd585c82f9721a5a1c59978e7dd6cc59625",
+      "bytes": 5670,
+      "local_bytes": 5670,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-reducer-red.log",
+      "local_path": "research/photosphere/checkpoint186/native-reducer-red.log",
+      "sha": "26367691ea9fa49221efac83703cc7e43c7f9ecf",
+      "decoded_sha": "26367691ea9fa49221efac83703cc7e43c7f9ecf",
+      "local_sha": "26367691ea9fa49221efac83703cc7e43c7f9ecf",
+      "bytes": 3697,
+      "local_bytes": 3697,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native-reducer-review.md",
+      "local_path": "research/photosphere/checkpoint186/native-reducer-review.md",
+      "sha": "d2f6339bb802050baafb5f6d909924d84d91e34d",
+      "decoded_sha": "d2f6339bb802050baafb5f6d909924d84d91e34d",
+      "local_sha": "d2f6339bb802050baafb5f6d909924d84d91e34d",
+      "bytes": 3512,
+      "local_bytes": 3512,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native_color_base_copy.py",
+      "local_path": "research/photosphere/checkpoint186/native_color_base_copy.py",
+      "sha": "4b56777f504fb3ec5eb4783093419a8de3786784",
+      "decoded_sha": "4b56777f504fb3ec5eb4783093419a8de3786784",
+      "local_sha": "4b56777f504fb3ec5eb4783093419a8de3786784",
+      "bytes": 5357,
+      "local_bytes": 5357,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/native_color_reduce.py",
+      "local_path": "research/photosphere/checkpoint186/native_color_reduce.py",
+      "sha": "caf0427b1c0138c94a054c4c4fb54d7056ed58fb",
+      "decoded_sha": "caf0427b1c0138c94a054c4c4fb54d7056ed58fb",
+      "local_sha": "caf0427b1c0138c94a054c4c4fb54d7056ed58fb",
+      "bytes": 7771,
+      "local_bytes": 7771,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/parent-ci-static.log",
+      "local_path": "research/photosphere/checkpoint186/parent-ci-static.log",
+      "sha": "45267b7e49c45feeee6babe62666c069a7903c48",
+      "decoded_sha": "45267b7e49c45feeee6babe62666c069a7903c48",
+      "local_sha": "45267b7e49c45feeee6babe62666c069a7903c48",
+      "bytes": 172,
+      "local_bytes": 172,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/parent-geometry-static-verification.json",
+      "local_path": "research/photosphere/checkpoint186/parent-geometry-static-verification.json",
+      "sha": "77bd51d3d690ae04bc2147f15355a3cb1c849f95",
+      "decoded_sha": "77bd51d3d690ae04bc2147f15355a3cb1c849f95",
+      "local_sha": "77bd51d3d690ae04bc2147f15355a3cb1c849f95",
+      "bytes": 540,
+      "local_bytes": 540,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/parent-native-verification.json",
+      "local_path": "research/photosphere/checkpoint186/parent-native-verification.json",
+      "sha": "6a865fd62156c0f90747b2eb631ab25255302991",
+      "decoded_sha": "6a865fd62156c0f90747b2eb631ab25255302991",
+      "local_sha": "6a865fd62156c0f90747b2eb631ab25255302991",
+      "bytes": 873,
+      "local_bytes": 873,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/render-camera-intrinsics.json",
+      "local_path": "research/photosphere/checkpoint186/render-camera-intrinsics.json",
+      "sha": "090b9bcd4967d3eb35e0fbf6910e3997436d2959",
+      "decoded_sha": "090b9bcd4967d3eb35e0fbf6910e3997436d2959",
+      "local_sha": "090b9bcd4967d3eb35e0fbf6910e3997436d2959",
+      "bytes": 44092,
+      "local_bytes": 44092,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/render-camera-intrinsics.md",
+      "local_path": "research/photosphere/checkpoint186/render-camera-intrinsics.md",
+      "sha": "2e4f54f44ce07a00c63a4196fa49f22de3008ebf",
+      "decoded_sha": "2e4f54f44ce07a00c63a4196fa49f22de3008ebf",
+      "local_sha": "2e4f54f44ce07a00c63a4196fa49f22de3008ebf",
+      "bytes": 5015,
+      "local_bytes": 5015,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/render-camera-intrinsics.py",
+      "local_path": "research/photosphere/checkpoint186/render-camera-intrinsics.py",
+      "sha": "d789154e4092800c232f1bc3e82c2b2ba32559b7",
+      "decoded_sha": "d789154e4092800c232f1bc3e82c2b2ba32559b7",
+      "local_sha": "d789154e4092800c232f1bc3e82c2b2ba32559b7",
+      "bytes": 8869,
+      "local_bytes": 8869,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/render-mapper-live-join.json",
+      "local_path": "research/photosphere/checkpoint186/render-mapper-live-join.json",
+      "sha": "b517f2fa234c5fc1f9edddc379910bf8867e7bd4",
+      "decoded_sha": "b517f2fa234c5fc1f9edddc379910bf8867e7bd4",
+      "local_sha": "b517f2fa234c5fc1f9edddc379910bf8867e7bd4",
+      "bytes": 16295,
+      "local_bytes": 16295,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/render-mapper-live-join.md",
+      "local_path": "research/photosphere/checkpoint186/render-mapper-live-join.md",
+      "sha": "ac639e1f945930082e2eb93755f278bc28caa3c1",
+      "decoded_sha": "ac639e1f945930082e2eb93755f278bc28caa3c1",
+      "local_sha": "ac639e1f945930082e2eb93755f278bc28caa3c1",
+      "bytes": 4711,
+      "local_bytes": 4711,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/render-mapper-live-join.py",
+      "local_path": "research/photosphere/checkpoint186/render-mapper-live-join.py",
+      "sha": "c363253df0f8522f0fe4f76d167bb6d7b47a4ce7",
+      "decoded_sha": "c363253df0f8522f0fe4f76d167bb6d7b47a4ce7",
+      "local_sha": "c363253df0f8522f0fe4f76d167bb6d7b47a4ce7",
+      "bytes": 7402,
+      "local_bytes": 7402,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/resize-builder-callsites.md",
+      "local_path": "research/photosphere/checkpoint186/resize-builder-callsites.md",
+      "sha": "2de70837c0de6964ffe74aa6a58f09cf6f6983e6",
+      "decoded_sha": "2de70837c0de6964ffe74aa6a58f09cf6f6983e6",
+      "local_sha": "2de70837c0de6964ffe74aa6a58f09cf6f6983e6",
+      "bytes": 2481,
+      "local_bytes": 2481,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/rust-default.json",
+      "local_path": "research/photosphere/checkpoint186/rust-default.json",
+      "sha": "e6838fcf684c9b0af8336faf48e0defb08679f62",
+      "decoded_sha": "e6838fcf684c9b0af8336faf48e0defb08679f62",
+      "local_sha": "e6838fcf684c9b0af8336faf48e0defb08679f62",
+      "bytes": 85,
+      "local_bytes": 85,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/rust-default.log",
+      "local_path": "research/photosphere/checkpoint186/rust-default.log",
+      "sha": "9a24305a452655ff20a1dca3206cb31ae0c8cbe6",
+      "decoded_sha": "9a24305a452655ff20a1dca3206cb31ae0c8cbe6",
+      "local_sha": "9a24305a452655ff20a1dca3206cb31ae0c8cbe6",
+      "bytes": 35934,
+      "local_bytes": 35934,
+      "status": "match"
+    },
+    {
+      "remote_path": "photosphere/checkpoint186/source-pin.json",
+      "local_path": "research/photosphere/checkpoint186/source-pin.json",
+      "sha": "f9df94040027fad63986b956e18780e737b74f21",
+      "decoded_sha": "f9df94040027fad63986b956e18780e737b74f21",
+      "local_sha": "f9df94040027fad63986b956e18780e737b74f21",
+      "bytes": 490,
+      "local_bytes": 490,
+      "status": "match"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "ordinary_reset": {
+    "native_entry": "0xedb8c (ResetForPhotoSphereCapture JNI)",
+    "common_reset": "0xed84c",
+    "mode_argument": 0,
+    "evidence": [
+      {
+        "address": "0xedc58",
+        "mnemonic": "mov",
+        "operands": "w0, wzr"
+      },
+      {
+        "address": "0xedc60",
+        "mnemonic": "bl",
+        "operands": "#0xed84c"
+      }
+    ]
+  },
+  "provider_global_initialization": {
+    "provider_global": "0x4170c8",
+    "got_slot": "0x412010",
+    "initializer_path": "0xeda20 null-check -> 0x10efd0 construction -> 0xeda90 store",
+    "constructed_type": "N9cityblock8portable12_GLOBAL__N_118SessionManagerImplE",
+    "vtable_address_point": "0x3fd408",
+    "vtable_plus_0x10": "0x10f0fc",
+    "evidence": [
+      {
+        "address": "0xeda50",
+        "mnemonic": "ldr",
+        "operands": "x21, [x21, #0x10]"
+      },
+      {
+        "address": "0xeda54",
+        "mnemonic": "ldr",
+        "operands": "x0, [x21]"
+      },
+      {
+        "address": "0xeda58",
+        "mnemonic": "cbz",
+        "operands": "x0, #0xeda70"
+      },
+      {
+        "address": "0xeda70",
+        "mnemonic": "fmov",
+        "operands": "s1, s0"
+      },
+      {
+        "address": "0xeda84",
+        "mnemonic": "bl",
+        "operands": "#0x10efd0"
+      },
+      {
+        "address": "0xeda88",
+        "mnemonic": "mov",
+        "operands": "x8, x0"
+      },
+      {
+        "address": "0xeda8c",
+        "mnemonic": "ldr",
+        "operands": "x0, [x21]"
+      },
+      {
+        "address": "0xeda90",
+        "mnemonic": "str",
+        "operands": "x8, [x21]"
+      },
+      {
+        "address": "0x10eff4",
+        "mnemonic": "bl",
+        "operands": "#0x3f19f4"
+      },
+      {
+        "address": "0x10eff8",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x3fd000"
+      },
+      {
+        "address": "0x10f000",
+        "mnemonic": "add",
+        "operands": "x8, x8, #0x408"
+      },
+      {
+        "address": "0x10f008",
+        "mnemonic": "str",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x10f020",
+        "mnemonic": "mov",
+        "operands": "x22, x0"
+      },
+      {
+        "address": "0x10f024",
+        "mnemonic": "bl",
+        "operands": "#0x331344"
+      },
+      {
+        "address": "0x10f028",
+        "mnemonic": "str",
+        "operands": "x22, [x21, #0x10]"
+      },
+      {
+        "address": "0x10f038",
+        "mnemonic": "bl",
+        "operands": "#0x118ae8"
+      },
+      {
+        "address": "0x10f048",
+        "mnemonic": "str",
+        "operands": "x8, [x21, #8]"
+      }
+    ]
+  },
+  "active_selector_producer": {
+    "global": "0x4170d0",
+    "got_slot": "0x412030",
+    "store_site": "0xed938; stores result of provider vcall +0x10 at 0xed924",
+    "stored_type": "N9cityblock8portable12_GLOBAL__N_125CaptureSessionBuilderImplE",
+    "builder_vtable_address_point": "0x3fd478",
+    "builder_plus_0x98": "0x1100fc -> [builder+0x38] SessionImpl",
+    "session_type": "N9cityblock8portable12_GLOBAL__N_111SessionImplE",
+    "session_plus_0x70": "0x11be20 -> uint32([session+8])",
+    "mode_pack": "0x1188b8 packs mode in low word and 320 in high word; reset mode 0 yields selector value 0",
+    "mode0_branch_table_va": "0x62908",
+    "mode0_branch_table_bytes": "000a10161a24",
+    "mode0_branch_target": "0x10f16c",
+    "evidence": [
+      {
+        "address": "0xed86c",
+        "mnemonic": "ldr",
+        "operands": "x25, [x25, #0x10]"
+      },
+      {
+        "address": "0xed874",
+        "mnemonic": "ldr",
+        "operands": "x0, [x25]"
+      },
+      {
+        "address": "0xed88c",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x30]"
+      },
+      {
+        "address": "0xed890",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0xed8fc",
+        "mnemonic": "ldr",
+        "operands": "x0, [x25]"
+      },
+      {
+        "address": "0xed914",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0xed920",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0xed924",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0xed930",
+        "mnemonic": "ldr",
+        "operands": "x9, [x9, #0x30]"
+      },
+      {
+        "address": "0xed934",
+        "mnemonic": "ldr",
+        "operands": "x0, [x9]"
+      },
+      {
+        "address": "0xed938",
+        "mnemonic": "str",
+        "operands": "x8, [x9]"
+      },
+      {
+        "address": "0x10f32c",
+        "mnemonic": "mov",
+        "operands": "w27, w0"
+      },
+      {
+        "address": "0x10f360",
+        "mnemonic": "add",
+        "operands": "x8, x8, #0x478"
+      },
+      {
+        "address": "0x10f374",
+        "mnemonic": "str",
+        "operands": "x8, [x19]"
+      },
+      {
+        "address": "0x10f36c",
+        "mnemonic": "str",
+        "operands": "x26, [sp, #0x30]"
+      },
+      {
+        "address": "0x10f3b8",
+        "mnemonic": "add",
+        "operands": "x2, sp, #0x30"
+      },
+      {
+        "address": "0x10f3cc",
+        "mnemonic": "bl",
+        "operands": "#0x11a204"
+      },
+      {
+        "address": "0x10f3d0",
+        "mnemonic": "mov",
+        "operands": "x8, x0"
+      },
+      {
+        "address": "0x10f3d8",
+        "mnemonic": "str",
+        "operands": "x8, [x19, #0x38]"
+      },
+      {
+        "address": "0x1100fc",
+        "mnemonic": "ldr",
+        "operands": "x0, [x0, #0x38]"
+      },
+      {
+        "address": "0x110100",
+        "mnemonic": "ret",
+        "operands": ""
+      },
+      {
+        "address": "0x11a22c",
+        "mnemonic": "mov",
+        "operands": "x19, x2"
+      },
+      {
+        "address": "0x11a250",
+        "mnemonic": "ldr",
+        "operands": "x8, [x19]"
+      },
+      {
+        "address": "0x11a24c",
+        "mnemonic": "adrp",
+        "operands": "x9, #0x3fd000"
+      },
+      {
+        "address": "0x11a26c",
+        "mnemonic": "stp",
+        "operands": "x9, x8, [x0]"
+      },
+      {
+        "address": "0x11be20",
+        "mnemonic": "ldr",
+        "operands": "w0, [x0, #8]"
+      },
+      {
+        "address": "0x11be24",
+        "mnemonic": "ret",
+        "operands": ""
+      },
+      {
+        "address": "0x1188b8",
+        "mnemonic": "ldr",
+        "operands": "w8, [x0]"
+      },
+      {
+        "address": "0x1188bc",
+        "mnemonic": "mov",
+        "operands": "x9, #0x14000000000"
+      },
+      {
+        "address": "0x1188c0",
+        "mnemonic": "mov",
+        "operands": "w1, #1"
+      },
+      {
+        "address": "0x1188c4",
+        "mnemonic": "orr",
+        "operands": "x0, x8, x9"
+      },
+      {
+        "address": "0x1188c8",
+        "mnemonic": "ret",
+        "operands": ""
+      }
+    ]
+  },
+  "finish_capture_consumer": {
+    "selector_factory": "0x1189d8",
+    "selector_argument": "SessionImpl+0x70 result, captured at stack+0xec and passed by address as arg0",
+    "selector_value_for_ordinary_reset_path": 0,
+    "factory_selector_0_target": "0x118a0c -> LinearCamera constructor 0x3305bc (equirectangular)",
+    "factory_table_va": "0x62e27",
+    "factory_table_bytes": "0000060c1e00",
+    "evidence": [
+      {
+        "address": "0xee3fc",
+        "mnemonic": "ldr",
+        "operands": "x0, [x22]"
+      },
+      {
+        "address": "0xee404",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x98]"
+      },
+      {
+        "address": "0xee408",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0xee40c",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0xee410",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x70]"
+      },
+      {
+        "address": "0xee414",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0xee428",
+        "mnemonic": "str",
+        "operands": "w0, [sp, #0xec]"
+      },
+      {
+        "address": "0xee48c",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0xec"
+      },
+      {
+        "address": "0xee4b8",
+        "mnemonic": "bl",
+        "operands": "#0x1189d8"
+      },
+      {
+        "address": "0x1189e8",
+        "mnemonic": "ldr",
+        "operands": "w8, [x0]"
+      },
+      {
+        "address": "0x118a00",
+        "mnemonic": "ldrb",
+        "operands": "w11, [x9, x8]"
+      },
+      {
+        "address": "0x118a08",
+        "mnemonic": "br",
+        "operands": "x10"
+      },
+      {
+        "address": "0x118a1c",
+        "mnemonic": "bl",
+        "operands": "#0x3305bc"
+      }
+    ]
+  },
+  "conclusion": "The ordinary ResetForPhotoSphereCapture mode-0 path constructs a SessionManagerImpl-backed CaptureSessionBuilderImpl and SessionImpl. FinishCapture's +0x98/+0x70 chain therefore yields selector 0 from SessionImpl+8; projection factory selector 0 enters constructor 0x3305bc (equirectangular).",
+  "limits": [
+    "This is a static constructor/vtable/data-flow proof for the mode-0 path; no runtime vptr or rendered capture was sampled.",
+    "The active receiver is process-global and has observed alternate mode-5 producer input; this does not prove per-capture temporal identity if another path overwrites it before FinishCapture.",
+    "SessionImpl+0x98 remains non-executable RTTI/data; it is not part of this chain. The actual +0x98 dispatch is on CaptureSessionBuilderImpl and is backed by its vtable relocation to 0x1100fc.",
+    "0xed9c8 is an unrelated string-construction helper and is not used as the provider initializer or active-selector producer."
+  ],
+  "negative_checks": {
+    "session_impl_plus_0x98": "0x4118b8",
+    "session_impl_plus_0x98_executable": false,
+    "ed9c8_used_as_provider_factory": false
+  }
+}

@@ -1,0 +1,2 @@
+0x325e50 level-zero residual scalar loop: 146 exact signed-byte cases passed; sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+reference: clamp[-127,127](pixel - (((2*(a*0x7333+b*0x0ccd)+0x4000)>>16)+127 >>7)); a,b are Q7-scale i16 predictor rows

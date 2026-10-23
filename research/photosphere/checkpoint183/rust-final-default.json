@@ -1,0 +1,7 @@
+{
+  "command": "cargo test --locked --all-targets",
+  "exit": 0,
+  "passed": 271,
+  "suites": 14,
+  "all_zero_failed_ignored": true
+}

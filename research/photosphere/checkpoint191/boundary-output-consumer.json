@@ -1,0 +1,27 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_receiver_join_verified": true,
+  "selected_instruction_assertions": [
+    {
+      "address": "0x323be8",
+      "mnemonic": "mov",
+      "operands": "x20, x1"
+    },
+    {
+      "address": "0x323c7c",
+      "mnemonic": "str",
+      "operands": "x20, [sp, #0x10]"
+    },
+    {
+      "address": "0x323c94",
+      "mnemonic": "ldr",
+      "operands": "x20, [sp, #0x10]"
+    },
+    {
+      "address": "0x323ca8",
+      "mnemonic": "ldr",
+      "operands": "x19, [x20, #0x70]"
+    }
+  ],
+  "note": "The source-pyramid data field +0x70 is distinct from the earlier vtable slot +0x70."
+}

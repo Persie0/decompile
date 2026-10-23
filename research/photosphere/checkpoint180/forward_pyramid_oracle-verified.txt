@@ -1,0 +1,3 @@
+raw 0x3a4930 horizontal pyramid filter: 48 exact row comparisons passed; fixture sha256=878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1
+raw 0x3a4bc8 vertical top/bottom phases: 28 exact edge-pair comparisons passed
+oracle: each pass rounds independently with floor((weighted_sum + 8)/16); horizontal output width=floor(n/2)+1; odd right edge=[1,4,11], even right edge=[1,4,6,5] then [1,15]

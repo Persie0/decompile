@@ -1,0 +1,1994 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "elf_size_bytes": 4286776,
+  "address_space": "ELF virtual addresses; AArch64 little-endian",
+  "jpeg_accessor": {
+    "rtti_name_va": "0x8bea5",
+    "vtable_address_point": "0x40dcf8",
+    "slots": {
+      "+0x0": "0x346c50",
+      "+0x8": "0x346cd0",
+      "+0x10": "0x345b48",
+      "+0x18": "0x345b98",
+      "+0x20": "0x345ff4",
+      "+0x28": "0x346044",
+      "+0x30": "0x345d60",
+      "+0x38": "0x346010",
+      "+0x40": "0x345ecc",
+      "+0x48": "0x345fb0"
+    },
+    "dimensions_query": "0x346044 -> 0x34753c",
+    "path_accessor": "0x345ecc",
+    "path_accessor_disassembly": [
+      {
+        "address": "0x345ecc",
+        "mnemonic": "sub",
+        "operands": "sp, sp, #0x40"
+      },
+      {
+        "address": "0x345ed0",
+        "mnemonic": "str",
+        "operands": "x30, [sp, #0x30]"
+      },
+      {
+        "address": "0x345ed4",
+        "mnemonic": "ldp",
+        "operands": "x9, x11, [x0, #8]"
+      },
+      {
+        "address": "0x345ed8",
+        "mnemonic": "mov",
+        "operands": "x10, #-0x5555555555555556"
+      },
+      {
+        "address": "0x345edc",
+        "mnemonic": "movk",
+        "operands": "x10, #0xaaab"
+      },
+      {
+        "address": "0x345ee0",
+        "mnemonic": "sub",
+        "operands": "x11, x11, x9"
+      },
+      {
+        "address": "0x345ee4",
+        "mnemonic": "asr",
+        "operands": "x11, x11, #3"
+      },
+      {
+        "address": "0x345ee8",
+        "mnemonic": "mul",
+        "operands": "x10, x11, x10"
+      },
+      {
+        "address": "0x345eec",
+        "mnemonic": "cmp",
+        "operands": "w10, w1"
+      },
+      {
+        "address": "0x345ef0",
+        "mnemonic": "b.le",
+        "operands": "#0x345f10"
+      },
+      {
+        "address": "0x345ef4",
+        "mnemonic": "tbnz",
+        "operands": "w1, #0x1f, #0x345f60"
+      },
+      {
+        "address": "0x345ef8",
+        "mnemonic": "mov",
+        "operands": "w10, #0x18"
+      },
+      {
+        "address": "0x345efc",
+        "mnemonic": "ldr",
+        "operands": "x30, [sp, #0x30]"
+      },
+      {
+        "address": "0x345f00",
+        "mnemonic": "mov",
+        "operands": "x0, x8"
+      },
+      {
+        "address": "0x345f04",
+        "mnemonic": "umaddl",
+        "operands": "x1, w1, w10, x9"
+      },
+      {
+        "address": "0x345f08",
+        "mnemonic": "add",
+        "operands": "sp, sp, #0x40"
+      },
+      {
+        "address": "0x345f0c",
+        "mnemonic": "b",
+        "operands": "#0x3f1e70"
+      },
+      {
+        "address": "0x345f10",
+        "mnemonic": "adrp",
+        "operands": "x2, #0x61000"
+      },
+      {
+        "address": "0x345f14",
+        "mnemonic": "sxtw",
+        "operands": "x0, w1"
+      },
+      {
+        "address": "0x345f18",
+        "mnemonic": "sxtw",
+        "operands": "x1, w10"
+      },
+      {
+        "address": "0x345f1c",
+        "mnemonic": "add",
+        "operands": "x2, x2, #0x2f5"
+      },
+      {
+        "address": "0x345f20",
+        "mnemonic": "bl",
+        "operands": "#0x3b57fc"
+      },
+      {
+        "address": "0x345f24",
+        "mnemonic": "mov",
+        "operands": "x1, x0"
+      },
+      {
+        "address": "0x345f28",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x10"
+      },
+      {
+        "address": "0x345f2c",
+        "mnemonic": "bl",
+        "operands": "#0xf27d8"
+      },
+      {
+        "address": "0x345f30",
+        "mnemonic": "ldp",
+        "operands": "x3, x4, [sp, #0x10]"
+      },
+      {
+        "address": "0x345f34",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x56000"
+      },
+      {
+        "address": "0x345f38",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x20"
+      },
+      {
+        "address": "0x345f3c",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0x1aa"
+      },
+      {
+        "address": "0x345f40",
+        "mnemonic": "mov",
+        "operands": "w2, #0x3d"
+      },
+      {
+        "address": "0x345f44",
+        "mnemonic": "bl",
+        "operands": "#0x3b7378"
+      },
+      {
+        "address": "0x345f48",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x56000"
+      },
+      {
+        "address": "0x345f4c",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x20"
+      },
+      {
+        "address": "0x345f50",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0xe1"
+      },
+      {
+        "address": "0x345f54",
+        "mnemonic": "bl",
+        "operands": "#0xed9c8"
+      },
+      {
+        "address": "0x345f58",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x20"
+      },
+      {
+        "address": "0x345f5c",
+        "mnemonic": "bl",
+        "operands": "#0x3b73e0"
+      },
+      {
+        "address": "0x345f60",
+        "mnemonic": "adrp",
+        "operands": "x2, #0x5e000"
+      },
+      {
+        "address": "0x345f64",
+        "mnemonic": "sxtw",
+        "operands": "x0, w1"
+      },
+      {
+        "address": "0x345f68",
+        "mnemonic": "add",
+        "operands": "x2, x2, #0xd61"
+      },
+      {
+        "address": "0x345f6c",
+        "mnemonic": "mov",
+        "operands": "x1, xzr"
+      },
+      {
+        "address": "0x345f70",
+        "mnemonic": "bl",
+        "operands": "#0x3b57fc"
+      },
+      {
+        "address": "0x345f74",
+        "mnemonic": "mov",
+        "operands": "x1, x0"
+      },
+      {
+        "address": "0x345f78",
+        "mnemonic": "mov",
+        "operands": "x0, sp"
+      },
+      {
+        "address": "0x345f7c",
+        "mnemonic": "bl",
+        "operands": "#0xf27d8"
+      },
+      {
+        "address": "0x345f80",
+        "mnemonic": "ldp",
+        "operands": "x3, x4, [sp]"
+      },
+      {
+        "address": "0x345f84",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x56000"
+      },
+      {
+        "address": "0x345f88",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x20"
+      },
+      {
+        "address": "0x345f8c",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0x1aa"
+      },
+      {
+        "address": "0x345f90",
+        "mnemonic": "mov",
+        "operands": "w2, #0x3f"
+      },
+      {
+        "address": "0x345f94",
+        "mnemonic": "bl",
+        "operands": "#0x3b7378"
+      },
+      {
+        "address": "0x345f98",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x5a000"
+      },
+      {
+        "address": "0x345f9c",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x20"
+      },
+      {
+        "address": "0x345fa0",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0x330"
+      },
+      {
+        "address": "0x345fa4",
+        "mnemonic": "bl",
+        "operands": "#0xed9c8"
+      },
+      {
+        "address": "0x345fa8",
+        "mnemonic": "add",
+        "operands": "x0, sp, #0x20"
+      },
+      {
+        "address": "0x345fac",
+        "mnemonic": "bl",
+        "operands": "#0x3b73e0"
+      }
+    ]
+  },
+  "jpeg_dimensions_reader": {
+    "address": "0x34753c",
+    "source_marker_va": "0x4f063",
+    "source_marker": "cityblock/portable/imaging/portable_jpeg_dimensions.cc",
+    "selected_disassembly": [
+      {
+        "address": "0x34753c",
+        "mnemonic": "stp",
+        "operands": "x29, x30, [sp, #-0x40]!"
+      },
+      {
+        "address": "0x347540",
+        "mnemonic": "stp",
+        "operands": "x24, x23, [sp, #0x10]"
+      },
+      {
+        "address": "0x347544",
+        "mnemonic": "stp",
+        "operands": "x22, x21, [sp, #0x20]"
+      },
+      {
+        "address": "0x347548",
+        "mnemonic": "stp",
+        "operands": "x20, x19, [sp, #0x30]"
+      },
+      {
+        "address": "0x34754c",
+        "mnemonic": "sub",
+        "operands": "sp, sp, #0x440"
+      },
+      {
+        "address": "0x347550",
+        "mnemonic": "mrs",
+        "operands": "x24, tpidr_el0"
+      },
+      {
+        "address": "0x347554",
+        "mnemonic": "mov",
+        "operands": "x21, x1"
+      },
+      {
+        "address": "0x347558",
+        "mnemonic": "ldr",
+        "operands": "x9, [x24, #0x28]"
+      },
+      {
+        "address": "0x34755c",
+        "mnemonic": "mov",
+        "operands": "x19, x0"
+      },
+      {
+        "address": "0x347560",
+        "mnemonic": "mov",
+        "operands": "x20, x2"
+      },
+      {
+        "address": "0x347564",
+        "mnemonic": "str",
+        "operands": "x9, [sp, #0x438]"
+      },
+      {
+        "address": "0x347568",
+        "mnemonic": "str",
+        "operands": "wzr, [x1]"
+      },
+      {
+        "address": "0x34756c",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x52000"
+      },
+      {
+        "address": "0x347570",
+        "mnemonic": "str",
+        "operands": "wzr, [x2]"
+      },
+      {
+        "address": "0x347574",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0x98d"
+      },
+      {
+        "address": "0x347578",
+        "mnemonic": "ldrb",
+        "operands": "w8, [x0]"
+      },
+      {
+        "address": "0x34757c",
+        "mnemonic": "ldr",
+        "operands": "x9, [x0, #0x10]"
+      },
+      {
+        "address": "0x347580",
+        "mnemonic": "tst",
+        "operands": "w8, #1"
+      },
+      {
+        "address": "0x347584",
+        "mnemonic": "csinc",
+        "operands": "x0, x9, x0, ne"
+      },
+      {
+        "address": "0x347588",
+        "mnemonic": "bl",
+        "operands": "#0x3fbdb0"
+      },
+      {
+        "address": "0x34758c",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x347634"
+      },
+      {
+        "address": "0x347590",
+        "mnemonic": "add",
+        "operands": "x23, sp, #0x18"
+      },
+      {
+        "address": "0x347594",
+        "mnemonic": "mov",
+        "operands": "x22, x0"
+      },
+      {
+        "address": "0x347598",
+        "mnemonic": "mov",
+        "operands": "x0, x23"
+      },
+      {
+        "address": "0x34759c",
+        "mnemonic": "bl",
+        "operands": "#0x385cc8"
+      },
+      {
+        "address": "0x3475a0",
+        "mnemonic": "add",
+        "operands": "x8, x23, #0xa8"
+      },
+      {
+        "address": "0x3475a4",
+        "mnemonic": "adrp",
+        "operands": "x9, #0x347000"
+      },
+      {
+        "address": "0x3475a8",
+        "mnemonic": "add",
+        "operands": "x9, x9, #0x6f4"
+      },
+      {
+        "address": "0x3475ac",
+        "mnemonic": "str",
+        "operands": "x0, [sp, #0x1c0]"
+      },
+      {
+        "address": "0x3475b0",
+        "mnemonic": "mov",
+        "operands": "x0, x8"
+      },
+      {
+        "address": "0x3475b4",
+        "mnemonic": "str",
+        "operands": "x9, [sp, #0x18]"
+      },
+      {
+        "address": "0x3475b8",
+        "mnemonic": "bl",
+        "operands": "#0x3fbe40"
+      },
+      {
+        "address": "0x3475bc",
+        "mnemonic": "cbnz",
+        "operands": "w0, #0x347664"
+      },
+      {
+        "address": "0x3475c0",
+        "mnemonic": "mov",
+        "operands": "w8, #0x278"
+      },
+      {
+        "address": "0x3475c4",
+        "mnemonic": "add",
+        "operands": "x19, sp, #0x1c0"
+      },
+      {
+        "address": "0x3475c8",
+        "mnemonic": "mov",
+        "operands": "w1, #0x3e"
+      },
+      {
+        "address": "0x3475cc",
+        "mnemonic": "mov",
+        "operands": "w2, w8"
+      },
+      {
+        "address": "0x3475d0",
+        "mnemonic": "mov",
+        "operands": "x0, x19"
+      },
+      {
+        "address": "0x3475d4",
+        "mnemonic": "bl",
+        "operands": "#0x372818"
+      },
+      {
+        "address": "0x3475d8",
+        "mnemonic": "mov",
+        "operands": "x0, x19"
+      },
+      {
+        "address": "0x3475dc",
+        "mnemonic": "mov",
+        "operands": "x1, x22"
+      },
+      {
+        "address": "0x3475e0",
+        "mnemonic": "bl",
+        "operands": "#0x372fdc"
+      },
+      {
+        "address": "0x3475e4",
+        "mnemonic": "mov",
+        "operands": "w1, #1"
+      },
+      {
+        "address": "0x3475e8",
+        "mnemonic": "mov",
+        "operands": "x0, x19"
+      },
+      {
+        "address": "0x3475ec",
+        "mnemonic": "bl",
+        "operands": "#0x37293c"
+      },
+      {
+        "address": "0x3475f0",
+        "mnemonic": "ldr",
+        "operands": "w8, [sp, #0x1f0]"
+      },
+      {
+        "address": "0x3475f4",
+        "mnemonic": "mov",
+        "operands": "x0, x19"
+      },
+      {
+        "address": "0x3475f8",
+        "mnemonic": "ldr",
+        "operands": "w9, [sp, #0x1f4]"
+      },
+      {
+        "address": "0x3475fc",
+        "mnemonic": "str",
+        "operands": "w8, [x21]"
+      },
+      {
+        "address": "0x347600",
+        "mnemonic": "str",
+        "operands": "w9, [x20]"
+      },
+      {
+        "address": "0x347604",
+        "mnemonic": "bl",
+        "operands": "#0x3531d0"
+      },
+      {
+        "address": "0x347608",
+        "mnemonic": "mov",
+        "operands": "x0, x22"
+      },
+      {
+        "address": "0x34760c",
+        "mnemonic": "bl",
+        "operands": "#0x3fbdd0"
+      },
+      {
+        "address": "0x347610",
+        "mnemonic": "ldr",
+        "operands": "w8, [x21]"
+      },
+      {
+        "address": "0x347614",
+        "mnemonic": "cmp",
+        "operands": "w8, #1"
+      },
+      {
+        "address": "0x347618",
+        "mnemonic": "b.lt",
+        "operands": "#0x34762c"
+      },
+      {
+        "address": "0x34761c",
+        "mnemonic": "ldr",
+        "operands": "w8, [x20]"
+      },
+      {
+        "address": "0x347620",
+        "mnemonic": "cmp",
+        "operands": "w8, #0"
+      },
+      {
+        "address": "0x347624",
+        "mnemonic": "cset",
+        "operands": "w0, gt"
+      },
+      {
+        "address": "0x347628",
+        "mnemonic": "b",
+        "operands": "#0x3476c8"
+      },
+      {
+        "address": "0x34762c",
+        "mnemonic": "mov",
+        "operands": "w0, wzr"
+      },
+      {
+        "address": "0x347630",
+        "mnemonic": "b",
+        "operands": "#0x3476c8"
+      },
+      {
+        "address": "0x347634",
+        "mnemonic": "add",
+        "operands": "x20, sp, #0x1c0"
+      },
+      {
+        "address": "0x347638",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x4f000"
+      },
+      {
+        "address": "0x34763c",
+        "mnemonic": "mov",
+        "operands": "w2, #0x32"
+      },
+      {
+        "address": "0x347640",
+        "mnemonic": "mov",
+        "operands": "w3, #1"
+      },
+      {
+        "address": "0x347644",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0x63"
+      },
+      {
+        "address": "0x347648",
+        "mnemonic": "mov",
+        "operands": "x0, x20"
+      }
+    ]
+  },
+  "restored_camera_join": {
+    "add_existing_session_jni": "0xee5d4",
+    "native_restore_setup": "0x11a34c",
+    "queried_source_index": 0,
+    "dimension_query_slot": "+0x28",
+    "linear_camera_constructor": "0x331344",
+    "constructor_count_before_path_loop": 1,
+    "per_record_camera_constructor_calls": 0,
+    "source_record_loop_disassembly": [
+      {
+        "address": "0x11a420",
+        "mnemonic": "mov",
+        "operands": "x23, #0x8e39"
+      },
+      {
+        "address": "0x11a424",
+        "mnemonic": "mov",
+        "operands": "x22, xzr"
+      },
+      {
+        "address": "0x11a428",
+        "mnemonic": "movk",
+        "operands": "x23, #0x38e3, lsl #16"
+      },
+      {
+        "address": "0x11a42c",
+        "mnemonic": "mov",
+        "operands": "x21, xzr"
+      },
+      {
+        "address": "0x11a430",
+        "mnemonic": "movk",
+        "operands": "x23, #0xe38e, lsl #32"
+      },
+      {
+        "address": "0x11a434",
+        "mnemonic": "movk",
+        "operands": "x23, #0x8e38, lsl #48"
+      },
+      {
+        "address": "0x11a438",
+        "mnemonic": "b",
+        "operands": "#0x11a45c"
+      },
+      {
+        "address": "0x11a43c",
+        "mnemonic": "ldp",
+        "operands": "x8, x9, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a440",
+        "mnemonic": "add",
+        "operands": "x21, x21, #1"
+      },
+      {
+        "address": "0x11a444",
+        "mnemonic": "add",
+        "operands": "x22, x22, #0x24"
+      },
+      {
+        "address": "0x11a448",
+        "mnemonic": "sub",
+        "operands": "x9, x9, x8"
+      },
+      {
+        "address": "0x11a44c",
+        "mnemonic": "asr",
+        "operands": "x9, x9, #2"
+      },
+      {
+        "address": "0x11a450",
+        "mnemonic": "mul",
+        "operands": "x9, x9, x23"
+      },
+      {
+        "address": "0x11a454",
+        "mnemonic": "cmp",
+        "operands": "x9, x21"
+      },
+      {
+        "address": "0x11a458",
+        "mnemonic": "b.ls",
+        "operands": "#0x11a4a4"
+      },
+      {
+        "address": "0x11a45c",
+        "mnemonic": "ldr",
+        "operands": "x0, [sp, #0x48]"
+      },
+      {
+        "address": "0x11a460",
+        "mnemonic": "mov",
+        "operands": "w1, w21"
+      },
+      {
+        "address": "0x11a464",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a468",
+        "mnemonic": "ldr",
+        "operands": "x9, [x8, #0x40]"
+      },
+      {
+        "address": "0x11a46c",
+        "mnemonic": "add",
+        "operands": "x8, sp, #8"
+      },
+      {
+        "address": "0x11a470",
+        "mnemonic": "blr",
+        "operands": "x9"
+      },
+      {
+        "address": "0x11a474",
+        "mnemonic": "ldr",
+        "operands": "x8, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a478",
+        "mnemonic": "add",
+        "operands": "x1, sp, #8"
+      },
+      {
+        "address": "0x11a47c",
+        "mnemonic": "ldr",
+        "operands": "x9, [x20]"
+      },
+      {
+        "address": "0x11a480",
+        "mnemonic": "mov",
+        "operands": "x0, x20"
+      },
+      {
+        "address": "0x11a484",
+        "mnemonic": "add",
+        "operands": "x2, x8, x22"
+      },
+      {
+        "address": "0x11a488",
+        "mnemonic": "ldr",
+        "operands": "x8, [x9, #0x10]"
+      },
+      {
+        "address": "0x11a48c",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a490",
+        "mnemonic": "ldrb",
+        "operands": "w8, [sp, #8]"
+      },
+      {
+        "address": "0x11a494",
+        "mnemonic": "tbz",
+        "operands": "w8, #0, #0x11a43c"
+      },
+      {
+        "address": "0x11a498",
+        "mnemonic": "ldr",
+        "operands": "x0, [sp, #0x18]"
+      },
+      {
+        "address": "0x11a49c",
+        "mnemonic": "bl",
+        "operands": "#0x3f1a98"
+      },
+      {
+        "address": "0x11a4a0",
+        "mnemonic": "b",
+        "operands": "#0x11a43c"
+      }
+    ],
+    "restore_disassembly": [
+      {
+        "address": "0x11a34c",
+        "mnemonic": "sub",
+        "operands": "sp, sp, #0x90"
+      },
+      {
+        "address": "0x11a350",
+        "mnemonic": "str",
+        "operands": "d8, [sp, #0x40]"
+      },
+      {
+        "address": "0x11a354",
+        "mnemonic": "stp",
+        "operands": "x30, x25, [sp, #0x50]"
+      },
+      {
+        "address": "0x11a358",
+        "mnemonic": "stp",
+        "operands": "x24, x23, [sp, #0x60]"
+      },
+      {
+        "address": "0x11a35c",
+        "mnemonic": "stp",
+        "operands": "x22, x21, [sp, #0x70]"
+      },
+      {
+        "address": "0x11a360",
+        "mnemonic": "stp",
+        "operands": "x20, x19, [sp, #0x80]"
+      },
+      {
+        "address": "0x11a364",
+        "mnemonic": "ldp",
+        "operands": "x10, x9, [x1, #8]"
+      },
+      {
+        "address": "0x11a368",
+        "mnemonic": "mov",
+        "operands": "x22, x1"
+      },
+      {
+        "address": "0x11a36c",
+        "mnemonic": "mov",
+        "operands": "w24, w0"
+      },
+      {
+        "address": "0x11a370",
+        "mnemonic": "ldrb",
+        "operands": "w8, [x1]"
+      },
+      {
+        "address": "0x11a374",
+        "mnemonic": "mov",
+        "operands": "x20, x4"
+      },
+      {
+        "address": "0x11a378",
+        "mnemonic": "mov",
+        "operands": "x21, x3"
+      },
+      {
+        "address": "0x11a37c",
+        "mnemonic": "fmov",
+        "operands": "s8, s0"
+      },
+      {
+        "address": "0x11a380",
+        "mnemonic": "mov",
+        "operands": "x23, x2"
+      },
+      {
+        "address": "0x11a384",
+        "mnemonic": "tst",
+        "operands": "w8, #1"
+      },
+      {
+        "address": "0x11a388",
+        "mnemonic": "lsr",
+        "operands": "x8, x8, #1"
+      },
+      {
+        "address": "0x11a38c",
+        "mnemonic": "csinc",
+        "operands": "x0, x9, x1, ne"
+      },
+      {
+        "address": "0x11a390",
+        "mnemonic": "csel",
+        "operands": "x1, x8, x10, eq"
+      },
+      {
+        "address": "0x11a394",
+        "mnemonic": "bl",
+        "operands": "#0x3195c8"
+      },
+      {
+        "address": "0x11a398",
+        "mnemonic": "stp",
+        "operands": "xzr, xzr, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a39c",
+        "mnemonic": "add",
+        "operands": "x1, sp, #0x28"
+      },
+      {
+        "address": "0x11a3a0",
+        "mnemonic": "str",
+        "operands": "xzr, [sp, #0x38]"
+      },
+      {
+        "address": "0x11a3a4",
+        "mnemonic": "add",
+        "operands": "x2, sp, #0x48"
+      },
+      {
+        "address": "0x11a3a8",
+        "mnemonic": "str",
+        "operands": "xzr, [sp, #0x48]"
+      },
+      {
+        "address": "0x11a3ac",
+        "mnemonic": "mov",
+        "operands": "x19, x0"
+      },
+      {
+        "address": "0x11a3b0",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a3b4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0x11a3b8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a3bc",
+        "mnemonic": "tbz",
+        "operands": "w0, #0, #0x11a504"
+      },
+      {
+        "address": "0x11a3c0",
+        "mnemonic": "ldr",
+        "operands": "x0, [sp, #0x48]"
+      },
+      {
+        "address": "0x11a3c4",
+        "mnemonic": "add",
+        "operands": "x2, sp, #0x24"
+      },
+      {
+        "address": "0x11a3c8",
+        "mnemonic": "add",
+        "operands": "x3, sp, #0x20"
+      },
+      {
+        "address": "0x11a3cc",
+        "mnemonic": "mov",
+        "operands": "w1, wzr"
+      },
+      {
+        "address": "0x11a3d0",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a3d4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x28]"
+      },
+      {
+        "address": "0x11a3d8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a3dc",
+        "mnemonic": "mov",
+        "operands": "w0, #0x38"
+      },
+      {
+        "address": "0x11a3e0",
+        "mnemonic": "bl",
+        "operands": "#0x3f19f4"
+      },
+      {
+        "address": "0x11a3e4",
+        "mnemonic": "ldp",
+        "operands": "w2, w1, [sp, #0x20]"
+      },
+      {
+        "address": "0x11a3e8",
+        "mnemonic": "fmov",
+        "operands": "s0, s8"
+      },
+      {
+        "address": "0x11a3ec",
+        "mnemonic": "mov",
+        "operands": "x25, x0"
+      },
+      {
+        "address": "0x11a3f0",
+        "mnemonic": "bl",
+        "operands": "#0x331344"
+      },
+      {
+        "address": "0x11a3f4",
+        "mnemonic": "mov",
+        "operands": "w0, w24"
+      },
+      {
+        "address": "0x11a3f8",
+        "mnemonic": "mov",
+        "operands": "x1, x22"
+      },
+      {
+        "address": "0x11a3fc",
+        "mnemonic": "mov",
+        "operands": "x2, x23"
+      },
+      {
+        "address": "0x11a400",
+        "mnemonic": "mov",
+        "operands": "x3, x25"
+      },
+      {
+        "address": "0x11a404",
+        "mnemonic": "mov",
+        "operands": "x4, x21"
+      },
+      {
+        "address": "0x11a408",
+        "mnemonic": "mov",
+        "operands": "x5, x20"
+      },
+      {
+        "address": "0x11a40c",
+        "mnemonic": "bl",
+        "operands": "#0x11a204"
+      },
+      {
+        "address": "0x11a410",
+        "mnemonic": "ldp",
+        "operands": "x9, x8, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a414",
+        "mnemonic": "mov",
+        "operands": "x20, x0"
+      },
+      {
+        "address": "0x11a418",
+        "mnemonic": "cmp",
+        "operands": "x8, x9"
+      },
+      {
+        "address": "0x11a41c",
+        "mnemonic": "b.eq",
+        "operands": "#0x11a4a4"
+      },
+      {
+        "address": "0x11a420",
+        "mnemonic": "mov",
+        "operands": "x23, #0x8e39"
+      },
+      {
+        "address": "0x11a424",
+        "mnemonic": "mov",
+        "operands": "x22, xzr"
+      },
+      {
+        "address": "0x11a428",
+        "mnemonic": "movk",
+        "operands": "x23, #0x38e3, lsl #16"
+      },
+      {
+        "address": "0x11a42c",
+        "mnemonic": "mov",
+        "operands": "x21, xzr"
+      },
+      {
+        "address": "0x11a430",
+        "mnemonic": "movk",
+        "operands": "x23, #0xe38e, lsl #32"
+      },
+      {
+        "address": "0x11a434",
+        "mnemonic": "movk",
+        "operands": "x23, #0x8e38, lsl #48"
+      },
+      {
+        "address": "0x11a438",
+        "mnemonic": "b",
+        "operands": "#0x11a45c"
+      },
+      {
+        "address": "0x11a43c",
+        "mnemonic": "ldp",
+        "operands": "x8, x9, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a440",
+        "mnemonic": "add",
+        "operands": "x21, x21, #1"
+      },
+      {
+        "address": "0x11a444",
+        "mnemonic": "add",
+        "operands": "x22, x22, #0x24"
+      },
+      {
+        "address": "0x11a448",
+        "mnemonic": "sub",
+        "operands": "x9, x9, x8"
+      },
+      {
+        "address": "0x11a44c",
+        "mnemonic": "asr",
+        "operands": "x9, x9, #2"
+      },
+      {
+        "address": "0x11a450",
+        "mnemonic": "mul",
+        "operands": "x9, x9, x23"
+      },
+      {
+        "address": "0x11a454",
+        "mnemonic": "cmp",
+        "operands": "x9, x21"
+      },
+      {
+        "address": "0x11a458",
+        "mnemonic": "b.ls",
+        "operands": "#0x11a4a4"
+      },
+      {
+        "address": "0x11a45c",
+        "mnemonic": "ldr",
+        "operands": "x0, [sp, #0x48]"
+      },
+      {
+        "address": "0x11a460",
+        "mnemonic": "mov",
+        "operands": "w1, w21"
+      },
+      {
+        "address": "0x11a464",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a468",
+        "mnemonic": "ldr",
+        "operands": "x9, [x8, #0x40]"
+      },
+      {
+        "address": "0x11a46c",
+        "mnemonic": "add",
+        "operands": "x8, sp, #8"
+      },
+      {
+        "address": "0x11a470",
+        "mnemonic": "blr",
+        "operands": "x9"
+      },
+      {
+        "address": "0x11a474",
+        "mnemonic": "ldr",
+        "operands": "x8, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a478",
+        "mnemonic": "add",
+        "operands": "x1, sp, #8"
+      },
+      {
+        "address": "0x11a47c",
+        "mnemonic": "ldr",
+        "operands": "x9, [x20]"
+      },
+      {
+        "address": "0x11a480",
+        "mnemonic": "mov",
+        "operands": "x0, x20"
+      },
+      {
+        "address": "0x11a484",
+        "mnemonic": "add",
+        "operands": "x2, x8, x22"
+      },
+      {
+        "address": "0x11a488",
+        "mnemonic": "ldr",
+        "operands": "x8, [x9, #0x10]"
+      },
+      {
+        "address": "0x11a48c",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a490",
+        "mnemonic": "ldrb",
+        "operands": "w8, [sp, #8]"
+      },
+      {
+        "address": "0x11a494",
+        "mnemonic": "tbz",
+        "operands": "w8, #0, #0x11a43c"
+      },
+      {
+        "address": "0x11a498",
+        "mnemonic": "ldr",
+        "operands": "x0, [sp, #0x18]"
+      },
+      {
+        "address": "0x11a49c",
+        "mnemonic": "bl",
+        "operands": "#0x3f1a98"
+      },
+      {
+        "address": "0x11a4a0",
+        "mnemonic": "b",
+        "operands": "#0x11a43c"
+      },
+      {
+        "address": "0x11a4a4",
+        "mnemonic": "ldr",
+        "operands": "x0, [sp, #0x48]"
+      },
+      {
+        "address": "0x11a4a8",
+        "mnemonic": "str",
+        "operands": "xzr, [sp, #0x48]"
+      },
+      {
+        "address": "0x11a4ac",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a4c0"
+      },
+      {
+        "address": "0x11a4b0",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a4b4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a4b8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a4bc",
+        "mnemonic": "ldr",
+        "operands": "x8, [sp, #0x28]"
+      },
+      {
+        "address": "0x11a4c0",
+        "mnemonic": "cbz",
+        "operands": "x8, #0x11a4d0"
+      },
+      {
+        "address": "0x11a4c4",
+        "mnemonic": "mov",
+        "operands": "x0, x8"
+      },
+      {
+        "address": "0x11a4c8",
+        "mnemonic": "str",
+        "operands": "x8, [sp, #0x30]"
+      },
+      {
+        "address": "0x11a4cc",
+        "mnemonic": "bl",
+        "operands": "#0x3f1a98"
+      },
+      {
+        "address": "0x11a4d0",
+        "mnemonic": "cbz",
+        "operands": "x19, #0x11a4e4"
+      },
+      {
+        "address": "0x11a4d4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x19]"
+      },
+      {
+        "address": "0x11a4d8",
+        "mnemonic": "mov",
+        "operands": "x0, x19"
+      },
+      {
+        "address": "0x11a4dc",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a4e0",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a4e4",
+        "mnemonic": "mov",
+        "operands": "x0, x20"
+      },
+      {
+        "address": "0x11a4e8",
+        "mnemonic": "ldr",
+        "operands": "d8, [sp, #0x40]"
+      },
+      {
+        "address": "0x11a4ec",
+        "mnemonic": "ldp",
+        "operands": "x20, x19, [sp, #0x80]"
+      },
+      {
+        "address": "0x11a4f0",
+        "mnemonic": "ldp",
+        "operands": "x22, x21, [sp, #0x70]"
+      },
+      {
+        "address": "0x11a4f4",
+        "mnemonic": "ldp",
+        "operands": "x24, x23, [sp, #0x60]"
+      },
+      {
+        "address": "0x11a4f8",
+        "mnemonic": "ldp",
+        "operands": "x30, x25, [sp, #0x50]"
+      },
+      {
+        "address": "0x11a4fc",
+        "mnemonic": "add",
+        "operands": "sp, sp, #0x90"
+      },
+      {
+        "address": "0x11a500",
+        "mnemonic": "ret",
+        "operands": ""
+      },
+      {
+        "address": "0x11a504",
+        "mnemonic": "adrp",
+        "operands": "x1, #0x4a000"
+      },
+      {
+        "address": "0x11a508",
+        "mnemonic": "adrp",
+        "operands": "x3, #0x52000"
+      },
+      {
+        "address": "0x11a50c",
+        "mnemonic": "add",
+        "operands": "x1, x1, #0x6d5"
+      },
+      {
+        "address": "0x11a510",
+        "mnemonic": "add",
+        "operands": "x3, x3, #0xc9c"
+      },
+      {
+        "address": "0x11a514",
+        "mnemonic": "add",
+        "operands": "x0, sp, #8"
+      },
+      {
+        "address": "0x11a518",
+        "mnemonic": "mov",
+        "operands": "w2, #0x1b4"
+      },
+      {
+        "address": "0x11a51c",
+        "mnemonic": "mov",
+        "operands": "w4, #0x41"
+      },
+      {
+        "address": "0x11a520",
+        "mnemonic": "bl",
+        "operands": "#0x3b7378"
+      },
+      {
+        "address": "0x11a524",
+        "mnemonic": "add",
+        "operands": "x0, sp, #8"
+      },
+      {
+        "address": "0x11a528",
+        "mnemonic": "bl",
+        "operands": "#0x3b73e0"
+      },
+      {
+        "address": "0x11a52c",
+        "mnemonic": "stp",
+        "operands": "x30, x25, [sp, #-0x40]!"
+      },
+      {
+        "address": "0x11a530",
+        "mnemonic": "stp",
+        "operands": "x24, x23, [sp, #0x10]"
+      },
+      {
+        "address": "0x11a534",
+        "mnemonic": "stp",
+        "operands": "x22, x21, [sp, #0x20]"
+      },
+      {
+        "address": "0x11a538",
+        "mnemonic": "stp",
+        "operands": "x20, x19, [sp, #0x30]"
+      },
+      {
+        "address": "0x11a53c",
+        "mnemonic": "adrp",
+        "operands": "x8, #0x3fd000"
+      },
+      {
+        "address": "0x11a540",
+        "mnemonic": "mov",
+        "operands": "x19, x0"
+      },
+      {
+        "address": "0x11a544",
+        "mnemonic": "add",
+        "operands": "x8, x8, #0xb10"
+      },
+      {
+        "address": "0x11a548",
+        "mnemonic": "ldr",
+        "operands": "x0, [x0, #0x90]"
+      },
+      {
+        "address": "0x11a54c",
+        "mnemonic": "str",
+        "operands": "xzr, [x19, #0x90]"
+      },
+      {
+        "address": "0x11a550",
+        "mnemonic": "str",
+        "operands": "x8, [x19]"
+      },
+      {
+        "address": "0x11a554",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a564"
+      },
+      {
+        "address": "0x11a558",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a55c",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a560",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a564",
+        "mnemonic": "ldr",
+        "operands": "x0, [x19, #0x88]"
+      },
+      {
+        "address": "0x11a568",
+        "mnemonic": "str",
+        "operands": "xzr, [x19, #0x88]"
+      },
+      {
+        "address": "0x11a56c",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a57c"
+      },
+      {
+        "address": "0x11a570",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a574",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a578",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a57c",
+        "mnemonic": "add",
+        "operands": "x0, x19, #0x70"
+      },
+      {
+        "address": "0x11a580",
+        "mnemonic": "bl",
+        "operands": "#0x3b96ec"
+      },
+      {
+        "address": "0x11a584",
+        "mnemonic": "add",
+        "operands": "x0, x19, #0x68"
+      },
+      {
+        "address": "0x11a588",
+        "mnemonic": "bl",
+        "operands": "#0x3b96ec"
+      },
+      {
+        "address": "0x11a58c",
+        "mnemonic": "ldr",
+        "operands": "x0, [x19, #0x60]"
+      },
+      {
+        "address": "0x11a590",
+        "mnemonic": "str",
+        "operands": "xzr, [x19, #0x60]"
+      },
+      {
+        "address": "0x11a594",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a5a4"
+      },
+      {
+        "address": "0x11a598",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a59c",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a5a0",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a5a4",
+        "mnemonic": "ldr",
+        "operands": "x0, [x19, #0x58]"
+      },
+      {
+        "address": "0x11a5a8",
+        "mnemonic": "str",
+        "operands": "xzr, [x19, #0x58]"
+      },
+      {
+        "address": "0x11a5ac",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a5bc"
+      },
+      {
+        "address": "0x11a5b0",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a5b4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a5b8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a5bc",
+        "mnemonic": "ldr",
+        "operands": "x0, [x19, #0x50]"
+      },
+      {
+        "address": "0x11a5c0",
+        "mnemonic": "str",
+        "operands": "xzr, [x19, #0x50]"
+      },
+      {
+        "address": "0x11a5c4",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a5d4"
+      },
+      {
+        "address": "0x11a5c8",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a5cc",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a5d0",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a5d4",
+        "mnemonic": "ldr",
+        "operands": "x0, [x19, #0x48]"
+      },
+      {
+        "address": "0x11a5d8",
+        "mnemonic": "str",
+        "operands": "xzr, [x19, #0x48]"
+      },
+      {
+        "address": "0x11a5dc",
+        "mnemonic": "cbz",
+        "operands": "x0, #0x11a5ec"
+      },
+      {
+        "address": "0x11a5e0",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x11a5e4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #8]"
+      },
+      {
+        "address": "0x11a5e8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x11a5ec",
+        "mnemonic": "ldp",
+        "operands": "x20, x21, [x19, #0x20]"
+      },
+      {
+        "address": "0x11a5f0",
+        "mnemonic": "cmp",
+        "operands": "x21, x20"
+      },
+      {
+        "address": "0x11a5f4",
+        "mnemonic": "b.eq",
+        "operands": "#0x11a680"
+      },
+      {
+        "address": "0x11a5f8",
+        "mnemonic": "mov",
+        "operands": "x22, x19"
+      },
+      {
+        "address": "0x11a5fc",
+        "mnemonic": "ldr",
+        "operands": "x9, [x19, #0x38]"
+      },
+      {
+        "address": "0x11a600",
+        "mnemonic": "ldr",
+        "operands": "x8, [x22, #0x40]!"
+      },
+      {
+        "address": "0x11a604",
+        "mnemonic": "add",
+        "operands": "x10, x8, x9"
+      },
+      {
+        "address": "0x11a608",
+        "mnemonic": "lsr",
+        "operands": "x8, x9, #3"
+      },
+      {
+        "address": "0x11a60c",
+        "mnemonic": "lsr",
+        "operands": "x11, x10, #3"
+      },
+      {
+        "address": "0x11a610",
+        "mnemonic": "and",
+        "operands": "x8, x8, #0x1ffffffffffffff8"
+      },
+      {
+        "address": "0x11a614",
+        "mnemonic": "and",
+        "operands": "x11, x11, #0x1ffffffffffffff8"
+      },
+      {
+        "address": "0x11a618",
+        "mnemonic": "add",
+        "operands": "x23, x20, x8"
+      },
+      {
+        "address": "0x11a61c",
+        "mnemonic": "and",
+        "operands": "x9, x9, #0x3f"
+      },
+      {
+        "address": "0x11a620",
+        "mnemonic": "and",
+        "operands": "x10, x10, #0x3f"
+      },
+      {
+        "address": "0x11a624",
+        "mnemonic": "ldr",
+        "operands": "x11, [x20, x11]"
+      },
+      {
+        "address": "0x11a628",
+        "mnemonic": "ldr",
+        "operands": "x8, [x23]"
+      },
+      {
+        "address": "0x11a62c",
+        "mnemonic": "add",
+        "operands": "x25, x8, x9, lsl #6"
+      },
+      {
+        "address": "0x11a630",
+        "mnemonic": "add",
+        "operands": "x24, x11, x10, lsl #6"
+      },
+      {
+        "address": "0x11a634",
+        "mnemonic": "cmp",
+        "operands": "x25, x24"
+      },
+      {
+        "address": "0x11a638",
+        "mnemonic": "b.ne",
+        "operands": "#0x11a648"
+      },
+      {
+        "address": "0x11a63c",
+        "mnemonic": "b",
+        "operands": "#0x11a688"
+      },
+      {
+        "address": "0x11a640",
+        "mnemonic": "cmp",
+        "operands": "x25, x24"
+      },
+      {
+        "address": "0x11a644",
+        "mnemonic": "b.eq",
+        "operands": "#0x11a678"
+      },
+      {
+        "address": "0x11a648",
+        "mnemonic": "ldrb",
+        "operands": "w9, [x25]"
+      }
+    ]
+  },
+  "render_factory_entry": {
+    "address": "0x31c618",
+    "accessor_slots_read": [
+      "+0x18",
+      "+0x18"
+    ],
+    "behavior": "compares two image-accessor counts before graph construction",
+    "jpeg_dimensions_slot_read_in_entry": false,
+    "selected_disassembly": [
+      {
+        "address": "0x31c618",
+        "mnemonic": "sub",
+        "operands": "sp, sp, #0xf0"
+      },
+      {
+        "address": "0x31c61c",
+        "mnemonic": "str",
+        "operands": "d8, [sp, #0x80]"
+      },
+      {
+        "address": "0x31c620",
+        "mnemonic": "stp",
+        "operands": "x29, x30, [sp, #0x90]"
+      },
+      {
+        "address": "0x31c624",
+        "mnemonic": "stp",
+        "operands": "x28, x27, [sp, #0xa0]"
+      },
+      {
+        "address": "0x31c628",
+        "mnemonic": "stp",
+        "operands": "x26, x25, [sp, #0xb0]"
+      },
+      {
+        "address": "0x31c62c",
+        "mnemonic": "stp",
+        "operands": "x24, x23, [sp, #0xc0]"
+      },
+      {
+        "address": "0x31c630",
+        "mnemonic": "stp",
+        "operands": "x22, x21, [sp, #0xd0]"
+      },
+      {
+        "address": "0x31c634",
+        "mnemonic": "stp",
+        "operands": "x20, x19, [sp, #0xe0]"
+      },
+      {
+        "address": "0x31c638",
+        "mnemonic": "cbz",
+        "operands": "x1, #0x31cb70"
+      },
+      {
+        "address": "0x31c63c",
+        "mnemonic": "mov",
+        "operands": "x22, x2"
+      },
+      {
+        "address": "0x31c640",
+        "mnemonic": "cbz",
+        "operands": "x2, #0x31cb90"
+      },
+      {
+        "address": "0x31c644",
+        "mnemonic": "ldr",
+        "operands": "x8, [x1]"
+      },
+      {
+        "address": "0x31c648",
+        "mnemonic": "mov",
+        "operands": "x20, x0"
+      },
+      {
+        "address": "0x31c64c",
+        "mnemonic": "mov",
+        "operands": "x0, x1"
+      },
+      {
+        "address": "0x31c650",
+        "mnemonic": "mov",
+        "operands": "x25, x3"
+      },
+      {
+        "address": "0x31c654",
+        "mnemonic": "mov",
+        "operands": "x21, x1"
+      },
+      {
+        "address": "0x31c658",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x18]"
+      },
+      {
+        "address": "0x31c65c",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x31c660",
+        "mnemonic": "ldr",
+        "operands": "x8, [x22]"
+      },
+      {
+        "address": "0x31c664",
+        "mnemonic": "mov",
+        "operands": "w23, w0"
+      },
+      {
+        "address": "0x31c668",
+        "mnemonic": "mov",
+        "operands": "x0, x22"
+      },
+      {
+        "address": "0x31c66c",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x18]"
+      },
+      {
+        "address": "0x31c670",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x31c674",
+        "mnemonic": "cmp",
+        "operands": "w23, w0"
+      },
+      {
+        "address": "0x31c678",
+        "mnemonic": "b.ne",
+        "operands": "#0x31cbb0"
+      }
+    ],
+    "camera_adapter_branch": [
+      {
+        "address": "0x31c6ec",
+        "mnemonic": "ldr",
+        "operands": "x8, [x25]"
+      },
+      {
+        "address": "0x31c6f0",
+        "mnemonic": "mov",
+        "operands": "x0, x25"
+      },
+      {
+        "address": "0x31c6f4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x10]"
+      },
+      {
+        "address": "0x31c6f8",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x31c6fc",
+        "mnemonic": "ldr",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x31c700",
+        "mnemonic": "mov",
+        "operands": "x24, x0"
+      },
+      {
+        "address": "0x31c704",
+        "mnemonic": "ldr",
+        "operands": "w1, [x20, #0x38]"
+      },
+      {
+        "address": "0x31c708",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x68]"
+      },
+      {
+        "address": "0x31c70c",
+        "mnemonic": "blr",
+        "operands": "x8"
+      },
+      {
+        "address": "0x31c710",
+        "mnemonic": "mov",
+        "operands": "x0, x24"
+      },
+      {
+        "address": "0x31c714",
+        "mnemonic": "mov",
+        "operands": "x1, x22"
+      },
+      {
+        "address": "0x31c718",
+        "mnemonic": "bl",
+        "operands": "#0x33f3e0"
+      }
+    ]
+  },
+  "asserted_scope": "Restoration join verified; ordinary live-render camera replacement remains unresolved."
+}

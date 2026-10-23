@@ -1,0 +1,64 @@
+2026-10-22T10:35:25.0409821Z parity-rust-default passed
+2026-10-22T10:35:25.0410268Z test result: ok. 241 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.73s
+2026-10-22T10:35:25.0410686Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.96s
+2026-10-22T10:35:25.0411074Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+2026-10-22T10:35:25.0411496Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+2026-10-22T10:35:25.0411875Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:35:25.0412249Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+2026-10-22T10:35:25.0412703Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+2026-10-22T10:35:25.0413101Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.20s
+2026-10-22T10:35:25.0413484Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+2026-10-22T10:35:25.0413861Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:35:25.0414243Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:35:25.0414621Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:35:25.0414998Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:35:25.0415375Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-10-22T10:35:25.0415748Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-10-22T10:35:25.0416122Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:35:25.0416702Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3474122Z parity-rust-portable passed
+2026-10-22T10:36:27.3474794Z test result: ok. 240 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.39s
+2026-10-22T10:36:27.3475858Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.64s
+2026-10-22T10:36:27.3476619Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+2026-10-22T10:36:27.3477207Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+2026-10-22T10:36:27.3477819Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3478398Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3478964Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+2026-10-22T10:36:27.3479670Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.33s
+2026-10-22T10:36:27.3480337Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+2026-10-22T10:36:27.3480885Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3481258Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3481641Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3482016Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3482384Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-10-22T10:36:27.3482753Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+2026-10-22T10:36:27.3483124Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:36:27.3483497Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5729700Z parity-rust-jni passed
+2026-10-22T10:37:47.5730166Z test result: ok. 241 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.20s
+2026-10-22T10:37:47.5730568Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.02s
+2026-10-22T10:37:47.5730986Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+2026-10-22T10:37:47.5731624Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+2026-10-22T10:37:47.5731988Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5732356Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+2026-10-22T10:37:47.5732719Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+2026-10-22T10:37:47.5733096Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 55.24s
+2026-10-22T10:37:47.5733476Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+2026-10-22T10:37:47.5733842Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5734205Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5734576Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5734941Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5735303Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-10-22T10:37:47.5735666Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-10-22T10:37:47.5736033Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:37:47.5736765Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-10-22T10:39:25.1735923Z parity-unit-lint passed
+2026-10-22T10:41:02.4301840Z parity-native passed
+2026-10-22T10:41:28.5380555Z parity-apk passed
+2026-10-22T10:41:31.6456719Z [36;1m    print(abi+" 16 KB ELF alignment passed")[0m
+2026-10-22T10:41:31.6797815Z arm64-v8a 16 KB ELF alignment passed
+2026-10-22T10:41:31.6798161Z x86_64 16 KB ELF alignment passed
+2026-10-22T10:44:44.1682876Z parity-emulator passed
+2026-10-22T10:46:19.2859408Z parity-camera-ui passed
+2026-10-22T10:46:29.6232760Z Verified fresh Rust {'default': 277, 'portable': 271, 'jni': 277}, 58 JVM and 25 emulator checks; 2-camera packaged flow passed
+2026-10-22T10:46:33.9970210Z  8 files changed, 56 insertions(+), 3 deletions(-)

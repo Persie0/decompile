@@ -1,0 +1,1450 @@
+[
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "e0a961a2610611bf1f8046021c47c39e9628963117ca3682e7eb3b9ba3c44c19",
+    "elapsed_ms": 301.141106,
+    "jpeg_sha256": "f584648cd21a80febbb51f44a77e70eafb9fe5cfeb4d464d081c2851e9e40d18",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/forward-uniform-abba1.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 316.9272719997025,
+    "process_peak_rss_kib": 33184,
+    "version": "baseline",
+    "abba_sequence": 1
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "e0a961a2610611bf1f8046021c47c39e9628963117ca3682e7eb3b9ba3c44c19",
+    "elapsed_ms": 331.006801,
+    "jpeg_sha256": "f584648cd21a80febbb51f44a77e70eafb9fe5cfeb4d464d081c2851e9e40d18",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/forward-uniform-abba2.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 3538944,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 3538944,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 345.0440369997523,
+    "process_peak_rss_kib": 27960,
+    "version": "optimized",
+    "abba_sequence": 2
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "e0a961a2610611bf1f8046021c47c39e9628963117ca3682e7eb3b9ba3c44c19",
+    "elapsed_ms": 317.132841,
+    "jpeg_sha256": "f584648cd21a80febbb51f44a77e70eafb9fe5cfeb4d464d081c2851e9e40d18",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/forward-uniform-abba3.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 3538944,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 3538944,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 332.583218000309,
+    "process_peak_rss_kib": 27956,
+    "version": "optimized",
+    "abba_sequence": 3
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "e0a961a2610611bf1f8046021c47c39e9628963117ca3682e7eb3b9ba3c44c19",
+    "elapsed_ms": 307.511276,
+    "jpeg_sha256": "f584648cd21a80febbb51f44a77e70eafb9fe5cfeb4d464d081c2851e9e40d18",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/forward-uniform-abba4.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 322.3275720001766,
+    "process_peak_rss_kib": 33292,
+    "version": "baseline",
+    "abba_sequence": 4
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "60331ffcca026c91b47f2abfe63adabd5ea3db0adf4b72ceddf97cdd95df1818",
+    "elapsed_ms": 381.318101,
+    "jpeg_sha256": "7a9b9727b7c1ac120b367a801b78d9f68c34b0facc91bf176bcec75865ba852b",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/forward-structured-abba1.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 440.878831000191,
+    "process_peak_rss_kib": 34888,
+    "version": "baseline",
+    "abba_sequence": 1
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "60331ffcca026c91b47f2abfe63adabd5ea3db0adf4b72ceddf97cdd95df1818",
+    "elapsed_ms": 293.124841,
+    "jpeg_sha256": "7a9b9727b7c1ac120b367a801b78d9f68c34b0facc91bf176bcec75865ba852b",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/forward-structured-abba2.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 3538944,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 3538944,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 355.8339010000964,
+    "process_peak_rss_kib": 29668,
+    "version": "optimized",
+    "abba_sequence": 2
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "60331ffcca026c91b47f2abfe63adabd5ea3db0adf4b72ceddf97cdd95df1818",
+    "elapsed_ms": 296.151156,
+    "jpeg_sha256": "7a9b9727b7c1ac120b367a801b78d9f68c34b0facc91bf176bcec75865ba852b",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/forward-structured-abba3.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 3538944,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 3538944,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 348.92146899983345,
+    "process_peak_rss_kib": 29516,
+    "version": "optimized",
+    "abba_sequence": 3
+  },
+  {
+    "case": "forward",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "60331ffcca026c91b47f2abfe63adabd5ea3db0adf4b72ceddf97cdd95df1818",
+    "elapsed_ms": 291.605252,
+    "jpeg_sha256": "7a9b9727b7c1ac120b367a801b78d9f68c34b0facc91bf176bcec75865ba852b",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/forward-structured-abba4.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      -22.0,
+      23.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 1360,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 0.0
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 346.3574449997395,
+    "process_peak_rss_kib": 35076,
+    "version": "baseline",
+    "abba_sequence": 4
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "5acb2f3f26b11e5b9002c1207a94e90fa711517610c47a662aa33fc12ef54a31",
+    "elapsed_ms": 310.160336,
+    "jpeg_sha256": "7e2e87cd4f1c5528accbad82d5b267cc5c01ac9bc4983592f390bf6d83ad75da",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/wrap-uniform-abba1.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 324.5896859998538,
+    "process_peak_rss_kib": 43680,
+    "version": "baseline",
+    "abba_sequence": 1
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "5acb2f3f26b11e5b9002c1207a94e90fa711517610c47a662aa33fc12ef54a31",
+    "elapsed_ms": 311.094113,
+    "jpeg_sha256": "7e2e87cd4f1c5528accbad82d5b267cc5c01ac9bc4983592f390bf6d83ad75da",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/wrap-uniform-abba2.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 9437184,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 9437184,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 326.6250800002126,
+    "process_peak_rss_kib": 36112,
+    "version": "optimized",
+    "abba_sequence": 2
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "5acb2f3f26b11e5b9002c1207a94e90fa711517610c47a662aa33fc12ef54a31",
+    "elapsed_ms": 307.543629,
+    "jpeg_sha256": "7e2e87cd4f1c5528accbad82d5b267cc5c01ac9bc4983592f390bf6d83ad75da",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/wrap-uniform-abba3.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 9437184,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 9437184,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 321.8366880000758,
+    "process_peak_rss_kib": 36004,
+    "version": "optimized",
+    "abba_sequence": 3
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "5acb2f3f26b11e5b9002c1207a94e90fa711517610c47a662aa33fc12ef54a31",
+    "elapsed_ms": 320.18577700000003,
+    "jpeg_sha256": "7e2e87cd4f1c5528accbad82d5b267cc5c01ac9bc4983592f390bf6d83ad75da",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/wrap-uniform-abba4.jpg",
+    "output_width_requested": 4096,
+    "pattern": "uniform",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 333.5620820002987,
+    "process_peak_rss_kib": 43616,
+    "version": "baseline",
+    "abba_sequence": 4
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "910e3f27c2938862b466a660b867b6bf287ba79bde8d3bb6c680766aad88bc38",
+    "elapsed_ms": 326.023377,
+    "jpeg_sha256": "694e556a4760cff48ac9f47027c59f5a99fa14a56bab773ed75c42e38eb0ac60",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/wrap-structured-abba1.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 382.26205399996616,
+    "process_peak_rss_kib": 45192,
+    "version": "baseline",
+    "abba_sequence": 1
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "910e3f27c2938862b466a660b867b6bf287ba79bde8d3bb6c680766aad88bc38",
+    "elapsed_ms": 286.655036,
+    "jpeg_sha256": "694e556a4760cff48ac9f47027c59f5a99fa14a56bab773ed75c42e38eb0ac60",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/wrap-structured-abba2.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 9437184,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 9437184,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 342.6515070000278,
+    "process_peak_rss_kib": 37452,
+    "version": "optimized",
+    "abba_sequence": 2
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "910e3f27c2938862b466a660b867b6bf287ba79bde8d3bb6c680766aad88bc38",
+    "elapsed_ms": 355.915412,
+    "jpeg_sha256": "694e556a4760cff48ac9f47027c59f5a99fa14a56bab773ed75c42e38eb0ac60",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/optimized/wrap-structured-abba3.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 9437184,
+    "render_output_buffer_bytes_source": "StitchReport.render_output_buffer_bytes",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "render_output_buffer_bytes": 9437184,
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 411.35539200013227,
+    "process_peak_rss_kib": 37580,
+    "version": "optimized",
+    "abba_sequence": 3
+  },
+  {
+    "case": "wrap",
+    "decoded_rgb_dimensions": [
+      1376,
+      704
+    ],
+    "decoded_rgb_sha256": "910e3f27c2938862b466a660b867b6bf287ba79bde8d3bb6c680766aad88bc38",
+    "elapsed_ms": 298.84647199999995,
+    "jpeg_sha256": "694e556a4760cff48ac9f47027c59f5a99fa14a56bab773ed75c42e38eb0ac60",
+    "output_path": "research/photosphere/checkpoint186/crop-perf/controlled/baseline/wrap-structured-abba4.jpg",
+    "output_width_requested": 4096,
+    "pattern": "structured",
+    "pose_yaw_deg": [
+      158.0,
+      -157.0
+    ],
+    "render_output_buffer_bytes": 25165824,
+    "render_output_buffer_bytes_source": "legacy_full_sphere_allocation_derived_from_virtual_dimensions",
+    "report": {
+      "alignment_attempted_pairs": 0,
+      "alignment_connected_pairs": 0,
+      "alignment_detected_features": 0,
+      "alignment_error_deg_after": 0.0,
+      "alignment_error_deg_before": 0.0,
+      "alignment_matches": 0,
+      "alignment_optimizer_iterations": 0,
+      "alignment_ransac_inliers": 0,
+      "coverage": 0.8109061178646935,
+      "crop_applied": true,
+      "cropped_area_left": 0,
+      "cropped_area_top": 672,
+      "exposure_decodes": 0,
+      "exposure_gains": [
+        1.0,
+        1.0
+      ],
+      "exposure_threads": 0,
+      "gamma_adjustment_used": false,
+      "gamma_exponents": [
+        1.0,
+        1.0
+      ],
+      "global_focal_multiplier": 1.0,
+      "gpano_metadata_written": true,
+      "input_images": 2,
+      "largest_valid_interior_height": 544,
+      "largest_valid_interior_left": 48,
+      "largest_valid_interior_top": 80,
+      "largest_valid_interior_width": 1296,
+      "multiband_levels": 5,
+      "output_buffer_bytes": 2906112,
+      "output_buffer_file_backed": false,
+      "output_height": 704,
+      "output_width": 1376,
+      "overlap_exposure_used": false,
+      "peak_decoded_cache_bytes": 7372800,
+      "peak_multiband_cache_bytes": 2448000,
+      "peak_multiband_tile_bytes": 1572864,
+      "principal_point_offset_normalized": [
+        0.0,
+        0.0
+      ],
+      "seam_graph_cuts": 1,
+      "seam_reference_height": 256,
+      "seam_reference_width": 512,
+      "seam_solve_height": 128,
+      "seam_solve_width": 256,
+      "source_decodes": 2,
+      "uncovered_pixels": 183176,
+      "virtual_full_height": 2048,
+      "virtual_full_width": 4096,
+      "virtual_yaw_offset_deg": 299.53125
+    },
+    "settings": {
+      "crop_partial_panorama": true,
+      "multiband_levels": 5,
+      "seam_reference_width": 512,
+      "seam_solve_width": 256,
+      "warp_mode": "native_fast_10",
+      "worker_threads": 2
+    },
+    "source_dimensions": [
+      1280,
+      960
+    ],
+    "process_wall_ms": 357.62582699999257,
+    "process_peak_rss_kib": 45192,
+    "version": "baseline",
+    "abba_sequence": 4
+  }
+]

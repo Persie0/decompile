@@ -1,0 +1,58 @@
+[
+  {
+    "command": [
+      "python",
+      "tools/checkpoint181/fov_abi_trace.py"
+    ],
+    "exit_code": 0,
+    "scope": "bounded native fixture/static guard"
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint181/projection_owner_trace.py"
+    ],
+    "exit_code": 0,
+    "scope": "bounded native fixture/static guard"
+  },
+  {
+    "command": [
+      "python",
+      "research/checkpoint181/jpeg_camera_identity_probe.py"
+    ],
+    "exit_code": 0,
+    "scope": "bounded native fixture/static guard"
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint181/chroma_resize_oracle.py"
+    ],
+    "exit_code": 0,
+    "scope": "bounded native fixture/static guard"
+  },
+  {
+    "command": [
+      "python",
+      "tools/checkpoint181/flow_sampler_boundary.py"
+    ],
+    "exit_code": 0,
+    "scope": "expected accessor boundary stop"
+  },
+  {
+    "command": [
+      "python",
+      "tools/photosphere/checkpoint181/color_section_zero_gate.py"
+    ],
+    "exit_code": 0,
+    "scope": "bounded native fixture/static guard"
+  },
+  {
+    "command": [
+      "python",
+      "tools/photosphere/checkpoint181/color_pyramid_residual_kernel.py"
+    ],
+    "exit_code": 0,
+    "scope": "bounded native fixture/static guard"
+  }
+]

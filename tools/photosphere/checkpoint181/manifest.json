@@ -1,0 +1,29 @@
+{
+  "native_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "scripts": {
+    "chroma_resize_oracle.py": {
+      "sha256": "0579c44a0252ae84a0bad76a9a71f98c319382438d36707b3cd5ca0eb564d8d0",
+      "bytes": 8493
+    },
+    "flow_sampler_boundary.py": {
+      "sha256": "0f701eeae743973cebfdd80c73a13c99eb83ced5be8651575acf06480b9d9f86",
+      "bytes": 4058
+    },
+    "fov_abi_trace.py": {
+      "sha256": "59f9b6fdcf225b52d1595fa6c8b30270bd9b60e3d3dc32222c33e6f081269ca4",
+      "bytes": 2874
+    },
+    "projection_owner_trace.py": {
+      "sha256": "93b839824c8c59b44c178b43102862afcfee740f19b866893d14a7a7d68318aa",
+      "bytes": 1568
+    },
+    "color_pyramid_residual_kernel.py": {
+      "sha256": "d3418b8932eb2fbc6c4e47fdab9d51873acbce4ba8938bf955b49c01327d7deb",
+      "bytes": 4137
+    },
+    "color_section_zero_gate.py": {
+      "sha256": "ffd143d26304436a5af90e068f9c1068d7102f21f1d19cc3e2b78e1048ef731b",
+      "bytes": 3107
+    }
+  }
+}

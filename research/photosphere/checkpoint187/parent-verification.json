@@ -1,0 +1,56 @@
+[
+  {
+    "script": "native_base_predictor.py",
+    "args": [],
+    "exit_code": 0,
+    "output_sha256": "94a7570e5344de1049e6b7a2d7b612919a6d0095914cd3db630af8aebd1c88b2",
+    "case_count": 14,
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  },
+  {
+    "script": "native_base_predictor.py",
+    "args": [
+      "--corpus"
+    ],
+    "exit_code": 0,
+    "output_sha256": "50c692951a744689c48b51a1fd9f8d265d923710fc8582342ce0344df0b08dc2",
+    "case_count": 169,
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  },
+  {
+    "script": "native_base_predictor.py",
+    "args": [
+      "--q7"
+    ],
+    "exit_code": 0,
+    "output_sha256": "5e08949770d8df034eea289112723b73f19a0af2bb4ee2ed12120b978e8f9215",
+    "case_count": 8,
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  },
+  {
+    "script": "native_base_predictor_compare.py",
+    "args": [],
+    "exit_code": 0,
+    "output_sha256": "34e40389332d82a0b1af8274ee2d8bc849b7755a041e71f837b8a28ba049b87c",
+    "case_count": 169,
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  },
+  {
+    "script": "camera-interface-subtype.py",
+    "args": [],
+    "exit_code": 0,
+    "output_sha256": "33c2b339e1c4395b3161285eec2bfee1afaf3a0aaa26975aa6a16dfcc5ea8068"
+  },
+  {
+    "script": "native-mask-provider-lookup.py",
+    "args": [],
+    "exit_code": 0,
+    "output_sha256": "7de47c8b2bb0b1e4dbbe1b43a80ece2f043576e7572529bc02813a18c20d3dbc"
+  },
+  {
+    "script": "notification_window_probe.py",
+    "args": [],
+    "exit_code": 0,
+    "output_sha256": "3fd21297454ebbaa670af11ff6ffca58dbd10125b3f81cdfc8107272b965d4c4"
+  }
+]

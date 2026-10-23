@@ -1,0 +1,22 @@
+{
+  "groups": {
+    "before": {
+      "mean_process_cpu_seconds": 92.4355865,
+      "mean_process_wall_seconds": 57.30483806250004,
+      "trial_wall_median_ms": 11068.3044855,
+      "decoded_digest": [
+        "f5e0e098beae509a"
+      ]
+    },
+    "after": {
+      "mean_process_cpu_seconds": 65.867552,
+      "mean_process_wall_seconds": 42.32549705450003,
+      "trial_wall_median_ms": 7944.7633165,
+      "decoded_digest": [
+        "f5e0e098beae509a"
+      ]
+    }
+  },
+  "cpu_reduction_percent": 28.742214450059222,
+  "wall_reduction_percent": 26.139749302951788
+}
