@@ -1,0 +1,59 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "start": "0x3415f8",
+  "end": "0x341624",
+  "allocator_prefill": "0xa5",
+  "cases": [
+    {
+      "n": 1,
+      "matrix_samples": 1,
+      "rhs_samples": 1,
+      "all_bits_zero": true,
+      "end_pc": "0x341624",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 24
+        },
+        {
+          "call": "malloc",
+          "bytes": 24
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "matrix_samples": 9,
+      "rhs_samples": 3,
+      "all_bits_zero": true,
+      "end_pc": "0x341624",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 40
+        },
+        {
+          "call": "malloc",
+          "bytes": 88
+        }
+      ]
+    },
+    {
+      "n": 65,
+      "matrix_samples": 4225,
+      "rhs_samples": 65,
+      "all_bits_zero": true,
+      "end_pc": "0x341624",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 536
+        },
+        {
+          "call": "malloc",
+          "bytes": 33816
+        }
+      ]
+    }
+  ]
+}
