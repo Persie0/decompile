@@ -1,0 +1,458 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "start": "0x3418d8",
+  "end": "0x34196c",
+  "scope": "original decomposition and solve before exponent clamp; allocator and standard memory primitives only are stubbed",
+  "cases": [
+    {
+      "name": "one_isolate",
+      "n": 1,
+      "solution_bits": [
+        "3ff0000000000000"
+      ],
+      "solution": [
+        1.0
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 24
+        },
+        {
+          "call": "malloc",
+          "bytes": 20
+        },
+        {
+          "call": "malloc",
+          "bytes": 24
+        },
+        {
+          "call": "malloc",
+          "bytes": 24
+        }
+      ]
+    },
+    {
+      "name": "all_isolates",
+      "n": 3,
+      "solution_bits": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000"
+      ],
+      "solution": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 88
+        },
+        {
+          "call": "malloc",
+          "bytes": 28
+        },
+        {
+          "call": "malloc",
+          "bytes": 40
+        },
+        {
+          "call": "malloc",
+          "bytes": 40
+        }
+      ]
+    },
+    {
+      "name": "one_pair",
+      "n": 2,
+      "solution_bits": [
+        "3fe8296a93dcee2e",
+        "3ff24718af9b985c"
+      ],
+      "solution": [
+        0.7550557029675866,
+        1.1423575267486035
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 48
+        },
+        {
+          "call": "malloc",
+          "bytes": 24
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        }
+      ]
+    },
+    {
+      "name": "white_pair_signed_zero",
+      "n": 2,
+      "solution_bits": [
+        "3ff0000000000000",
+        "3ff0000000000000"
+      ],
+      "solution": [
+        1.0,
+        1.0
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 48
+        },
+        {
+          "call": "malloc",
+          "bytes": 24
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        }
+      ]
+    },
+    {
+      "name": "pair_and_isolate",
+      "n": 3,
+      "solution_bits": [
+        "3fdc763ca9ed3316",
+        "3ff24cd7836f3a78",
+        "3ff0000000000000"
+      ],
+      "solution": [
+        0.44471661180868816,
+        1.1437602171096426,
+        1.0
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 88
+        },
+        {
+          "call": "malloc",
+          "bytes": 28
+        },
+        {
+          "call": "malloc",
+          "bytes": 40
+        },
+        {
+          "call": "malloc",
+          "bytes": 40
+        }
+      ]
+    },
+    {
+      "name": "connected_chain",
+      "n": 4,
+      "solution_bits": [
+        "3fdbdc97b69efa53",
+        "3fe58e40c9a227f2",
+        "3ff2509da825aa52",
+        "3fe41a373a4eddb5"
+      ],
+      "solution": [
+        0.4353389056595109,
+        0.6736148775246404,
+        1.1446816032645484,
+        0.6282001627759458
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 144
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        },
+        {
+          "call": "malloc",
+          "bytes": 48
+        },
+        {
+          "call": "malloc",
+          "bytes": 48
+        }
+      ]
+    },
+    {
+      "name": "complete_graph",
+      "n": 4,
+      "solution_bits": [
+        "3fd8a589c3f8ec5b",
+        "3fdee1e4298ed5bb",
+        "3ff2392658154366",
+        "3fe7ee799b962812"
+      ],
+      "solution": [
+        0.3851036466400665,
+        0.482537308296141,
+        1.138952583383991,
+        0.7478607214736732
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 144
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        },
+        {
+          "call": "malloc",
+          "bytes": 48
+        },
+        {
+          "call": "malloc",
+          "bytes": 48
+        }
+      ]
+    },
+    {
+      "name": "separate_components",
+      "n": 4,
+      "solution_bits": [
+        "3fd6eceac665341d",
+        "3ff2b9b6551789f4",
+        "3ff1a83c6c733d26",
+        "3fe067614c5540dd"
+      ],
+      "solution": [
+        0.358210271592556,
+        1.170339901342797,
+        1.1035732494672827,
+        0.512619637573177
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 144
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        },
+        {
+          "call": "malloc",
+          "bytes": 48
+        },
+        {
+          "call": "malloc",
+          "bytes": 48
+        }
+      ]
+    },
+    {
+      "name": "count_at_threshold",
+      "n": 2,
+      "solution_bits": [
+        "3ff0000000000000",
+        "3ff0000000000000"
+      ],
+      "solution": [
+        1.0,
+        1.0
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 48
+        },
+        {
+          "call": "malloc",
+          "bytes": 24
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        },
+        {
+          "call": "malloc",
+          "bytes": 32
+        }
+      ]
+    },
+    {
+      "name": "cross_bitset_word",
+      "n": 65,
+      "solution_bits": [
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3fe453147f1099a7",
+        "3ff1ba4b6b8ab676"
+      ],
+      "solution": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.6351416093573804,
+        1.1079820824483284
+      ],
+      "end_pc": "0x34196c",
+      "runtime_calls": [
+        {
+          "call": "malloc",
+          "bytes": 33816
+        },
+        {
+          "call": "malloc",
+          "bytes": 276
+        },
+        {
+          "call": "malloc",
+          "bytes": 536
+        },
+        {
+          "call": "malloc",
+          "bytes": 536
+        }
+      ]
+    }
+  ]
+}
