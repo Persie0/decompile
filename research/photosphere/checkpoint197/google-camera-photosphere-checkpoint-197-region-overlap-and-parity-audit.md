@@ -23,7 +23,7 @@ The outer parent operation `0x32114c` owns three plane states at `this+0x50`, `t
 
 ## Orientation gate: exact native entry and boundaries
 
-The native `DeviceOrientationStatus` JNI wrapper is at `0x0efd80`; `ProcessFrame` is at `0x0eeef4`. Both call `CaptureSessionBuilderImpl` virtual slot `+0x78`, whose vtable implementation is `0x10fc60` (builder vtable `0x3fd478`, relocation at `0x3fd4f0`). The builder receives a raw 3×3 pose, normalizes it through `0x1107d4`, computes pitch with `asinf(-pose[5])`, derives roll with `atan2f`, normalizes negative roll by adding `2π`, and converts to degrees. The pitch exemption is strict: `abs(pitch) > 40°` returns status zero; exactly 40° continues to roll checks.
+The native `DeviceOrientationStatus` JNI wrapper is at `0x0efd80`; `ProcessFrame` is at `0x0eeef4`. Both call `CaptureSessionBuilderImpl` virtual slot `+0x78`, whose vtable implementation is `0x10fc60` (builder vtable `0x3fd478`, relocation at `0x3fd4f0`). The builder computes pitch with `asinf(-raw_pose[5])` and applies the strict `abs(pitch) > 40°` early return before normalization. Only after that gate does it copy the nine f32 values and call in-place helper `0x1107d4`; roll is derived from the normalized matrix. Checkpoint 199 documents the recovered helper transform and runtime fixtures. Its external math calls used host hooks, so exact Android Bionic f32 rounding remains unverified. The pitch exemption is strict: `abs(pitch) > 40°` returns status zero; exactly 40° continues to roll checks.
 
 After roll normalization, strict rejected intervals are:
 
