@@ -1,5 +1,7 @@
 # Photo Sphere mapping index
 
+[Checkpoint 210](google-camera-photosphere-checkpoint-210-mask-occupancy.md) adds base-unit-mask pyramids, Y world occupancy and the full private masked-color join. App main `5ed46544b231`; final 332 Rust checks pass, with 18 new original cases. No fresh Android run for private unselected helpers; camera/seam-derived warped patches, unit-mask provenance and physical equality remain open.
+
 [Checkpoint 209](google-camera-photosphere-checkpoint-209-native-canvas-output.md) adds native canvas preparation and actual reduced-chroma output, plus the live compatibility JPEG even-extent crop rule. App main `98d2f25fc6c7`; final 327 Rust checks, 28 Android tests, both JNI/APKs and 16 KB alignment pass. Production warp/mask/occupancy joins and original-device equality remain open.
 
 [Checkpoint208](google-camera-photosphere-checkpoint-208-native-pyramid-composition.md) adds composed native color owners and complete masked canvas accumulation into app mainccd877ab. The single final batch passes320 Rust checks, with15 original accumulation/collapse cases and8 color joins. Native production warp/mask/channel/output integration remains open; the live renderer has not switched.
