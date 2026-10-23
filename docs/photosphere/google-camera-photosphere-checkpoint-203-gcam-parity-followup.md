@@ -16,7 +16,7 @@ The app now calls the recovered DeviceManager policy through capture_policy_json
 
 Relevant app files: src/projection.rs, src/ffi.rs, android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt, android/app/src/main/java/at/persie0/photosphere/CaptureActivity.kt.
 
-The FFI policy test covers HTC, Motorola, a configured millidegree input, the >160° fallback, and the ordinary reported-angle path. The Android JNI test adds device-policy coverage. The app currently has one session FOV pair for source geometry and guidance; the distinct controller-configured lane should remain separate if a corresponding app setting is introduced.
+The FFI policy test covers HTC, Motorola, a configured millidegree input, the >160° fallback, and the ordinary reported-angle path. The Android JNI test adds device-policy coverage. The app stores raw source H/V separately from its orientation-adjusted guidance H/V. It has no independently configurable controller-reset FOV; keep that lane separate if a corresponding app setting is introduced.
 
 ### Gallery progress
 
@@ -53,7 +53,7 @@ The recovered native session.meta writer appends nine geometry/path values, incl
 - Full Rust test suite passed: 248 unit tests and 30 integration tests.
 - The isolated GalleryPublisher Kotlin harness passed, including preflight-stage order, increasing byte progress, retry URI reuse, and payload identity.
 - git diff --check passed before app commit.
-- The Android Gradle Kotlin test compile could not run because Gradle 8.9 was not cached and network access was unavailable.
+- The Android Gradle Kotlin test compile could not run because Gradle 8.9 was not cached and network access was unavailable; angle-selection boundary cases still lack a runnable Android test in this checkout.
 - No physical Android capture, GCam differential replay, or on-device timing was performed.
 
 Next high-value evidence: a same-device GCam/engine189 replay containing preview sensor samples, target IDs, shutter-time poses, source JPEGs, EXIF, and saved orientation sidecars; a native-versus-Rust seam boundary fixture; and handset stage timings. Complete 1:1 parity remains unverified.
