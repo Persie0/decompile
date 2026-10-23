@@ -4,7 +4,9 @@
 
 Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
 
-Target: Google Camera 8.8.225.510547499.09. Latest merged research: checkpoint192. A recovered checkpoint193–194 handoff is indexed below; raw probe files were pruned before publication, so those transcribed results still need fresh reproduction.
+Target: Google Camera 8.8.225.510547499.09. Latest fresh native probe: checkpoint195. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
+
+- [Checkpoint195: native planar interleave and inclusive crop bounds](google-camera-photosphere-checkpoint-195-native-planar-interleave.md)
 
 - [Checkpoint192: phase-aware pyramids, ordinary projection and corrected ROI work bounds](google-camera-photosphere-checkpoint-192-parallel-native-phase.md)
 
