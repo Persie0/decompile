@@ -1291,7 +1291,7 @@ Checkpoint195 app-port closure: The checked three-plane inclusive-crop interleav
 
 ## 2026-10-23 — checkpoints 197–198: parallel native continuation
 
-Seven parallel Luna tracks reviewed gamma/ImageAdjuster, raw orientation, the tracker and same-frame capture flags, Java AddImage/JPEG pose timing, overlap/collapse plane lineage, target lattice/coverage, registration graph quality, and rendering performance. The pinned 8.8.225.510547499.09 ELF hash is unchanged.
+Eight parallel Luna tracks reviewed gamma/ImageAdjuster, raw orientation, the tracker and same-frame capture flags, Java AddImage/JPEG pose timing, overlap/collapse plane lineage, target lattice/coverage, registration graph quality, and rendering performance. The pinned 8.8.225.510547499.09 ELF hash is unchanged.
 
 Confirmed additions: native gamma LUT generation uses double exponents and applies the resulting three-byte LUT in place; the app's f64-through-render port fixes a verified byte boundary and merged as PhotosphereCleanroom PR #3 / commit 705cc911. ProcessFrame recomputes and clears capture flags each preview frame, so TakeNewPhoto is a same-frame one-shot; no evidence supports retry/debounce changes. AddImage gets a preview pose before still request, while orientations.txt gets a later callback pose; the final pose precedence is unresolved. The overlap path reserves −32768 as invalid/no-sample, but its producer is unknown. Native raw orientation normalization at 0x1107d4 remains unmodeled. Target generation/hit logic is already represented in the app, including the v2 coverage correction. No safe new blender, optimizer, AE/AWB, scan-target, or performance port was found.
 
