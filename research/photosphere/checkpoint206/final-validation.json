@@ -1,0 +1,16 @@
+{
+  "source": "e5f187e2dcc33ad7dd4dcfc66c51627ef3fdbf9e",
+  "rust": {
+    "command": "cargo test --locked --offline --all-targets",
+    "features": "default",
+    "targets": 17,
+    "passed": 314,
+    "failed": 0
+  },
+  "kotlin_new_policy_tests": 4,
+  "implementation_readback": {
+    "files": 106,
+    "mismatches": []
+  },
+  "android_workflow": "https://github.com/Persie0/Playground/actions/runs/39961650052"
+}
