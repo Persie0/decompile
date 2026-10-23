@@ -2726,3 +2726,8 @@ Checkpoint192 Android closure: [Playground run39831708960](https://github.com/Pe
 ## Checkpoint 195 — native YUV planar interleave
 
 See [checkpoint 195](google-camera-photosphere-checkpoint-195-native-planar-interleave.md) and its hash-pinned static and Unicorn probes. The original native `YUVMonolithicMultibandBlender` uses vtable slot +0x60 (`0x321718`) for byte-plane interleave. Executed fixtures establish equal source dimensions, inclusive ROI endpoints, argument-ordered triplets, byte destination row stride, and no writes for reversed ROI bounds. The app may port this checked primitive as an isolated helper. This is not the RGB conversion, parent accumulation lifecycle, seam detector, or final output path; production renderer and full image/device parity remain unverified.
+
+
+## Checkpoint 196 — packed region-coordinate lookup
+
+[Checkpoint196](google-camera-photosphere-checkpoint-196-packed-region-accessor.md) supersedes the earlier name for 0x32a474. It indexes a special owner field for index0 or an eight-byte vector slot for positive indices, follows the selected entry's +8 pointer chain, and returns the final +8 64-bit value. Three synthetic native executions confirm unchanged packed pair transport; callers' split low/high words imply coordinates but the C++ type and meaning remain unknown. This is a metadata accessor, not a normalizer. It has no app port and does not advance image or device parity by itself.
