@@ -1,12 +1,14 @@
 # Checkpoint 206: native builder-owner accumulation attempt
 
+**Correction from checkpoint207:** the owner offset, store direction and unit-gain conclusions below are superseded where indicated. Complete original builder/accumulation/collapse calls now succeed; the selected canvas receives contributions and s9 can change. See [checkpoint207](../../../docs/photosphere/google-camera-photosphere-checkpoint-207-retained-flow-and-blend-owner.md).
+
 ## Result
 
 The checkpoint188 source-pyramid builder can be run twice in one Unicorn instance, producing two independently initialized 0x88-byte native owners from different input ramps. Both builder runs complete without error. Passing these owners to the original `0x323f2c` entry still does not yield a valid accumulator fixture: execution reaches the shared cleanup tail and then branches to PC 0 (`UC_ERR_EXCEPTION`) before any of the weighted update PCs (`0x324f80`, `0x324fa8`, `0x324fe0`) execute.
 
-The runtime owner snapshots identify the incompatibility. The builder fills its `+0x10` and `+0x28` per-level vectors, but its `+0x40` and `+0x58` vectors contain only zero pointers and its 24-byte `+0x70` records are all zero. The accumulation routine's selector path expects initialized selected-plane state and per-level views in that owner region. Thus the builder's 0x88-byte layout is not sufficient by itself to create the blend-worker state, despite matching the selector stride. The synthetic mask vector was constructed from valid native grayscale wrappers with the builder's exact pyramid dimensions and all-255 pixels; it does not fill those absent state vectors.
+The checkpoint206 owner snapshots have zero origin/phase pairs at+0x40/+0x58 and zero scratch records at+0x70. Checkpoint207 shows those are valid for its zero-origin calls. They did not cause the failure; the selected-owner pointer was wrong.
 
-The attempt also accounts for selector addressing: with selector 1, the parent argument is offset so `parent + 1*0x88 + 0x50` lands on the second builder owner. That adjustment does not change the failure. The trace contains only the `0x323f2c` entry marker and then runs through `0x3251f0`, `0x3b57fc`, `0x3d28dc`, `0x3ec068`, and `0x3f45dc–0x3fbb10` before PC 0. None of the signed-pixel update markers is reached.
+The old probe did not correctly account for selector addressing. Selector1 chooses parent+0x88+0x50=parent+0xd8, but the old parent-base calculation subtracted another0x50. It therefore selected a record0x50 too early and took the level-count assertion at0x3251f0. Checkpoint207 fixes that argument and reaches signed/byte stores and normal collapse. The original failed trace remains historical evidence of this harness error.
 
 ## Reproduction
 
@@ -18,4 +20,4 @@ The script reuses the original checkpoint188 builder source and pinned ELF, runs
 
 ## Remaining boundary
 
-This closes the bounded builder-reuse attempt and gives a concrete blocker: the source-pyramid owner is not the initialized per-channel blend state consumed by `0x323f2c`; the missing `+0x40`, `+0x58`, and `+0x70` records need to be produced by upstream blend-worker setup, including its mask preparation and view construction. A production RGB replacement is still unsafe until a real worker invocation or an equivalent native fixture captures the signed planes at collapse entry. The existing static call-chain and byte-join findings remain useful, but this attempt adds no dynamic accumulation evidence.
+The checkpoint206 missing-owner-state blocker is retracted. Checkpoint207 runs complete original accumulation and collapse with these builder owners and records source-unchanged/canvas-changed planes. Real origins, seam-mask generation, actual contrast configuration, chroma footprints and whole renderer integration remain open; the live RGB renderer is not replaced on this bounded result alone.
