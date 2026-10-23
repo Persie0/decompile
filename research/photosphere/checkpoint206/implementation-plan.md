@@ -4,10 +4,10 @@ Continue the pinned GCam 8.8 Photo Sphere investigation from app main `32d4b521b
 
 - [x] Restore authoritative merged implementation without discarding surviving checkout edits.
 - [x] Dispatch six independent Luna investigations: native solve, blend join, coverage, seams, capture, encoding/flow.
-- [ ] Port only differences established at the same native/app owner boundary; include regression fixtures with the changes.
-- [ ] Reduce avoidable seam scratch work while preserving the independently implemented math.
-- [ ] Review the complete batch and run its relevant Rust checks once at the end; run Android checks only if Android/JNI behavior changes.
-- [ ] Save all fresh findings, corrections, scripts and numerical outputs in decompile; merge implementation and research branches.
+- [x] Port only differences established at the same native/app owner boundary; include regression fixtures with the changes.
+- [x] Reduce avoidable seam scratch work while preserving the independently implemented math.
+- [x] Review the complete batch and run its relevant Rust checks at the end; run Android checks for the camera changes. Initial final-batch failure exposed the update-frame bug; fixing that actual failure justified one final rerun (314 passed across 17 targets). Four new Kotlin policy checks and public Android run39961650052 passed, including 28 emulator tests.
+- [x] Save all fresh findings, corrections, scripts and numerical outputs in decompile. App PR8 merged as `a2a521fbb7b48b4038eebe7fc5bd8c378fdc7947`; research PR16 contains this record and is ready to merge.
 
 Constraints: no guessed camera calibration or metadata; preserve deliberate first-shutter exposure locks and user guidance improvements. Isolated native helper equality does not establish production YUV rendering, device behavior, or complete 1:1 parity.
 
