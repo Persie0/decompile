@@ -60,5 +60,8 @@ Gallery progress now distinguishes metadata, resolver preflight, new item creati
 - The GalleryPublisher host harness first failed with no progress callbacks, then passed for 2,097,275 bytes, three increasing checkpoints, exact payload, observer failure isolation and retry URI reuse.
 - XML parsing and git diff checks passed.
 - Public source-pinned validation passed: 308 default, 302 portable and 308 JNI Rust tests; Android JVM tests and lint; both release JNI libraries and debug packages; 16 KB ELF alignment; and all 28 Android instrumentation tests. Private diagnostics were merged through application PR 7 into PR 6.
+- The merged application implementation was read back against the tested checkout; the [source readback](../../research/photosphere/checkpoint205/app-source-readback.json) records the compared file count and zero mismatches.
+
+The previously supplied panorama was visually inspected locally. It contains large black unfilled regions as well as brightness discontinuities. A finished panorama without its source JPEGs and pose records cannot distinguish missing capture coverage from projection/mask faults. This checkpoint does not claim that those image defects are resolved.
 
 No physical handset capture or timing comparison was performed. Remaining 1:1 gaps include solver parity beyond the recorded matrices, camera calibration/projection, the full fixed-point color/blend path, seam-cut ties, preview tracking, exact output encoding/EXIF and device-level UI/capture comparison.
