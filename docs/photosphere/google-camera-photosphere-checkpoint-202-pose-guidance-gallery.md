@@ -51,14 +51,15 @@ The app continuation now reports:
 
 Progress callbacks are best-effort and cannot abort a successful copy if notification posting fails. The existing terminal notification guard remains in place. This gives the user an exact stage and byte count; it does not put a timeout around a resolver call that blocks inside the platform provider. The lifecycle regression test now decodes the published image instead of accepting an empty stream.
 
-Implementation is in local engine189 branch continuation/189 and has not been built in this environment: the Gradle wrapper distribution is absent and network access blocked its download. XML parsing and git diff checks passed; Android instrumentation was not run. Do not call the gallery-hang issue fully resolved until it is tested on-device, especially if the provider stalls before copy begins.
+Implementation is committed locally as engine189 commit c298907 on continuation/189. The full Android build and instrumentation did not run: the Gradle 8.9 wrapper distribution was absent and network access blocked download. A standalone Kotlin 2.0.21 harness compiled production GalleryPublisher.kt against minimal Android API stubs and exercised 2,097,275 bytes: it observed three increasing byte checkpoints, exact payload copy, and retry URI reuse. This validates the copy/progress algorithm only, not Android MediaStore, service notification behavior, or provider stalls. XML parsing and git diff checks passed. Do not call the gallery-hang issue fully resolved until it is tested on-device, especially if the provider stalls before copy begins.
 
 ## Verification and remaining parity work
 
 - ELF hash pinned to the audited library above.
 - Checkpoint 201's 56-instruction mask-to-plane probe and earlier checkpoint187/195/197 probes remain the static/native evidence base.
 - Root reran checkpoint189 native collapse corpus successfully on 2026-10-23.
-- engine189 Android changes were reviewed with git diff --check; Android build and instrumentation could not run because Gradle 8.9 could not be downloaded.
+- engine189 Android changes were reviewed with git diff --check. Full Android build/instrumentation could not run because Gradle 8.9 could not be downloaded.
+- A standalone Kotlin harness compiled the real GalleryPublisher.kt against minimal API stubs and passed a 2,097,275-byte copy, three increasing progress checkpoints, exact byte equality, and receipt reuse. This does not validate a real MediaStore provider.
 - No camera exposure, pose convention, FOV, native guidance selection, or production RGB blend policy was changed based on unresolved hypotheses.
 
 Remaining high-value steps:
