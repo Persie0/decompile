@@ -4,7 +4,10 @@
 
 Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https://github.com/Persie0/Playground/actions/runs/39803603034):284/278/284Rust,58JVM/25Android. [Checkpoint189 evidence](../../research/photosphere/checkpoint189/validation.md) preserves the limits; no new APK release follows from these isolated helpers.
 
-Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints195–196. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
+Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–198. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
+
+- [Checkpoint 198: parallel capture, target, overlap, and port review](google-camera-photosphere-checkpoint-198-parallel-native-followup.md)
+- [Checkpoint 197: region overlap, orientation, gamma LUT, and parity audit](../../research/photosphere/checkpoint197/google-camera-photosphere-checkpoint-197-region-overlap-and-parity-audit.md)
 
 - [Checkpoint196: packed region-coordinate accessor at 0x32a474](google-camera-photosphere-checkpoint-196-packed-region-accessor.md)
 
@@ -74,3 +77,6 @@ Record every further discovery in a Markdown checkpoint in this directory, updat
 
 
 Checkpoint192 Android closure: [Playground run39831708960](https://github.com/Persie0/Playground/actions/runs/39831708960) completed successfully at exact public CI commit `2bf6fa7e1d352240fdada62d5c85670da866809d`, pinning private source `968a83ab05975c462baaa7aa8f085933b7c9bb11`. Fresh same-run Rust counts are297/291/297 across17suites per mode;58JVM and25emulator tests pass. Both native ABIs and16KB ELF alignment pass. The packaged two-photo flow passes capture, process-death recovery, undo/recapture, foreground rendering, session reuse, measured stitch/seam progress, terminal notification cleanup, coverage/edge guidance, gallery publication and unchanged original source hashes. The36private CI evidence files (1,061,362bytes) are retained at `fb5efb5b8d20e7f47d40ca35bfdd3f4dca6aaa4e`; all127product blobs still equal the source pin. Public artifact count is0. Earlier “no run observed” entries describe their observation time and are superseded by this closure. The0.8.0/code9 user APK is unchanged; production native-pipeline integration and original-device image/capture/speed equality remain open.
+
+
+Checkpoint197's verified double-precision gamma LUT correction merged to PhotosphereCleanroom main in PR #3 (`705cc91177e373f8cfbda3459a8d3b42a30f4a28`). The overlap sentinel, raw-matrix orientation normalizer, callback pose precedence, stock AE/AWB convergence, and device performance remain open; see checkpoints197–198 for evidence and limits.

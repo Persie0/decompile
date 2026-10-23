@@ -1,0 +1,155 @@
+{
+  "elf": {
+    "function_va": "0x39a77c",
+    "path": "decompile189/research/native/liblightcycle.so",
+    "sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "size_bytes": 4286776
+  },
+  "emulator": {
+    "architecture": "AArch64",
+    "instruction_limit_per_fixture": 300000,
+    "python_version": "3.12.14",
+    "unicorn_version": "2.1.4"
+  },
+  "fixture_contract": {
+    "fixtures": 5,
+    "formula": "trunc(pow(i / 255.0, gamma) * 255.0), i=0..255",
+    "image_argument": "valid zero-row image wrapper; final ImageAdjuster apply executes but writes no pixels",
+    "input_object": "synthetic GammaAdjuster vptr 0x40ec68; gamma double at +8",
+    "lut_length": 256
+  },
+  "fixtures_results": [
+    {
+      "formula_table_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "gamma_as_f32": 1.0,
+      "gamma_f64": 1.0,
+      "gamma_f64_hex": "0x1.0000000000000p+0",
+      "name": "identity",
+      "native_vs_app_f32_mismatch_count": 0,
+      "native_vs_app_f32_mismatch_entries": [],
+      "native_vs_formula_mismatch_count": 0,
+      "selected_entries": {
+        "0": 0,
+        "1": 1,
+        "127": 127,
+        "128": 128,
+        "159": 159,
+        "16": 16,
+        "2": 2,
+        "254": 254,
+        "255": 255,
+        "64": 64
+      },
+      "table_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+      "table_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    },
+    {
+      "formula_table_sha256": "9ad66f002d8d4dd5d032fb764c9e54403e8f5bb0b6c66d102920a134117ac33d",
+      "gamma_as_f32": 0.5,
+      "gamma_f64": 0.5,
+      "gamma_f64_hex": "0x1.0000000000000p-1",
+      "name": "square_root",
+      "native_vs_app_f32_mismatch_count": 0,
+      "native_vs_app_f32_mismatch_entries": [],
+      "native_vs_formula_mismatch_count": 0,
+      "selected_entries": {
+        "0": 0,
+        "1": 15,
+        "127": 179,
+        "128": 180,
+        "159": 201,
+        "16": 63,
+        "2": 22,
+        "254": 254,
+        "255": 255,
+        "64": 127
+      },
+      "table_hex": "000f161b1f23272a2d2f323437393b3d3f41434547494a4c4e4f5152545557585a5b5d5e5f61626364666768696b6c6d6e6f7072737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8d8e8f9091929394949596979899999a9b9c9d9e9e9fa0a1a2a2a3a4a5a5a6a7a8a8a9aaababacadaeaeafb0b1b1b2b3b3b4b5b6b6b7b8b8b9bababbbcbcbdbebebfc0c0c1c2c2c3c4c4c5c6c6c7c8c8c9c9cacbcbcccdcdcececfd0d0d1d2d2d3d3d4d5d5d6d6d7d8d8d9d9dadadbdcdcdddddededfe0e0e1e1e2e2e3e4e4e5e5e6e6e7e7e8e9e9eaeaebebececededeeeeeff0f0f1f1f2f2f3f3f4f4f5f5f6f6f7f7f8f8f9f9fafafbfbfcfcfdfdfeff",
+      "table_sha256": "9ad66f002d8d4dd5d032fb764c9e54403e8f5bb0b6c66d102920a134117ac33d"
+    },
+    {
+      "formula_table_sha256": "d8038c758f0a8af8e48a5a2f84cba73dd3d293a3b0c3ef97f2f505da34d01392",
+      "gamma_as_f32": 1.75,
+      "gamma_f64": 1.75,
+      "gamma_f64_hex": "0x1.c000000000000p+0",
+      "name": "upper_clamp",
+      "native_vs_app_f32_mismatch_count": 0,
+      "native_vs_app_f32_mismatch_entries": [],
+      "native_vs_formula_mismatch_count": 0,
+      "selected_entries": {
+        "0": 0,
+        "1": 0,
+        "127": 75,
+        "128": 76,
+        "159": 111,
+        "16": 2,
+        "2": 0,
+        "254": 253,
+        "255": 255,
+        "64": 22
+      },
+      "table_hex": "00000000000000000000000101010101020202020203030304040405050506060607070708080909090a0a0b0b0c0c0d0d0e0e0f0f10101111121313141415161617171819191a1b1b1c1d1d1e1f202021222323242526262728292a2a2b2c2d2e2e2f30313233343535363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f5051525354555758595a5b5c5d5e6061626364656768696a6b6d6e6f70727374757778797a7c7d7e80818283858687898a8b8d8e90919294959698999b9c9e9fa0a2a3a5a6a8a9abacaeafb1b2b4b5b7b8babbbdbec0c1c3c4c6c8c9cbccced0d1d3d4d6d8d9dbdddee0e1e3e5e7e8eaecedeff1f2f4f6f8f9fbfdff",
+      "table_sha256": "d8038c758f0a8af8e48a5a2f84cba73dd3d293a3b0c3ef97f2f505da34d01392"
+    },
+    {
+      "formula_table_sha256": "53bbd98aaf888c6062b34940c441860a97dc2666faceb54a3041c8d4891868be",
+      "gamma_as_f32": 0.5714285969734192,
+      "gamma_f64": 0.5714285714285714,
+      "gamma_f64_hex": "0x1.2492492492492p-1",
+      "name": "lower_clamp",
+      "native_vs_app_f32_mismatch_count": 0,
+      "native_vs_app_f32_mismatch_entries": [],
+      "native_vs_formula_mismatch_count": 0,
+      "selected_entries": {
+        "0": 0,
+        "1": 10,
+        "127": 171,
+        "128": 171,
+        "159": 194,
+        "16": 52,
+        "2": 15,
+        "254": 254,
+        "255": 255,
+        "64": 115
+      },
+      "table_hex": "000a0f14171a1d202325282a2c2e3032343638393b3d3e404243454648494b4c4d4f50515354555758595a5c5d5e5f61626364656667696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283848586878889898a8b8c8d8e8f9091919293949596979798999a9b9c9c9d9e9fa0a0a1a2a3a4a4a5a6a7a8a8a9aaababacadaeafafb0b1b2b2b3b4b5b5b6b7b7b8b9bababbbcbdbdbebfbfc0c1c1c2c3c4c4c5c6c6c7c8c8c9cacacbcccccdcececfd0d0d1d2d2d3d4d4d5d6d6d7d8d8d9dadadbdcdcdddddedfdfe0e1e1e2e2e3e4e4e5e6e6e7e7e8e9e9eaeaebececedeeeeefeff0f0f1f2f2f3f3f4f5f5f6f6f7f8f8f9f9fafafbfcfcfdfdfeff",
+      "table_sha256": "53bbd98aaf888c6062b34940c441860a97dc2666faceb54a3041c8d4891868be"
+    },
+    {
+      "formula_table_sha256": "cb95d158d63d7c4995d1d0d28393d794e048742a3704938d6371da8c20e69f73",
+      "gamma_as_f32": 1.2345678806304932,
+      "gamma_f64": 1.23456789012345,
+      "gamma_f64_hex": "0x1.3c0ca428c59ddp+0",
+      "name": "nontrivial_double",
+      "native_vs_app_f32_mismatch_count": 0,
+      "native_vs_app_f32_mismatch_entries": [],
+      "native_vs_formula_mismatch_count": 0,
+      "selected_entries": {
+        "0": 0,
+        "1": 0,
+        "127": 107,
+        "128": 108,
+        "159": 142,
+        "16": 8,
+        "2": 0,
+        "254": 253,
+        "255": 255,
+        "64": 46
+      },
+      "table_hex": "000000010101020303040405050607070809090a0b0b0c0d0d0e0f0f101112121314151516171819191a1b1c1d1d1e1f2021222223242526272828292a2b2c2d2e2f30303132333435363738393a3b3c3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e707172737475767778797a7b7c7d7f808182838485868788898b8c8d8e8f9091929394969798999a9b9c9d9fa0a1a2a3a4a5a7a8a9aaabacadafb0b1b2b3b4b5b7b8b9babbbcbebfc0c1c2c3c5c6c7c8c9cbcccdcecfd0d2d3d4d5d6d8d9dadbdcdedfe0e1e2e4e5e6e7e8eaebecedeff0f1f2f3f5f6f7f8fafbfcfdff",
+      "table_sha256": "cb95d158d63d7c4995d1d0d28393d794e048742a3704938d6371da8c20e69f73"
+    }
+  ],
+  "hooks": {
+    "0x3f19f4": "bounded bump allocator over a 64 KiB mapped heap",
+    "0x3f1a98 and 0x3fbbf0": "deallocation helpers treated as no-ops",
+    "0x3fbb60": "memcpy implemented with Unicorn memory reads/writes",
+    "0x3fbd30": "pow(double,double) implemented using host Python math.pow",
+    "limitations": [
+      "The routine's original AArch64 instructions execute, but memory/runtime hooks are substitutes.",
+      "Host Python math.pow is not Android Bionic libm; bitwise parity for every input gamma is not established.",
+      "The zero-row image fixture validates LUT return bytes and avoids validating image pixel application."
+    ]
+  },
+  "probe": "bounded Unicorn execution of original GammaAdjuster LUT method"
+}
