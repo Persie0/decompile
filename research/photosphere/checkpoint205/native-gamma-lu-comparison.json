@@ -2,6 +2,9 @@
   "cases": [
     {
       "exact": true,
+      "lut_byte_differences": [
+        0
+      ],
       "name": "one_isolate",
       "native_bits": [
         "3ff0000000000000"
@@ -11,13 +14,15 @@
       ],
       "ulps": [
         0
-      ],
-      "lut_byte_differences": [
-        0
       ]
     },
     {
       "exact": true,
+      "lut_byte_differences": [
+        0,
+        0,
+        0
+      ],
       "name": "all_isolates",
       "native_bits": [
         "3ff0000000000000",
@@ -33,15 +38,14 @@
         0,
         0,
         0
-      ],
-      "lut_byte_differences": [
-        0,
-        0,
-        0
       ]
     },
     {
       "exact": true,
+      "lut_byte_differences": [
+        0,
+        0
+      ],
       "name": "one_pair",
       "native_bits": [
         "3fe8296a93dcee2e",
@@ -54,14 +58,14 @@
       "ulps": [
         0,
         0
-      ],
-      "lut_byte_differences": [
-        0,
-        0
       ]
     },
     {
       "exact": true,
+      "lut_byte_differences": [
+        0,
+        0
+      ],
       "name": "white_pair_signed_zero",
       "native_bits": [
         "3ff0000000000000",
@@ -74,14 +78,15 @@
       "ulps": [
         0,
         0
-      ],
-      "lut_byte_differences": [
-        0,
-        0
       ]
     },
     {
       "exact": true,
+      "lut_byte_differences": [
+        0,
+        0,
+        0
+      ],
       "name": "pair_and_isolate",
       "native_bits": [
         "3fdc763ca9ed3316",
@@ -97,15 +102,16 @@
         0,
         0,
         0
-      ],
-      "lut_byte_differences": [
-        0,
-        0,
-        0
       ]
     },
     {
       "exact": false,
+      "lut_byte_differences": [
+        0,
+        0,
+        0,
+        0
+      ],
       "name": "connected_chain",
       "native_bits": [
         "3fdbdc97b69efa53",
@@ -124,16 +130,16 @@
         0,
         1,
         1
-      ],
+      ]
+    },
+    {
+      "exact": false,
       "lut_byte_differences": [
         0,
         0,
         0,
         0
-      ]
-    },
-    {
-      "exact": false,
+      ],
       "name": "complete_graph",
       "native_bits": [
         "3fd8a589c3f8ec5b",
@@ -152,16 +158,16 @@
         1,
         0,
         0
-      ],
+      ]
+    },
+    {
+      "exact": false,
       "lut_byte_differences": [
         0,
         0,
         0,
         0
-      ]
-    },
-    {
-      "exact": false,
+      ],
       "name": "separate_components",
       "native_bits": [
         "3fd6eceac665341d",
@@ -180,16 +186,14 @@
         0,
         1,
         1
-      ],
-      "lut_byte_differences": [
-        0,
-        0,
-        0,
-        0
       ]
     },
     {
       "exact": true,
+      "lut_byte_differences": [
+        0,
+        0
+      ],
       "name": "count_at_threshold",
       "native_bits": [
         "3ff0000000000000",
@@ -202,14 +206,77 @@
       "ulps": [
         0,
         0
-      ],
-      "lut_byte_differences": [
-        0,
-        0
       ]
     },
     {
       "exact": true,
+      "lut_byte_differences": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
       "name": "cross_bitset_word",
       "native_bits": [
         "3ff0000000000000",
@@ -346,73 +413,6 @@
         "3ff1ba4b6b8ab676"
       ],
       "ulps": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "lut_byte_differences": [
         0,
         0,
         0,
