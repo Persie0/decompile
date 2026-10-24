@@ -1,0 +1,35 @@
+{
+  "checkpoint": 213,
+  "app_main": "eb2f92fdbbfaae1d226839b26a03a9f02cb91b58",
+  "app_pr": 18,
+  "app_feature_head": "3b8137fbb32c920babef09b31cbe5affc5c0943e",
+  "tested_source": "1e2d2e9915e0b00163603a1dc752a3cbe83fc457",
+  "product_blobs": 135,
+  "product_mismatches": 0,
+  "rust": {
+    "passed": 346,
+    "failed": 0,
+    "targets": 17
+  },
+  "android": {
+    "run_id": 40043157773,
+    "url": "https://github.com/Persie0/Playground/actions/runs/40043157773",
+    "workflow_commit": "1802176813d009be3ed76070ab1a7248adda953d",
+    "source_sha": "1e2d2e9915e0b00163603a1dc752a3cbe83fc457",
+    "job_id": 120718667066,
+    "status": "completed",
+    "conclusion": "success",
+    "android_tests": 28,
+    "failed": 0,
+    "abi": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "native_elf_alignment_bytes": 16384,
+    "scope": "Fresh release JNI/APK/instrumentation builds and Android emulator regressions. No physical-device parity claim.",
+    "diagnostics_branch": "ci/warp213-40043157773"
+  },
+  "diagnostics_pr": 19,
+  "research_base": "b2af895e86a77ac077a68cac0dc06fd54902fdb9",
+  "scope": "Live NativeFast10 arithmetic plus checked private native driver/bounds helpers. Full camera/YUV/device/UI equivalence remains unresolved."
+}
