@@ -15,3 +15,7 @@
 - Final author review completed without a separate agent, per sequential-work preference; no blocking findings or deferred minors. The two rulings above preserve explicit native-adapter/width-policy boundaries and their remaining parity cost.
 - Local release microbenchmark: former/new scalar sampler median 34.5013/18.9281 ms per million samples (1.8228x). This is kernel-only x86_64 evidence, not phone or whole-stitch timing.
 - Public Playground Android run 40043157773 started at the exact tested app source. Its final result and merge pins remain to be recorded.
+
+- Public Playground run 40043157773 completed successfully at source 1e2d2e9915e0b00163603a1dc752a3cbe83fc457: both release JNI ABIs, APK/instrumentation builds, 16 KB alignment and 28/28 Android tests. Private logs/screenshots are retained through app PR19 into the feature branch.
+
+- App PR18 merged at eb2f92fdbbfaae1d226839b26a03a9f02cb91b58, including private diagnostics PR19. The merged main tree again matches all 135 tested product blobs. Research indexes now retain the complete findings and final evidence.
