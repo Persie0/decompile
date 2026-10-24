@@ -1,0 +1,170 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "scope": "Original mapper wrapper; controlled output-camera/rosette virtual callbacks. Distance executes directly; output-width caller is not established.",
+  "wrap": [
+    {
+      "x": -5,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        1135706112,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": 365,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        1084227584,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": -0.5,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        3204448256,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": 719.5,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        3204448256,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": 359,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        1135837184,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": 360,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        0,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": -360,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        0,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": -361,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        1135837184,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": 720,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        0,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": 1000004,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        1133379584,
+        1109983232
+      ],
+      "source_index": 17
+    },
+    {
+      "x": -1000004,
+      "width": 360.0,
+      "returned": 1,
+      "wrapped_bits": [
+        1117257728,
+        1109983232
+      ],
+      "source_index": 17
+    }
+  ],
+  "distance": [
+    {
+      "levels": 0,
+      "distance": 4
+    },
+    {
+      "levels": 1,
+      "distance": 4
+    },
+    {
+      "levels": 2,
+      "distance": 4
+    },
+    {
+      "levels": 3,
+      "distance": 4
+    },
+    {
+      "levels": 4,
+      "distance": 8
+    },
+    {
+      "levels": 5,
+      "distance": 16
+    },
+    {
+      "levels": 6,
+      "distance": 32
+    },
+    {
+      "levels": 7,
+      "distance": 64
+    },
+    {
+      "levels": 8,
+      "distance": 128
+    },
+    {
+      "levels": 9,
+      "distance": 256
+    },
+    {
+      "levels": 10,
+      "distance": 512
+    },
+    {
+      "levels": 11,
+      "distance": 1024
+    },
+    {
+      "levels": 12,
+      "distance": 2048
+    }
+  ]
+}
