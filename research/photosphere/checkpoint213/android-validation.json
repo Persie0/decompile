@@ -1,0 +1,18 @@
+{
+  "run_id": 40043157773,
+  "url": "https://github.com/Persie0/Playground/actions/runs/40043157773",
+  "workflow_commit": "1802176813d009be3ed76070ab1a7248adda953d",
+  "source_sha": "1e2d2e9915e0b00163603a1dc752a3cbe83fc457",
+  "job_id": 120718667066,
+  "status": "completed",
+  "conclusion": "success",
+  "android_tests": 28,
+  "failed": 0,
+  "abi": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "native_elf_alignment_bytes": 16384,
+  "scope": "Fresh release JNI/APK/instrumentation builds and Android emulator regressions. No physical-device parity claim.",
+  "diagnostics_branch": "ci/warp213-40043157773"
+}
