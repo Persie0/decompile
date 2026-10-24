@@ -10,3 +10,6 @@
 - One initial compile lacked the new fixture at its expected app path. Corrected the file copy, then the final grouped Rust suite passed 351 checks across 17 targets. Six focused JVM policy tests passed. No repeated feature-by-feature broad matrix was run.
 - Published tested source 04836bb71f02a901f193cab53323c661a40e5f8b; all 139 product blobs match local verified files. Public Playground run 40048442582 is validating Android/JVM/lint using the required public-only token fallback.
 - Author is reviewing the complete change inline, per sequential-work preference. Native-camera/YUV and physical reproduction remain open.
+
+- Final public run 40048442582 passed both JNI release ABIs, JVM tests, lint, APK/instrumentation, 16 KB alignment and 29/29 Android tests. Private diagnostics PR21 is included in app PR20, merged at a8293331434263fc12ce80cb34a62ea6bfc28b54.
+- The nominal planner experiment also found 16 one-degree rays lacking the full 3.5-degree safety margin for 90x60 FOV/start pitch 15; this is a margin finding, not missing-pixel proof. Existing target IDs are preserved; actual-footprint repairs are used.
