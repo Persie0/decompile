@@ -1,0 +1,20 @@
+{
+  "source_sha": "04836bb71f02a901f193cab53323c661a40e5f8b",
+  "workflow_run": 40048442582,
+  "workflow_url": "https://github.com/Persie0/Playground/actions/runs/40048442582",
+  "workflow_commit": "870aa5219c49aef87e82a5ce090e6573b29ce47e",
+  "job_id": 120735407236,
+  "status": "completed",
+  "conclusion": "success",
+  "release_abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "jvm": "passed",
+  "lint": "passed",
+  "android_tests": 29,
+  "failed": 0,
+  "native_elf_alignment": 16384,
+  "diagnostics_pr": 21,
+  "scope": "Emulator and synthetic/session regressions; original device/capture exposure and scene are not reproduced."
+}

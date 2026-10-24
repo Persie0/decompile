@@ -1,0 +1,9 @@
+# Checkpoint 214 — coverage repair, metering locks and native width
+
+Continue from app eb2f92fdbbfaae1d226839b26a03a9f02cb91b58 and research 87bfd32142fc4d73e1603a2a293cf361a97f05e0. User supplied a partial room panorama with an enclosed ceiling hole and a sharp dark source boundary. The flattened 2048x976 JPEG has no EXIF/XMP or original captures; it cannot identify whether the brightness difference originated in acquisition or rendering.
+
+1. Execute the actual native output-width caller 0x31d3dc with controlled camera/mode/source-presence methods and render sink. Establish the +0x38 distance consumer and apply the verified ten-level spacing to the live pipeline.
+2. Add a bounded 2-degree spherical coverage pass over actual refined source poses/FOV and principal point. Find compact uncovered components, exclude the large uncaptured region, return stable extra capture targets; no JPEG decode or image synthesis. Test enclosed holes, missing hemispheres, longitude wrap and empty/invalid input.
+3. Expose repair targets through the existing session/guidance JSON boundary. Validate/deduplicate/bound extras and include them in the guidance cache key. Keep extra targets active and preserve them in CaptureStore for undo/recovery. Filter suggestions already served by remaining nearby targets.
+4. Recheck Camera1 AE/AWB lock readback for every shutter. Reassert dropped supported locks and allow preview frames to receive a newly applied lock before exposing. Test lock reset/failure/unsupported controls and preserve cancellation/pose recheck behavior.
+5. Group Rust/JVM/Android validation after integration, retain exact product source/probe evidence, review and merge app/research branches. Use public Playground only with the existing token fallback. Do not claim the supplied image is repaired without its original source session or physical-device confirmation.

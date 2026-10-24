@@ -1,0 +1,29 @@
+{
+  "scope": "Independent reproduction of the current host nominal planner at a one-degree sphere sample. Counts are margin violations, not proof of absent image pixels or the original user capture.",
+  "cases": [
+    {
+      "horizontal_fov": 90.0,
+      "vertical_fov": 60.0,
+      "start_pitch": 15.0,
+      "roll": 0.0,
+      "target_count": 22,
+      "rays_without_3_5_degree_edge_margin": 16
+    },
+    {
+      "horizontal_fov": 90.0,
+      "vertical_fov": 60.0,
+      "start_pitch": 15.0,
+      "roll": 20.0,
+      "target_count": 22,
+      "rays_without_3_5_degree_edge_margin": 2
+    },
+    {
+      "horizontal_fov": 90.0,
+      "vertical_fov": 60.0,
+      "start_pitch": 15.0,
+      "roll": -20.0,
+      "target_count": 22,
+      "rays_without_3_5_degree_edge_margin": 2
+    }
+  ]
+}

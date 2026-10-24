@@ -1,0 +1,7 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "assertions": 11,
+  "full_caller": "0x31d3dc",
+  "crop_caller": "0x31df08",
+  "scope": "Both consumers use processor+0x38; cropped alignment is gated by full horizontal extent and wrapping mode. No native seam mask is substituted into production."
+}

@@ -1,0 +1,191 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x31d3dc",
+  "scope": "Actual complete width caller and BlendDistance; controlled geometry/full-width predicate and render sink. Nonfatal log services are skipped.",
+  "cases": [
+    {
+      "requested_width": 11900,
+      "levels": 10,
+      "wrap": true,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          11776,
+          5888
+        ]
+      ],
+      "dimensions": [
+        11776,
+        5888
+      ],
+      "roi": [
+        0,
+        0,
+        11775,
+        5887
+      ]
+    },
+    {
+      "requested_width": 2560,
+      "levels": 10,
+      "wrap": true,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          2560,
+          1280
+        ]
+      ],
+      "dimensions": [
+        2560,
+        1280
+      ],
+      "roi": [
+        0,
+        0,
+        2559,
+        1279
+      ]
+    },
+    {
+      "requested_width": 2700,
+      "levels": 10,
+      "wrap": true,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          2560,
+          1280
+        ]
+      ],
+      "dimensions": [
+        2560,
+        1280
+      ],
+      "roi": [
+        0,
+        0,
+        2559,
+        1279
+      ]
+    },
+    {
+      "requested_width": 11900,
+      "levels": 10,
+      "wrap": true,
+      "full_width_coverage": false,
+      "returned": 1,
+      "setters": [
+        [
+          11900,
+          5950
+        ]
+      ],
+      "dimensions": [
+        11900,
+        5950
+      ],
+      "roi": [
+        0,
+        0,
+        11899,
+        5949
+      ]
+    },
+    {
+      "requested_width": 11900,
+      "levels": 10,
+      "wrap": false,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          11900,
+          5950
+        ]
+      ],
+      "dimensions": [
+        11900,
+        5950
+      ],
+      "roi": [
+        0,
+        0,
+        11899,
+        5949
+      ]
+    },
+    {
+      "requested_width": 530,
+      "levels": 5,
+      "wrap": true,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          528,
+          264
+        ]
+      ],
+      "dimensions": [
+        528,
+        264
+      ],
+      "roi": [
+        0,
+        0,
+        527,
+        263
+      ]
+    },
+    {
+      "requested_width": 600,
+      "levels": 3,
+      "wrap": true,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          600,
+          300
+        ]
+      ],
+      "dimensions": [
+        600,
+        300
+      ],
+      "roi": [
+        0,
+        0,
+        599,
+        299
+      ]
+    },
+    {
+      "requested_width": 600,
+      "levels": 1,
+      "wrap": true,
+      "full_width_coverage": true,
+      "returned": 1,
+      "setters": [
+        [
+          600,
+          300
+        ]
+      ],
+      "dimensions": [
+        600,
+        300
+      ],
+      "roi": [
+        0,
+        0,
+        599,
+        299
+      ]
+    }
+  ]
+}
