@@ -1,0 +1,29 @@
+{
+  "rust": {
+    "command": "cargo test --locked --offline --all-targets",
+    "exit_code": 0,
+    "targets": 17,
+    "passed": 359,
+    "failed": 0
+  },
+  "native_worker": {
+    "cases": 9,
+    "sources": 10,
+    "active_sources": 8,
+    "point_callbacks": 552,
+    "rgb_sampler_calls": 1383,
+    "canvas_plane_hashes": 100,
+    "final_rgb_bytes": 13890
+  },
+  "constructor": {
+    "cases": 2,
+    "instructions": 50
+  },
+  "product_blobs": 143,
+  "small_patch_exploration": {
+    "cases": 4,
+    "completed": 4,
+    "app_port_or_pixel_equivalence_claim": false,
+    "allocation_boundary_proof": false
+  }
+}

@@ -1,0 +1,1 @@
+{"constructor_cases": 2, "instructions": 50, "observations": [{"arguments": [1, 4, 0, 2], "observed": {"threads": 1, "levels": 4, "contrast": 2, "wrap": 0}}, {"arguments": [10, 4, 0, 0], "observed": {"threads": 10, "levels": 4, "contrast": 0, "wrap": 0}}]}

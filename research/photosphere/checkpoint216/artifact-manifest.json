@@ -1,0 +1,105 @@
+{
+  "scope": "Other checkpoint216 files; manifest excludes itself",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3975,
+      "sha256": "d84acd04fc82e613737dd96da52abf78c76c26456a01566e4e75e47140c603d3"
+    },
+    {
+      "path": "android-validation.json",
+      "bytes": 1259,
+      "sha256": "b03e66c0f128e7d0e3c7151553c543b59346f57a228a1fe09190de57c37b7595"
+    },
+    {
+      "path": "final-validation.json",
+      "bytes": 1111,
+      "sha256": "d3a84a027ad64ae7b88128a12200a8af4294b828e8bbe2d10a38b5662c7688bb"
+    },
+    {
+      "path": "implementation-plan.md",
+      "bytes": 1366,
+      "sha256": "cb2bcd3407c4eb5a164778001a35328f45d3fabd605eeed913e33ff64d2adc14"
+    },
+    {
+      "path": "native-small-patch-domain.json",
+      "bytes": 1160,
+      "sha256": "90891b929455e2e9b3f9ca70a5c15eff5ea0ccb8341b2796d16703ba189b088d"
+    },
+    {
+      "path": "native-small-patch-probe.log",
+      "bytes": 800,
+      "sha256": "5ea4d86cac14a7d5973d3859d4031e6190ce1816fa04ef1a3d421e2a01623d4d"
+    },
+    {
+      "path": "native-source-worker-fixtures.json",
+      "bytes": 810102,
+      "sha256": "1e68656236b8a1d6d484fb4fecf832ddbfa5a892e822e0a59318f65e0eb03365"
+    },
+    {
+      "path": "native-source-worker-probe.log",
+      "bytes": 237,
+      "sha256": "0d39d623f9600e5bcfe11652e6a58f806cd9d5f0d0189f8509f061cb2064f392"
+    },
+    {
+      "path": "native-thread-contract.json",
+      "bytes": 5849,
+      "sha256": "156561c3960e89bc6cdc27d507c667eb71dabe39548555b8d3077c06b2f3a127"
+    },
+    {
+      "path": "native-thread-probe.log",
+      "bytes": 257,
+      "sha256": "4a07a94b4ebd2b1e62db362f068439cb710fa2d9294c2fca6575903e59785ae1"
+    },
+    {
+      "path": "native_small_patch_probe.py",
+      "bytes": 1336,
+      "sha256": "f1cd4c78f25d8c2209fccc5c2ed9edfd9731c4133827bb115050337f6f86b585"
+    },
+    {
+      "path": "native_source_worker_probe.py",
+      "bytes": 6797,
+      "sha256": "e7bda93bf0411637bdaada56545cd1ea6bf922a8a68fee737befa4e7505e1758"
+    },
+    {
+      "path": "native_thread_contract_probe.py",
+      "bytes": 1879,
+      "sha256": "72f115690c1a3ee39799257469d117b48b6650bd8ed3707c2367f249a6de648d"
+    },
+    {
+      "path": "probe-validation.json",
+      "bytes": 610,
+      "sha256": "ba5d9c4f59fca6ace4da51e8ccc4f7d1678359b57e23fa10f93d45744fe51a11"
+    },
+    {
+      "path": "product-review.md",
+      "bytes": 2467,
+      "sha256": "d6c750d0edc60e2627f659e6f148e419addf184a7103d1900162f8dbc624ba68"
+    },
+    {
+      "path": "progress-ledger.md",
+      "bytes": 2769,
+      "sha256": "15592c6bee74a03fcece44d9ce3e2e2162584b9efbcc64ba6bfe13dd4ee729f5"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "04d77af45bc8da83e1b18069eec9c10f7a767b1770237ba52c3434eaed63f3a1"
+    },
+    {
+      "path": "rust-all-targets.log",
+      "bytes": 57395,
+      "sha256": "a644d333612c78c09ea1d80184d3cbe131a758af63916876d491413751471690"
+    },
+    {
+      "path": "source-pin.json",
+      "bytes": 926,
+      "sha256": "826eebf2bcc3763635aa0b1e60cf8bfc0e5120edcac61b8e30e2e1ffeaa94c1a"
+    },
+    {
+      "path": "source-proof.json",
+      "bytes": 46581,
+      "sha256": "e2e798e92a62c09fe660262003105a51c428e5186e49544fb1afd500855c8590"
+    }
+  ]
+}
