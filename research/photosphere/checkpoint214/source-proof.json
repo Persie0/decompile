@@ -1,0 +1,10 @@
+{
+  "source_sha": "04836bb71f02a901f193cab53323c661a40e5f8b",
+  "product_blobs": 139,
+  "mismatches": [],
+  "rust_passed": 351,
+  "rust_failed": 0,
+  "rust_targets": 17,
+  "local_jvm_policy_tests": 6,
+  "scope": "Original output-width cases plus host coverage/metering fixes; physical capture reproduction is still required."
+}
