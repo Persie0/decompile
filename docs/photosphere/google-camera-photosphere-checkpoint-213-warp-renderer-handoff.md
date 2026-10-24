@@ -45,3 +45,9 @@ Thirteen original 0x320dec executions for levels 0..12 establish `1 << (max(leve
 PreparedPhoto currently supplies an independent RGB renderer, global seam weights and coverage fallback. The native worker consumes an actual warped RGB patch plus a binary unit mask, ordered sources and even world origins. Naively converting current labels into masks would lose pixels where coverage falls back to a different geometrically valid source. Full-canvas YUV allocation also needs a bounded-memory integration, and partial wrap crops need the correct finish path. The native branch must replace the appropriate multiband source-processing path; postprocessing the finished RGB mosaic is insufficient.
 
 These dependencies remain the next substantive parity task. The private strip/bounds ports preserve established logic without falsely selecting an incomplete native renderer. Physical-image/exposure/sensor/timing, complete camera models, UI equivalence and exact encoding remain open. There is no full 1:1 claim.
+
+## Final validation and integration
+
+Author review completed; the final grouped Rust suite passed 346 checks across 17 targets. All 135 product blobs match tested source 1e2d2e9915e0b00163603a1dc752a3cbe83fc457. Public Playground run 40043157773 passed both release JNI ABIs, APK/instrumentation builds, 16 KB alignment and all 28 Android tests. Private diagnostics and screenshots merge through app PR19 into PR18. App main is eb2f92fdbbfaae1d226839b26a03a9f02cb91b58, with the same 135 product blobs.
+
+The local scalar sampler microbenchmark records medians 34.5013/18.9281 ms per million samples, a 1.8228x ratio. This measures the kernel on x86_64, not full stitching or a phone. Raw trials and the executable benchmark are retained beside the native probes. source-pin.json, source-proof.json and android-validation.json retain exact provenance.
