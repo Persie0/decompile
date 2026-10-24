@@ -12,4 +12,4 @@ Author reviewed the complete source diff and new modules after implementation. N
 
 The final grouped `cargo test --locked --offline --all-targets` run passed 346 checks across 17 targets with zero failures. `git diff --check` passed. All 135 non-Markdown product blobs match tested source 1e2d2e9915e0b00163603a1dc752a3cbe83fc457. There are no blocking review findings or deferred code-polish items.
 
-Public Playground run 40043157773 validates that exact source for both release JNI architectures, APK/instrumentation builds, 16 KB native alignment and Android capture/gallery/service regressions. Its result is recorded separately when complete. No private Actions runner is used.
+Public Playground run 40043157773 validates that exact source for both release JNI architectures, APK/instrumentation builds, 16 KB native alignment and Android capture/gallery/service regressions. It completed successfully: both ABI builds, alignment and all 28 instrumentation tests passed. Private build logs and screenshots are merged into this feature branch from PR19. No private Actions runner is used.
