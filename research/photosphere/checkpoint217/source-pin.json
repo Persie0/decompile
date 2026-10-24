@@ -1,0 +1,14 @@
+{
+  "app_base": "661b28b55b4b48afde61ef07ccd88616150c4dd2",
+  "research_base": "2c9ffa3343c9a787163d0dca281cfd74703ee98d",
+  "app_tested_source": "54e9bce6d14234665fc73dd14fae9c82dec4b1e6",
+  "app_tested_tree": "fa6af8c1dd1f4b02975557e1f3b9837d75242065",
+  "app_pr": 26,
+  "app_branch": "continuation/native-blend-worker-217",
+  "public_runner": "Persie0/Playground",
+  "workflow": ".github/workflows/photosphere-native-blend-217.yml",
+  "workflow_commit": "1d3998f045e45bbb4388402fd6e861656e67757a",
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "full_gcam_parity": false,
+  "workflow_run": 40098236024
+}

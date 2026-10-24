@@ -1,0 +1,41 @@
+{
+  "narrow": {
+    "cases": 6,
+    "sources": 6,
+    "worker_calls": 6,
+    "callbacks": 32,
+    "sampler_calls": 138,
+    "captured_worker_planes": 60,
+    "compared_canvas_planes": 60,
+    "final_rgb_bytes": 4608
+  },
+  "reducers": {
+    "cases": 10,
+    "active_samples": 96
+  },
+  "driver": {
+    "cases": 11,
+    "sources": 12,
+    "worker_calls": 36,
+    "callbacks": 216,
+    "sampler_calls": 999,
+    "captured_worker_planes": 360,
+    "compared_canvas_planes": 120,
+    "final_rgb_bytes": 8448
+  },
+  "rust_full": {
+    "exit_code": 0,
+    "targets": 17,
+    "passed": 362,
+    "failed": 0,
+    "phase": "before final formatting"
+  },
+  "rust_final_library": {
+    "exit_code": 0,
+    "targets": 1,
+    "passed": 326,
+    "failed": 0,
+    "phase": "final frozen product source"
+  },
+  "product_blobs": 145
+}

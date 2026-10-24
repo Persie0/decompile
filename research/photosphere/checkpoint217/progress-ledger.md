@@ -1,0 +1,9 @@
+# Checkpoint217 progress
+
+- Baseline app main 661b28b55b4b48afde61ef07ccd88616150c4dd2 and research main 2c9ffa3343c9a787163d0dca281cfd74703ee98d; all 143 product blobs match. Isolated engine217 worktree created; work is sequential.
+- Corrected the interpretation of checkpoint216's successful two-pixel experiments. Original worker 0x3211b8/0x3211c4 maps and crops such patches, then returns before conversion/building/accumulation. A completed final image was not evidence that those pixels contributed.
+- Original byte predictor 0x3a3d48 and signed reducer 0x3a4740 have explicit short-axis copy paths. Ten narrow byte/signed cases retain nonconstant signed values, separate strides, source preservation and destination padding. Single-sample axes remain outside this port's domain.
+- Six complete narrow worker cases retain the original builders, masks, occupancy and final output, including three-pixel squares and source phase. Added tests before implementation; no per-feature broad suite was run.
+- Original full Blend 0x320058 now executes all actual serial workers and final RGB in eleven unsplit cases / twelve source submissions / 36 dispatches. The new private adapter reuses the existing planner and recovered worker. Whole split-driver execution and larger-than-host-budget regions remain open.
+- Ported two-sample reducer/owner support, three-pixel color construction, two-pixel post-warp no-op and the driver join. Added an explicit 32-slot owner cap because two-sample recurrences can persist indefinitely. Source/mask data remain borrowed except a checked owned strip mask when overlap columns must be cleared.
+- The grouped full Rust suite is followed by a library recheck after final formatting. Android validation will use only the public Playground runner and the specified private token fallback. No live renderer switch or physical parity claim is made.

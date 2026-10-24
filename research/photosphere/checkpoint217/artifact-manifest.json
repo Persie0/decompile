@@ -1,0 +1,85 @@
+{
+  "scope": "Other checkpoint217 files; excludes this manifest",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3641,
+      "sha256": "f37cf56192f6bbb6c835aef1622a6f2d89df6fa13b40f7f7fa36fa0a38de936f"
+    },
+    {
+      "path": "implementation-plan.md",
+      "bytes": 1178,
+      "sha256": "ee79924f62e11ebd8ae658953d336e1bdf9876c9041e1ff9aa9d723699b8b932"
+    },
+    {
+      "path": "native-blend-probe.log",
+      "bytes": 281,
+      "sha256": "173194e1a6a77a66af056a0815c572cbadcee12bd031ecbe5212dc936c7a848b"
+    },
+    {
+      "path": "native-blend-worker-fixtures.json",
+      "bytes": 801503,
+      "sha256": "5737c3e4b96b893ac12f5b03594e5081c4a51df3089d3db1483c4a3917d3a3ec"
+    },
+    {
+      "path": "native-narrow-probe.log",
+      "bytes": 184,
+      "sha256": "baac2a4188fa85616ef87bbbccde6c50991a089397819a2b00d020c23eb0e98b"
+    },
+    {
+      "path": "native-narrow-worker-fixtures.json",
+      "bytes": 200385,
+      "sha256": "beb4fde3b1b13fa8ef02a8b13f2fe10cace355299b555b86fb9380ba3a6d95e4"
+    },
+    {
+      "path": "native_blend_worker_probe.py",
+      "bytes": 6073,
+      "sha256": "8e587de0ce09f9f02f400a6f0b0e36815821c632d1086e819282a9fda53fb97b"
+    },
+    {
+      "path": "native_narrow_worker_probe.py",
+      "bytes": 3179,
+      "sha256": "0d9a8ba44698d255780d65dcba2092202b2d66a11e989e6f6ecbb168fe5d2651"
+    },
+    {
+      "path": "probe-validation.json",
+      "bytes": 818,
+      "sha256": "ffa596630ca7f457d8b86ff98889412a21cefbc0ee169364fb1667bbf4f8c4d3"
+    },
+    {
+      "path": "product-review.md",
+      "bytes": 2187,
+      "sha256": "9b759a250dee51edc1f0a60b07eaae53734de0cc6e6811d6fb653c8bf75db9a2"
+    },
+    {
+      "path": "progress-ledger.md",
+      "bytes": 1879,
+      "sha256": "f2c1be73bf40561823918fcd1acdb351c30c83669cff42e37ca07f31c42bbf6a"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "04d77af45bc8da83e1b18069eec9c10f7a767b1770237ba52c3434eaed63f3a1"
+    },
+    {
+      "path": "rust-all-targets.log",
+      "bytes": 57827,
+      "sha256": "56fb45818cd4ebfcd7c472785bfad3b4b6a7072867ec4a29aa4246b2291deea2"
+    },
+    {
+      "path": "rust-final-lib.log",
+      "bytes": 29456,
+      "sha256": "09b4a4082b3d0ec1e125acd62fa3c31406f81c696792c5f992960e44462e517b"
+    },
+    {
+      "path": "source-pin.json",
+      "bytes": 646,
+      "sha256": "c264fef42f6c75f4232055e15cb004fba1e20b2cd5f468400f0309422dedace3"
+    },
+    {
+      "path": "source-proof.json",
+      "bytes": 46970,
+      "sha256": "d524d964fed67e37cc15c3fb8473bf65269539042a5cf841047011c6be3e739f"
+    }
+  ]
+}

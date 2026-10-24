@@ -1,0 +1,18 @@
+# Checkpoint217: narrow axes and complete serial Blend driver
+
+The private app port now maps then skips two-pixel RGB axes, supports three-pixel RGB construction, follows the native two-sample predictor/reducer copy branches and joins the recovered full Blend schedule to the bounded source worker. Six narrow worker cases and eleven complete unsplit driver cases compare 13,056 final RGB bytes. Ten direct byte/signed reducer cases compare 96 active outputs plus padding. No live renderer switch or full physical 1:1 claim is made.
+
+Checkpoint216's two-pixel emulation completions did not prove those patches contributed. Original worker checks at 0x3211b8/0x3211c4 return after mapping/cropping and before color construction. The new probes retain complete intermediate owners and make this boundary explicit. Three-pixel patches do contribute and require the narrow-axis branches missing from the prior port.
+
+- `native_narrow_worker_probe.py`, `native-narrow-worker-fixtures.json`, `native-narrow-probe.log`: six whole workers, ten original byte/signed reducer calls and bounded disassembly of the skip/copy branches. Source/padding preservation is checked.
+- `native_blend_worker_probe.py`, `native-blend-worker-fixtures.json`, `native-blend-probe.log`: original 0x320058 through twelve source submissions and all 36 real serial workers, with original masks/color/occupancy/accumulation and measured no-wrap finalization. Only camera callbacks and declared storage/logging services are supplied.
+- `implementation-plan.md`, `progress-ledger.md`, `product-review.md`: implementation decisions, interpretation correction, author review and remaining scope.
+- `source-pin.json`, `source-proof.json`, `probe-validation.json`: exact source/ELF/workflow pins. All 145 product blobs match the published tested source.
+- `rust-all-targets.log`, `rust-final-lib.log`: grouped full suite (362 checks / 17 targets) and final-format library recheck (326 checks; not counted again as distinct checks).
+- `artifact-manifest.json`: SHA-256 and bytes of every other checkpoint artifact.
+
+Reproduce using the pinned research baseline plus this checkpoint. Keep checkpoint188/209/210/211/216 helpers and `research/native/liblightcycle.so`, install `requirements.txt`, then run the two probe scripts. The worker runtime supplies image/memory storage and preallocated occupancy capacity 511, and retains the two declared nonfatal logger skips from checkpoint216. No threading, worker, mapper or pixel arithmetic is replaced. The public runner receives the app source pin only; no original ELF, decompiled dump or user photograph is placed there.
+
+Tests compare all new callback order/coordinates, planned worker rectangles, 180 cumulative source-level plane hashes/metadata, occupancy and complete final RGB. The raw driver corpus additionally captures 360 worker-level plane snapshots; the composed app assertions compare 120 snapshots at source-submission boundaries, not all 360 intermediate states. Six narrow workers compare the other 60 snapshots.
+
+The composed driver requires zero-origin/even-width canvases, controlled region eligibility and point mapping. Full-driver fixtures are unsplit, no-wrap finish, four Y levels and contrast level two. Split planning is separately measured; overlap-expanded masks and native regions beyond the host five-million-pixel budget remain rejected. The owner API now limits depth to 32 slots independently of persistent two-sample axes. Actual camera/session identity, upstream seam labels, full memory integration, native-YUV live selection and physical capture/UI/exposure/timing/encoding parity remain open.
