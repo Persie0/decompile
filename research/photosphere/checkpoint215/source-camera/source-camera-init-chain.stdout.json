@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "output": "/workspace/scratch/a2ee55373e22/decompile215/research/photosphere/checkpoint215/source-camera/source-camera-init-chain.json",
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "live_source_camera": "LinearCamera 1600x1200 + supplied FOV",
+  "actionable_host_mismatch_found": false
+}

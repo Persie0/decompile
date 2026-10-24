@@ -1,0 +1,10 @@
+Recorded output from `python reproduce_coverage_probe.py` (stdlib only), using the same 180x90 directions, component neighbors, cell areas, and distance-transform edge costs as engine215/src/capture_coverage.rs.
+
+equatorial belt: cells=720 area_sr=0.876630207280
+  weighted_resultant_norm=1.5e-13 (legacy 1e-9 normalization skipped it)
+  selected_index=7920 row=44 x=0 clearance_deg=4.000000000000
+annulus: cells=69 area_sr=0.083127641277
+  selected_index=9090 radius_deg=12.000000000000 clearance_deg=3.948735122504
+polar opposite bins: eligible_components=1 selected_index=0
+
+The targeted Rust capture-coverage suite passed 7 tests, including assertions that the annulus target lies at radius 11-13 degrees, the belt target is stable and inside the gap, and polar opposite bins produce one stable suggestion.

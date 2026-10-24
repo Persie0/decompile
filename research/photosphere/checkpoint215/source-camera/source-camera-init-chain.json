@@ -1,0 +1,283 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "input_paths": {
+    "original_elf": "/workspace/scratch/a2ee55373e22/decompile215/research/native/liblightcycle.so",
+    "checkpoint186_helper": "/workspace/scratch/a2ee55373e22/decompile189/research/photosphere/checkpoint186/render-camera-intrinsics.py",
+    "selection_policy": "prefer current repository research paths; use sibling decompile189 only for local recovery"
+  },
+  "address_space": "ELF virtual addresses; AArch64 little-endian",
+  "live_builder": {
+    "entry": "0x10efd0",
+    "meaning": "native live-session builder allocation path reached by the Init JNI setup when the global builder is absent",
+    "camera_ctor": "0x331344",
+    "dimensions": [
+      1600,
+      1200
+    ],
+    "fov_source": "builder constructor input in s0; stored as builder field +0x18",
+    "camera_owner_field": "builder +0x10",
+    "evidence": [
+      {
+        "address": "0x10eff0",
+        "mnemonic": "fmov",
+        "operands": "s9, s0"
+      },
+      {
+        "address": "0x10f004",
+        "mnemonic": "str",
+        "operands": "s8, [x0, #0x18]"
+      },
+      {
+        "address": "0x10f014",
+        "mnemonic": "fmov",
+        "operands": "s0, s9"
+      },
+      {
+        "address": "0x10f018",
+        "mnemonic": "mov",
+        "operands": "w1, #0x640"
+      },
+      {
+        "address": "0x10f01c",
+        "mnemonic": "mov",
+        "operands": "w2, #0x4b0"
+      },
+      {
+        "address": "0x10f024",
+        "mnemonic": "bl",
+        "operands": "#0x331344"
+      },
+      {
+        "address": "0x10f028",
+        "mnemonic": "str",
+        "operands": "x22, [x21, #0x10]"
+      }
+    ]
+  },
+  "camera_type": {
+    "rtti": "cityblock::portable::LinearCamera",
+    "vtable_address_point": "0x40d540",
+    "clone_slot_0x10": "0x3315f8",
+    "width_config_slot_0x68": "0x331690",
+    "dimension_resize_slot_0x70": "0x3317bc",
+    "project_slot_0x80": "0x331b54",
+    "constructor_evidence": [
+      {
+        "address": "0x331358",
+        "mnemonic": "add",
+        "operands": "x8, x8, #0x10"
+      },
+      {
+        "address": "0x331360",
+        "mnemonic": "str",
+        "operands": "x8, [x0]"
+      },
+      {
+        "address": "0x331364",
+        "mnemonic": "b",
+        "operands": "#0x331118"
+      }
+    ]
+  },
+  "calibration": {
+    "fov_units": "degrees at constructor input; converted to radians with a double-precision pi/180 constant then stored as f32",
+    "principal_point": "cx=(width-1)/2, cy=(height-1)/2",
+    "focal": "fx=fy=(width/2)/tan(fov_radians/2)",
+    "inverse_focal_fields": "both are 1/focal",
+    "correction_pointer": "null from constructor initialization; correction object is not populated by this init call",
+    "initializer_evidence": [
+      {
+        "address": "0x3311dc",
+        "mnemonic": "ldr",
+        "operands": "d3, [x8, #0xae0]"
+      },
+      {
+        "address": "0x3311e0",
+        "mnemonic": "stp",
+        "operands": "w21, w20, [x19, #0x24]"
+      },
+      {
+        "address": "0x3311f4",
+        "mnemonic": "fmul",
+        "operands": "v1.2s, v0.2s, v1.2s"
+      },
+      {
+        "address": "0x3311fc",
+        "mnemonic": "str",
+        "operands": "d1, [x22, #0x1c]!"
+      },
+      {
+        "address": "0x331200",
+        "mnemonic": "str",
+        "operands": "s0, [x19, #8]"
+      },
+      {
+        "address": "0x331204",
+        "mnemonic": "bl",
+        "operands": "#0x331954"
+      }
+    ],
+    "focal_evidence": [
+      {
+        "address": "0x331994",
+        "mnemonic": "ldr",
+        "operands": "s0, [x19, #0x24]"
+      },
+      {
+        "address": "0x3319a4",
+        "mnemonic": "fmul",
+        "operands": "s0, s8, s1"
+      },
+      {
+        "address": "0x3319a8",
+        "mnemonic": "bl",
+        "operands": "#0x3fbfe0"
+      },
+      {
+        "address": "0x3319ac",
+        "mnemonic": "fdiv",
+        "operands": "s0, s9, s0"
+      },
+      {
+        "address": "0x3319b0",
+        "mnemonic": "fmov",
+        "operands": "s1, #1.00000000"
+      },
+      {
+        "address": "0x3319b8",
+        "mnemonic": "fdiv",
+        "operands": "s1, s1, s0"
+      },
+      {
+        "address": "0x3319bc",
+        "mnemonic": "stp",
+        "operands": "s0, s0, [x19, #0xc]"
+      },
+      {
+        "address": "0x3319c0",
+        "mnemonic": "stp",
+        "operands": "s1, s1, [x19, #0x14]"
+      }
+    ]
+  },
+  "distinct_restoration_path": {
+    "finding": "AddExistingSession separately asks JPEG accessor dimensions for image index 0 and constructs a linear camera from those dimensions plus saved FOV",
+    "evidence": [
+      {
+        "address": "0x11a3cc",
+        "mnemonic": "mov",
+        "operands": "w1, wzr"
+      },
+      {
+        "address": "0x11a3d4",
+        "mnemonic": "ldr",
+        "operands": "x8, [x8, #0x28]"
+      },
+      {
+        "address": "0x11a3f0",
+        "mnemonic": "bl",
+        "operands": "#0x331344"
+      }
+    ],
+    "report": "decompile189/research/photosphere/checkpoint186/render-camera-intrinsics.md"
+  },
+  "port_comparison": {
+    "repository": "Persie0/PhotosphereCleanroom",
+    "commit": "a8293331434263fc12ce80cb34a62ea6bfc28b54",
+    "host_files": [
+      "src/projection.rs::google_linear_intrinsics_from_fov",
+      "src/camera_models.rs::LinearCamera::resized"
+    ],
+    "result": "same model, axis focal, center convention, and degree/radian conversion; current host API intentionally requires explicit calibrated FOV",
+    "actionable_mismatch_found": false,
+    "constraint": "Do not infer a device-specific FOV from JPEG dimensions or from the output-camera factory selector. The live builder supplies FOV; JPEG dimensions only resize the source camera later."
+  },
+  "bounded_native_constructor_oracle": {
+    "emulator": "Unicorn AArch64; original instructions 0x331344 -> 0x331118 -> 0x331954, 0x3317bc -> virtual +0x68, and LinearCamera projection 0x331b54 executed",
+    "tanf_hook": "only PLT JUMP_SLOT 0x415188 (symbol tanf) replaced with Python math.tan for deterministic execution",
+    "inputs": {
+      "fov_degrees": 62.0,
+      "width": 1600,
+      "height": 1200
+    },
+    "native_object_fields": {
+      "vptr": "0x40d540",
+      "fov_radians": 1.0821040868759155,
+      "fx_fy": [
+        1331.423583984375,
+        1331.423583984375
+      ],
+      "inverse_focal_xy": [
+        0.0007510758005082607,
+        0.0007510758005082607
+      ],
+      "principal_point": [
+        799.5,
+        599.5
+      ],
+      "dimensions": [
+        1600,
+        1200
+      ]
+    },
+    "native_per_jpeg_resize_results": [
+      {
+        "requested_dimensions": [
+          320,
+          240
+        ],
+        "native_dimensions": [
+          320,
+          240
+        ],
+        "fx_fy": [
+          266.28472900390625,
+          266.28472900390625
+        ],
+        "principal_point": [
+          159.5,
+          119.5
+        ],
+        "off_axis_ray": [
+          0.25,
+          -0.125,
+          -1.0
+        ],
+        "native_projected_pixel": [
+          226.07118225097656,
+          152.78558349609375
+        ]
+      },
+      {
+        "requested_dimensions": [
+          3000,
+          4000
+        ],
+        "native_dimensions": [
+          3000,
+          4000
+        ],
+        "fx_fy": [
+          2496.419189453125,
+          2496.419189453125
+        ],
+        "principal_point": [
+          1499.5,
+          1999.5
+        ],
+        "off_axis_ray": [
+          0.25,
+          -0.125,
+          -1.0
+        ],
+        "native_projected_pixel": [
+          2123.604736328125,
+          2311.552490234375
+        ]
+      }
+    ],
+    "resize_interpretation": "The per-record AddImage worker passes decoded width and height to camera virtual +0x70. That method configures width through virtual +0x68, scales both focal axes by width ratio, and then sets the requested height and rescales cy by height ratio; therefore arbitrary JPEG aspect ratios are supported.",
+    "scope": "Bounded constructor/resize oracle; does not sample a device's actual FOV, lens correction coefficients, or projection pixels."
+  },
+  "scope_limit": "Static ELF data-flow plus a bounded Unicorn execution of the pinned constructor; no actual device FOV, lens coefficients, runtime capture pointer, or projection pixel comparison. The source path does not prove that every device uses this builder branch or that any capture-specific correction model stays null after initialization."
+}

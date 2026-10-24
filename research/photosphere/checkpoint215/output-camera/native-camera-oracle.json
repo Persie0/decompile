@@ -1,0 +1,1664 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "factory": "0x1189d8",
+  "normal_mode2_output_camera_access": "camera virtual +0x88 for panorama pixel -> ray, +0x80 for ray -> panorama pixel",
+  "native_scope": "Factory, constructors, vtables, setters, and camera projection methods execute from the hash-pinned ELF in Unicorn. Imported libm PLT calls are Python-host math stubs rounded to f32; this is not an Android/bionic libm oracle.",
+  "cases": [
+    {
+      "selector": 0,
+      "flag": 0,
+      "label": "equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d3c8",
+      "vtable_address_point": "0x40d3c8",
+      "method_addresses": {
+        "set_width_plus_68": "0x330668",
+        "project_ray_to_pixel_plus_80": "0x3308c0",
+        "unproject_pixel_to_ray_plus_88": "0x330800"
+      },
+      "configured_dimensions": [
+        512,
+        256
+      ],
+      "object_first_0x40_after_width_512": "c8d34000000000000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -3.7648918805643916e-05,
+            0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -2.144027348549571e-06
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            127.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            8.742277657347586e-08,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            255.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            3.764795110328123e-05,
+            -0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            255.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            64.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7114188075065613,
+            0.7027547359466553,
+            -0.004365224856883287
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            64.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            301.0187683105469,
+            102.41110229492188
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            213.1961669921875,
+            179.63430786132812
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            511.5,
+            -0.5000035762786865
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "label": "equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d3c8",
+      "vtable_address_point": "0x40d3c8",
+      "method_addresses": {
+        "set_width_plus_68": "0x330668",
+        "project_ray_to_pixel_plus_80": "0x3308c0",
+        "unproject_pixel_to_ray_plus_88": "0x330800"
+      },
+      "configured_dimensions": [
+        512,
+        256
+      ],
+      "object_first_0x40_after_width_512": "c8d34000000000000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -3.7648918805643916e-05,
+            0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -2.144027348549571e-06
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            127.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            8.742277657347586e-08,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            255.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            3.764795110328123e-05,
+            -0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            255.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            64.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7114188075065613,
+            0.7027547359466553,
+            -0.004365224856883287
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            64.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            301.0187683105469,
+            102.41110229492188
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            213.1961669921875,
+            179.63430786132812
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            511.5,
+            -0.5000035762786865
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "label": "equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d3c8",
+      "vtable_address_point": "0x40d3c8",
+      "method_addresses": {
+        "set_width_plus_68": "0x330668",
+        "project_ray_to_pixel_plus_80": "0x3308c0",
+        "unproject_pixel_to_ray_plus_88": "0x330800"
+      },
+      "configured_dimensions": [
+        512,
+        256
+      ],
+      "object_first_0x40_after_width_512": "c8d34000000000000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -3.7648918805643916e-05,
+            0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -2.144027348549571e-06
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            127.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            8.742277657347586e-08,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            255.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            3.764795110328123e-05,
+            -0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            255.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            64.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7114188075065613,
+            0.7027547359466553,
+            -0.004365224856883287
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            64.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            301.0187683105469,
+            102.41110229492188
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            213.1961669921875,
+            179.63430786132812
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            511.5,
+            -0.5000035762786865
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "label": "equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d3c8",
+      "vtable_address_point": "0x40d3c8",
+      "method_addresses": {
+        "set_width_plus_68": "0x330668",
+        "project_ray_to_pixel_plus_80": "0x3308c0",
+        "unproject_pixel_to_ray_plus_88": "0x330800"
+      },
+      "configured_dimensions": [
+        512,
+        256
+      ],
+      "object_first_0x40_after_width_512": "c8d34000000000000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -3.7648918805643916e-05,
+            0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -2.144027348549571e-06
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            127.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            8.742277657347586e-08,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            255.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            3.764795110328123e-05,
+            -0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            255.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            64.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7114188075065613,
+            0.7027547359466553,
+            -0.004365224856883287
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            64.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            301.0187683105469,
+            102.41110229492188
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            213.1961669921875,
+            179.63430786132812
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            511.5,
+            -0.5000035762786865
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 2,
+      "flag": 0,
+      "label": "rotated_vertical_equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40cdb8",
+      "vtable_address_point": "0x40cdb8",
+      "method_addresses": {
+        "set_width_plus_68": "0x31b28c",
+        "project_ray_to_pixel_plus_80": "0x31b4cc",
+        "unproject_pixel_to_ray_plus_88": "0x31b408"
+      },
+      "configured_dimensions": [
+        512,
+        1024
+      ],
+      "object_first_0x40_after_width_512": "b8cd4000000000000002000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.9999952912330627,
+            9.412251529283822e-06,
+            0.0030679074116051197
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -1.2829800652980339e-05
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            511.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.0,
+            -8.742277657347586e-08,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            511.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            1023.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.9999952912330627,
+            -9.411741302756127e-06,
+            0.0030679074116051197
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            1023.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            256.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7049340605735779,
+            0.7092694640159607,
+            -0.0021760554518550634
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            256.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            511.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            341.7902526855469,
+            453.02947998046875
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            188.7860107421875,
+            626.9881591796875
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            255.5
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 2,
+      "flag": 1,
+      "label": "rotated_vertical_equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40cdb8",
+      "vtable_address_point": "0x40cdb8",
+      "method_addresses": {
+        "set_width_plus_68": "0x31b28c",
+        "project_ray_to_pixel_plus_80": "0x31b4cc",
+        "unproject_pixel_to_ray_plus_88": "0x31b408"
+      },
+      "configured_dimensions": [
+        512,
+        1024
+      ],
+      "object_first_0x40_after_width_512": "b8cd4000000000000002000000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.9999952912330627,
+            9.412251529283822e-06,
+            0.0030679074116051197
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -1.2829800652980339e-05
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            511.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.0,
+            -8.742277657347586e-08,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            511.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            1023.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.9999952912330627,
+            -9.411741302756127e-06,
+            0.0030679074116051197
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            1023.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            256.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7049340605735779,
+            0.7092694640159607,
+            -0.0021760554518550634
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            256.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            511.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            341.7902526855469,
+            453.02947998046875
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            188.7860107421875,
+            626.9881591796875
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            255.5
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 3,
+      "flag": 0,
+      "label": "linear_perspective",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d540",
+      "vtable_address_point": "0x40d540",
+      "method_addresses": {
+        "set_width_plus_68": "0x331690",
+        "project_ray_to_pixel_plus_80": "0x331c38",
+        "unproject_pixel_to_ray_plus_88": "0x331b54"
+      },
+      "configured_dimensions": [
+        512,
+        682
+      ],
+      "object_first_0x40_after_width_512": "40d5400000000000920a06403acd13433acd1343d8b3dd3bd8b3dd3b00807f430040aa4300020000aa0200000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -1.728667974472046,
+            2.303762912750244,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            340.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.0,
+            -0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            340.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            681.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            1.728667974472046,
+            -2.303762912750244,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            681.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            170.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.8626425266265869,
+            1.150189995765686,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            170.5
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            340.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            347.87603759765625,
+            285.0743713378906
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            171.04190063476562,
+            467.1871337890625
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": false,
+          "pixel": [
+            NaN,
+            Infinity
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 3,
+      "flag": 1,
+      "label": "linear_perspective",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d540",
+      "vtable_address_point": "0x40d540",
+      "method_addresses": {
+        "set_width_plus_68": "0x331690",
+        "project_ray_to_pixel_plus_80": "0x331c38",
+        "unproject_pixel_to_ray_plus_88": "0x331b54"
+      },
+      "configured_dimensions": [
+        512,
+        384
+      ],
+      "object_first_0x40_after_width_512": "40d5400000000000c2b83240128f3442128f3442217bb53c217bb53c00807f4300803f4300020000800100000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -5.660203456878662,
+            4.2423834800720215,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            1.52587890625e-05,
+            1.52587890625e-05
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            191.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.0,
+            -0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            191.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            383.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            5.660203456878662,
+            -4.2423834800720215,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            383.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            96.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -2.824563503265381,
+            2.1156535148620605,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            96.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            191.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            283.7123107910156,
+            174.57260131835938
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            229.70587158203125,
+            230.19119262695312
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": false,
+          "pixel": [
+            NaN,
+            Infinity
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 4,
+      "flag": 0,
+      "label": "fisheye",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d480",
+      "vtable_address_point": "0x40d480",
+      "method_addresses": {
+        "set_width_plus_68": "0x330b40",
+        "project_ray_to_pixel_plus_80": "0x331030",
+        "unproject_pixel_to_ray_plus_88": "0x330ec4"
+      },
+      "configured_dimensions": [
+        512,
+        512
+      ],
+      "object_first_0x40_after_width_512": "80d4400000000000db0f494083f9224383f92243db0fc93bdb0fc93b00807f4300807f4300020000000200000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": false,
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            255.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.0,
+            -0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            511.0
+          ],
+          "unproject_ok": false,
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            128.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -1.4115070104599,
+            1.4115070104599,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            128.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            343.51983642578125,
+            202.68809509277344
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            183.15557861328125,
+            364.01666259765625
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": false,
+          "pixel": [
+            255.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 4,
+      "flag": 1,
+      "label": "fisheye",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d480",
+      "vtable_address_point": "0x40d480",
+      "method_addresses": {
+        "set_width_plus_68": "0x330b40",
+        "project_ray_to_pixel_plus_80": "0x331030",
+        "unproject_pixel_to_ray_plus_88": "0x330ec4"
+      },
+      "configured_dimensions": [
+        512,
+        512
+      ],
+      "object_first_0x40_after_width_512": "80d4400000000000db0f494083f9224383f92243db0fc93bdb0fc93b00807f4300807f4300020000000200000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": false,
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            255.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            0.0,
+            -0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            511.0
+          ],
+          "unproject_ok": false,
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            128.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -1.4115070104599,
+            1.4115070104599,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            128.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            255.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            343.51983642578125,
+            202.68809509277344
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            183.15557861328125,
+            364.01666259765625
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": false,
+          "pixel": [
+            255.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "label": "equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d3c8",
+      "vtable_address_point": "0x40d3c8",
+      "method_addresses": {
+        "set_width_plus_68": "0x330668",
+        "project_ray_to_pixel_plus_80": "0x3308c0",
+        "unproject_pixel_to_ray_plus_88": "0x330800"
+      },
+      "configured_dimensions": [
+        512,
+        256
+      ],
+      "object_first_0x40_after_width_512": "c8d34000000000000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -3.7648918805643916e-05,
+            0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -2.144027348549571e-06
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            127.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            8.742277657347586e-08,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            255.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            3.764795110328123e-05,
+            -0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            255.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            64.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7114188075065613,
+            0.7027547359466553,
+            -0.004365224856883287
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            64.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            301.0187683105469,
+            102.41110229492188
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            213.1961669921875,
+            179.63430786132812
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            511.5,
+            -0.5000035762786865
+          ]
+        }
+      ]
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "label": "equirectangular",
+      "factory_camera": "0x78180000",
+      "vptr": "0x40d3c8",
+      "vtable_address_point": "0x40d3c8",
+      "method_addresses": {
+        "set_width_plus_68": "0x330668",
+        "project_ray_to_pixel_plus_80": "0x3308c0",
+        "unproject_pixel_to_ray_plus_88": "0x330800"
+      },
+      "configured_dimensions": [
+        512,
+        256
+      ],
+      "object_first_0x40_after_width_512": "c8d34000000000000002000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "samples": [
+        {
+          "pixel": [
+            0.0,
+            0.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -3.7648918805643916e-05,
+            0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            -5.705951934942277e-06,
+            -2.144027348549571e-06
+          ]
+        },
+        {
+          "pixel": [
+            255.5,
+            127.5
+          ],
+          "unproject_ok": true,
+          "ray": [
+            8.742277657347586e-08,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "pixel": [
+            511.0,
+            255.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            3.764795110328123e-05,
+            -0.999981164932251,
+            0.006135742645710707
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            511.0,
+            255.0
+          ]
+        },
+        {
+          "pixel": [
+            128.0,
+            64.0
+          ],
+          "unproject_ok": true,
+          "ray": [
+            -0.7114188075065613,
+            0.7027547359466553,
+            -0.004365224856883287
+          ],
+          "project_ok": true,
+          "roundtrip_pixel": [
+            128.0,
+            64.0
+          ]
+        }
+      ],
+      "direct_ray_projection": [
+        {
+          "ray": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            255.5,
+            127.5
+          ]
+        },
+        {
+          "ray": [
+            0.5,
+            0.3,
+            -0.8
+          ],
+          "project_ok": true,
+          "pixel": [
+            301.0187683105469,
+            102.41110229492188
+          ]
+        },
+        {
+          "ray": [
+            -0.4,
+            -0.6,
+            -0.7
+          ],
+          "project_ok": true,
+          "pixel": [
+            213.1961669921875,
+            179.63430786132812
+          ]
+        },
+        {
+          "ray": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "project_ok": true,
+          "pixel": [
+            511.5,
+            -0.5000035762786865
+          ]
+        }
+      ]
+    }
+  ]
+}

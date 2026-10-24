@@ -1,0 +1,1713 @@
+{
+  "summary": {
+    "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+    "compared_records": 64,
+    "max_absolute_float_error": 0.0,
+    "max_ray_absolute_float_error": 0.0,
+    "vertical_equirectangular_api_present": false,
+    "validity_checks": 64,
+    "valid_f32_scalar_comparisons": 228,
+    "raw_f32_bit_mismatches": 0,
+    "runtime_scope": "Unicorn executes the actual factory and camera methods. ELF allocators, constructors, vtables, setters, projection math and bounds are original. Imported libm PLT calls are host-Python math stubs rounded to f32."
+  },
+  "cases": [
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "native_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        127.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "native_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        255.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        64.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "native_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        255.5,
+        127.5
+      ],
+      "native_pixel": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.5,
+        0.3,
+        -0.8
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "native_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        -0.4,
+        -0.6,
+        -0.7
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "native_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "native_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "native_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        127.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "native_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        255.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        64.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "native_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        255.5,
+        127.5
+      ],
+      "native_pixel": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.5,
+        0.3,
+        -0.8
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "native_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        -0.4,
+        -0.6,
+        -0.7
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "native_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 0,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "native_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "native_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        127.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "native_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        255.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        64.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "native_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        255.5,
+        127.5
+      ],
+      "native_pixel": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.5,
+        0.3,
+        -0.8
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "native_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        -0.4,
+        -0.6,
+        -0.7
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "native_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "native_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "native_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        127.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "native_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        255.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        64.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "native_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        255.5,
+        127.5
+      ],
+      "native_pixel": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.5,
+        0.3,
+        -0.8
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "native_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        -0.4,
+        -0.6,
+        -0.7
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "native_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 1,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "native_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 2,
+      "type": "rotated_vertical_equirectangular",
+      "comparison": "no current Rust vertical-equirectangular API"
+    },
+    {
+      "selector": 2,
+      "type": "rotated_vertical_equirectangular",
+      "comparison": "no current Rust vertical-equirectangular API"
+    },
+    {
+      "selector": 3,
+      "flag": 0,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -1.728667974472046,
+        2.303762912750244,
+        -1.0
+      ],
+      "native_ray": [
+        -1.728667974472046,
+        2.303762912750244,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        0.0,
+        0.0
+      ],
+      "native_roundtrip": [
+        0.0,
+        0.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 0,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        340.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "native_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        340.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        340.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 0,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        681.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        1.728667974472046,
+        -2.303762912750244,
+        -1.0
+      ],
+      "native_ray": [
+        1.728667974472046,
+        -2.303762912750244,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        681.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        681.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 0,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        170.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.8626425266265869,
+        1.150189995765686,
+        -1.0
+      ],
+      "native_ray": [
+        -0.8626425266265869,
+        1.150189995765686,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        170.5
+      ],
+      "native_roundtrip": [
+        128.0,
+        170.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 1,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -5.660203456878662,
+        4.2423834800720215,
+        -1.0
+      ],
+      "native_ray": [
+        -5.660203456878662,
+        4.2423834800720215,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        1.52587890625e-05,
+        1.52587890625e-05
+      ],
+      "native_roundtrip": [
+        1.52587890625e-05,
+        1.52587890625e-05
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 1,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        191.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "native_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        191.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        191.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 1,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        383.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        5.660203456878662,
+        -4.2423834800720215,
+        -1.0
+      ],
+      "native_ray": [
+        5.660203456878662,
+        -4.2423834800720215,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        383.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        383.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 3,
+      "flag": 1,
+      "type": "linear_perspective",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        96.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -2.824563503265381,
+        2.1156535148620605,
+        -1.0
+      ],
+      "native_ray": [
+        -2.824563503265381,
+        2.1156535148620605,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        96.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        96.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 0,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": false,
+      "rust_ray": null,
+      "native_ray": null,
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": null,
+      "native_roundtrip": null,
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 0,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        255.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "native_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        255.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        255.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 0,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        511.0
+      ],
+      "native_unproject_ok": false,
+      "rust_ray": null,
+      "native_ray": null,
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": null,
+      "native_roundtrip": null,
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 0,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        128.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -1.4115070104599,
+        1.4115070104599,
+        -1.0
+      ],
+      "native_ray": [
+        -1.4115070104599,
+        1.4115070104599,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        128.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        128.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 1,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": false,
+      "rust_ray": null,
+      "native_ray": null,
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": null,
+      "native_roundtrip": null,
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 1,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        255.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "native_ray": [
+        0.0,
+        -0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        255.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        255.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 1,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        511.0
+      ],
+      "native_unproject_ok": false,
+      "rust_ray": null,
+      "native_ray": null,
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": null,
+      "native_roundtrip": null,
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 4,
+      "flag": 1,
+      "type": "fisheye",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        128.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -1.4115070104599,
+        1.4115070104599,
+        -1.0
+      ],
+      "native_ray": [
+        -1.4115070104599,
+        1.4115070104599,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        128.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        128.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "native_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        127.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "native_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        255.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        64.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "native_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        255.5,
+        127.5
+      ],
+      "native_pixel": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.5,
+        0.3,
+        -0.8
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "native_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        -0.4,
+        -0.6,
+        -0.7
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "native_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 0,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "native_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        0.0,
+        0.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        -3.7648918805643916e-05,
+        0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "native_roundtrip": [
+        -5.705951934942277e-06,
+        -2.144027348549571e-06
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        255.5,
+        127.5
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "native_ray": [
+        8.742277657347586e-08,
+        0.0,
+        -1.0
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "native_roundtrip": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        511.0,
+        255.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "native_ray": [
+        3.764795110328123e-05,
+        -0.999981164932251,
+        0.006135742645710707
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "native_roundtrip": [
+        511.0,
+        255.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "pixel -> ray -> pixel",
+      "pixel": [
+        128.0,
+        64.0
+      ],
+      "native_unproject_ok": true,
+      "rust_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "native_ray": [
+        -0.7114188075065613,
+        0.7027547359466553,
+        -0.004365224856883287
+      ],
+      "ray_max_abs_error": 0.0,
+      "rust_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "native_roundtrip": [
+        128.0,
+        64.0
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        255.5,
+        127.5
+      ],
+      "native_pixel": [
+        255.5,
+        127.5
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.5,
+        0.3,
+        -0.8
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "native_pixel": [
+        301.0187683105469,
+        102.41110229492188
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        -0.4,
+        -0.6,
+        -0.7
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "native_pixel": [
+        213.1961669921875,
+        179.63430786132812
+      ],
+      "pixel_max_abs_error": 0.0
+    },
+    {
+      "selector": 5,
+      "flag": 1,
+      "type": "equirectangular",
+      "path": "ray -> pixel",
+      "ray": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "native_project_ok": true,
+      "rust_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "native_pixel": [
+        511.5,
+        -0.5000035762786865
+      ],
+      "pixel_max_abs_error": 0.0
+    }
+  ]
+}

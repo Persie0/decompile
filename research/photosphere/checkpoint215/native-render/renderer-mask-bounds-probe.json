@@ -1,0 +1,638 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "target": "0x337ab8",
+  "interpretation": "Per-source projected coverage rectangles expanded by padding, clipped/wrapped to the panorama canvas, vertically intersected with the output clip, then left/top rounded down to even coordinates.",
+  "execution_scope": "Original target and rectangle loop execute in Unicorn. Only mapper callbacks at virtual slots +0x28/+0x50/+0x60/+0x48 are stubbed.",
+  "cases": [
+    {
+      "name": "nonwrap-even-leading-and-vertical-clip",
+      "inputs": {
+        "rectangles": [
+          [
+            2,
+            3,
+            7,
+            8
+          ]
+        ],
+        "clip": [
+          0,
+          1,
+          99,
+          20
+        ],
+        "padding": 2,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": false
+      },
+      "expected_output": [
+        [
+          0,
+          0,
+          9,
+          10
+        ]
+      ],
+      "native_output": [
+        [
+          0,
+          0,
+          9,
+          10
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": false
+        }
+      ],
+      "executed_native_instructions": 111,
+      "target_return_x0": "0x0"
+    },
+    {
+      "name": "nonwrap-left-canvas-clamp",
+      "inputs": {
+        "rectangles": [
+          [
+            0,
+            0,
+            4,
+            5
+          ]
+        ],
+        "clip": [
+          0,
+          2,
+          99,
+          40
+        ],
+        "padding": 3,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": false
+      },
+      "expected_output": [
+        [
+          0,
+          2,
+          7,
+          8
+        ]
+      ],
+      "native_output": [
+        [
+          0,
+          2,
+          7,
+          8
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": false
+        }
+      ],
+      "executed_native_instructions": 108,
+      "target_return_x0": "0x0"
+    },
+    {
+      "name": "nonwrap-right-bottom-clamp",
+      "inputs": {
+        "rectangles": [
+          [
+            94,
+            44,
+            99,
+            49
+          ]
+        ],
+        "clip": [
+          0,
+          0,
+          99,
+          47
+        ],
+        "padding": 8,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": false
+      },
+      "expected_output": [
+        [
+          86,
+          36,
+          99,
+          47
+        ]
+      ],
+      "native_output": [
+        [
+          86,
+          36,
+          99,
+          47
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": false
+        }
+      ],
+      "executed_native_instructions": 108,
+      "target_return_x0": "0x0"
+    },
+    {
+      "name": "wrap-negative-left-crossing",
+      "inputs": {
+        "rectangles": [
+          [
+            0,
+            20,
+            3,
+            25
+          ]
+        ],
+        "clip": [
+          0,
+          0,
+          99,
+          49
+        ],
+        "padding": 2,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": true
+      },
+      "expected_output": [
+        [
+          -2,
+          18,
+          5,
+          27
+        ]
+      ],
+      "native_output": [
+        [
+          -2,
+          18,
+          5,
+          27
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": true
+        }
+      ],
+      "executed_native_instructions": 108,
+      "target_return_x0": "0x1"
+    },
+    {
+      "name": "wrap-right-crossing",
+      "inputs": {
+        "rectangles": [
+          [
+            98,
+            20,
+            99,
+            25
+          ]
+        ],
+        "clip": [
+          0,
+          0,
+          99,
+          49
+        ],
+        "padding": 2,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": true
+      },
+      "expected_output": [
+        [
+          -4,
+          18,
+          1,
+          27
+        ]
+      ],
+      "native_output": [
+        [
+          -4,
+          18,
+          1,
+          27
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": true
+        }
+      ],
+      "executed_native_instructions": 109,
+      "target_return_x0": "0x1"
+    },
+    {
+      "name": "wrap-both-side-span",
+      "inputs": {
+        "rectangles": [
+          [
+            2,
+            20,
+            98,
+            25
+          ]
+        ],
+        "clip": [
+          0,
+          0,
+          99,
+          49
+        ],
+        "padding": 2,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": true
+      },
+      "expected_output": [
+        [
+          0,
+          18,
+          99,
+          27
+        ]
+      ],
+      "native_output": [
+        [
+          0,
+          18,
+          99,
+          27
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": true
+        }
+      ],
+      "executed_native_instructions": 113,
+      "target_return_x0": "0x1"
+    },
+    {
+      "name": "ordered-two-source-rectangles",
+      "inputs": {
+        "rectangles": [
+          [
+            8,
+            9,
+            13,
+            17
+          ],
+          [
+            81,
+            6,
+            89,
+            14
+          ]
+        ],
+        "clip": [
+          0,
+          4,
+          99,
+          44
+        ],
+        "padding": 1,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": false
+      },
+      "expected_output": [
+        [
+          6,
+          8,
+          14,
+          18
+        ],
+        [
+          80,
+          4,
+          90,
+          15
+        ]
+      ],
+      "native_output": [
+        [
+          6,
+          8,
+          14,
+          18
+        ],
+        [
+          80,
+          4,
+          90,
+          15
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 2
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 2
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": false
+        }
+      ],
+      "executed_native_instructions": 159,
+      "target_return_x0": "0x0"
+    },
+    {
+      "name": "clip-horizontal-fields-are-not-applied",
+      "inputs": {
+        "rectangles": [
+          [
+            8,
+            9,
+            13,
+            17
+          ]
+        ],
+        "clip": [
+          40,
+          4,
+          60,
+          44
+        ],
+        "padding": 1,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": false
+      },
+      "expected_output": [
+        [
+          6,
+          8,
+          14,
+          18
+        ]
+      ],
+      "native_output": [
+        [
+          6,
+          8,
+          14,
+          18
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": false
+        }
+      ],
+      "executed_native_instructions": 110,
+      "target_return_x0": "0x0"
+    },
+    {
+      "name": "wrap-distant-right-edge",
+      "inputs": {
+        "rectangles": [
+          [
+            70,
+            20,
+            98,
+            25
+          ]
+        ],
+        "clip": [
+          0,
+          0,
+          99,
+          49
+        ],
+        "padding": 2,
+        "canvas": [
+          100,
+          50
+        ],
+        "wrap": true
+      },
+      "expected_output": [
+        [
+          -32,
+          18,
+          0,
+          27
+        ]
+      ],
+      "native_output": [
+        [
+          -32,
+          18,
+          0,
+          27
+        ]
+      ],
+      "callbacks": [
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x28",
+          "return": [
+            100,
+            50
+          ]
+        },
+        {
+          "slot": "+0x50",
+          "return": 1
+        },
+        {
+          "slot": "+0x60",
+          "return": "dimension-state"
+        },
+        {
+          "slot": "+0x48",
+          "return": true
+        }
+      ],
+      "executed_native_instructions": 109,
+      "target_return_x0": "0x1"
+    }
+  ]
+}
