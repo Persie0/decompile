@@ -37,3 +37,7 @@ The live pipeline now uses the measured distance `1 << (max(levels,3)-1)` when t
 The final grouped Rust suite passes 351 checks across 17 targets; six focused JVM metering/repair policy tests pass locally. All 139 product blobs match source 04836bb71f02a901f193cab53323c661a40e5f8b. The first compile attempt lacked the copied new fixture; the path setup was corrected before the final complete run. Public Playground run 40048442582 validates both release JNI ABIs, full JVM/lint, APK/instrumentation and Android recovery/capture/service regressions. Its final result and merge pins are recorded with the source proof.
 
 Actual native source-camera/lens subtype and correction, upstream seam identity, YUV renderer integration, physical camera/exposure/sensor/timing, complete UI and exact encoding remain open. The output-width caller gap is closed; the original uploaded capture has not been rerendered or physically reproduced.
+
+## Final integration
+
+App PR20 merged at a8293331434263fc12ce80cb34a62ea6bfc28b54, including private diagnostics PR21. Public Playground run 40048442582 passed all release/JVM/lint/APK/alignment checks and 29/29 Android tests. The merged product contains the exact 139 blobs of tested source 04836bb71f02a901f193cab53323c661a40e5f8b. The independent nominal planner experiment found 16 rays without the full 3.5-degree edge margin at FOV 90x60/start pitch 15; those counts are tolerance violations rather than absent pixel proof. The stable saved layout remains intact and actual-footprint repair guidance handles observed gaps.
