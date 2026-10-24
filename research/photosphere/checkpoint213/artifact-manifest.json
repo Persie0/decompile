@@ -1,0 +1,26 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_sha": "1e2d2e9915e0b00163603a1dc752a3cbe83fc457",
+  "app_main": "eb2f92fdbbfaae1d226839b26a03a9f02cb91b58",
+  "files": {
+    "android-validation.json": "06ec0cf492b37b56a5c4003578e0661dcee0172e179d8176a942487b3f048e2b",
+    "benchmark_sampler.py": "23981a921423fb9847664c24144153c9534b17adec4d691a3ecf7c0d325bbf2e",
+    "implementation-plan.md": "cf527fbae1ca73108a7ba9152b0ca477d3462aebe23b02ccd348bb341d68b240",
+    "native-blend-bounds-fixtures.json": "42fe2c3ca6246a40cf0d582e52c55678e840838948b299c72f8939e5cf76f02a",
+    "native-fast-warp-fixtures.json": "fdbeb94e3c2da3a839a0e7ff0876ae254566d487ddc9592cf77fbee2b4f13bce",
+    "native-mapper-fixtures.json": "be7b39fb55bcda2a5bcd31b6145174871fda461b275c6c2110fb78cdfa87a5b3",
+    "native-sampler-fixtures.json": "0215e17d1310c701b09aafec114ab2019f0f931896a8067a7beeef03e37ece8f",
+    "native-static-results.json": "c021f4106c90ed6f60085e438862d7f088f8a89b17249dcdfcb392bc07157048",
+    "native_blend_bounds_probe.py": "6aae0b2935d4819c9117b40eca91a462115ef4057e2f7d6c44beda23bf73d381",
+    "native_fast_warp_probe.py": "438fa2d4a6d72edc8ab7a4c59356b170de2a485d843f9b0772be3edb36917331",
+    "native_mapper_probe.py": "a0e49a8764bdd00c063893eed37afd2deef6b6d07a405c01fd367e64e279d812",
+    "native_sampler_probe.py": "f3fae3ea42dbfdd2a2b76f050c0740319c52dc915b77fe7765a054b4f2b1e2d9",
+    "native_static_asserts.py": "e7f2b4365b2c6390fc8bffe147c7bcbd56a989f4a7bfd5e36e85f3ed85b78a26",
+    "progress-ledger.md": "05e534bfcc7d2707dd49f63995a65f1eb90efb094bc58f2d421fa485a1b1c39a",
+    "review.md": "2577d0a6992e266c189f701a5be002f377b8167a162ce483ef2211a1bc3925ab",
+    "runtime.py": "5e52e6f5e15b972b520aa44b9e21fcef444d0eef2a0d77b7f79d51dad41e7cf5",
+    "sampler-benchmark.json": "648c8dc2328d7895058b98b7d8ea24e7fbaf0d811b080a29cdf08511799a25f4",
+    "source-pin.json": "94f776ef7e63bc756eff4a6c955efb939169e0d1ec19957f9f9297747498e3f2",
+    "source-proof.json": "8dc146f9f5cca63ea5db4c717db7852fa6282ad612a2a1eb17578f1c005f5063"
+  }
+}
