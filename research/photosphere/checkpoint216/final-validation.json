@@ -1,0 +1,47 @@
+{
+  "app_main": "661b28b55b4b48afde61ef07ccd88616150c4dd2",
+  "app_feature_head": "6060f4d42b29e8263667f70f2d796643f5e9bcaf",
+  "tested_product_source": "c36220efb3bb6f522442b0cdab43df3910670d56",
+  "product_blobs": 143,
+  "product_mismatches": 0,
+  "merged_tree_identical_to_verified_feature": true,
+  "rust": {
+    "passed": 359,
+    "failed": 0,
+    "targets": 17
+  },
+  "android": {
+    "run": 40095281009,
+    "job": 120876088205,
+    "status": "success",
+    "instrumentation_passed": 29,
+    "instrumentation_failed": 0,
+    "release_jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "jvm": "passed",
+    "lint": "passed",
+    "apk": "passed",
+    "alignment_bytes": 16384
+  },
+  "native_worker": {
+    "cases": 9,
+    "sources": 10,
+    "point_callbacks": 552,
+    "sampler_calls": 1383,
+    "plane_snapshots": 100,
+    "final_rgb_bytes": 13890
+  },
+  "constructor": {
+    "cases": 2,
+    "field_mismatches": 0
+  },
+  "small_patch_exploration": {
+    "cases": 4,
+    "completed": 4,
+    "app_fixture_claim": false
+  },
+  "review": "author only; sequential work",
+  "full_1_to_1_parity": false
+}

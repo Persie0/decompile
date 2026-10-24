@@ -3,13 +3,33 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 3091,
-      "sha256": "d2f574272ac6672d0437ba7c9afbed339eba3a214360cb2b4efb5baccfd62a4f"
+      "bytes": 3975,
+      "sha256": "d84acd04fc82e613737dd96da52abf78c76c26456a01566e4e75e47140c603d3"
+    },
+    {
+      "path": "android-validation.json",
+      "bytes": 1259,
+      "sha256": "b03e66c0f128e7d0e3c7151553c543b59346f57a228a1fe09190de57c37b7595"
+    },
+    {
+      "path": "final-validation.json",
+      "bytes": 1111,
+      "sha256": "d3a84a027ad64ae7b88128a12200a8af4294b828e8bbe2d10a38b5662c7688bb"
     },
     {
       "path": "implementation-plan.md",
       "bytes": 1366,
       "sha256": "cb2bcd3407c4eb5a164778001a35328f45d3fabd605eeed913e33ff64d2adc14"
+    },
+    {
+      "path": "native-small-patch-domain.json",
+      "bytes": 1160,
+      "sha256": "90891b929455e2e9b3f9ca70a5c15eff5ea0ccb8341b2796d16703ba189b088d"
+    },
+    {
+      "path": "native-small-patch-probe.log",
+      "bytes": 800,
+      "sha256": "5ea4d86cac14a7d5973d3859d4031e6190ce1816fa04ef1a3d421e2a01623d4d"
     },
     {
       "path": "native-source-worker-fixtures.json",
@@ -32,6 +52,11 @@
       "sha256": "4a07a94b4ebd2b1e62db362f068439cb710fa2d9294c2fca6575903e59785ae1"
     },
     {
+      "path": "native_small_patch_probe.py",
+      "bytes": 1336,
+      "sha256": "f1cd4c78f25d8c2209fccc5c2ed9edfd9731c4133827bb115050337f6f86b585"
+    },
+    {
       "path": "native_source_worker_probe.py",
       "bytes": 6797,
       "sha256": "e7bda93bf0411637bdaada56545cd1ea6bf922a8a68fee737befa4e7505e1758"
@@ -43,18 +68,18 @@
     },
     {
       "path": "probe-validation.json",
-      "bytes": 449,
-      "sha256": "3cd9231a1b0f9c59c50c8be6355017fb12d2a569915127fc7e817e0deab27dd6"
+      "bytes": 610,
+      "sha256": "ba5d9c4f59fca6ace4da51e8ccc4f7d1678359b57e23fa10f93d45744fe51a11"
     },
     {
       "path": "product-review.md",
-      "bytes": 2272,
-      "sha256": "85eaaf6d6ac5e0abb359263ca98bed293894c4c5ba3c2a03ea851e900c70f67b"
+      "bytes": 2467,
+      "sha256": "d6c750d0edc60e2627f659e6f148e419addf184a7103d1900162f8dbc624ba68"
     },
     {
       "path": "progress-ledger.md",
-      "bytes": 960,
-      "sha256": "ca211fe48ae8e11ecff4d9a57d3c94f709c35dd243865a613a19e1e88d463160"
+      "bytes": 2769,
+      "sha256": "15592c6bee74a03fcece44d9ce3e2e2162584b9efbcc64ba6bfe13dd4ee729f5"
     },
     {
       "path": "requirements.txt",
@@ -68,13 +93,13 @@
     },
     {
       "path": "source-pin.json",
-      "bytes": 619,
-      "sha256": "930bcec6ae84adc09eb129aff3652a0aacb9c96d377e78e4ca7d1f48b93e9a1e"
+      "bytes": 926,
+      "sha256": "826eebf2bcc3763635aa0b1e60cf8bfc0e5120edcac61b8e30e2e1ffeaa94c1a"
     },
     {
       "path": "source-proof.json",
-      "bytes": 46326,
-      "sha256": "1e8665fc8259a906f49888e40e3cc14a962ba9c6e00d5e114a0f9714e137a3b3"
+      "bytes": 46581,
+      "sha256": "e2e798e92a62c09fe660262003105a51c428e5186e49544fb1afd500855c8590"
     }
   ]
 }

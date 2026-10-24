@@ -9,5 +9,11 @@
   "workflow": ".github/workflows/photosphere-native-worker-216.yml",
   "workflow_commit": "c1578bebe790cd57c988a7f30b7b86122229884b",
   "workflow_run": 40095281009,
-  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "app_merged_main": "661b28b55b4b48afde61ef07ccd88616150c4dd2",
+  "app_final_feature_head": "6060f4d42b29e8263667f70f2d796643f5e9bcaf",
+  "app_merged_tree": "e3619adafc2293060d4abda41d0c1028bb56dc20",
+  "merged_tree_identical_to_verified_feature": true,
+  "research_pr": 26,
+  "android_status": "success"
 }

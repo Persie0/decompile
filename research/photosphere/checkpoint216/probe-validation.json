@@ -19,5 +19,11 @@
     "cases": 2,
     "instructions": 50
   },
-  "product_blobs": 143
+  "product_blobs": 143,
+  "small_patch_exploration": {
+    "cases": 4,
+    "completed": 4,
+    "app_port_or_pixel_equivalence_claim": false,
+    "allocation_boundary_proof": false
+  }
 }
