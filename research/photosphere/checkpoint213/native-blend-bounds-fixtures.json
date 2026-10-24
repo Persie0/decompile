@@ -1,0 +1,1008 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "scope": "Driver WillItBlend/worker and geometry virtual methods controlled; original strip/crop and mask-bound arithmetic execute.",
+  "blend": [
+    {
+      "name": "small",
+      "canvas": [
+        10000,
+        10000
+      ],
+      "roi": [
+        2,
+        4,
+        1001,
+        203
+      ],
+      "will_blend": true,
+      "worker_result": false,
+      "returned": 1,
+      "calls": [
+        {
+          "rect": [
+            2,
+            4,
+            1001,
+            203
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            1000,
+            200
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            -9998,
+            4,
+            -8999,
+            203
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            1000,
+            200
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            10002,
+            4,
+            11001,
+            203
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            1000,
+            200
+          ],
+          "zero_left_columns": 0
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "canvas": [
+        10000,
+        10000
+      ],
+      "roi": [
+        0,
+        0,
+        2999,
+        1999
+      ],
+      "will_blend": true,
+      "worker_result": false,
+      "returned": 1,
+      "calls": [
+        {
+          "rect": [
+            0,
+            0,
+            2499,
+            1999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            2500,
+            2000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            -10000,
+            0,
+            -7501,
+            1999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            2500,
+            2000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            10000,
+            0,
+            12499,
+            1999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            2500,
+            2000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            2498,
+            0,
+            2999,
+            1999
+          ],
+          "mask_offset": [
+            2498,
+            0
+          ],
+          "mask_size": [
+            502,
+            2000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            -7502,
+            0,
+            -7001,
+            1999
+          ],
+          "mask_offset": [
+            2498,
+            0
+          ],
+          "mask_size": [
+            502,
+            2000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            12498,
+            0,
+            12999,
+            1999
+          ],
+          "mask_offset": [
+            2498,
+            0
+          ],
+          "mask_size": [
+            502,
+            2000
+          ],
+          "zero_left_columns": 2
+        }
+      ]
+    },
+    {
+      "name": "threshold_ten_million",
+      "canvas": [
+        20000,
+        10000
+      ],
+      "roi": [
+        0,
+        0,
+        5999,
+        999
+      ],
+      "will_blend": true,
+      "worker_result": false,
+      "returned": 1,
+      "calls": [
+        {
+          "rect": [
+            0,
+            0,
+            5999,
+            999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            6000,
+            1000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            -20000,
+            0,
+            -14001,
+            999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            6000,
+            1000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            20000,
+            0,
+            25999,
+            999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            6000,
+            1000
+          ],
+          "zero_left_columns": 0
+        }
+      ]
+    },
+    {
+      "name": "five_overlapping_strips",
+      "canvas": [
+        20000,
+        20000
+      ],
+      "roi": [
+        -4000,
+        0,
+        17999,
+        999
+      ],
+      "will_blend": true,
+      "worker_result": false,
+      "returned": 1,
+      "calls": [
+        {
+          "rect": [
+            -4000,
+            0,
+            999,
+            999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            5000,
+            1000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            -24000,
+            0,
+            -19001,
+            999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            5000,
+            1000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            16000,
+            0,
+            20999,
+            999
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            5000,
+            1000
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            998,
+            0,
+            5999,
+            999
+          ],
+          "mask_offset": [
+            4998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            -19002,
+            0,
+            -14001,
+            999
+          ],
+          "mask_offset": [
+            4998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            20998,
+            0,
+            25999,
+            999
+          ],
+          "mask_offset": [
+            4998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            5998,
+            0,
+            10999,
+            999
+          ],
+          "mask_offset": [
+            9998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            -14002,
+            0,
+            -9001,
+            999
+          ],
+          "mask_offset": [
+            9998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            25998,
+            0,
+            30999,
+            999
+          ],
+          "mask_offset": [
+            9998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            10998,
+            0,
+            15999,
+            999
+          ],
+          "mask_offset": [
+            14998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            -9002,
+            0,
+            -4001,
+            999
+          ],
+          "mask_offset": [
+            14998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            30998,
+            0,
+            35999,
+            999
+          ],
+          "mask_offset": [
+            14998,
+            0
+          ],
+          "mask_size": [
+            5002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            15998,
+            0,
+            17999,
+            999
+          ],
+          "mask_offset": [
+            19998,
+            0
+          ],
+          "mask_size": [
+            2002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            -4002,
+            0,
+            -2001,
+            999
+          ],
+          "mask_offset": [
+            19998,
+            0
+          ],
+          "mask_size": [
+            2002,
+            1000
+          ],
+          "zero_left_columns": 2
+        },
+        {
+          "rect": [
+            35998,
+            0,
+            37999,
+            999
+          ],
+          "mask_offset": [
+            19998,
+            0
+          ],
+          "mask_size": [
+            2002,
+            1000
+          ],
+          "zero_left_columns": 2
+        }
+      ]
+    },
+    {
+      "name": "will_false",
+      "canvas": [
+        100,
+        100
+      ],
+      "roi": [
+        2,
+        4,
+        51,
+        43
+      ],
+      "will_blend": false,
+      "worker_result": false,
+      "returned": 0,
+      "calls": []
+    },
+    {
+      "name": "worker_false",
+      "canvas": [
+        100,
+        100
+      ],
+      "roi": [
+        2,
+        4,
+        51,
+        43
+      ],
+      "will_blend": true,
+      "worker_result": false,
+      "returned": 1,
+      "calls": [
+        {
+          "rect": [
+            2,
+            4,
+            51,
+            43
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            50,
+            40
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            -98,
+            4,
+            -49,
+            43
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            50,
+            40
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            102,
+            4,
+            151,
+            43
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            50,
+            40
+          ],
+          "zero_left_columns": 0
+        }
+      ]
+    },
+    {
+      "name": "worker_true",
+      "canvas": [
+        100,
+        100
+      ],
+      "roi": [
+        2,
+        4,
+        51,
+        43
+      ],
+      "will_blend": true,
+      "worker_result": true,
+      "returned": 1,
+      "calls": [
+        {
+          "rect": [
+            2,
+            4,
+            51,
+            43
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            50,
+            40
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            -98,
+            4,
+            -49,
+            43
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            50,
+            40
+          ],
+          "zero_left_columns": 0
+        },
+        {
+          "rect": [
+            102,
+            4,
+            151,
+            43
+          ],
+          "mask_offset": [
+            0,
+            0
+          ],
+          "mask_size": [
+            50,
+            40
+          ],
+          "zero_left_columns": 0
+        }
+      ]
+    }
+  ],
+  "bounds": [
+    {
+      "name": "inside",
+      "rect": [
+        2,
+        1,
+        5,
+        4
+      ],
+      "clip": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "padding": 1,
+      "width": 8,
+      "height": 6,
+      "wrap": false,
+      "output": [
+        0,
+        0,
+        6,
+        5
+      ]
+    },
+    {
+      "name": "right_wrap",
+      "rect": [
+        7,
+        1,
+        8,
+        4
+      ],
+      "clip": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "padding": 1,
+      "width": 8,
+      "height": 6,
+      "wrap": true,
+      "output": [
+        -2,
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "name": "left_cross",
+      "rect": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "clip": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "padding": 1,
+      "width": 8,
+      "height": 6,
+      "wrap": true,
+      "output": [
+        -2,
+        0,
+        3,
+        5
+      ]
+    },
+    {
+      "name": "full_span",
+      "rect": [
+        -2,
+        1,
+        7,
+        4
+      ],
+      "clip": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "padding": 1,
+      "width": 8,
+      "height": 6,
+      "wrap": true,
+      "output": [
+        0,
+        0,
+        7,
+        5
+      ]
+    },
+    {
+      "name": "vertical_clip",
+      "rect": [
+        2,
+        -2,
+        5,
+        7
+      ],
+      "clip": [
+        0,
+        2,
+        6,
+        4
+      ],
+      "padding": 0,
+      "width": 8,
+      "height": 6,
+      "wrap": false,
+      "output": [
+        2,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "horizontal_clip_ignored",
+      "rect": [
+        2,
+        1,
+        5,
+        4
+      ],
+      "clip": [
+        4,
+        0,
+        4,
+        5
+      ],
+      "padding": 0,
+      "width": 8,
+      "height": 6,
+      "wrap": false,
+      "output": [
+        2,
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "zero_padding",
+      "rect": [
+        2,
+        2,
+        5,
+        4
+      ],
+      "clip": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "padding": 0,
+      "width": 8,
+      "height": 6,
+      "wrap": true,
+      "output": [
+        2,
+        2,
+        5,
+        4
+      ]
+    },
+    {
+      "name": "odd_negative_alignment",
+      "rect": [
+        -1,
+        1,
+        2,
+        4
+      ],
+      "clip": [
+        0,
+        0,
+        7,
+        5
+      ],
+      "padding": 0,
+      "width": 8,
+      "height": 6,
+      "wrap": true,
+      "output": [
+        -2,
+        0,
+        2,
+        4
+      ]
+    }
+  ],
+  "rounding": [
+    {
+      "points": [
+        [
+          -0.5,
+          -1.5
+        ],
+        [
+          -2.5,
+          359.5
+        ],
+        [
+          0.49999,
+          0.5
+        ],
+        [
+          1.5,
+          -0.50001
+        ]
+      ],
+      "first": [
+        0,
+        -1,
+        -2,
+        360,
+        0,
+        1,
+        2,
+        -1
+      ],
+      "second": [
+        -1090519040,
+        -1077936128,
+        -1071644672,
+        1135853568,
+        1056964272,
+        1056964608,
+        1069547520,
+        -1090518872
+      ]
+    },
+    {
+      "points": [
+        [
+          12.25,
+          40.75
+        ],
+        [
+          359.5,
+          179.5
+        ],
+        [
+          -3.6,
+          -4.4
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "first": [
+        12,
+        41,
+        360,
+        180,
+        -4,
+        -4,
+        0,
+        0
+      ],
+      "second": [
+        1094975488,
+        1109590016,
+        1135853568,
+        1127448576,
+        -1067030938,
+        -1064514355,
+        0,
+        0
+      ]
+    },
+    {
+      "points": [
+        [
+          -1.0001,
+          1.0001
+        ],
+        [
+          100.5,
+          -100.5
+        ],
+        [
+          16777214.0,
+          -16777214.0
+        ]
+      ],
+      "first": [
+        -1,
+        1,
+        101,
+        -100,
+        16777214,
+        -16777214
+      ],
+      "second": [
+        -1082129593,
+        1065354055,
+        1120468992,
+        -1027014656,
+        1266679806,
+        -880803842
+      ]
+    }
+  ]
+}

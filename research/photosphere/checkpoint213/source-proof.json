@@ -1,0 +1,10 @@
+{
+  "source_sha": "1e2d2e9915e0b00163603a1dc752a3cbe83fc457",
+  "product_blobs": 135,
+  "mismatches": [],
+  "checks": 346,
+  "failed": 0,
+  "targets": 17,
+  "command": "cargo test --locked --offline --all-targets",
+  "baseline_main": "b60b879a7d6403aec2213a65084f4fb0c520b1f5"
+}

@@ -1,0 +1,35 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "assertions": 21,
+  "state": {
+    "0x10": "blender",
+    "0x18": "DirectPixelMapper"
+  },
+  "direct_mapper": {
+    "0x08": "source rosette",
+    "0x10": "output camera"
+  },
+  "addresses": [
+    "0x31cabc",
+    "0x31cac0",
+    "0x31cac4",
+    "0x31cae4",
+    "0x31caf0",
+    "0x31cafc",
+    "0x31cb08",
+    "0x31cc8c",
+    "0x31cc90",
+    "0x31ccc8",
+    "0x31eccc",
+    "0x31ece8",
+    "0x33f414",
+    "0x33f41c",
+    "0x33f5a4",
+    "0x33f5bc",
+    "0x33f5d0",
+    "0x33f5e4",
+    "0x320200",
+    "0x33805c",
+    "0x338060"
+  ]
+}
