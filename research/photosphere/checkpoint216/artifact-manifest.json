@@ -1,0 +1,80 @@
+{
+  "scope": "Other checkpoint216 files; manifest excludes itself",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3091,
+      "sha256": "d2f574272ac6672d0437ba7c9afbed339eba3a214360cb2b4efb5baccfd62a4f"
+    },
+    {
+      "path": "implementation-plan.md",
+      "bytes": 1366,
+      "sha256": "cb2bcd3407c4eb5a164778001a35328f45d3fabd605eeed913e33ff64d2adc14"
+    },
+    {
+      "path": "native-source-worker-fixtures.json",
+      "bytes": 810102,
+      "sha256": "1e68656236b8a1d6d484fb4fecf832ddbfa5a892e822e0a59318f65e0eb03365"
+    },
+    {
+      "path": "native-source-worker-probe.log",
+      "bytes": 237,
+      "sha256": "0d39d623f9600e5bcfe11652e6a58f806cd9d5f0d0189f8509f061cb2064f392"
+    },
+    {
+      "path": "native-thread-contract.json",
+      "bytes": 5849,
+      "sha256": "156561c3960e89bc6cdc27d507c667eb71dabe39548555b8d3077c06b2f3a127"
+    },
+    {
+      "path": "native-thread-probe.log",
+      "bytes": 257,
+      "sha256": "4a07a94b4ebd2b1e62db362f068439cb710fa2d9294c2fca6575903e59785ae1"
+    },
+    {
+      "path": "native_source_worker_probe.py",
+      "bytes": 6797,
+      "sha256": "e7bda93bf0411637bdaada56545cd1ea6bf922a8a68fee737befa4e7505e1758"
+    },
+    {
+      "path": "native_thread_contract_probe.py",
+      "bytes": 1879,
+      "sha256": "72f115690c1a3ee39799257469d117b48b6650bd8ed3707c2367f249a6de648d"
+    },
+    {
+      "path": "probe-validation.json",
+      "bytes": 449,
+      "sha256": "3cd9231a1b0f9c59c50c8be6355017fb12d2a569915127fc7e817e0deab27dd6"
+    },
+    {
+      "path": "product-review.md",
+      "bytes": 2272,
+      "sha256": "85eaaf6d6ac5e0abb359263ca98bed293894c4c5ba3c2a03ea851e900c70f67b"
+    },
+    {
+      "path": "progress-ledger.md",
+      "bytes": 960,
+      "sha256": "ca211fe48ae8e11ecff4d9a57d3c94f709c35dd243865a613a19e1e88d463160"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "04d77af45bc8da83e1b18069eec9c10f7a767b1770237ba52c3434eaed63f3a1"
+    },
+    {
+      "path": "rust-all-targets.log",
+      "bytes": 57395,
+      "sha256": "a644d333612c78c09ea1d80184d3cbe131a758af63916876d491413751471690"
+    },
+    {
+      "path": "source-pin.json",
+      "bytes": 619,
+      "sha256": "930bcec6ae84adc09eb129aff3652a0aacb9c96d377e78e4ca7d1f48b93e9a1e"
+    },
+    {
+      "path": "source-proof.json",
+      "bytes": 46326,
+      "sha256": "1e8665fc8259a906f49888e40e3cc14a962ba9c6e00d5e114a0f9714e137a3b3"
+    }
+  ]
+}

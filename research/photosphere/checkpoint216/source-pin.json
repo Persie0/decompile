@@ -1,0 +1,13 @@
+{
+  "app_base": "307a7502956daca977699de12b2467dd7b63d692",
+  "research_base": "44d98cb7ccac2fb0895af9865b927c8f25119933",
+  "app_tested_source": "c36220efb3bb6f522442b0cdab43df3910670d56",
+  "app_tested_tree": "8adb82e800833208b5f07fb09ce20b52b19160ba",
+  "app_pr": 24,
+  "app_branch": "continuation/native-source-worker-216",
+  "public_runner": "Persie0/Playground",
+  "workflow": ".github/workflows/photosphere-native-worker-216.yml",
+  "workflow_commit": "c1578bebe790cd57c988a7f30b7b86122229884b",
+  "workflow_run": 40095281009,
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+}

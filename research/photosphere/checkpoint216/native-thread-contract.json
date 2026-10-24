@@ -1,0 +1,293 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "constructor": "0x31f140",
+  "argument_order": [
+    "thread_count",
+    "levels",
+    "wrap",
+    "contrast"
+  ],
+  "observations": [
+    {
+      "arguments": [
+        1,
+        4,
+        0,
+        2
+      ],
+      "observed": {
+        "threads": 1,
+        "levels": 4,
+        "contrast": 2,
+        "wrap": 0
+      }
+    },
+    {
+      "arguments": [
+        10,
+        4,
+        0,
+        0
+      ],
+      "observed": {
+        "threads": 10,
+        "levels": 4,
+        "contrast": 0,
+        "wrap": 0
+      }
+    }
+  ],
+  "instructions": [
+    {
+      "address": "0x31f140",
+      "mnemonic": "sub",
+      "operands": "sp, sp, #0x60"
+    },
+    {
+      "address": "0x31f144",
+      "mnemonic": "str",
+      "operands": "x30, [sp, #0x20]"
+    },
+    {
+      "address": "0x31f148",
+      "mnemonic": "stp",
+      "operands": "x24, x23, [sp, #0x30]"
+    },
+    {
+      "address": "0x31f14c",
+      "mnemonic": "stp",
+      "operands": "x22, x21, [sp, #0x40]"
+    },
+    {
+      "address": "0x31f150",
+      "mnemonic": "stp",
+      "operands": "x20, x19, [sp, #0x50]"
+    },
+    {
+      "address": "0x31f154",
+      "mnemonic": "mov",
+      "operands": "w20, w0"
+    },
+    {
+      "address": "0x31f158",
+      "mnemonic": "mov",
+      "operands": "w0, #0x2b8"
+    },
+    {
+      "address": "0x31f15c",
+      "mnemonic": "mov",
+      "operands": "w21, w3"
+    },
+    {
+      "address": "0x31f160",
+      "mnemonic": "mov",
+      "operands": "w22, w2"
+    },
+    {
+      "address": "0x31f164",
+      "mnemonic": "mov",
+      "operands": "w23, w1"
+    },
+    {
+      "address": "0x31f194",
+      "mnemonic": "strb",
+      "operands": "w22, [x0, #0xb]"
+    },
+    {
+      "address": "0x31f198",
+      "mnemonic": "add",
+      "operands": "x1, sp, #8"
+    },
+    {
+      "address": "0x31f19c",
+      "mnemonic": "stp",
+      "operands": "w23, w21, [x0, #0xc]"
+    },
+    {
+      "address": "0x31f250",
+      "mnemonic": "str",
+      "operands": "w20, [x0, #0x200]"
+    },
+    {
+      "address": "0x3234b4",
+      "mnemonic": "mov",
+      "operands": "x0, x26"
+    },
+    {
+      "address": "0x3234b8",
+      "mnemonic": "bl",
+      "operands": "#0x33e930"
+    },
+    {
+      "address": "0x3234bc",
+      "mnemonic": "str",
+      "operands": "xzr, [sp, #0x58]"
+    },
+    {
+      "address": "0x3234c0",
+      "mnemonic": "ldr",
+      "operands": "w6, [x25, #0x200]"
+    },
+    {
+      "address": "0x3234c4",
+      "mnemonic": "ldr",
+      "operands": "x8, [x0]"
+    },
+    {
+      "address": "0x3234c8",
+      "mnemonic": "add",
+      "operands": "x4, sp, #0x58"
+    },
+    {
+      "address": "0x3234cc",
+      "mnemonic": "mov",
+      "operands": "w1, #0xa"
+    },
+    {
+      "address": "0x3234d0",
+      "mnemonic": "mov",
+      "operands": "w2, w24"
+    },
+    {
+      "address": "0x3234d4",
+      "mnemonic": "mov",
+      "operands": "x3, x20"
+    },
+    {
+      "address": "0x3234d8",
+      "mnemonic": "ldr",
+      "operands": "x5, [sp, #0x18]"
+    },
+    {
+      "address": "0x3234dc",
+      "mnemonic": "ldr",
+      "operands": "x8, [x8, #0x10]"
+    },
+    {
+      "address": "0x3234e0",
+      "mnemonic": "mov",
+      "operands": "x7, x19"
+    },
+    {
+      "address": "0x3234e4",
+      "mnemonic": "mov",
+      "operands": "x26, x0"
+    },
+    {
+      "address": "0x3234e8",
+      "mnemonic": "blr",
+      "operands": "x8"
+    },
+    {
+      "address": "0x33ec44",
+      "mnemonic": "ldr",
+      "operands": "x27, [sp, #0x10]"
+    },
+    {
+      "address": "0x33ec48",
+      "mnemonic": "ldr",
+      "operands": "w21, [sp, #0xc]"
+    },
+    {
+      "address": "0x33ec4c",
+      "mnemonic": "cmp",
+      "operands": "w21, #1"
+    },
+    {
+      "address": "0x33ec50",
+      "mnemonic": "b.gt",
+      "operands": "#0x33ec94"
+    },
+    {
+      "address": "0x33ec54",
+      "mnemonic": "cmp",
+      "operands": "w8, #2"
+    },
+    {
+      "address": "0x33ec58",
+      "mnemonic": "b.lt",
+      "operands": "#0x33ed3c"
+    },
+    {
+      "address": "0x33ec5c",
+      "mnemonic": "mov",
+      "operands": "w23, wzr"
+    },
+    {
+      "address": "0x33ec60",
+      "mnemonic": "add",
+      "operands": "x5, sp, #0xe8"
+    },
+    {
+      "address": "0x33ec64",
+      "mnemonic": "mov",
+      "operands": "x0, x20"
+    },
+    {
+      "address": "0x33ec68",
+      "mnemonic": "mov",
+      "operands": "w1, w23"
+    },
+    {
+      "address": "0x33ec6c",
+      "mnemonic": "mov",
+      "operands": "w2, w22"
+    },
+    {
+      "address": "0x33ec70",
+      "mnemonic": "mov",
+      "operands": "x3, x27"
+    },
+    {
+      "address": "0x33ec74",
+      "mnemonic": "mov",
+      "operands": "x4, x19"
+    },
+    {
+      "address": "0x33ec78",
+      "mnemonic": "bl",
+      "operands": "#0x33eda4"
+    },
+    {
+      "address": "0x33ec7c",
+      "mnemonic": "ldr",
+      "operands": "w8, [x20, #0x34]"
+    },
+    {
+      "address": "0x33ec80",
+      "mnemonic": "add",
+      "operands": "w23, w23, #1"
+    },
+    {
+      "address": "0x33ec84",
+      "mnemonic": "sub",
+      "operands": "w8, w8, #1"
+    },
+    {
+      "address": "0x33ec88",
+      "mnemonic": "cmp",
+      "operands": "w23, w8"
+    },
+    {
+      "address": "0x33ec8c",
+      "mnemonic": "b.lt",
+      "operands": "#0x33ec60"
+    },
+    {
+      "address": "0x33ec90",
+      "mnemonic": "b",
+      "operands": "#0x33ed3c"
+    },
+    {
+      "address": "0x33ec94",
+      "mnemonic": "add",
+      "operands": "x0, sp, #0x58"
+    },
+    {
+      "address": "0x33ec98",
+      "mnemonic": "mov",
+      "operands": "w1, w21"
+    }
+  ],
+  "correction": "Checkpoint215 passed 10 as thread_count. Its pthread/futex failure was a ten-thread harness request; the native serial path is selected with thread_count <= 1. The composed worker probe uses exactly 1, with no synchronization replacements."
+}
