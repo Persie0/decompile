@@ -2,8 +2,11 @@
   "source": "d5851225e80ca5838e37887f1bf40d1c10900edc",
   "app_pr": 31,
   "validation_run": 40106170776,
-  "validation_status": "running",
+  "validation_status": "success",
   "previous_app_main": "052a902ba154e34958c8cf554cf3f414ccd84a87",
   "previous_research_main": "d602ee1fd94c4bd25eb74b5e3d4b54cb7a819eba",
-  "scope": "Android acquisition only; no Rust source changes"
+  "scope": "Android acquisition only; no Rust source changes",
+  "app_main": "797e0683b1aa404abbbd415245ce0d0b354c5dac",
+  "product_files_identical": 148,
+  "diagnostics_pr": 32
 }

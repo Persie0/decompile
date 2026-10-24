@@ -1,0 +1,232 @@
+TEXT 0xed630 0x30e234
+
+REGION 0x31a680 0x31a7c0
+0031a680: ret      
+0031a684: adrp     x1, #0x4e000
+0031a688: adrp     x3, #0x5e000
+0031a68c: add      x1, x1, #0xe56
+0031a690: add      x3, x3, #0xca3
+0031a694: add      x0, sp, #0xc0
+0031a698: mov      w2, #0x79
+0031a69c: mov      w4, #0x13
+0031a6a0: bl       #0x3b7378
+0031a6a4: add      x0, sp, #0xc0
+0031a6a8: bl       #0x3b73e0
+0031a6ac: add      x0, sp, #0x58
+0031a6b0: bl       #0x3f1cc4
+0031a6b4: add      x0, sp, #0x58
+0031a6b8: bl       #0x3f1c58
+0031a6bc: sub      sp, sp, #0xa0
+0031a6c0: str      d8, [sp, #0x70]
+0031a6c4: str      x30, [sp, #0x78]
+0031a6c8: stp      x22, x21, [sp, #0x80]
+0031a6cc: stp      x20, x19, [sp, #0x90]
+0031a6d0: cbz      x1, #0x31a824
+0031a6d4: ldr      x8, [x0]
+0031a6d8: stp      xzr, xzr, [sp, #0x60]
+0031a6dc: mov      x20, x1
+0031a6e0: add      x1, sp, #0x50
+0031a6e4: add      x2, sp, #0x68
+0031a6e8: fmov     s8, s0
+0031a6ec: ldr      x8, [x8, #0x10]
+0031a6f0: stp      xzr, xzr, [sp, #0x50]
+0031a6f4: blr      x8
+0031a6f8: mov      w19, w0
+0031a6fc: tbz      w0, #0, #0x31a7e0
+0031a700: ldr      x0, [sp, #0x68]
+0031a704: ldr      x8, [x0]
+0031a708: ldr      x8, [x8, #0x20]
+0031a70c: blr      x8
+0031a710: adrp     x22, #0x412000
+0031a714: ldr      x8, [sp, #0x68]
+0031a718: sub      w1, w0, #1
+0031a71c: add      x2, sp, #0x40
+0031a720: ldr      x22, [x22, #0x78]
+0031a724: mov      x0, x8
+0031a728: add      x9, x22, #0x10
+0031a72c: stp      x9, xzr, [sp, #0x40]
+0031a730: ldr      x9, [x8]
+0031a734: ldr      x9, [x9, #0x18]
+0031a738: blr      x9
+0031a73c: ldr      x8, [sp, #0x48]
+0031a740: fmov     s0, s8
+0031a744: add      x0, sp, #8
+0031a748: ldp      w21, w2, [x8, #8]
+0031a74c: mov      w1, w21
+0031a750: bl       #0x331344
+0031a754: ldr      x2, [sp, #0x68]
+0031a758: add      x0, sp, #8
+0031a75c: add      x1, sp, #0x50
+0031a760: str      xzr, [sp, #0x68]
+0031a764: bl       #0x3440ec
+0031a768: ldr      x8, [x20]
+0031a76c: str      x0, [x20]
+0031a770: cbz      x8, #0x31a788
+0031a774: ldr      x9, [x8]
+0031a778: mov      x0, x8
+0031a77c: ldr      x9, [x9, #8]
+0031a780: blr      x9
+0031a784: ldr      x0, [x20]
+0031a788: ldr      x8, [x0]
+0031a78c: mov      w1, w21
+0031a790: ldr      x8, [x8, #0x40]
+0031a794: blr      x8
+0031a798: adrp     x8, #0x40d000
+0031a79c: add      x8, x8, #0x530
+0031a7a0: ldr      x0, [sp, #0x38]
+0031a7a4: str      xzr, [sp, #0x38]
+0031a7a8: add      x8, x8, #0x10
+0031a7ac: str      x8, [sp, #8]
+0031a7b0: cbz      x0, #0x31a7c0
+0031a7b4: ldr      x8, [x0]
+0031a7b8: ldr      x8, [x8, #8]
+0031a7bc: blr      x8
+
+REGION 0x3440a0 0x344180
+003440a0: add      x1, x1, #0xec9
+003440a4: bl       #0xed9c8
+003440a8: ldr      x8, [x20]
+003440ac: mov      x21, x0
+003440b0: mov      x0, x20
+003440b4: ldr      x8, [x8, #0x20]
+003440b8: blr      x8
+003440bc: mov      w1, w0
+003440c0: mov      x0, x21
+003440c4: bl       #0xf2938
+003440c8: adrp     x1, #0x5a000
+003440cc: add      x1, x1, #0xd37
+003440d0: bl       #0xed9c8
+003440d4: ldp      x9, x8, [x19]
+003440d8: sub      x8, x8, x9
+003440dc: asr      x1, x8, #3
+003440e0: bl       #0x13b150
+003440e4: add      x0, sp, #0x20
+003440e8: bl       #0x3b73e0
+003440ec: sub      sp, sp, #0x60
+003440f0: stp      x30, x25, [sp, #0x20]
+003440f4: stp      x24, x23, [sp, #0x30]
+003440f8: stp      x22, x21, [sp, #0x40]
+003440fc: stp      x20, x19, [sp, #0x50]
+00344100: ldr      x8, [x2]
+00344104: mov      x21, x0
+00344108: mov      x0, x2
+0034410c: mov      x19, x2
+00344110: mov      x20, x1
+00344114: ldr      x8, [x8, #0x20]
+00344118: blr      x8
+0034411c: stp      xzr, xzr, [sp, #8]
+00344120: str      xzr, [sp, #0x18]
+00344124: cbz      w0, #0x344190
+00344128: sxtw     x24, w0
+0034412c: tbnz     w24, #0x1f, #0x3441d8
+00344130: lsl      x23, x24, #3
+00344134: mov      x0, x23
+00344138: bl       #0x3f19f4
+0034413c: add      x25, x0, x23
+00344140: mov      w1, wzr
+00344144: mov      x2, x23
+00344148: mov      x22, x0
+0034414c: str      x0, [sp, #8]
+00344150: str      x25, [sp, #0x18]
+00344154: bl       #0x3fbba0
+00344158: and      x8, x24, #0xffffffff
+0034415c: mov      x23, xzr
+00344160: lsl      x24, x8, #3
+00344164: str      x25, [sp, #0x10]
+00344168: ldr      x8, [x21]
+0034416c: mov      x0, x21
+00344170: ldr      x8, [x8, #0x10]
+00344174: blr      x8
+00344178: str      x0, [x22, x23]
+0034417c: add      x23, x23, #8
+
+REGION 0x331118 0x331250
+00331118: sub      sp, sp, #0x60
+0033111c: str      d8, [sp, #0x30]
+00331120: str      x30, [sp, #0x38]
+00331124: stp      x22, x21, [sp, #0x40]
+00331128: stp      x20, x19, [sp, #0x50]
+0033112c: adrp     x10, #0x8b000
+00331130: fmov     s8, s0
+00331134: add      x10, x10, #0x418
+00331138: mov      w9, #0x6469
+0033113c: mov      w20, w2
+00331140: mov      w21, w1
+00331144: mov      x19, x0
+00331148: mov      w8, #0x16
+0033114c: movk     w9, #0x6874, lsl #16
+00331150: ldr      x10, [x10]
+00331154: strb     wzr, [sp, #0x14]
+00331158: strb     w8, [sp, #8]
+0033115c: str      w9, [sp, #0x10]
+00331160: stur     x10, [sp, #9]
+00331164: tbnz     w1, #0x1f, #0x331248
+00331168: adrp     x10, #0x8b000
+0033116c: mov      w9, #0x6769
+00331170: add      x10, x10, #0x434
+00331174: mov      w8, #0x18
+00331178: movk     w9, #0x7468, lsl #16
+0033117c: strb     wzr, [sp, #0x15]
+00331180: ldr      x10, [x10]
+00331184: strb     w8, [sp, #8]
+00331188: stur     w9, [sp, #0x11]
+0033118c: stur     x10, [sp, #9]
+00331190: tbnz     w20, #0x1f, #0x33129c
+00331194: adrp     x9, #0x8b000
+00331198: mov      w8, #0x1a
+0033119c: add      x9, x9, #0x408
+003311a0: fcmp     s8, #0.0
+003311a4: strb     wzr, [sp, #0x16]
+003311a8: strb     w8, [sp, #8]
+003311ac: ldr      x10, [x9]
+003311b0: ldur     x9, [x9, #5]
+003311b4: stur     x10, [sp, #9]
+003311b8: stur     x9, [sp, #0xe]
+003311bc: b.mi     #0x3312f0
+003311c0: fmov     s0, w21
+003311c4: adrp     x8, #0x61000
+003311c8: fmov     v1.2s, #-1.00000000
+003311cc: fcvt     d2, s8
+003311d0: mov      x22, x19
+003311d4: mov      x0, x19
+003311d8: mov      v0.s[1], w20
+003311dc: ldr      d3, [x8, #0xae0]
+003311e0: stp      w21, w20, [x19, #0x24]
+003311e4: fmul     d2, d2, d3
+003311e8: scvtf    v0.2s, v0.2s
+003311ec: fadd     v0.2s, v0.2s, v1.2s
+003311f0: movi     v1.2s, #0x3f, lsl #24
+003311f4: fmul     v1.2s, v0.2s, v1.2s
+003311f8: fcvt     s0, d2
+003311fc: str      d1, [x22, #0x1c]!
+00331200: str      s0, [x19, #8]
+00331204: bl       #0x331954
+00331208: ldr      x0, [x19, #0x30]
+0033120c: cbz      x0, #0x331230
+00331210: ldur     d0, [x19, #0x24]
+00331214: add      x1, sp, #8
+00331218: mov      x2, x22
+0033121c: scvtf    v0.2s, v0.2s
+00331220: str      d0, [sp, #8]
+00331224: ldr      x8, [x0]
+00331228: ldr      x8, [x8, #0x18]
+0033122c: blr      x8
+00331230: ldp      x20, x19, [sp, #0x50]
+00331234: ldp      x22, x21, [sp, #0x40]
+00331238: ldr      x30, [sp, #0x38]
+0033123c: ldr      d8, [sp, #0x30]
+00331240: add      sp, sp, #0x60
+00331244: ret      
+00331248: adrp     x1, #0x53000
+0033124c: add      x0, sp, #0x20
+
+REGION 0x331344 0x331368
+00331344: adrp     x8, #0x40d000
+00331348: add      x8, x8, #0x530
+0033134c: str      xzr, [x0, #0x30]
+00331350: stur     xzr, [x0, #0xc]
+00331354: stur     xzr, [x0, #0x1c]
+00331358: add      x8, x8, #0x10
+0033135c: stur     xzr, [x0, #0x14]
+00331360: str      x8, [x0]
+00331364: b        #0x331118

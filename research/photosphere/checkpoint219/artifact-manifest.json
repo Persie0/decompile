@@ -3,8 +3,18 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 1938,
-      "sha256": "21bd3f1de9b333ed1207e6de3dd2a875ee74aa4b880cda73c212e0ef72e5c7b7"
+      "bytes": 2737,
+      "sha256": "350fbe646ce21d4ca9ba33f97fed26146e962bc61972b5a36747f9024364dfef"
+    },
+    {
+      "path": "android-emulator.log",
+      "bytes": 4515,
+      "sha256": "d482484d48f55dfbb71747cb9d31e88c180f37f9760b18bc165ad2ff7d3bce49"
+    },
+    {
+      "path": "android-source-metadata.log",
+      "bytes": 77,
+      "sha256": "6694b6f8ca5c41301990700a2454e06f85ccb58dcb451dc5c24ae8e1d3510abc"
     },
     {
       "path": "camera-investigation.md",
@@ -22,6 +32,56 @@
       "sha256": "ec31231866e621750ea87809c94110e23b51b9364f4aeef219121769eb011d41"
     },
     {
+      "path": "final-validation.json",
+      "bytes": 1030,
+      "sha256": "25646b0682b597f7e4678f5a419ef2df228f37bab3f2328782eda00fc21a6864"
+    },
+    {
+      "path": "implementation-plan.md",
+      "bytes": 1168,
+      "sha256": "42c82b572c560e77f34afa85407864ca342d4db4d4526a2597af50903f756c70"
+    },
+    {
+      "path": "native-camera/disasm.txt",
+      "bytes": 20605,
+      "sha256": "aacaad5a2fee724a7c175ede98666686c680a96cfd45e3852dcf2032976ea33d"
+    },
+    {
+      "path": "native-camera/fieldstores.py",
+      "bytes": 577,
+      "sha256": "e71acfefb535d17ac595d03ad864de4e9263b3450e168075ffebe8383434ca73"
+    },
+    {
+      "path": "native-camera/findings.md",
+      "bytes": 5047,
+      "sha256": "e496010cdc8d045b36648ce7b2ad197e3cb326cc86c08f8035df3659a04eedad"
+    },
+    {
+      "path": "native-camera/more.py",
+      "bytes": 318,
+      "sha256": "96444090f7d12846c77210a546d5beb28552817f783e52d93fc4a3362543b65f"
+    },
+    {
+      "path": "native-camera/more.txt",
+      "bytes": 7610,
+      "sha256": "09492d64af7d2827449673a265624271dcefb2c148990dfa741c30a373afe1b1"
+    },
+    {
+      "path": "native-camera/regions.py",
+      "bytes": 358,
+      "sha256": "502f4531e3c449d35e16740f8896434d7c3b3388368b4aebfba24ae5dc947a56"
+    },
+    {
+      "path": "native-camera/regions.txt",
+      "bytes": 7238,
+      "sha256": "dfba7e236c21e76328d46db5fc071685cb837a66c32ac90661c41e60421995f6"
+    },
+    {
+      "path": "native-camera/trace.py",
+      "bytes": 1200,
+      "sha256": "5e2752f7ea361ab8f2a31871dd24f9b4bd11e3a2d8f21f9aa9c8d66aed0152a2"
+    },
+    {
       "path": "parity-investigation.md",
       "bytes": 6924,
       "sha256": "c2d4cf6bb04ab9b671a6bfcb9e9cdea56c1b643dfc7b4a0058648045acd9c79f"
@@ -32,14 +92,19 @@
       "sha256": "328d8dbd4e8358752d427e32d7c1a4c9c6938d5bb8e14db99cf51bd4de2a138e"
     },
     {
+      "path": "review.md",
+      "bytes": 760,
+      "sha256": "f6b4a067fef26cb982e52cb63adce2598847181b389fa968be8982b878a55f98"
+    },
+    {
       "path": "seam-investigation.md",
       "bytes": 3659,
       "sha256": "9fea916b98a6706b9ab3f8bde33589c4846fc84e9b10bc9bedb311085f033b12"
     },
     {
       "path": "source-pin.json",
-      "bytes": 344,
-      "sha256": "90b2c572350027a0db6ea580385c7f0eab83f2f8f9ba7f181311ccf16c4b4f78"
+      "bytes": 460,
+      "sha256": "97bd089b19998ed847240dbd3500a2dd97610a62ff4fddd728caf756a5ef2946"
     }
   ]
 }

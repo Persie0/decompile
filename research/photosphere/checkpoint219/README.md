@@ -4,7 +4,7 @@ Six parallel Luna investigations reviewed coverage, exposure, seams, UI/service 
 
 The concrete production port moves automatic target-hit evaluation from a 50 ms UI timer to delivered Camera1 preview callbacks. UI rendering consumes cached guidance; reservation, durable source commit and actual-shutter rechecks are retained. Review caught that Camera1 one-shot preview callbacks replace continuous callbacks: completion now restores continuous callbacks before preview restart, while generation/camera guards ignore stale delivery and close clears callbacks.
 
-A new instrumentation regression requests two real emulator-camera JPEGs, requires a preview callback after each, and requires callbacks after camera reopen. Grouped Android validation is pending. No Rust source changed after checkpoint218's 366-pass group.
+A new instrumentation regression requests two emulator-camera JPEGs, requires a preview callback after each, and requires callbacks after camera reopen. Grouped Android validation passed all 30 instrumentation tests, both release JNI ABIs, JVM tests, lint, APK builds and 16KiB alignment. No Rust source changed after checkpoint218's 366-pass group.
 
 ## Evidence boundaries
 
@@ -15,3 +15,9 @@ A new instrumentation regression requests two real emulator-camera JPEGs, requir
 
 App PR: https://github.com/Persie0/PhotosphereCleanroom/pull/31
 Source: d5851225e80ca5838e37887f1bf40d1c10900edc
+
+## Additional original-code investigation
+
+The retained [camera investigation](native-camera/findings.md) identifies the constructor's unconditional null correction slot at object+0x30 and the initializer's exact null guard at 0x33120c. The caller at 0x31a750 subsequently enters an opaque provider/wrapper stage; no factory-selection or lens-correction semantics are inferred from that stage. Scripts and captured instruction evidence are retained privately.
+
+App PR31 and diagnostic PR32 are merged. App main is `797e0683b1aa404abbbd415245ce0d0b354c5dac`; all 148 product files match the tested source and the merged tree matches the verified feature tree. See [final validation](final-validation.json).
