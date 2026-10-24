@@ -1,0 +1,23 @@
+{
+  "app_base": "024a74f8f86f7cee4973e63e84ecb2fa88816cab",
+  "research_base": "3fff1d8b89a5bbf55076909b3fd6b5fdcbb0199e",
+  "app_tested_source": "43d17ccddb93a8e6b3f06f49c708df1b34c242ab",
+  "app_tested_tree": "07716a4575d01a0a5e27b22c21e99d0761a490f0",
+  "app_pr": 28,
+  "app_branch": "continuation/native-camera-reconstruction-218",
+  "public_runner": "Persie0/Playground",
+  "workflow": ".github/workflows/photosphere-camera-reconstruction-218.yml",
+  "workflow_commit": "bff55d67ca24891c9e223ad75edf8ae3bc1dbb33",
+  "workflow_run": 40103932978,
+  "preliminary_camera_source": "dd5c243991537e11286481c364dd24c860b1408f",
+  "preliminary_workflow_commit": "c2f95783284878d6fc508630fa8dcfd51339618d",
+  "preliminary_run": 40103094149,
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "full_gcam_parity": false,
+  "app_merged_main": "052a902ba154e34958c8cf554cf3f414ccd84a87",
+  "app_final_feature_head": "f80378b61acc99e6d02bf7b394be27b50a3657ac",
+  "app_merged_tree": "59b4749886d77432947f1d4a2a9033592ae9e4bb",
+  "merged_tree_identical_to_verified_feature": true,
+  "research_pr": 28,
+  "android_status": "success"
+}

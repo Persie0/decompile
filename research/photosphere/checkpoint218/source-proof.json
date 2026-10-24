@@ -1,0 +1,1189 @@
+{
+  "tested_commit": "43d17ccddb93a8e6b3f06f49c708df1b34c242ab",
+  "tested_tree": "07716a4575d01a0a5e27b22c21e99d0761a490f0",
+  "product_blobs": 147,
+  "mismatches": 0,
+  "scope": "All product files, excluding docs/ and .md",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 155,
+      "git_blob": "6e6e7421e37464549b82c21b859d51a054fc9968",
+      "remote_blob": "6e6e7421e37464549b82c21b859d51a054fc9968",
+      "sha256": "c9d3f9f037d17f6fcdf39a73481cf956c8e61744050aa2fc6b4302e72b1bc2fc",
+      "matches": true
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 20338,
+      "git_blob": "d43583f5c2f49148d742ff788eeb0c3a760e75f8",
+      "remote_blob": "d43583f5c2f49148d742ff788eeb0c3a760e75f8",
+      "sha256": "1728e7f667f644bd6cdffe74168e4222096f07eac0985a6df166d6e054f2d56b",
+      "matches": true
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 1074,
+      "git_blob": "1cb920e3337b73b4a3d642d62f8f2e6fa51ab056",
+      "remote_blob": "1cb920e3337b73b4a3d642d62f8f2e6fa51ab056",
+      "sha256": "142128618b2e4e40bb5b1d26dba4a360620196651c9944d9a9c039913f273f81",
+      "matches": true
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "bytes": 9109,
+      "git_blob": "22f1f1376137bad6b5b8b65264d6036f8bf44c78",
+      "remote_blob": "22f1f1376137bad6b5b8b65264d6036f8bf44c78",
+      "sha256": "09649864572efc620430a6304452800726a6284676f6903e1498caf0e47d7fc1",
+      "matches": true
+    },
+    {
+      "path": "LICENSE-MIT",
+      "bytes": 1064,
+      "git_blob": "6a373ce84eb4af387afcee38fc0dfc6bde6213ee",
+      "remote_blob": "6a373ce84eb4af387afcee38fc0dfc6bde6213ee",
+      "sha256": "3c0d66c22e7d880f91b39f0d4a269ab543175a28070ffca9d1f85b539fb1df34",
+      "matches": true
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "bytes": 940,
+      "git_blob": "6714ab8c93918bdeb581f512487707ddf78762f6",
+      "remote_blob": "6714ab8c93918bdeb581f512487707ddf78762f6",
+      "sha256": "4699d34d24a3fbe57e21613348ddaf027332b4ef72dd7089b3fcb6de9287cb55",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/CaptureCoverageTest.kt",
+      "bytes": 7176,
+      "git_blob": "683eda84e1686d85af8f868a183ef754d9abf66a",
+      "remote_blob": "683eda84e1686d85af8f868a183ef754d9abf66a",
+      "sha256": "bf5f3c022eec7a2b15b6a2bd2dc07e97a34cc6d6f3288d24b5b426152ae2b946",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/GuidanceOverlayTest.kt",
+      "bytes": 11222,
+      "git_blob": "5136746d8ed4caff510fc8456becfe861fa67c57",
+      "remote_blob": "5136746d8ed4caff510fc8456becfe861fa67c57",
+      "sha256": "2a081d786b8466846e409dc823311d5da5e075632247e1076016c1bcaee43858",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/NativeCaptureFlowTest.kt",
+      "bytes": 25980,
+      "git_blob": "e77d2a103964656ba5b24572199bf614f2c09548",
+      "remote_blob": "e77d2a103964656ba5b24572199bf614f2c09548",
+      "sha256": "75a37dee2b44dbd367ba9def1989df5ef2e515c19848b5e4e20267bc12595d7d",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/RenderServiceLifecycleTest.kt",
+      "bytes": 5116,
+      "git_blob": "4824fb2afc9abf296fa8ac9f5b7a013434e342c4",
+      "remote_blob": "4824fb2afc9abf296fa8ac9f5b7a013434e342c4",
+      "sha256": "947fc0264fe7e9a243a0931cf98a13a6245cd01928156d455f6a22911e45e9ce",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/SensorPoseTest.kt",
+      "bytes": 1321,
+      "git_blob": "f4cb82f431d6bf75e6dd4f2569e90054884ff579",
+      "remote_blob": "f4cb82f431d6bf75e6dd4f2569e90054884ff579",
+      "sha256": "e7fb0c044c126d49434eba09e96752966f5117a281ab8122dea23288feb83637",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "bytes": 1467,
+      "git_blob": "9daf62f2af1c1383d703976975501361888cd0bd",
+      "remote_blob": "9daf62f2af1c1383d703976975501361888cd0bd",
+      "sha256": "017ad62e3ac8acf71b16f17100fd1f1a6e7d96391d75b5ea64647802871557c1",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/AutofocusPolicy.kt",
+      "bytes": 769,
+      "git_blob": "13b8941cf65aa3595aa38870367e4808c901115f",
+      "remote_blob": "13b8941cf65aa3595aa38870367e4808c901115f",
+      "sha256": "854dd993e9c8f7797bc399cba58ebf3ed6c92a9d250eab2e8eb6f716750bf690",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt",
+      "bytes": 8971,
+      "git_blob": "3494946e6413386c1a0f9b70888c09f278cf8753",
+      "remote_blob": "3494946e6413386c1a0f9b70888c09f278cf8753",
+      "sha256": "c9bf706cecc68aa58405a05e2866eee233afe9fc5f36417362a6329500d31f57",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureActivity.kt",
+      "bytes": 29985,
+      "git_blob": "b176531bc0457959466cbef5f5645096cdfe4d2a",
+      "remote_blob": "b176531bc0457959466cbef5f5645096cdfe4d2a",
+      "sha256": "0e7fac0920426bee8b92bb122e3a0fc17669628848a3c0907264db87888dd12d",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureGeometry.kt",
+      "bytes": 6187,
+      "git_blob": "de7381414b5307bb8ccdeb4d1c2f6584d7eece0c",
+      "remote_blob": "de7381414b5307bb8ccdeb4d1c2f6584d7eece0c",
+      "sha256": "01b5e9bdba24f55be7b2c2d83e924e67431c6f92c2e4f684dee143c72824f3fa",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureSequence.kt",
+      "bytes": 1161,
+      "git_blob": "54208a0b89e7f5f010717c126fb9d506cb8791fc",
+      "remote_blob": "54208a0b89e7f5f010717c126fb9d506cb8791fc",
+      "sha256": "fe7f99645b944a923c575e7d8d2260c3b7081f6f0f39eecdc7873cf78e8d4b40",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureStore.kt",
+      "bytes": 14315,
+      "git_blob": "2cd82b9ac74b3b04688c8b8fd054e85af3e670d0",
+      "remote_blob": "2cd82b9ac74b3b04688c8b8fd054e85af3e670d0",
+      "sha256": "cc9ceb4952b3c20bdb553da9c77ab0ec2ee69dab9e8b3f7ee480123bdd1a09c6",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CoverageOrientationPolicy.kt",
+      "bytes": 2077,
+      "git_blob": "e0dcde2e79c4a3a3fcdc06222d56b67ca23cfa77",
+      "remote_blob": "e0dcde2e79c4a3a3fcdc06222d56b67ca23cfa77",
+      "sha256": "9e6862bec2c944f6cbad5c96ddeb431f0861ffaad60a08a0b8294580fe3b4881",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CoverageRepairPolicy.kt",
+      "bytes": 1149,
+      "git_blob": "3eca00d8ba840b77b2a93a5fc3dd5b401a5ca086",
+      "remote_blob": "3eca00d8ba840b77b2a93a5fc3dd5b401a5ca086",
+      "sha256": "404b90f21507a00a42effabf0aca407db8a343d4826afdaf91d06f51b52c9482",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/ExposureLockPolicy.kt",
+      "bytes": 771,
+      "git_blob": "5dbad323725f60ca4d4114ef7aae6eb9d3071225",
+      "remote_blob": "5dbad323725f60ca4d4114ef7aae6eb9d3071225",
+      "sha256": "b3a295c3185cddf6894b29cf6bf21c2e1c48d9a395b8f5b059a4830065494e48",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/GalleryPublisher.kt",
+      "bytes": 3519,
+      "git_blob": "2cd085b1eb4ee0d0f2de351235b7f12ade35e20b",
+      "remote_blob": "2cd085b1eb4ee0d0f2de351235b7f12ade35e20b",
+      "sha256": "78d711bca27717e99f4c2961e83a3f968535b3b042adc4ee306f0ea49d4504f1",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/GuidanceOverlay.kt",
+      "bytes": 10822,
+      "git_blob": "51bac2bbff561ebd705ca8312ce12b8228f8df98",
+      "remote_blob": "51bac2bbff561ebd705ca8312ce12b8228f8df98",
+      "sha256": "4c39fab039d5129217679c73aa8401898d09bf0b8d271d62e8a8be5d77f53c22",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/NativeEngine.kt",
+      "bytes": 2483,
+      "git_blob": "077f69305a681da43776375892fae64e139fdbac",
+      "remote_blob": "077f69305a681da43776375892fae64e139fdbac",
+      "sha256": "dcef78434e82accd34e00a43797d880ebc72dec2177abfa2426f3dccb0ed9132",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/OrientationFilter.kt",
+      "bytes": 6172,
+      "git_blob": "cf875166bada5df7d99d7bb76fa441ac73426980",
+      "remote_blob": "cf875166bada5df7d99d7bb76fa441ac73426980",
+      "sha256": "4663cd53373dac63b321eb59e3ed708ded3ba1b38f4f6a457a3f1528795d9577",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/RenderProgress.kt",
+      "bytes": 300,
+      "git_blob": "4e4c229f274bd57c0edafb390e609f3fb10290d4",
+      "remote_blob": "4e4c229f274bd57c0edafb390e609f3fb10290d4",
+      "sha256": "5e9b39363748c47c94d10e48ddf72e3d36c2d1db10a80a8499314aed21e8e89c",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/RenderService.kt",
+      "bytes": 12594,
+      "git_blob": "6cf48c7da9b5445916d938fbd59e68ff1b11578f",
+      "remote_blob": "6cf48c7da9b5445916d938fbd59e68ff1b11578f",
+      "sha256": "f0baf5b9a08e3173d7af6cd660b508f6d10d200914f52eddb311e77402836a57",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/ScreenGuidance.kt",
+      "bytes": 4024,
+      "git_blob": "d35af393176978460ae3fc4118dd67ffd4d84ba2",
+      "remote_blob": "d35af393176978460ae3fc4118dd67ffd4d84ba2",
+      "sha256": "4b4081f0432661e15c708c5c8aacbc3458ccf244fe24a37c56f1c7adbc1f6450",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/SensorPose.kt",
+      "bytes": 3962,
+      "git_blob": "a476064f57339768d31af9912c923b0bdb688229",
+      "remote_blob": "a476064f57339768d31af9912c923b0bdb688229",
+      "sha256": "d3500719924eacd54e6ca5530778d1298dd16e2b46bb33e2e848da24761f7b08",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/SensorPoseEstimator.kt",
+      "bytes": 2065,
+      "git_blob": "529e7fc6d4b27dd2cc892cb7f198eeb99293d57e",
+      "remote_blob": "529e7fc6d4b27dd2cc892cb7f198eeb99293d57e",
+      "sha256": "cf7b3b95a15384aea04d05c9decbe02a71d32392cd462dd51ab1dddf0ab819cd",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/res/values/ids.xml",
+      "bytes": 159,
+      "git_blob": "fe99d4b9f406455204fb9e80d0cbc47e2f97062d",
+      "remote_blob": "fe99d4b9f406455204fb9e80d0cbc47e2f97062d",
+      "sha256": "f06e7cf669ff909c70f93513330755d108ef96bdc4ae4fcc920dfc1b47b6ae5f",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "bytes": 4753,
+      "git_blob": "f954bbbc4c182dcb1783f2aff569ff8401ca8a11",
+      "remote_blob": "f954bbbc4c182dcb1783f2aff569ff8401ca8a11",
+      "sha256": "1a246d473db6bb7f059119f43051701f0e0922d20906189d7d9af801267c2658",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/AutofocusPolicyTest.kt",
+      "bytes": 1885,
+      "git_blob": "95347433dcb08b99ff9075168846eacf8c5c2faf",
+      "remote_blob": "95347433dcb08b99ff9075168846eacf8c5c2faf",
+      "sha256": "4bda448d64d44579f5bbc2924ff0478bc7b4526bfdaf83c0e0fd42b53d7f2d1d",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CaptureGeometryTest.kt",
+      "bytes": 7112,
+      "git_blob": "81b55c891686092a183e684d0127a6d31111f6a0",
+      "remote_blob": "81b55c891686092a183e684d0127a6d31111f6a0",
+      "sha256": "ef4df50c0490ac2ae2955a8a62ac43b977e211977e6b244bb260a7d539c21356",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CaptureSequenceTest.kt",
+      "bytes": 1202,
+      "git_blob": "a5768aba7a5c6e1e1efdf99544a5fda174e5ad92",
+      "remote_blob": "a5768aba7a5c6e1e1efdf99544a5fda174e5ad92",
+      "sha256": "90ea682b1cfecc78cf3839751cc48f9f741257d02e8cfab7d95dc23884976006",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CoverageOrientationPolicyTest.kt",
+      "bytes": 4728,
+      "git_blob": "c8cba707a80c0bac51d76f953c504dc0abe2dbb2",
+      "remote_blob": "c8cba707a80c0bac51d76f953c504dc0abe2dbb2",
+      "sha256": "daedac7d6455554bc917105a6ade2be555439d28fc567cb94f4b14ba1a93b4db",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CoverageRepairPolicyTest.kt",
+      "bytes": 1091,
+      "git_blob": "29b960c5901bf3f53319294d8291ca9d43394f7e",
+      "remote_blob": "29b960c5901bf3f53319294d8291ca9d43394f7e",
+      "sha256": "866917e55b7b9d06bdd3c41318e7f529b8d47131e12cad86623f2bd9ff4ec4cd",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/ExposureLockPolicyTest.kt",
+      "bytes": 1120,
+      "git_blob": "1c00b2080805b29504726eab8c5b96b7c304d827",
+      "remote_blob": "1c00b2080805b29504726eab8c5b96b7c304d827",
+      "sha256": "de182e78155900c0c11a827ed6416a7ea137815a94f9603ec71f118264849033",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/OrientationFilterTest.kt",
+      "bytes": 7704,
+      "git_blob": "adc860aee2ba61cd04a6cf537c172e34f62bcf0b",
+      "remote_blob": "adc860aee2ba61cd04a6cf537c172e34f62bcf0b",
+      "sha256": "75ee9ba6bbb4e3890e5cf8a6e9a6cff53524d90d8919b0c0a39dbc7675a05b2b",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/RenderProgressTest.kt",
+      "bytes": 515,
+      "git_blob": "db8f511f07079f3846084b2ac3f4d6a6c541c4bf",
+      "remote_blob": "db8f511f07079f3846084b2ac3f4d6a6c541c4bf",
+      "sha256": "8a00ceac76af83ad8901277aa4c96202485344c76c33d137e054acb2bc89aecc",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/ScreenGuidanceTest.kt",
+      "bytes": 5332,
+      "git_blob": "c15bc93900a9c0c1201453cf9e6c07b3e6ab6288",
+      "remote_blob": "c15bc93900a9c0c1201453cf9e6c07b3e6ab6288",
+      "sha256": "8990a4b964306cafe2d5eb9ded70640494de0d5bc49383e6e8b4cb3eb0c705d8",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/SensorPoseEstimatorTest.kt",
+      "bytes": 3623,
+      "git_blob": "c1cab225de8480f6c8698978dd59727b3c2da620",
+      "remote_blob": "c1cab225de8480f6c8698978dd59727b3c2da620",
+      "sha256": "22cf6fb962e880dd16f3b764211255c0e59303a6f2ae42c25e6165d1fd62c850",
+      "matches": true
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "bytes": 142,
+      "git_blob": "c7ad7549e74f63b6958ba4e171cc08161976da49",
+      "remote_blob": "c7ad7549e74f63b6958ba4e171cc08161976da49",
+      "sha256": "50425357e4449207a6e3098fa4f4dc66864a870859025051fc809589ddb858df",
+      "matches": true
+    },
+    {
+      "path": "android/gradle.properties",
+      "bytes": 100,
+      "git_blob": "2430f7ad2eea8cb2f5f18dc918246e09626d8687",
+      "remote_blob": "2430f7ad2eea8cb2f5f18dc918246e09626d8687",
+      "sha256": "e43a00491832254a35cf5a979ef6de17f78c4e159d446be39319d2e3d3e46325",
+      "matches": true
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43504,
+      "git_blob": "2c3521197d7c4586c843d1d3e9090525f1898cde",
+      "remote_blob": "2c3521197d7c4586c843d1d3e9090525f1898cde",
+      "sha256": "498495120a03b9a6ab5d155f5de3c8f0d986a449153702fb80fc80e134484f17",
+      "matches": true
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 250,
+      "git_blob": "09523c0e5490700d1a647ecf95309b5f7f9a8199",
+      "remote_blob": "09523c0e5490700d1a647ecf95309b5f7f9a8199",
+      "sha256": "3d91f0932da99885c41e9dc4e85c9f9a2d3bfef4f0ad87473014dc0827a94884",
+      "matches": true
+    },
+    {
+      "path": "android/gradlew",
+      "bytes": 8762,
+      "git_blob": "f5feea6d6b116baaca5a2642d4d9fa1f47d574a7",
+      "remote_blob": "f5feea6d6b116baaca5a2642d4d9fa1f47d574a7",
+      "sha256": "a3648413b47ef77af21d5ebc36c687c7d103aaef3e17f33de7d4f080a6f300a3",
+      "matches": true
+    },
+    {
+      "path": "android/gradlew.bat",
+      "bytes": 2966,
+      "git_blob": "9b42019c7915b971238526075306ffba3b666dd5",
+      "remote_blob": "9b42019c7915b971238526075306ffba3b666dd5",
+      "sha256": "57931b17dd228e5c24dac90e815d0bf82477e831a4618dfab4136f5446b42a9f",
+      "matches": true
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "bytes": 273,
+      "git_blob": "f46ee07b0eb27266908425845c627a802498e859",
+      "remote_blob": "f46ee07b0eb27266908425845c627a802498e859",
+      "sha256": "de63777c24e5180ef5d7689e8720b6a35b4ff17d2305a71f9ae341f36b39cc59",
+      "matches": true
+    },
+    {
+      "path": "bindings/android/PhotoSphereNative.kt",
+      "bytes": 2003,
+      "git_blob": "51508137be48fe916ef184977157354108ba071c",
+      "remote_blob": "51508137be48fe916ef184977157354108ba071c",
+      "sha256": "cb8cc86ec092e1112136fc8cadb5f27ea23613cf96b30bd74d136d976ae84a4d",
+      "matches": true
+    },
+    {
+      "path": "bindings/ios/PhotoSphereRust.swift",
+      "bytes": 5653,
+      "git_blob": "5a96323e55ae9f708e1f838a793e841f2b23c7bc",
+      "remote_blob": "5a96323e55ae9f708e1f838a793e841f2b23c7bc",
+      "sha256": "66cf56fe30e2af4fda5e212c49f02c887c1f97ee46c3b401721fcc853f690ab3",
+      "matches": true
+    },
+    {
+      "path": "examples/crop_workspace_probe.rs",
+      "bytes": 6342,
+      "git_blob": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "remote_blob": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "sha256": "003250fa2aba7f9506c1b26426a2f17562251d0a29414bc7759a9db1932fee63",
+      "matches": true
+    },
+    {
+      "path": "examples/mobile_bench.rs",
+      "bytes": 4795,
+      "git_blob": "2ee5adfd0610df3609640df0c4f91431b960436b",
+      "remote_blob": "2ee5adfd0610df3609640df0c4f91431b960436b",
+      "sha256": "a96ad26ad0d31280be04cd77721e093a163150cca55921dacefac82282bb268c",
+      "matches": true
+    },
+    {
+      "path": "examples/phone_source_bench.rs",
+      "bytes": 3150,
+      "git_blob": "08aff2f5772667f9cbc99c90edfc6d7c7e4ba321",
+      "remote_blob": "08aff2f5772667f9cbc99c90edfc6d7c7e4ba321",
+      "sha256": "af8467c7a38a0072fe977a5b91080cab7d675f539644cdb5cbc3790fd203b7f9",
+      "matches": true
+    },
+    {
+      "path": "examples/quality_compare.rs",
+      "bytes": 10134,
+      "git_blob": "7683d40cf3c4ad61a4aab01789e7d5006f30ff8a",
+      "remote_blob": "7683d40cf3c4ad61a4aab01789e7d5006f30ff8a",
+      "sha256": "94e05d8e1ab40397eef8c1c21d73feea1ce418ab36be95502e43af560a127250",
+      "matches": true
+    },
+    {
+      "path": "examples/stitch_session.rs",
+      "bytes": 5999,
+      "git_blob": "5e930de8ea6ccdf37d06773c6ae13d45c838534d",
+      "remote_blob": "5e930de8ea6ccdf37d06773c6ae13d45c838534d",
+      "sha256": "dd049c40bb0e565a708711ede6b7b0c82330ab84bb3676cecc01e6f20e46c61c",
+      "matches": true
+    },
+    {
+      "path": "examples/stitch_speed.rs",
+      "bytes": 3159,
+      "git_blob": "13aead2d2e0cbe3497a13a9b5166a80b382cca70",
+      "remote_blob": "13aead2d2e0cbe3497a13a9b5166a80b382cca70",
+      "sha256": "5a06482cbbcebb28597425302825bbc81c08de16ced9477def692baf9852641a",
+      "matches": true
+    },
+    {
+      "path": "examples/synthetic_bench.rs",
+      "bytes": 7613,
+      "git_blob": "3081e4d570c96046482c552ad54df484f8736586",
+      "remote_blob": "3081e4d570c96046482c552ad54df484f8736586",
+      "sha256": "4baad595ae594b7573d06a7934988a93901122d35e5b7365ad4aa33975264872",
+      "matches": true
+    },
+    {
+      "path": "include/photosphere.h",
+      "bytes": 3656,
+      "git_blob": "4b554db36927a317613013e4e8d4f3dadbbd7691",
+      "remote_blob": "4b554db36927a317613013e4e8d4f3dadbbd7691",
+      "sha256": "9afca0f4bc751cc9e3e89b4d1c0950be80c87bc0dfb2a77a17714dee584eee70",
+      "matches": true
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "bytes": 76,
+      "git_blob": "72986df034fd5b8ee67af390440ae2d4242a818d",
+      "remote_blob": "72986df034fd5b8ee67af390440ae2d4242a818d",
+      "sha256": "7c3650fd9cfa530cec6a61d25602726381988a08b5ebf118fa1ef2b35d5cf609",
+      "matches": true
+    },
+    {
+      "path": "src/alignment.rs",
+      "bytes": 142247,
+      "git_blob": "b36c5cad02a83eb42491ae323f5259ff2ee34163",
+      "remote_blob": "b36c5cad02a83eb42491ae323f5259ff2ee34163",
+      "sha256": "3d5a68123796ca55edce71b9a20a9f32575887e4356b717d58188b55b0cfde87",
+      "matches": true
+    },
+    {
+      "path": "src/android_jni.rs",
+      "bytes": 7392,
+      "git_blob": "ed07c0e6ac69af089492fca790fd98cebd9d3932",
+      "remote_blob": "ed07c0e6ac69af089492fca790fd98cebd9d3932",
+      "sha256": "3083e340e6be20779192a1e8bdc3612af55d23c030d554b5946aa829a46a77fb",
+      "matches": true
+    },
+    {
+      "path": "src/camera_models.rs",
+      "bytes": 11314,
+      "git_blob": "772332ca7afc496c60feb45a6462e0f7965b2be2",
+      "remote_blob": "772332ca7afc496c60feb45a6462e0f7965b2be2",
+      "sha256": "f8410b004e675f231d4bc2ad7ec56d79a4011c25c8489a9ef03f7615d5c64050",
+      "matches": true
+    },
+    {
+      "path": "src/capture.rs",
+      "bytes": 10945,
+      "git_blob": "15725186299f3d35a78bbf3b67cc078ca8b8a3e7",
+      "remote_blob": "15725186299f3d35a78bbf3b67cc078ca8b8a3e7",
+      "sha256": "d06fdb062bf0e9c01dc95a9e704bab4836b92ca9723e85259076c2875f8e6876",
+      "matches": true
+    },
+    {
+      "path": "src/capture_coverage.rs",
+      "bytes": 13117,
+      "git_blob": "9c4c250618234eb5960a5c0c166aa48e51a26485",
+      "remote_blob": "9c4c250618234eb5960a5c0c166aa48e51a26485",
+      "sha256": "84b0bbed4a978291fad538ecb72573728d00473d6479a40dc10c433571de348e",
+      "matches": true
+    },
+    {
+      "path": "src/error.rs",
+      "bytes": 1236,
+      "git_blob": "2838e41a685d0a03f9dbbefcd3a90a9495547a26",
+      "remote_blob": "2838e41a685d0a03f9dbbefcd3a90a9495547a26",
+      "sha256": "aa01a25d08a5eb2164da426fd2cfcfc69cad5daf963900421cddb5001d9509b8",
+      "matches": true
+    },
+    {
+      "path": "src/ffi.rs",
+      "bytes": 78595,
+      "git_blob": "44572bb1c07b69924b8c6b5e6cce25d52daf9c4d",
+      "remote_blob": "44572bb1c07b69924b8c6b5e6cce25d52daf9c4d",
+      "sha256": "2da213349ac5ac4954e903a108506a3c2ab4f3c6f996d64914a0bc595a4db58a",
+      "matches": true
+    },
+    {
+      "path": "src/fixed_point.rs",
+      "bytes": 41264,
+      "git_blob": "d70abde4c43034bf2fa83180fa1051b0c971f363",
+      "remote_blob": "d70abde4c43034bf2fa83180fa1051b0c971f363",
+      "sha256": "7be00ed9ea4e18f79c1dc6a1c2ec4c32ce6e0189b01dbb11558e0ddd1ff2a3c4",
+      "matches": true
+    },
+    {
+      "path": "src/google_lightcycle.rs",
+      "bytes": 19179,
+      "git_blob": "3fe6287b4f8a0f8b0951fc3887240fb7682ddaf6",
+      "remote_blob": "3fe6287b4f8a0f8b0951fc3887240fb7682ddaf6",
+      "sha256": "fbfba1ae1e20f4cbf16041ce440b29a2cafbffa11fbc65d125b00d9a07adb858",
+      "matches": true
+    },
+    {
+      "path": "src/gpano.rs",
+      "bytes": 21295,
+      "git_blob": "e5a021f4ac113ea710650afc21fa1f9f9b61fcda",
+      "remote_blob": "e5a021f4ac113ea710650afc21fa1f9f9b61fcda",
+      "sha256": "6b95c1d8cc5286c0dcd80724a51fc406a2b29c62a654af1f7f675595a3fb6577",
+      "matches": true
+    },
+    {
+      "path": "src/java_metadata.rs",
+      "bytes": 2310,
+      "git_blob": "278e7fdb4990ebdf18803cd2a30f77d7c8bae16d",
+      "remote_blob": "278e7fdb4990ebdf18803cd2a30f77d7c8bae16d",
+      "sha256": "d4642686c7221548e717eb01d9fee92a207e0c033a320778927b3c48f45339e6",
+      "matches": true
+    },
+    {
+      "path": "src/lib.rs",
+      "bytes": 3717,
+      "git_blob": "e20cd7864c5d1942ed14ee280648fbba9eac31d8",
+      "remote_blob": "e20cd7864c5d1942ed14ee280648fbba9eac31d8",
+      "sha256": "f328dc55a51a00077b37ea51d6ddd3a1f64c87e87c4f03dc7e9557c314183bd7",
+      "matches": true
+    },
+    {
+      "path": "src/multiband.rs",
+      "bytes": 11004,
+      "git_blob": "2e98d6d9719c22967e9b42b1b7f6de6fee1f802e",
+      "remote_blob": "2e98d6d9719c22967e9b42b1b7f6de6fee1f802e",
+      "sha256": "523fdeae4830e99a040a0f58ca503fb409ea04ad7fdaaaf4c032aaedd6c64ba7",
+      "matches": true
+    },
+    {
+      "path": "src/native_accumulation.rs",
+      "bytes": 26135,
+      "git_blob": "03349b77daa8b56c627d58ad96ac64e398cef89d",
+      "remote_blob": "03349b77daa8b56c627d58ad96ac64e398cef89d",
+      "sha256": "479df71fd0192ed5369c1b1ab6270d06a7dbb838a1daf1e03ef49e9deefb9314",
+      "matches": true
+    },
+    {
+      "path": "src/native_blend.rs",
+      "bytes": 20117,
+      "git_blob": "ab91e1686eeeb942a951f0329a41f873caa68803",
+      "remote_blob": "ab91e1686eeeb942a951f0329a41f873caa68803",
+      "sha256": "84d42254ebed14d869781c69ecff31b96de9afd5f223312fc7709db614d8a578",
+      "matches": true
+    },
+    {
+      "path": "src/native_blend_plan.rs",
+      "bytes": 7072,
+      "git_blob": "776e0f2449c8486ae60580d50134b832ce157926",
+      "remote_blob": "776e0f2449c8486ae60580d50134b832ce157926",
+      "sha256": "f97a74c78fd8dbe45c67ae63861e75cdd7da60206b9d4eca5f85d3b1f4d66043",
+      "matches": true
+    },
+    {
+      "path": "src/native_canvas.rs",
+      "bytes": 19204,
+      "git_blob": "b1c71785149b50e1080c7f095c36d261e2b107a7",
+      "remote_blob": "b1c71785149b50e1080c7f095c36d261e2b107a7",
+      "sha256": "0a1cebe585f161b039fb9adcf866deae0247f919b71b055b36dd2fe8cdefe214",
+      "matches": true
+    },
+    {
+      "path": "src/native_chroma.rs",
+      "bytes": 10024,
+      "git_blob": "b323ff6b2cf8ec8c4525a30b9ff0d783b2c5d5c2",
+      "remote_blob": "b323ff6b2cf8ec8c4525a30b9ff0d783b2c5d5c2",
+      "sha256": "93e72a4d0ca5ec4d8f9fced10cbcc09e2a7ef94bf2362a581b91fd32d1a82717",
+      "matches": true
+    },
+    {
+      "path": "src/native_color.rs",
+      "bytes": 16912,
+      "git_blob": "ab1cab4b2875145a56aca4ac6eb35abc969bfd07",
+      "remote_blob": "ab1cab4b2875145a56aca4ac6eb35abc969bfd07",
+      "sha256": "d7a27f7a8e308435002d12ead00690398d33f68fce94cfcf4891f3c33038ca28",
+      "matches": true
+    },
+    {
+      "path": "src/native_color_pyramid.rs",
+      "bytes": 16757,
+      "git_blob": "9086feec70733db11f9d175ec5a03def6153e882",
+      "remote_blob": "9086feec70733db11f9d175ec5a03def6153e882",
+      "sha256": "e04d2bff2aae76224679f7403989a7dee08eb5bfc6cf2277b541f0b23a527b28",
+      "matches": true
+    },
+    {
+      "path": "src/native_linear_camera.rs",
+      "bytes": 13531,
+      "git_blob": "4367377789aa213f6284fb9c1e0851308a1b40bf",
+      "remote_blob": "4367377789aa213f6284fb9c1e0851308a1b40bf",
+      "sha256": "89d88535cf642504a057bdd40653f05aee6612b194c9e45647284325c3f789e2",
+      "matches": true
+    },
+    {
+      "path": "src/native_mask_bounds.rs",
+      "bytes": 4075,
+      "git_blob": "8fea7837065d38cc7229e234a2f405f3618c164e",
+      "remote_blob": "8fea7837065d38cc7229e234a2f405f3618c164e",
+      "sha256": "008f7a9cf4d590312a21bf6249f107ea0fbb010dee8e035f3785a06797d3f516",
+      "matches": true
+    },
+    {
+      "path": "src/native_occupancy.rs",
+      "bytes": 16508,
+      "git_blob": "676baceb3d270d8f932c28641f813d5958de8d04",
+      "remote_blob": "676baceb3d270d8f932c28641f813d5958de8d04",
+      "sha256": "ae3217354cb95b8d810133eff6824a8620ce1eda6c5a3ecf2e89dae729db67da",
+      "matches": true
+    },
+    {
+      "path": "src/native_patch.rs",
+      "bytes": 16485,
+      "git_blob": "765fa602782d89cd3ab43386300958135fa8ec93",
+      "remote_blob": "765fa602782d89cd3ab43386300958135fa8ec93",
+      "sha256": "0acacd7a193c13591ffe6ab0d6979e608885e02adc3f56ec8648fd078253fec2",
+      "matches": true
+    },
+    {
+      "path": "src/native_patch_warp.rs",
+      "bytes": 13030,
+      "git_blob": "de858a8f465c414b3eae4e1e410f6927aace5880",
+      "remote_blob": "de858a8f465c414b3eae4e1e410f6927aace5880",
+      "sha256": "d125c0a8524c913179dd2c475112d8d337d350ca0792cc5692ac467f15ff16f4",
+      "matches": true
+    },
+    {
+      "path": "src/native_source_worker.rs",
+      "bytes": 22721,
+      "git_blob": "0cb185304afa1719d235de614ae68d878a10ecc3",
+      "remote_blob": "0cb185304afa1719d235de614ae68d878a10ecc3",
+      "sha256": "34200821d44b0afc9617e1d9875e16f7e96e492faacd7fa21a2beecb259f78a0",
+      "matches": true
+    },
+    {
+      "path": "src/native_thumbnail.rs",
+      "bytes": 20233,
+      "git_blob": "7d84dc90191b0cf44194a5df5d03e38371ef8803",
+      "remote_blob": "7d84dc90191b0cf44194a5df5d03e38371ef8803",
+      "sha256": "6a61454c5beed03f83cfdd525f5569267c596b7473ce0783a23cdbea060c5747",
+      "matches": true
+    },
+    {
+      "path": "src/native_unit_mask.rs",
+      "bytes": 10516,
+      "git_blob": "dcecc68a763ec4bfba84575310898943bcac2d09",
+      "remote_blob": "dcecc68a763ec4bfba84575310898943bcac2d09",
+      "sha256": "526dda173b7f7b15dc4666e781b87e4c5b787502270e57a67e3f8d032ee99687",
+      "matches": true
+    },
+    {
+      "path": "src/native_warp.rs",
+      "bytes": 4668,
+      "git_blob": "7c579d687083cebb5de0904ad7ce9866718799bb",
+      "remote_blob": "7c579d687083cebb5de0904ad7ce9866718799bb",
+      "sha256": "b3bdad9805cbcc92435bb9f5b5aafece6df57fe640d7bc485162c6100b6c2f15",
+      "matches": true
+    },
+    {
+      "path": "src/photometric.rs",
+      "bytes": 45783,
+      "git_blob": "f8b13046c361cd23ce07263d8072cd6541ff6b25",
+      "remote_blob": "f8b13046c361cd23ce07263d8072cd6541ff6b25",
+      "sha256": "c6a4f516e7c3caa60a3a9116d7a4f9ad431a3320532102b9f8c51427b64d8c8d",
+      "matches": true
+    },
+    {
+      "path": "src/pipeline.rs",
+      "bytes": 18649,
+      "git_blob": "51827f0cac711b8e02d8e9246e0d416b399c99ce",
+      "remote_blob": "51827f0cac711b8e02d8e9246e0d416b399c99ce",
+      "sha256": "52e3a4ff6f811246dca8f10876222db90818affc4085d296400fdcc02517f046",
+      "matches": true
+    },
+    {
+      "path": "src/progress.rs",
+      "bytes": 741,
+      "git_blob": "83e434d389673260abc9e3329876b5dc1fea70a7",
+      "remote_blob": "83e434d389673260abc9e3329876b5dc1fea70a7",
+      "sha256": "c04376a8cd794cf73e4023767542a10a03226d67601bbe7b6eef54a356576664",
+      "matches": true
+    },
+    {
+      "path": "src/projection.rs",
+      "bytes": 32722,
+      "git_blob": "7e42c8b3ae88fe06da1dab2e1042dc89360100ce",
+      "remote_blob": "7e42c8b3ae88fe06da1dab2e1042dc89360100ce",
+      "sha256": "fb4880e06976766080b2f56a27d9e311bee76dbc6280434709d19b3f86ee1e4f",
+      "matches": true
+    },
+    {
+      "path": "src/pyramid_collapse.rs",
+      "bytes": 8811,
+      "git_blob": "4ab6ed8c4b0fb5ac36ea909dc16a2a65a9b6093b",
+      "remote_blob": "4ab6ed8c4b0fb5ac36ea909dc16a2a65a9b6093b",
+      "sha256": "46e0ee45c69b7fd526b232d5005b767eaf3560aceffe36d1bb334fead3e4aaae",
+      "matches": true
+    },
+    {
+      "path": "src/seam.rs",
+      "bytes": 75835,
+      "git_blob": "f4b2efbd4d90771a818f1f1e253a6a964a6db08e",
+      "remote_blob": "f4b2efbd4d90771a818f1f1e253a6a964a6db08e",
+      "sha256": "ee14ea211926199d9ed4f7ff4bf9faf5fb09a37d3e5e9567b071a33703dffcba",
+      "matches": true
+    },
+    {
+      "path": "src/session.rs",
+      "bytes": 15243,
+      "git_blob": "49f0f644e15beb4713780d029b2b9f85d7988448",
+      "remote_blob": "49f0f644e15beb4713780d029b2b9f85d7988448",
+      "sha256": "6e23a973d7d0d8ff94d777f3feb0b0cbfcbb65dd35ed9141c137d4e4d270e2b4",
+      "matches": true
+    },
+    {
+      "path": "src/session_storage.rs",
+      "bytes": 21835,
+      "git_blob": "9e9464a551f2d9c331944c5894907da938dcdbd2",
+      "remote_blob": "9e9464a551f2d9c331944c5894907da938dcdbd2",
+      "sha256": "28d280a102668bcd7c825ddf779e909f82d8653cf435008012fccf31529ce050",
+      "matches": true
+    },
+    {
+      "path": "src/source_mask.rs",
+      "bytes": 21006,
+      "git_blob": "30cdaa72db947dfbbf6968d00520580fcdeccce7",
+      "remote_blob": "30cdaa72db947dfbbf6968d00520580fcdeccce7",
+      "sha256": "dc941835efc6adea7ed6ffaba6892ca883cda3c12efdbbff2cff6e79fd2a3646",
+      "matches": true
+    },
+    {
+      "path": "src/source_pyramid.rs",
+      "bytes": 27784,
+      "git_blob": "b579ba944d278928875acfc9c08bd7d469a6480a",
+      "remote_blob": "b579ba944d278928875acfc9c08bd7d469a6480a",
+      "sha256": "1b697a60c08f89f65197d5518c42ece67656828228906eaaa37cc1a37ccb5a1c",
+      "matches": true
+    },
+    {
+      "path": "src/stitch.rs",
+      "bytes": 130667,
+      "git_blob": "7b74265fdaa066a1df91d5f7713a1060d87329e6",
+      "remote_blob": "7b74265fdaa066a1df91d5f7713a1060d87329e6",
+      "sha256": "4b4172522eadc4a50c0ebf0ed0d76b8c33e57d25c54fe248e33bde7c2a80b65f",
+      "matches": true
+    },
+    {
+      "path": "src/targets.rs",
+      "bytes": 44088,
+      "git_blob": "3810d1db766596900d17ed4781415c2776402cae",
+      "remote_blob": "3810d1db766596900d17ed4781415c2776402cae",
+      "sha256": "c8c5fa8c31d14bbcfa2a97dfbb78132c8f94e7129da5f8304b38230b1fb178cd",
+      "matches": true
+    },
+    {
+      "path": "src/types.rs",
+      "bytes": 20526,
+      "git_blob": "417f22fd4a30f6aa076ac552cb3367b570c60229",
+      "remote_blob": "417f22fd4a30f6aa076ac552cb3367b570c60229",
+      "sha256": "ca2d7339bffb775c9779d41c7f48666326a4c3711461f1c6ce056bd318be98f9",
+      "matches": true
+    },
+    {
+      "path": "tests/coverage_holes.rs",
+      "bytes": 2778,
+      "git_blob": "92002c6c474473c482e8f981dd7ac96b5608e0fd",
+      "remote_blob": "92002c6c474473c482e8f981dd7ac96b5608e0fd",
+      "sha256": "5c4f577699b9a81b13acf4ff9495747d0cd3f2c1f960f0c62882b35651d5a069",
+      "matches": true
+    },
+    {
+      "path": "tests/cropped_coverage.rs",
+      "bytes": 3981,
+      "git_blob": "6656813ffc508aec037fd0fb9a0004c5d71a79d8",
+      "remote_blob": "6656813ffc508aec037fd0fb9a0004c5d71a79d8",
+      "sha256": "a2ae082936e3fcde6cead7a0e65cc9594c420cd4741c9fe2c9f9f509e0c3e68b",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_additive_merge.json",
+      "bytes": 16175,
+      "git_blob": "b59b588ff0d79d67570503c6da5325a2a2decbb2",
+      "remote_blob": "b59b588ff0d79d67570503c6da5325a2a2decbb2",
+      "sha256": "26b02a48ed95fdceb65bcc017de74b1b66c26569ad72d9775669053b0519b40d",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_base_masks.json",
+      "bytes": 32599,
+      "git_blob": "cbdf5d140e0a942d7976c6d381c4d4d8f98173f9",
+      "remote_blob": "cbdf5d140e0a942d7976c6d381c4d4d8f98173f9",
+      "sha256": "7c673a5cd3207d791a9c23558b3f2ea937578db5222aba380846451b1edd0cfc",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_blend_bounds.json",
+      "bytes": 5828,
+      "git_blob": "d4ebe73f282ef3f98aee4bbc490edc4fa4d7dcdf",
+      "remote_blob": "d4ebe73f282ef3f98aee4bbc490edc4fa4d7dcdf",
+      "sha256": "a70f5991dac13901f758bd52e55c5a1add7f559ec0af66ea24b890e6f1729b33",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_blend_worker.json",
+      "bytes": 158056,
+      "git_blob": "3722b803a9cbd1dba561c8fec0734cfe556ae985",
+      "remote_blob": "3722b803a9cbd1dba561c8fec0734cfe556ae985",
+      "sha256": "3726a73c9a5ded862be54e7c11e919b573dda4db1f1b6ff7a4d01a2b2624a794",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_canvas_output.json",
+      "bytes": 38866,
+      "git_blob": "c1f1f2350efbea3a270c8ccabfb1ffc78eb3406d",
+      "remote_blob": "c1f1f2350efbea3a270c8ccabfb1ffc78eb3406d",
+      "sha256": "3ce195dd3934bac1dfa31fb1750e9a52d358c24682f9803b5645f81125fcd6ff",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_chroma_resize.json",
+      "bytes": 42386,
+      "git_blob": "1f92d854a2a3250564c1862312bb12d0c54126d5",
+      "remote_blob": "1f92d854a2a3250564c1862312bb12d0c54126d5",
+      "sha256": "438ede8cc3e4f6d8bc289bbf5fd2c18d567af46ff1058d7fbc801222d42d0740",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_color_pyramid.json",
+      "bytes": 8963,
+      "git_blob": "e959fe2c031cee962b402b0c647ac6abd4d451fd",
+      "remote_blob": "e959fe2c031cee962b402b0c647ac6abd4d451fd",
+      "sha256": "89aa91965015b3583a1987b2e55f93ec5998ca0f79a90c157fcab2b789afa463",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_expand_source.json",
+      "bytes": 16603,
+      "git_blob": "1b65fcbb24419c9839a1a7d1606c66539b69fc10",
+      "remote_blob": "1b65fcbb24419c9839a1a7d1606c66539b69fc10",
+      "sha256": "8d27179a7461b330c4b8a630c23ef90705f259f41ff1185c754d9ebd3844b093",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_fast_warp.json",
+      "bytes": 68992,
+      "git_blob": "017a7ac646668e6b7cfefc360660feef336899ee",
+      "remote_blob": "017a7ac646668e6b7cfefc360660feef336899ee",
+      "sha256": "523c9ec0e6c7bbd8e65f62b9ba6d821eb44e32861ee62e6ef71bbec647799421",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_flow_constraints.json",
+      "bytes": 5577,
+      "git_blob": "7822a0c1a5a07d64c6da91b6bb7d15534682d510",
+      "remote_blob": "7822a0c1a5a07d64c6da91b6bb7d15534682d510",
+      "sha256": "6ef8679c5602b3dca8342321f87b43b82cd0d2ceff1555faafc7b48530e3c51a",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_flow_sampling.json",
+      "bytes": 6966,
+      "git_blob": "5bac68bc04c9c18677591d4fc7d81ba4a152d9f8",
+      "remote_blob": "5bac68bc04c9c18677591d4fc7d81ba4a152d9f8",
+      "sha256": "cd7009935732adc13b65f62eb20b216d5f59b3d3e6ec11302e63ee9f4af5cd40",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_gamma_system.json",
+      "bytes": 15990,
+      "git_blob": "4c789d7fb108752c471432887a1d4a8b6d35fb95",
+      "remote_blob": "4c789d7fb108752c471432887a1d4a8b6d35fb95",
+      "sha256": "92f67d5bce59f546a6b9e5e5ede6b4f1b90d927845f64ff979365bfceb87a66b",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_linear_camera_resize.json",
+      "bytes": 3984,
+      "git_blob": "2a7f4b39acd2e912dc27b29b7bb602f049c2f4fa",
+      "remote_blob": "2a7f4b39acd2e912dc27b29b7bb602f049c2f4fa",
+      "sha256": "2a6979950b118d1c72df058423be3344a1e622bc18bf961156f9ea89b6f803e5",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_linear_clone.json",
+      "bytes": 45728,
+      "git_blob": "9b3e3a52364ee1629f86b7631ae955a4038fb14c",
+      "remote_blob": "9b3e3a52364ee1629f86b7631ae955a4038fb14c",
+      "sha256": "e137c3386f6ddc49cd2a03c3a0ad76a53f0c7b6fc18dd8ee24a4c11ba12c254a",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_mapper.json",
+      "bytes": 1635,
+      "git_blob": "72e1fa560599fbbdf1ef6ed3b18ca6de583a48b2",
+      "remote_blob": "72e1fa560599fbbdf1ef6ed3b18ca6de583a48b2",
+      "sha256": "295617190df3ec2a7a43c2e396ebf1ebd7cafa26055603d75251636f0bc6ed25",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_narrow_worker.json",
+      "bytes": 56135,
+      "git_blob": "48ad0082d6d82f5fceabcd7f23b22f9ab59475e6",
+      "remote_blob": "48ad0082d6d82f5fceabcd7f23b22f9ab59475e6",
+      "sha256": "23ccf0e8c89627d5fb5a0e5badfc3766c2072cca492dcd96b511870ebadc480c",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_occupancy.json",
+      "bytes": 27404,
+      "git_blob": "0dd8504d1f76f05cd163c47afbe0831e5324c97c",
+      "remote_blob": "0dd8504d1f76f05cd163c47afbe0831e5324c97c",
+      "sha256": "2d354aacd2b4e03a7427e14ec2dbf905fc88914a7ec68fbce30f9167dde31110",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_origin_pyramid.json",
+      "bytes": 226667,
+      "git_blob": "68b7ae328655a94f134095610c4d55de619d41de",
+      "remote_blob": "68b7ae328655a94f134095610c4d55de619d41de",
+      "sha256": "497cbabfe8d0ceb51b57e842eec5f53d929b61c99a0b627c2f1fd6926a00660f",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_output_width.json",
+      "bytes": 1532,
+      "git_blob": "89308c0e5d2192a00277f2e56bde5357a2b7606f",
+      "remote_blob": "89308c0e5d2192a00277f2e56bde5357a2b7606f",
+      "sha256": "b71895f5997a134f1d9fa481e95997c690192a4d195cedfdb599309fee37d54e",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_patch.json",
+      "bytes": 15953,
+      "git_blob": "ba6be6511976ed4ffa45b35de3e095da3ad71023",
+      "remote_blob": "ba6be6511976ed4ffa45b35de3e095da3ad71023",
+      "sha256": "5f0527ade6547f18a91227521c58522614e17abd21907d44e325d5c071d8e11a",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_patch_warp.json",
+      "bytes": 24495,
+      "git_blob": "13faed27ab3a629e1dc420f8f7225eb601789a34",
+      "remote_blob": "13faed27ab3a629e1dc420f8f7225eb601789a34",
+      "sha256": "d422ee64bb8e8fd2413d6303b24c56073e76dd02920fd8da869c64ca18d9f2fd",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_pyramid_collapse.json",
+      "bytes": 39109,
+      "git_blob": "c449e267e043d288cf76a3b8fc76f1bd37cb6155",
+      "remote_blob": "c449e267e043d288cf76a3b8fc76f1bd37cb6155",
+      "sha256": "f74b44b97f50d3a31bfc4631f2a4030fecf9ef1526e8ad270680a9817a0300a8",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_sampler.json",
+      "bytes": 1482,
+      "git_blob": "0558257d039a34033abd1769d0cc2781af87110d",
+      "remote_blob": "0558257d039a34033abd1769d0cc2781af87110d",
+      "sha256": "b3b832359775141a418f8bd0875519d13eb01fde9a9f097b9575faed14721d63",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_seam_partition.json",
+      "bytes": 1314,
+      "git_blob": "23c98eb8e5d47946efefa6d82f68c8662e86df8d",
+      "remote_blob": "23c98eb8e5d47946efefa6d82f68c8662e86df8d",
+      "sha256": "046b976ead7a5d4ca343b93029c9b8f478122f3dc4cbb864c665a0a7018d7aa3",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_mask.json",
+      "bytes": 103054,
+      "git_blob": "c8b61d18cf2155f3a9c973020c8f1d5948f95abf",
+      "remote_blob": "c8b61d18cf2155f3a9c973020c8f1d5948f95abf",
+      "sha256": "aeb785bf27e9774ae0a61ea95f4aa5140e5241f9b212eeea74dd80e44036f88f",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_pyramid.json",
+      "bytes": 123989,
+      "git_blob": "ca9aeb104ead2696522c0db52737a49291dd586f",
+      "remote_blob": "ca9aeb104ead2696522c0db52737a49291dd586f",
+      "sha256": "4b0f970a52b0847d127ca70039428bc8e2fe7adf2f0ce7d6ffb4379382711626",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_reduce.json",
+      "bytes": 16907,
+      "git_blob": "dfc5bbf7ecb79803e06bca9cf28b09f47076127e",
+      "remote_blob": "dfc5bbf7ecb79803e06bca9cf28b09f47076127e",
+      "sha256": "a9fe06cf66860686a3078293c8552c5f29aa94f62ee5d9fc283401c9336e6be7",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_worker.json",
+      "bytes": 187567,
+      "git_blob": "07f0800f9532d3ad029b218c3b0372629e15de2b",
+      "remote_blob": "07f0800f9532d3ad029b218c3b0372629e15de2b",
+      "sha256": "5efb7c6b35297a10426010dbd642a6750d493b891e73b2be55c364cdc8afdb11",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_unit_mask.json",
+      "bytes": 29746,
+      "git_blob": "40c9f5d2b4d3556cb40bafc5aa8c6ad6333c1c22",
+      "remote_blob": "40c9f5d2b4d3556cb40bafc5aa8c6ad6333c1c22",
+      "sha256": "d6d4a3987ba1538909eae27860f9cbab9ee3fa5966684bad3da65198e848af7f",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_weighted_merge.json",
+      "bytes": 59959,
+      "git_blob": "6d174c718e6b519000823803c56302879be98d39",
+      "remote_blob": "6d174c718e6b519000823803c56302879be98d39",
+      "sha256": "97094a9b3e577f269c7e04ba875f466c1dbd17387dea4ee2a26fe576a71cac1e",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_whole_blend.json",
+      "bytes": 14425,
+      "git_blob": "60bb6d7397aff26416a263f3e0c5a32ae61e8136",
+      "remote_blob": "60bb6d7397aff26416a263f3e0c5a32ae61e8136",
+      "sha256": "cb05562168cd43982d08bf04e9630888c26526a280a8d420e0b6fd54d748fa02",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_worker.json",
+      "bytes": 45007,
+      "git_blob": "9d936e18c16efec2be7e3ef46085bc0e368c742d",
+      "remote_blob": "9d936e18c16efec2be7e3ef46085bc0e368c742d",
+      "sha256": "281092ae7dae01dc7efde608e4dbab52ce4e699c799414eaa2fed8135026ade1",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_yuv_interleave.json",
+      "bytes": 3443,
+      "git_blob": "23ba3fbe650ff9ce5a3776e726d0862ebcc3b214",
+      "remote_blob": "23ba3fbe650ff9ce5a3776e726d0862ebcc3b214",
+      "sha256": "a67a7ed4f607633baa12a8c257f1103322942e0a29743667eec339740af8319c",
+      "matches": true
+    },
+    {
+      "path": "tests/gamma_balance.rs",
+      "bytes": 4140,
+      "git_blob": "457e1563e77c54e58f5628bdd50cb7d5fc9dccc7",
+      "remote_blob": "457e1563e77c54e58f5628bdd50cb7d5fc9dccc7",
+      "sha256": "ff5748b33b62590af3e20b33a8e299d1abec10d83f6514bbcc01dc4dd19964aa",
+      "matches": true
+    },
+    {
+      "path": "tests/java_metadata_compat.rs",
+      "bytes": 3272,
+      "git_blob": "04e51abb3a10e3def764702f9965c478fcef7c1d",
+      "remote_blob": "04e51abb3a10e3def764702f9965c478fcef7c1d",
+      "sha256": "e0096dd49e742ae4074738f6c0fca0b033f94e46538092b7cad68b7648a17aaa",
+      "matches": true
+    },
+    {
+      "path": "tests/jpeg_sampling.rs",
+      "bytes": 2055,
+      "git_blob": "54dce4604ca6ddd59a377f6eaa9802c99bef0a74",
+      "remote_blob": "54dce4604ca6ddd59a377f6eaa9802c99bef0a74",
+      "sha256": "2940f2d467da7e8f3bc77d183df7bd80fc5f00ef30ceb6d12202d3063bbae466",
+      "matches": true
+    },
+    {
+      "path": "tests/partial_crop.rs",
+      "bytes": 3043,
+      "git_blob": "cb0911d0c0a4761bbf4ede98eb252d85cb5a3057",
+      "remote_blob": "cb0911d0c0a4761bbf4ede98eb252d85cb5a3057",
+      "sha256": "973e86e415382272f50338deef69b3db36de31d8770b376e509be43aeca890fc",
+      "matches": true
+    },
+    {
+      "path": "tests/smoke.rs",
+      "bytes": 25229,
+      "git_blob": "ee4dee0e8935c7dccfc679906915aaaed09abeea",
+      "remote_blob": "ee4dee0e8935c7dccfc679906915aaaed09abeea",
+      "sha256": "9b7e58787732eb01aab65cd0642389711df97c437b47dd397e348b72f9e19dda",
+      "matches": true
+    },
+    {
+      "path": "tests/stitch_progress.rs",
+      "bytes": 3368,
+      "git_blob": "8dbe9e428c9132d63eeadd764991182cd265d3e5",
+      "remote_blob": "8dbe9e428c9132d63eeadd764991182cd265d3e5",
+      "sha256": "abb475ed39811d552165274f871333fa6713b475352b0973ae2495d2df03aeda",
+      "matches": true
+    },
+    {
+      "path": "tests/target_acceptance.rs",
+      "bytes": 2286,
+      "git_blob": "2ffdc6fb39f6c51adce986e777cb74c0b951e4f8",
+      "remote_blob": "2ffdc6fb39f6c51adce986e777cb74c0b951e4f8",
+      "sha256": "f9593cd6456bf56ae2856f49e983481b731792556cc8d6e87736a66c7c6ca8d9",
+      "matches": true
+    },
+    {
+      "path": "tools/apply_metadata_contract.py",
+      "bytes": 1223,
+      "git_blob": "d47088d02192d1a3b83b1b0fd6fdcdc20f2639fc",
+      "remote_blob": "d47088d02192d1a3b83b1b0fd6fdcdc20f2639fc",
+      "sha256": "da3f8e3c66c1b151f80211c8e448eb150bcacc403086de5de28399b3e3151d23",
+      "matches": true
+    },
+    {
+      "path": "tools/build_android.py",
+      "bytes": 1430,
+      "git_blob": "0f99d0704702b9d55e13c67cfa344b4f6145a0f1",
+      "remote_blob": "0f99d0704702b9d55e13c67cfa344b4f6145a0f1",
+      "sha256": "d97800ea3fb2c7deb76bf26ecc72c9b3a53ed7d1cd6148c953351171bbe88b73",
+      "matches": true
+    },
+    {
+      "path": "tools/prepare_baseline.py",
+      "bytes": 1719,
+      "git_blob": "42fdf9bd22afbe0831660215d11a7068576da6ec",
+      "remote_blob": "42fdf9bd22afbe0831660215d11a7068576da6ec",
+      "sha256": "277b539b1ba6f766038ea52bf5024125043cb908e69e813d38da2b5a134fcc9d",
+      "matches": true
+    }
+  ],
+  "app_merged_main": "052a902ba154e34958c8cf554cf3f414ccd84a87",
+  "app_final_feature_head": "f80378b61acc99e6d02bf7b394be27b50a3657ac",
+  "app_merged_tree": "59b4749886d77432947f1d4a2a9033592ae9e4bb",
+  "merged_tree_identical_to_verified_feature": true
+}

@@ -1,0 +1,110 @@
+{
+  "scope": "Other checkpoint218 files; excludes this manifest",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4307,
+      "sha256": "ad094103bcfa237ff940c11f89bb1f20e873e41b7c07e196d395aacf7d52686a"
+    },
+    {
+      "path": "android-validation.json",
+      "bytes": 1267,
+      "sha256": "e5771539944f600c205a4e8e33399f56f21554773e99904e4c42765cbb03513d"
+    },
+    {
+      "path": "arithmetic-counterexamples.json",
+      "bytes": 3025,
+      "sha256": "7256f40dd2a18fc732573f0d4b379dba85296e52afeb8d80d714d0b68d54c7c0"
+    },
+    {
+      "path": "arithmetic_counterexamples.py",
+      "bytes": 1393,
+      "sha256": "06c5629b3b41636832efc6419f46bbed52916c1fcc40b63fc075d618bad3d264"
+    },
+    {
+      "path": "final-validation.json",
+      "bytes": 2734,
+      "sha256": "cbb5bf0e4d55ca0de5d8e7f3699b11154f05aa90e0bb4494315eb517b620eedb"
+    },
+    {
+      "path": "implementation-plan.md",
+      "bytes": 1177,
+      "sha256": "4428a9087085a959c086d017b4263ec8feb858345669b11575d33503b2dd2e71"
+    },
+    {
+      "path": "native-linear-clone-fixtures.json",
+      "bytes": 131395,
+      "sha256": "484b7d5e03b242a32d01f3fe6d400bbb53f8be9d9d357c8a6b52422a452cd8b4"
+    },
+    {
+      "path": "native-linear-clone-probe.log",
+      "bytes": 167,
+      "sha256": "f182a4dbb90dac024b68e29a2db039ecfaa9ef67f36b7e46a2df48b426c87c39"
+    },
+    {
+      "path": "native_linear_clone_probe.py",
+      "bytes": 5009,
+      "sha256": "48ff873c9181ea1d6cf2180e0c1ca0d14108a7aae043527a4cabbf9386bc80ae"
+    },
+    {
+      "path": "preliminary-validation.json",
+      "bytes": 415,
+      "sha256": "89886f0b3d5c2d513775089b78bc48457b56c6e9753054806bd8bee020aa62eb"
+    },
+    {
+      "path": "probe-validation.json",
+      "bytes": 8195,
+      "sha256": "9626d2439b1f09973ae761b048eeddac6cf844c9b70a49c2a1b1ab8fe4e3b33c"
+    },
+    {
+      "path": "product-review.md",
+      "bytes": 2315,
+      "sha256": "0e0aa272d8c1f7ff8de182477d422f8d64631cd5ec9d305da49fff4834a3f69b"
+    },
+    {
+      "path": "progress-ledger.md",
+      "bytes": 2707,
+      "sha256": "8a4f6147df8ae8f874b1346c852bd3fad0cccea672d23a7f127da4234c690d6f"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "04d77af45bc8da83e1b18069eec9c10f7a767b1770237ba52c3434eaed63f3a1"
+    },
+    {
+      "path": "rust-all-targets.log",
+      "bytes": 60367,
+      "sha256": "6d57cdd537012a581c2ea103dce861a478b250f4c7593a890a4951559697b60a"
+    },
+    {
+      "path": "rust-camera-only-preliminary.log",
+      "bytes": 60262,
+      "sha256": "2b803feaf4bbf5d752921cf5d32d895db78031833439a36a8b23b41bb456392a"
+    },
+    {
+      "path": "source-pin.json",
+      "bytes": 1157,
+      "sha256": "b3eb174b7331bfa28cd18256f5c0220571355dd75f20dbc2d3882277794b9fd2"
+    },
+    {
+      "path": "source-proof.json",
+      "bytes": 47857,
+      "sha256": "ca5e5a211469b618fd65c6433ea51c88ca347616417ab277dbd41093bfb925d9"
+    },
+    {
+      "path": "strip-overlap-budget.json",
+      "bytes": 6857,
+      "sha256": "adee472b63e83e198e94b3bd482756509af966c465beeb111cbb238d9c9cd950"
+    },
+    {
+      "path": "strip-overlap-budget.log",
+      "bytes": 112,
+      "sha256": "08e77e42f05e8d0c20f9a4f8f53d19690506514cafc1a2bd402f6e7c648c41f8"
+    },
+    {
+      "path": "strip_overlap_budget_probe.py",
+      "bytes": 1952,
+      "sha256": "4f73a44db6831e0a9f42daf28e721c7bde56a58c2107a0f1117f9a112562d5e1"
+    }
+  ]
+}

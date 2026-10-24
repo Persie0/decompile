@@ -1,0 +1,375 @@
+{
+  "fixture_git_blob": "d4ebe73f282ef3f98aee4bbc490edc4fa4d7dcdf",
+  "scope": "Retained original worker-call dimensions plus host-budget arithmetic; no large-image allocation, pixel or whole-split-driver execution claim.",
+  "core_pixels": 5000000,
+  "guaranteed_overlap_columns": 2,
+  "guaranteed_height_limit": 16384,
+  "host_patch_pixels": 5032768,
+  "max_rgb_bytes": 15098304,
+  "max_grid_nodes": 1006556,
+  "max_grid_shape": [
+    1,
+    5032768
+  ],
+  "max_grid_bytes": 8052448,
+  "grid_below_8_mib": true,
+  "records": [
+    {
+      "case": "split",
+      "rect": [
+        0,
+        0,
+        2499,
+        1999
+      ],
+      "size": [
+        2500,
+        2000
+      ],
+      "pixels": 5000000,
+      "zero_left_columns": 0,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "split",
+      "rect": [
+        -10000,
+        0,
+        -7501,
+        1999
+      ],
+      "size": [
+        2500,
+        2000
+      ],
+      "pixels": 5000000,
+      "zero_left_columns": 0,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "split",
+      "rect": [
+        10000,
+        0,
+        12499,
+        1999
+      ],
+      "size": [
+        2500,
+        2000
+      ],
+      "pixels": 5000000,
+      "zero_left_columns": 0,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "split",
+      "rect": [
+        2498,
+        0,
+        2999,
+        1999
+      ],
+      "size": [
+        502,
+        2000
+      ],
+      "pixels": 1004000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "split",
+      "rect": [
+        -7502,
+        0,
+        -7001,
+        1999
+      ],
+      "size": [
+        502,
+        2000
+      ],
+      "pixels": 1004000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "split",
+      "rect": [
+        12498,
+        0,
+        12999,
+        1999
+      ],
+      "size": [
+        502,
+        2000
+      ],
+      "pixels": 1004000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        -4000,
+        0,
+        999,
+        999
+      ],
+      "size": [
+        5000,
+        1000
+      ],
+      "pixels": 5000000,
+      "zero_left_columns": 0,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        -24000,
+        0,
+        -19001,
+        999
+      ],
+      "size": [
+        5000,
+        1000
+      ],
+      "pixels": 5000000,
+      "zero_left_columns": 0,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        16000,
+        0,
+        20999,
+        999
+      ],
+      "size": [
+        5000,
+        1000
+      ],
+      "pixels": 5000000,
+      "zero_left_columns": 0,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        998,
+        0,
+        5999,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        -19002,
+        0,
+        -14001,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        20998,
+        0,
+        25999,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        5998,
+        0,
+        10999,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        -14002,
+        0,
+        -9001,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        25998,
+        0,
+        30999,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        10998,
+        0,
+        15999,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        -9002,
+        0,
+        -4001,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        30998,
+        0,
+        35999,
+        999
+      ],
+      "size": [
+        5002,
+        1000
+      ],
+      "pixels": 5002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": false,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        15998,
+        0,
+        17999,
+        999
+      ],
+      "size": [
+        2002,
+        1000
+      ],
+      "pixels": 2002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        -4002,
+        0,
+        -2001,
+        999
+      ],
+      "size": [
+        2002,
+        1000
+      ],
+      "pixels": 2002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    },
+    {
+      "case": "five_overlapping_strips",
+      "rect": [
+        35998,
+        0,
+        37999,
+        999
+      ],
+      "size": [
+        2002,
+        1000
+      ],
+      "pixels": 2002000,
+      "zero_left_columns": 2,
+      "old_budget_accepts": true,
+      "new_budget_accepts": true
+    }
+  ]
+}
