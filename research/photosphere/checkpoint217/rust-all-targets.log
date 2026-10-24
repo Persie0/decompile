@@ -1,0 +1,1244 @@
+   Compiling photosphere-cleanroom v0.1.0 (/workspace/scratch/a2ee55373e22/engine217)
+warning: struct `LinearCamera` is never constructed
+ --> src/camera_models.rs:9:12
+  |
+9 | pub struct LinearCamera {
+  |            ^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new`, `project`, `unproject`, `resized_to_width`, and `resized` are never used
+   --> src/camera_models.rs:19:12
+    |
+ 18 | impl LinearCamera {
+    | ----------------- associated items in this implementation
+ 19 |     pub fn new(
+    |            ^^^
+...
+ 38 |     pub fn project(&self, ray: [f32; 3]) -> Option<[f32; 2]> {
+    |            ^^^^^^^
+...
+ 68 |     pub fn unproject(&self, pixel: [f32; 2]) -> Option<[f32; 3]> {
+    |            ^^^^^^^^^
+...
+ 85 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+...
+102 |     pub fn resized(&self, new_width: u32, new_height: u32) -> Option<Self> {
+    |            ^^^^^^^
+
+warning: struct `EquidistantFisheyeCamera` is never constructed
+   --> src/camera_models.rs:119:12
+    |
+119 | pub struct EquidistantFisheyeCamera {
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `project`, `unproject`, and `resized_to_width` are never used
+   --> src/camera_models.rs:129:12
+    |
+128 | impl EquidistantFisheyeCamera {
+    | ----------------------------- associated items in this implementation
+129 |     pub fn new(fov_degrees: f32, width: u32, height: u32) -> Option<Self> {
+    |            ^^^
+...
+148 |     pub fn project(&self, ray: [f32; 3]) -> Option<[f32; 2]> {
+    |            ^^^^^^^
+...
+192 |     pub fn unproject(&self, pixel: [f32; 2]) -> Option<[f32; 3]> {
+    |            ^^^^^^^^^
+...
+218 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+
+warning: function `clamp_signed_32767` is never used
+  --> src/fixed_point.rs:21:15
+   |
+21 | pub(crate) fn clamp_signed_32767(value: i32) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_90_10` is never used
+  --> src/fixed_point.rs:26:15
+   |
+26 | pub(crate) fn interpolate_90_10(a: i16, b: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_half` is never used
+  --> src/fixed_point.rs:34:15
+   |
+34 | pub(crate) fn interpolate_half(a: i16, b: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_80_10_10` is never used
+  --> src/fixed_point.rs:42:15
+   |
+42 | pub(crate) fn interpolate_80_10_10(left: i16, center: i16, right: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `saturating_add_i16` is never used
+  --> src/fixed_point.rs:52:15
+   |
+52 | pub(crate) fn saturating_add_i16(destination: i16, adjustment: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `coefficient_to_byte_adjustment` is never used
+  --> src/fixed_point.rs:57:15
+   |
+57 | pub(crate) fn coefficient_to_byte_adjustment(value: i16) -> i32 {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `add_to_signed_base_byte` is never used
+  --> src/fixed_point.rs:63:15
+   |
+63 | pub(crate) fn add_to_signed_base_byte(original_byte: u8, coefficient: i16) -> u8 {
+   |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `c_div3_toward_zero` is never used
+  --> src/fixed_point.rs:71:15
+   |
+71 | pub(crate) fn c_div3_toward_zero(sum: i32) -> i32 {
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `smooth_triplet_center` is never used
+  --> src/fixed_point.rs:77:15
+   |
+77 | pub(crate) fn smooth_triplet_center(left: i16, center: i16, right: i16) -> i16 {
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_90_10_raw` is never used
+  --> src/fixed_point.rs:84:4
+   |
+84 | fn interpolate_90_10_raw(a: i16, b: i16) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_half_raw` is never used
+  --> src/fixed_point.rs:89:4
+   |
+89 | fn interpolate_half_raw(a: i16, b: i16) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `interpolate_80_10_10_raw` is never used
+  --> src/fixed_point.rs:94:4
+   |
+94 | fn interpolate_80_10_10_raw(left: i16, center: i16, right: i16) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `required_len` is never used
+  --> src/fixed_point.rs:98:4
+   |
+98 | fn required_len(width: usize, height: usize, stride: usize) -> Option<usize> {
+   |    ^^^^^^^^^^^^
+
+warning: function `reduce_source_line_i16` is never used
+   --> src/fixed_point.rs:109:4
+    |
+109 | fn reduce_source_line_i16(
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reduce_source_plane_i16` is never used
+   --> src/fixed_point.rs:156:15
+    |
+156 | pub(crate) fn reduce_source_plane_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_inverse_plane` is never used
+   --> src/fixed_point.rs:228:4
+    |
+228 | fn validate_inverse_plane(
+    |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `horizontal_inverse_plane` is never used
+   --> src/fixed_point.rs:269:4
+    |
+269 | fn horizontal_inverse_plane(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `vertical_inverse_raw` is never used
+   --> src/fixed_point.rs:307:4
+    |
+307 | fn vertical_inverse_raw(horizontal: &[i16], width: usize, height: usize, x: usize, y: usize) -> i32 {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `expand_source_plane_i16` is never used
+   --> src/fixed_point.rs:342:15
+    |
+342 | pub(crate) fn expand_source_plane_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inverse_pyramid_add_plane_i16` is never used
+   --> src/fixed_point.rs:388:15
+    |
+388 | pub(crate) fn inverse_pyramid_add_plane_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inverse_pyramid_add_plane_u8` is never used
+   --> src/fixed_point.rs:437:15
+    |
+437 | pub(crate) fn inverse_pyramid_add_plane_u8(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `inverse_pyramid_add_i16` is never used
+   --> src/fixed_point.rs:488:15
+    |
+488 | pub(crate) fn inverse_pyramid_add_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `alternate_edge_pass_i16` is never used
+   --> src/fixed_point.rs:580:15
+    |
+580 | pub(crate) fn alternate_edge_pass_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `alternate_edge_correction_i16` is never used
+   --> src/fixed_point.rs:609:15
+    |
+609 | pub(crate) fn alternate_edge_correction_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `rgb_to_ycbcr_planes` is never used
+  --> src/native_color.rs:11:15
+   |
+11 | pub(crate) fn rgb_to_ycbcr_planes(
+   |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `ycbcr_to_rgb8` is never used
+   --> src/native_color.rs:106:4
+    |
+106 | fn ycbcr_to_rgb8(y: u8, cb: u8, cr: u8) -> [u8; 3] {
+    |    ^^^^^^^^^^^^^
+
+warning: struct `BytePlane` is never constructed
+   --> src/native_color.rs:122:19
+    |
+122 | pub(crate) struct BytePlane<'a> {
+    |                   ^^^^^^^^^
+
+warning: function `plane_len` is never used
+   --> src/native_color.rs:129:4
+    |
+129 | fn plane_len(width: usize, height: usize, stride: usize) -> Option<usize> {
+    |    ^^^^^^^^^
+
+warning: method `validate` is never used
+   --> src/native_color.rs:137:8
+    |
+136 | impl BytePlane<'_> {
+    | ------------------ method in this implementation
+137 |     fn validate(self) -> Result<(), &'static str> {
+    |        ^^^^^^^^
+
+warning: function `write_yuv420_rgb_crop` is never used
+   --> src/native_color.rs:152:15
+    |
+152 | pub(crate) fn write_yuv420_rgb_crop(
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `neutralize_black_yuv420` is never used
+   --> src/native_color.rs:212:15
+    |
+212 | pub(crate) fn neutralize_black_yuv420(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `residual_byte` is never used
+   --> src/native_color.rs:249:4
+    |
+249 | fn residual_byte(a: i16, b: i16, pixel: u8) -> u8 {
+    |    ^^^^^^^^^^^^^
+
+warning: function `blend_u16` is never used
+   --> src/native_color.rs:259:4
+    |
+259 | fn blend_u16(a: i16, b: i16, destination: u16) -> u16 {
+    |    ^^^^^^^^^
+
+warning: function `half_blend_u16` is never used
+   --> src/native_color.rs:269:4
+    |
+269 | fn half_blend_u16(a: i16, b: i16, destination: u16) -> u16 {
+    |    ^^^^^^^^^^^^^^
+
+warning: struct `SourcePyramid` is never constructed
+ --> src/source_pyramid.rs:7:19
+  |
+7 | pub(crate) struct SourcePyramid {
+  |                   ^^^^^^^^^^^^^
+
+warning: struct `I16Plane` is never constructed
+  --> src/source_pyramid.rs:19:19
+   |
+19 | pub(crate) struct I16Plane {
+   |                   ^^^^^^^^
+
+warning: function `build_source_pyramid` is never used
+  --> src/source_pyramid.rs:30:15
+   |
+30 | pub(crate) fn build_source_pyramid(
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_source_pyramid_with_origin` is never used
+  --> src/source_pyramid.rs:44:15
+   |
+44 | pub(crate) fn build_source_pyramid_with_origin(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PyramidLayout` is never constructed
+   --> src/source_pyramid.rs:235:8
+    |
+235 | struct PyramidLayout {
+    |        ^^^^^^^^^^^^^
+
+warning: function `pyramid_layout` is never used
+   --> src/source_pyramid.rs:241:4
+    |
+241 | fn pyramid_layout(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `new_canvas_pyramid` is never used
+   --> src/source_pyramid.rs:298:15
+    |
+298 | pub(crate) fn new_canvas_pyramid(
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `next_origin_axis` is never used
+   --> src/source_pyramid.rs:358:4
+    |
+358 | fn next_origin_axis(origin: i32) -> (i32, usize) {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `validate_native_bounds` is never used
+   --> src/source_pyramid.rs:364:15
+    |
+364 | pub(crate) fn validate_native_bounds(
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `fill_leading_margins` is never used
+   --> src/source_pyramid.rs:386:4
+    |
+386 | fn fill_leading_margins(
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `required_len` is never used
+   --> src/source_pyramid.rs:406:4
+    |
+406 | fn required_len(width: usize, height: usize, stride: usize) -> Option<usize> {
+    |    ^^^^^^^^^^^^
+
+warning: function `try_filled_vec` is never used
+   --> src/source_pyramid.rs:413:4
+    |
+413 | fn try_filled_vec<T: Clone>(
+    |    ^^^^^^^^^^^^^^
+
+warning: struct `MaskPlane` is never constructed
+ --> src/source_mask.rs:5:19
+  |
+5 | pub(crate) struct MaskPlane<'a> {
+  |                   ^^^^^^^^^
+
+warning: struct `BoundaryRecord` is never constructed
+  --> src/source_mask.rs:13:19
+   |
+13 | pub(crate) struct BoundaryRecord {
+   |                   ^^^^^^^^^^^^^^
+
+warning: function `build_source_masks` is never used
+  --> src/source_mask.rs:22:15
+   |
+22 | pub(crate) fn build_source_masks(
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `apply_source_masks` is never used
+  --> src/source_mask.rs:92:15
+   |
+92 | pub(crate) fn apply_source_masks(
+   |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `collapse_source_pyramid` is never used
+ --> src/pyramid_collapse.rs:5:15
+  |
+5 | pub(crate) fn collapse_source_pyramid(
+  |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_owner` is never used
+  --> src/pyramid_collapse.rs:57:15
+   |
+57 | pub(crate) fn validate_owner(pyramid: &SourcePyramid) -> Result<(), &'static str> {
+   |               ^^^^^^^^^^^^^^
+
+warning: function `add_source_plane_u8` is never used
+  --> src/native_accumulation.rs:10:15
+   |
+10 | pub(crate) fn add_source_plane_u8(
+   |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `add_source_plane_i16` is never used
+  --> src/native_accumulation.rs:60:15
+   |
+60 | pub(crate) fn add_source_plane_i16(
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `weighted_accumulate_i16` is never used
+   --> src/native_accumulation.rs:111:15
+    |
+111 | pub(crate) fn weighted_accumulate_i16(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `weighted_accumulate_u8` is never used
+   --> src/native_accumulation.rs:144:15
+    |
+144 | pub(crate) fn weighted_accumulate_u8(
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `Overlap` is never constructed
+   --> src/native_accumulation.rs:171:8
+    |
+171 | struct Overlap {
+    |        ^^^^^^^
+
+warning: function `validate_plane` is never used
+   --> src/native_accumulation.rs:178:4
+    |
+178 | fn validate_plane(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `overlap` is never used
+   --> src/native_accumulation.rs:207:4
+    |
+207 | fn overlap(
+    |    ^^^^^^^
+
+warning: function `interleave_three_planes_crop` is never used
+   --> src/native_accumulation.rs:242:15
+    |
+242 | pub(crate) fn interleave_three_planes_crop(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `validate_interleaved_destination` is never used
+   --> src/native_accumulation.rs:310:4
+    |
+310 | fn validate_interleaved_destination(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `AccumulationReport` is never constructed
+ --> src/native_blend.rs:9:19
+  |
+9 | pub(crate) struct AccumulationReport {
+  |                   ^^^^^^^^^^^^^^^^^^
+
+warning: struct `Region` is never constructed
+  --> src/native_blend.rs:17:8
+   |
+17 | struct Region {
+   |        ^^^^^^
+
+warning: function `accumulate_source_pyramid` is never used
+  --> src/native_blend.rs:31:15
+   |
+31 | pub(crate) fn accumulate_source_pyramid(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `dimensions` is never used
+   --> src/native_blend.rs:193:4
+    |
+193 | fn dimensions(owner: &SourcePyramid, level: usize) -> (usize, usize) {
+    |    ^^^^^^^^^^
+
+warning: function `overlap` is never used
+   --> src/native_blend.rs:202:4
+    |
+202 | fn overlap(
+    |    ^^^^^^^
+
+warning: function `middle` is never used
+   --> src/native_blend.rs:232:4
+    |
+232 | fn middle(samples: &mut [i16]) -> i16 {
+    |    ^^^^^^
+
+warning: function `collect_contrast_samples` is never used
+   --> src/native_blend.rs:241:4
+    |
+241 | fn collect_contrast_samples(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `NormalizationRecord` is never constructed
+ --> src/native_canvas.rs:7:19
+  |
+7 | pub(crate) struct NormalizationRecord {
+  |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: function `normalize_canvas` is never used
+  --> src/native_canvas.rs:15:15
+   |
+15 | pub(crate) fn normalize_canvas(
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `propagate_positive_samples` is never used
+   --> src/native_canvas.rs:458:15
+    |
+458 | pub(crate) fn propagate_positive_samples(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `CanvasOccupancy` is never constructed
+  --> src/native_occupancy.rs:10:19
+   |
+10 | pub(crate) struct CanvasOccupancy {
+   |                   ^^^^^^^^^^^^^^^
+
+warning: struct `AggregationReport` is never constructed
+  --> src/native_occupancy.rs:15:19
+   |
+15 | pub(crate) struct AggregationReport {
+   |                   ^^^^^^^^^^^^^^^^^
+
+warning: associated items `level_count`, `new`, `aggregate_y_boundaries`, and `records` are never used
+   --> src/native_occupancy.rs:22:19
+    |
+ 21 | impl CanvasOccupancy {
+    | -------------------- associated items in this implementation
+ 22 |     pub(crate) fn level_count(&self) -> usize {
+    |                   ^^^^^^^^^^^
+...
+ 26 |     pub(crate) fn new(levels: usize) -> Result<Self, &'static str> {
+    |                   ^^^
+...
+ 41 |     pub(crate) fn aggregate_y_boundaries(
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+...
+108 |     pub(crate) fn records(&self) -> Result<Vec<Vec<NormalizationRecord>>, &'static str> {
+    |                   ^^^^^^^
+
+warning: function `dimensions` is never used
+   --> src/native_occupancy.rs:130:4
+    |
+130 | fn dimensions(owner: &SourcePyramid, level: usize) -> (usize, usize) {
+    |    ^^^^^^^^^^
+
+warning: function `world_record` is never used
+   --> src/native_occupancy.rs:139:4
+    |
+139 | fn world_record(origin: (i32, i32), record: &BoundaryRecord) -> (i32, i32) {
+    |    ^^^^^^^^^^^^
+
+warning: function `inside` is never used
+   --> src/native_occupancy.rs:146:4
+    |
+146 | fn inside(canvas: &SourcePyramid, level: usize, x: i32, y: i32) -> bool {
+    |    ^^^^^^
+
+warning: struct `ColorPyramids` is never constructed
+ --> src/native_color_pyramid.rs:6:19
+  |
+6 | pub(crate) struct ColorPyramids {
+  |                   ^^^^^^^^^^^^^
+
+warning: function `build_color_pyramids` is never used
+  --> src/native_color_pyramid.rs:17:15
+   |
+17 | pub(crate) fn build_color_pyramids(
+   |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_color_pyramids_with_origin` is never used
+  --> src/native_color_pyramid.rs:28:15
+   |
+28 | pub(crate) fn build_color_pyramids_with_origin(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `plane` is never used
+   --> src/native_color_pyramid.rs:101:4
+    |
+101 | fn plane(len: usize) -> Result<Vec<u8>, &'static str> {
+    |    ^^^^^
+
+warning: function `new_color_canvas` is never used
+   --> src/native_color_pyramid.rs:111:15
+    |
+111 | pub(crate) fn new_color_canvas(
+    |               ^^^^^^^^^^^^^^^^
+
+warning: function `new_color_canvas_with_origin` is never used
+   --> src/native_color_pyramid.rs:120:15
+    |
+120 | pub(crate) fn new_color_canvas_with_origin(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `accumulate_masked_color_source` is never used
+   --> src/native_color_pyramid.rs:157:15
+    |
+157 | pub(crate) fn accumulate_masked_color_source(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `accumulate_warped_color_patch` is never used
+   --> src/native_color_pyramid.rs:221:15
+    |
+221 | pub(crate) fn accumulate_warped_color_patch(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `finish_color_canvas` is never used
+   --> src/native_color_pyramid.rs:267:15
+    |
+267 | pub(crate) fn finish_color_canvas(
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `mask_layout` is never used
+ --> src/native_patch.rs:5:4
+  |
+5 | fn mask_layout(mask: &MaskPlane<'_>) -> Result<(), &'static str> {
+  |    ^^^^^^^^^^^
+
+warning: function `clip_source_patch` is never used
+  --> src/native_patch.rs:28:15
+   |
+28 | pub(crate) fn clip_source_patch(
+   |               ^^^^^^^^^^^^^^^^^
+
+warning: function `crop_unit_mask` is never used
+  --> src/native_patch.rs:62:15
+   |
+62 | pub(crate) fn crop_unit_mask<'a>(
+   |               ^^^^^^^^^^^^^^
+
+warning: function `extend_rgb_into_mask_holes` is never used
+   --> src/native_patch.rs:101:15
+    |
+101 | pub(crate) fn extend_rgb_into_mask_holes(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `UnitMask` is never constructed
+ --> src/native_unit_mask.rs:5:19
+  |
+5 | pub(crate) struct UnitMask {
+  |                   ^^^^^^^^
+
+warning: function `materialize_unit_mask` is never used
+  --> src/native_unit_mask.rs:20:15
+   |
+20 | pub(crate) fn materialize_unit_mask(
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `RgbPlane` is never constructed
+ --> src/native_patch_warp.rs:8:19
+  |
+8 | pub(crate) struct RgbPlane<'a> {
+  |                   ^^^^^^^^
+
+warning: method `validate` is never used
+  --> src/native_patch_warp.rs:16:19
+   |
+15 | impl RgbPlane<'_> {
+   | ----------------- method in this implementation
+16 |     pub(crate) fn validate(&self) -> Result<(), &'static str> {
+   |                   ^^^^^^^^
+
+warning: constant `STEP` is never used
+  --> src/native_patch_warp.rs:21:7
+   |
+21 | const STEP: usize = 10;
+   |       ^^^^
+
+warning: constant `MAX_PATCH_PIXELS` is never used
+  --> src/native_patch_warp.rs:22:7
+   |
+22 | const MAX_PATCH_PIXELS: usize = 5_000_000;
+   |       ^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_EXACT_PIXEL` is never used
+  --> src/native_patch_warp.rs:23:7
+   |
+23 | const MAX_EXACT_PIXEL: i32 = 1 << 24;
+   |       ^^^^^^^^^^^^^^^
+
+warning: function `check_layout` is never used
+  --> src/native_patch_warp.rs:25:4
+   |
+25 | fn check_layout(
+   |    ^^^^^^^^^^^^
+
+warning: function `patch_dimensions` is never used
+  --> src/native_patch_warp.rs:50:15
+   |
+50 | pub(crate) fn patch_dimensions(roi: (i32, i32, i32, i32)) -> Result<(usize, usize), &'static str> {
+   |               ^^^^^^^^^^^^^^^^
+
+warning: function `warp_rgb_patch` is never used
+  --> src/native_patch_warp.rs:87:15
+   |
+87 | pub(crate) fn warp_rgb_patch(
+   |               ^^^^^^^^^^^^^^
+
+warning: struct `MappedSource` is never constructed
+  --> src/native_source_worker.rs:11:19
+   |
+11 | pub(crate) struct MappedSource<'a> {
+   |                   ^^^^^^^^^^^^
+
+warning: function `accumulate_mapped_source` is never used
+  --> src/native_source_worker.rs:27:15
+   |
+27 | pub(crate) fn accumulate_mapped_source(
+   |               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `blend_mapped_source` is never used
+   --> src/native_source_worker.rs:105:15
+    |
+105 | pub(crate) fn blend_mapped_source(
+    |               ^^^^^^^^^^^^^^^^^^^
+
+warning: type alias `Rect` is never used
+ --> src/native_blend_plan.rs:4:17
+  |
+4 | pub(crate) type Rect = (i32, i32, i32, i32);
+  |                 ^^^^
+
+warning: struct `WorkerCall` is never constructed
+ --> src/native_blend_plan.rs:7:19
+  |
+7 | pub(crate) struct WorkerCall {
+  |                   ^^^^^^^^^^
+
+warning: function `plan_blend` is never used
+  --> src/native_blend_plan.rs:23:15
+   |
+23 | pub(crate) fn plan_blend(
+   |               ^^^^^^^^^^
+
+warning: type alias `Rect` is never used
+ --> src/native_mask_bounds.rs:3:17
+  |
+3 | pub(crate) type Rect = (i32, i32, i32, i32);
+  |                 ^^^^
+
+warning: function `projected_coord_to_i32` is never used
+ --> src/native_mask_bounds.rs:7:15
+  |
+7 | pub(crate) fn projected_coord_to_i32(value: f32) -> Result<i32, &'static str> {
+  |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `expand_clip_mask_rect` is never used
+  --> src/native_mask_bounds.rs:18:15
+   |
+18 | pub(crate) fn expand_clip_mask_rect(
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `FIELDS_PER_ROTATION` is never used
+  --> src/google_lightcycle.rs:18:7
+   |
+18 | const FIELDS_PER_ROTATION: usize = 10;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: function `forward_transfer_table` is never used
+  --> src/native_thumbnail.rs:44:15
+   |
+44 | pub(crate) fn forward_transfer_table() -> &'static [u32; 256] {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `resize_chroma_plane` is never used
+ --> src/native_chroma.rs:9:15
+  |
+9 | pub(crate) fn resize_chroma_plane(
+  |               ^^^^^^^^^^^^^^^^^^^
+
+warning: field `graph_cuts` is never read
+   --> src/seam.rs:123:9
+    |
+116 | pub(crate) struct SeamMap {
+    |                   ------- field in this struct
+...
+123 |     pub graph_cuts: usize,
+    |         ^^^^^^^^^^
+    |
+    = note: `SeamMap` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `tile_near_boundary` is never used
+   --> src/seam.rs:253:19
+    |
+203 | impl SeamMap {
+    | ------------ method in this implementation
+...
+253 |     pub(crate) fn tile_near_boundary(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: function `stitch_to_jpeg` is never used
+   --> src/stitch.rs:409:8
+    |
+409 | pub fn stitch_to_jpeg(
+    |        ^^^^^^^^^^^^^^
+
+warning: method `resized_to_width` is never used
+   --> src/camera_models.rs:218:12
+    |
+128 | impl EquidistantFisheyeCamera {
+    | ----------------------------- method in this implementation
+...
+218 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `photosphere-cleanroom` (lib) generated 119 warnings
+warning: `photosphere-cleanroom` (lib test) generated 5 warnings (4 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.71s
+     Running unittests src/lib.rs (../target189/debug/deps/photosphere-e753b2d9621efc3b)
+
+running 326 tests
+test alignment::tests::camera_rotation_flow_rows_match_original_binary32_callback ... ok
+test alignment::tests::fast_threshold_is_bounded ... ok
+test alignment::tests::dogleg_step_obeys_trust_radius_and_reaches_gauss_newton_inside ... ok
+test alignment::tests::flow_candidate_subsampling_is_even_and_capped ... ok
+test alignment::tests::feature_selector_spreads_points_before_hitting_cap ... ok
+test alignment::tests::coupled_nonlinear_bundle_reduces_rotation_error ... ok
+test alignment::tests::focal_scaling_roundtrip_direction ... ok
+test alignment::tests::recovered_flow_candidate_gate_uses_threshold_times_sixteen ... ok
+test alignment::tests::native_flow_stops_below_strict_threshold_after_fifth_update ... ok
+test alignment::tests::oriented_descriptor_uses_recovered_64_byte_normalization ... ok
+test alignment::tests::flow_intensity_sampling_matches_original_binary32_and_bounds ... ok
+test alignment::tests::recovered_flow_gradient_kernels_match_checkpoint_82 ... ok
+test alignment::tests::recovered_global_flow_iteration_default_is_three ... ok
+test alignment::tests::recovered_line_incidence_residual_is_zero_for_identity_pair ... ok
+test alignment::tests::recovered_point_residual_scale_matches_native_formula ... ok
+test alignment::tests::shared_center_resize_preserves_half_pixel_geometry ... ok
+test alignment::tests::recovered_postsolve_fov_gate_is_enforced ... ok
+test camera_models::tests::fisheye_axis_and_45_degree_fixture ... ok
+test camera_models::tests::fisheye_inverse_rejects_exact_half_fov_boundary ... ok
+test camera_models::tests::linear_native_fixture_roundtrips ... ok
+test alignment::tests::two_pair_rotation_recovery ... ok
+test camera_models::tests::linear_resize_preserves_half_pixel_center ... ok
+test capture::tests::acceleration_filter_matches_recovered_coefficients ... ok
+test capture::tests::autofocus_uses_eight_degree_pitch_change_and_force_flag ... ok
+test capture::tests::capture_size_policy_uses_aspect_matched_preview_near_320 ... ok
+test capture::tests::fps_policy_minimizes_lower_then_maximizes_upper ... ok
+test capture::tests::gyro_long_gap_guard_switches_to_running_mean_after_history ... ok
+test camera_models::tests::linear_resize_matches_native_dimension_setter_fixtures ... ok
+test capture::tests::target_dot_alpha_matches_visibility_thresholds ... ok
+test alignment::tests::native_rotation_flow_accepts_an_already_aligned_textured_pair ... ok
+test capture_coverage::tests::annular_gap_target_prefers_interior_over_covered_center ... ok
+test capture_coverage::tests::opposite_polar_gap_bins_share_a_stable_repair ... ok
+test alignment::tests::square_pixel_seed_derives_vertical_fov_from_aspect_ratio ... ok
+test capture_coverage::tests::hemisphere_and_longitude_wrap_are_not_false_holes ... ok
+test capture_coverage::tests::sole_small_gap_is_retained_and_uses_stable_ids ... ok
+test ffi::compatibility_profile_tests::compatibility_json_profile_survives_session_manifest_export ... ok
+test ffi::compatibility_profile_tests::mobile_profile_three_matches_compatibility_configuration ... ok
+test ffi::manifest_tests::session_manifest_json_protocol_roundtrips ... ok
+test capture_coverage::tests::symmetric_equatorial_gap_gets_a_stable_repair ... ok
+test ffi::target_guidance_compatibility_tests::explicit_nested_gate_takes_precedence_over_legacy_speed ... ok
+test ffi::target_guidance_compatibility_tests::benchmark_cached_guidance_json_when_requested ... ok
+test ffi::target_guidance_compatibility_tests::extreme_camera_direction_is_rejected_before_normalization ... ok
+test ffi::target_guidance_compatibility_tests::invalid_captured_target_returns_structured_error ... ok
+test ffi::target_guidance_compatibility_tests::legacy_missing_speed_keeps_original_stationary_behavior ... ok
+test ffi::target_guidance_compatibility_tests::legacy_top_level_angular_speed_is_preserved ... ok
+test ffi::target_guidance_compatibility_tests::invalid_captured_ids_and_geometry_leave_previous_cache_entry_usable ... ok
+test capture_coverage::tests::enclosed_hole_in_partial_scan_gets_a_repair_target ... ok
+test ffi::target_guidance_compatibility_tests::pitched_guidance_activates_and_hits_initial_center_target ... ok
+test ffi::target_guidance_compatibility_tests::pitched_guidance_uses_start_pose_for_recovered_production_layout ... ok
+test ffi::target_guidance_compatibility_tests::missing_start_pitch_keeps_legacy_coverage_target_layout ... ok
+test ffi::target_guidance_compatibility_tests::zero_camera_direction_cannot_trigger_a_false_capture ... ok
+test ffi::target_guidance_compatibility_tests::repair_guidance_is_active_cached_and_validated ... ok
+test ffi::tests::camera_map_batch_matches_individual_for_success_and_clipping ... ok
+test ffi::tests::camera_map_batch_reverse_and_global_failures ... ok
+test ffi::tests::camera_map_ffi_requires_explicit_lens_and_avoids_nan_json ... ok
+test ffi::tests::camera_map_ffi_round_trip_linear_and_fov ... ok
+test ffi::tests::capture_policy_json_returns_recovered_constants ... ok
+test ffi::tests::capture_policy_json_selects_legacy_photo_sphere_fov ... ok
+test ffi::tests::capture_policy_json_selects_recovered_fps_range ... ok
+test ffi::tests::session_json_create_report_and_free_lifecycle ... ok
+test ffi::tests::session_progress_poll_is_independent_of_session_lock ... ok
+test ffi::tests::session_storage_ffi_imports_numbered_google_session ... ok
+test ffi::tests::session_storage_ffi_reads_native_orientation_records ... ok
+test ffi::tests::session_storage_ffi_uses_last_duplicate_metadata_key ... ok
+test fixed_point::tests::alternate_edge_rejects_short_buffers_and_skips_narrow_rows ... ok
+test fixed_point::tests::alternate_edge_two_pass_matches_native_wrap_fixture_and_preserves_padding ... ok
+test fixed_point::tests::edge_average_truncates_toward_zero ... ok
+test fixed_point::tests::final_byte_path_uses_signed_existing_base ... ok
+test fixed_point::tests::full_plane_byte_signed_base_and_q7_fixtures_match_native ... ok
+test fixed_point::tests::full_plane_rejects_invalid_inputs_without_modifying_destination ... ok
+test fixed_point::tests::full_plane_signed_add_uses_native_padded_three_by_three_fixture ... ok
+test fixed_point::tests::full_plane_signed_min_adds_raw_vertical_result_before_clamping ... ok
+test ffi::target_guidance_compatibility_tests::response_matches_uncached_reference_across_guidance_and_key_changes ... ok
+test fixed_point::tests::inverse_interior_accepts_minimum_source_dimensions ... ok
+test fixed_point::tests::full_plane_signed_minimum_extents_match_native_fixtures ... ok
+test fixed_point::tests::inverse_interior_matches_native_padded_add_fixture ... ok
+test fixed_point::tests::inverse_interior_obeys_final_row_flag_and_saturation ... ok
+test fixed_point::tests::inverse_interior_rejects_invalid_dimensions_strides_and_buffers ... ok
+test fixed_point::tests::native_narrow_axis_reducers_match_bytes_and_signed_extremes ... ok
+test fixed_point::tests::recovered_80_10_10_formula_is_symmetric ... ok
+test fixed_point::tests::recovered_90_10_formula_matches_integer_contract ... ok
+test fixed_point::tests::recovered_half_formula_preserves_signed_rounding ... ok
+test fixed_point::tests::signed_saturation_never_emits_native_sentinel_minimum ... ok
+test fixed_point::tests::source_expansion_matches_native_i16_minimum_and_phase_fixtures ... ok
+test fixed_point::tests::source_expansion_rejects_invalid_layouts_atomically ... ok
+test fixed_point::tests::source_reducer_matches_direct_native_oracle_fixtures ... ok
+test fixed_point::tests::source_reducer_rejects_invalid_layouts_atomically ... ok
+test google_lightcycle::tests::accepts_checksum_inside_native_threshold ... ok
+test google_lightcycle::tests::accepts_crlf_session_metadata_and_rejects_invalid_records ... ok
+test google_lightcycle::tests::imported_pose_does_not_guess_lens_from_jpeg_name ... ok
+test google_lightcycle::tests::imported_pose_native_projection_uses_explicit_calibrated_fov ... ok
+test google_lightcycle::tests::jpeg_header_probe_rejects_non_jpeg_extension_spoofing ... ok
+test google_lightcycle::tests::jpeg_header_probe_rejects_truncated_segment ... ok
+test google_lightcycle::tests::jpeg_header_probe_reports_missing_file_as_io ... ok
+test google_lightcycle::tests::loads_numbered_jpegs_in_index_order_without_decoding ... ok
+test google_lightcycle::tests::loads_session_meta_without_touching_invalid_jpeg_bytes ... ok
+test google_lightcycle::tests::missing_orientation_file_is_a_file_error ... ok
+test google_lightcycle::tests::parses_many_records_without_storing_input_tokens ... ok
+test google_lightcycle::tests::parses_ordered_session_meta_without_losing_unknown_keys ... ok
+test fixed_point::tests::mask_sum_scales_i16_with_native_signed_division ... ok
+test google_lightcycle::tests::parses_ten_float_records_and_preserves_matrix_order ... ok
+test google_lightcycle::tests::rejects_corrupted_checksum ... ok
+test google_lightcycle::tests::rejects_incomplete_or_nonnumeric_record ... ok
+test google_lightcycle::tests::reads_real_jpeg_dimensions_lazily ... ok
+test google_lightcycle::tests::rejects_missing_indexed_image_without_reordering ... ok
+test google_lightcycle::tests::rejects_nonfinite_matrix_or_checksum ... ok
+test google_lightcycle::tests::rejects_partial_checksum_without_discarding_error ... ok
+test google_lightcycle::tests::retains_duplicate_session_meta_keys_for_explicit_caller_resolution ... ok
+test gpano::tests::crop_coverage_uses_original_float32_math ... ok
+test gpano::tests::gcam_metadata_omits_optional_count_and_heading_when_absent ... ok
+test gpano::tests::gcam_heading_uses_java_i32_overflow_and_signed_remainder ... ok
+test gpano::tests::gcam_metadata_uses_explicit_count_and_java_integer_heading ... ok
+test gpano::tests::heading_is_normalized ... ok
+test gpano::tests::gcam_metadata_requires_both_heading_keys_and_omits_malformed_integers ... ok
+test gpano::tests::xmp_compaction_preserves_real_jpeg_decoder_output ... ok
+test gpano::tests::xmp_removal_preserves_non_xmp_jpeg_data ... ok
+test gpano::tests::xmp_replacement_preserves_exif_and_entropy_data ... ok
+test java_metadata::tests::preserves_empty_keys_values_unknown_keys_and_embedded_commas ... ok
+test java_metadata::tests::preserves_key_whitespace_and_last_value_across_java_line_endings ... ok
+test java_metadata::tests::trims_every_java_control_character_but_preserves_unicode_whitespace ... ok
+test multiband::tests::laplacian_pyramid_reconstructs_sample ... ok
+test alignment::tests::recovered_fov_seed_order_is_used ... ok
+test multiband::tests::cached_laplacian_samples_match_reference_at_all_levels ... ok
+test multiband::tests::pyramid_levels_preserve_reference_pixels_at_odd_dimensions ... ok
+test native_accumulation::native_interleave_tests::native_three_plane_interleave_matches_original_bytes ... ok
+test native_accumulation::tests::rejects_invalid_overlap_layout_before_writing ... ok
+test native_accumulation::tests::rejects_unsupported_weighted_scale ... ok
+test native_accumulation::tests::additive_overlap_matches_complete_native_calls ... ok
+test native_blend::tests::byte_weighted_path_preserves_zero_mask_and_clears_only_hit_sentinels ... ok
+test native_blend::tests::invalid_late_masks_and_owners_leave_every_canvas_level_unchanged ... ok
+test native_accumulation::tests::weighted_accumulation_matches_native_blocks ... ok
+test native_blend_plan::tests::invalid_geometry_is_rejected_before_planning ... ok
+test native_blend_plan::tests::original_level_distances_match ... ok
+test native_blend_plan::tests::original_strip_and_wrap_calls_match ... ok
+test native_canvas::tests::canvas_allocation_matches_original_three_channel_dispatch ... ok
+test native_canvas::tests::coarse_fill_matches_original_frontier_ties_and_preserves_padding ... ok
+test native_canvas::tests::composed_native_color_canvas_matches_original_entries ... ok
+test native_canvas::tests::jpeg_views_match_original_even_extent_and_black_block_neutralization ... ok
+test native_canvas::tests::normalization_matches_original_global_records_and_sentinels ... ok
+test native_canvas::tests::rgb_export_matches_original_reduced_chroma_crop ... ok
+test native_chroma::tests::accepts_minimal_last_rows_without_padding ... ok
+test native_chroma::tests::identity_resize_preserves_native_transfer_quantization ... ok
+test ffi::tests::camera_map_batch_caps_request_size_and_handles_empty ... ok
+test native_chroma::tests::rejects_invalid_layouts_before_mutating_destination ... ok
+test native_chroma::tests::rejects_unsupported_native_accumulator_domain_before_mutation ... ok
+test native_color::tests::handles_independent_padded_strides_and_preserves_padding ... ok
+test native_chroma::tests::matches_whole_native_chroma_dispatcher_fixtures ... ok
+test native_color::tests::matches_native_base_residual_scalar_vectors ... ok
+test native_color::tests::matches_native_half_width_scalar_vectors ... ok
+test native_color::tests::matches_native_higher_precision_scalar_vectors ... ok
+test native_color::tests::matches_verified_rgb_vectors ... ok
+test native_color::tests::rejects_each_short_plane_buffer_before_mutating_any_plane ... ok
+test native_color::tests::rejects_invalid_layouts_without_mutating_any_plane ... ok
+test native_color::tests::rejects_size_overflow_without_mutation ... ok
+test native_color_pyramid::tests::malformed_or_unsupported_color_inputs_return_errors ... ok
+test native_color_pyramid::tests::native_converter_resize_and_complete_builders_match_color_join ... ok
+test native_mask_bounds::tests::original_projected_bounds_and_half_ties_match ... ok
+test native_occupancy::tests::aggregation_matches_original_hash_inserts_merges_and_early_returns ... ok
+test native_occupancy::tests::color_join_rejects_missing_masks_and_inconsistent_owners ... ok
+test native_occupancy::tests::malformed_late_level_and_overflowing_endpoints_leave_tables_unchanged ... ok
+test native_occupancy::tests::masked_color_worker_join_matches_original_occupancy_coefficients_and_rgb ... ok
+test native_color::tests::matches_hash_guarded_native_inverse_rgb_corpus ... ok
+test native_patch::tests::malformed_patch_layouts_and_world_crops_are_rejected_before_writes ... ok
+test native_patch::tests::original_extension_and_strided_crop_fixtures_match ... ok
+test native_patch_warp::tests::complete_original_patch_warps_match_callbacks_rgb_and_padding ... ok
+test native_patch_warp::tests::invalid_layout_fails_before_callbacks_or_output_mutation ... ok
+test native_patch_warp::tests::work_limit_precedes_grid_allocation_and_callbacks ... ok
+test native_source_worker::tests::invalid_source_inputs_are_rejected_before_mapping ... ok
+test native_patch::tests::full_original_worker_matches_cropped_masks_origins_occupancy_and_rgb ... ok
+test native_source_worker::tests::original_complete_blend_driver_matches_workers_and_final_rgb ... ok
+test native_source_worker::tests::rejected_blend_skips_source_access_and_mapping ... ok
+test native_thumbnail::tests::black_white_rgb_and_non_divisible_geometry_are_stable ... ok
+test native_thumbnail::tests::checkerboard_gamma_area_differs_from_srgb_triangle_average ... ok
+test native_thumbnail::tests::exact_rational_pixel_coverage_preserves_solid_colors_across_stripes ... ok
+test native_thumbnail::tests::identity_and_upsample_policy ... ok
+test native_thumbnail::tests::native_q30_row_carry_matches_rational_area_for_edges_and_odd_sizes ... ok
+test native_source_worker::tests::original_serial_warp_and_worker_match_after_every_source ... ok
+test native_thumbnail::tests::production_q30_gamma_checkerboard_is_bright_and_grayscale ... ok
+test native_thumbnail::tests::stock_camera_transfer_tables_match_native_elf_reference_values ... ok
+test native_blend::tests::original_whole_build_accumulate_collapse_cases ... ok
+test capture_coverage::tests::refined_camera_footprints_find_and_close_a_real_gap ... ok
+test native_unit_mask::tests::invalid_geometry_padding_and_empty_output_overflow_are_rejected ... ok
+test native_unit_mask::tests::original_both_provider_masks_match_nonbinary_inputs_and_aligned_bounds ... ok
+test native_unit_mask::tests::original_provider_to_worker_canvas_occupancy_and_final_rgb_match ... ok
+test native_warp::tests::original_rgb_samples_match_with_padded_rows ... ok
+test photometric::tests::exposure_equation_direction_is_correct ... ok
+test native_thumbnail::tests::streaming_q30_rows_are_exactly_equal_to_in_memory_on_odd_rgb_fields ... ok
+test photometric::tests::gamma_lut_preserves_double_solver_precision ... ok
+test photometric::tests::gamma_normal_equations_match_original_native_fixture ... ok
+test photometric::tests::gamma_pairing_observes_off_center_camera_overlap_without_coarse_fov_gate ... ok
+test photometric::tests::gamma_keeps_identity_when_all_sampled_pairs_are_invalid ... ok
+test photometric::tests::native_gamma_angular_aperture_tracks_source_orientation ... ok
+test photometric::tests::native_gamma_angular_aperture_uses_width_over_two_not_pixel_center ... ok
+test photometric::tests::native_gamma_black_pixels_count_toward_mean_before_thresholding ... ok
+test photometric::tests::native_gamma_has_no_artificial_three_percent_thumbnail_margin ... ok
+test photometric::tests::native_gamma_lattice_has_39_latitude_bands_and_near_2000_rays ... ok
+test photometric::tests::native_gamma_pair_means_use_255_and_discard_below_one_over_102 ... ok
+test photometric::tests::native_gamma_shared_ray_collector_matches_pairwise_reference ... ok
+test photometric::tests::native_gamma_uses_integer_thumbnail_rgb_without_bilinear_blend ... ok
+test photometric::tests::original_camera_gamma_thumbnail_is_fixed_width_and_rounded_aspect ... ok
+test alignment::tests::analytic_camera_rotation_pair_refines_small_known_rotation ... ok
+test pipeline::tests::balanced_profile_does_not_force_native_width_alignment ... ok
+test photometric::tests::gamma_solver_keeps_identical_views_near_identity ... ok
+test pipeline::tests::crop_aware_budget_allocates_pixels_to_rendered_content ... ok
+test pipeline::tests::full_pipeline_defaults_enable_quality_stages ... ok
+test pipeline::tests::native_blend_width_alignment_rounds_down_to_blend_distance ... ok
+test photometric::tests::overlap_solver_recovers_relative_brightness ... ok
+test pipeline::tests::recovered_resolution_budget_matches_memory_cap ... ok
+test pipeline::tests::round_to_even_dimension_uses_nearest_even_integer ... ok
+test projection::tests::composed_native_mapper_fisheye_center_roundtrips ... ok
+test projection::tests::composed_native_mapper_identity_center_roundtrips ... ok
+test projection::tests::composed_native_mapper_rejects_unavailable_source_or_invalid_geometry ... ok
+test projection::tests::composed_native_mapper_rotated_linear_roundtrips ... ok
+test projection::tests::legacy_controller_fov_override_and_conditional_fallback ... ok
+test projection::tests::legacy_device_fov_uses_original_manufacturer_device_table ... ok
+test projection::tests::native_equirect_center_is_negative_z ... ok
+test projection::tests::native_equirect_ignores_ray_magnitude ... ok
+test projection::tests::native_equirect_roundtrips_cardinal_directions ... ok
+test projection::tests::native_linear_fov_mapper_yaw_round_trip ... ok
+test projection::tests::native_linear_fov_rejects_bad_geometry ... ok
+test projection::tests::native_linear_fov_to_focal_and_center ... ok
+test projection::tests::native_rotation_conversion_applies_d_r_d ... ok
+test projection::tests::native_rust_frame_reflection_is_self_inverse ... ok
+test projection::tests::original_direct_mapper_wrap_bits_match ... ok
+test projection::tests::recovered_fisheye_45_degree_ray_roundtrips ... ok
+test projection::tests::recovered_fisheye_axis_maps_to_center ... ok
+test projection::tests::recovered_fisheye_forward_inverse_boundary_asymmetry ... ok
+test projection::tests::recovered_horizontal_wrap_is_ordered_not_modulo ... ok
+test projection::tests::recovered_linear_camera_projects_and_unprojects ... ok
+test projection::tests::recovered_linear_camera_rejects_nonnegative_z ... ok
+test projection::tests::recovered_linear_resize_preserves_half_pixel_center ... ok
+test projection::tests::reflection_conjugation_preserves_proper_rotation_determinant ... ok
+test pyramid_collapse::tests::builder_and_collapse_match_both_native_whole_caller_paths ... ok
+test pyramid_collapse::tests::malformed_pyramid_owners_return_errors ... ok
+test pyramid_collapse::tests::phase_collapse_rejects_malformed_metadata ... ok
+test seam::tests::boundary_distance_wraps_at_equirectangular_seam ... ok
+test seam::tests::compact_overlap_graph_matches_full_grid_cut ... ok
+test seam::tests::coverage_boundary_terminals_anchor_overlap_sides ... ok
+test seam::tests::crop_geometry_uses_wrap_aware_minimal_interval ... ok
+test seam::tests::flat_dinic_preserves_directed_and_undirected_capacity_semantics ... ok
+test seam::tests::graph_cut_prefers_forced_new_region ... ok
+test seam::tests::largest_valid_rect_ignores_holes ... ok
+test seam::tests::native_unit_rle_mask_expansion_preserves_3x3_wrap_feather ... ok
+test seam::tests::pixel_mask_cache_matches_direct_weights_for_all_sources_and_modes ... ok
+test seam::tests::recovered_graph_capacity_scaling_matches_native_micro_units ... ok
+test seam::tests::recovered_level_mask_samples_power_of_two_grid ... ok
+test seam::tests::recovered_multiband_mask_uses_hard_then_s_over_9_feather ... ok
+test seam::tests::recovered_seam_max_filter_windows_are_applied_separably ... ok
+test seam::tests::recovered_unary_cost_matches_scalar_kernel ... ok
+test seam::tests::recovered_ycbcr_pairwise_difference_matches_formula ... ok
+test seam::tests::row_cull_disables_for_degenerate_source_dimensions_or_invalid_inputs ... ok
+test native_thumbnail::tests::native_q30_row_carry_matches_rational_area_on_constant_fields ... ok
+test seam::tests::row_cull_rejects_a_polar_row_for_a_level_narrow_fov_camera ... ok
+test seam::tests::seam_partition_matches_original_native_finalizer ... ok
+test seam::tests::signed_unary_reduction_matches_two_terminal_energy ... ok
+test seam::tests::terminal_free_identical_overlap_keeps_first_mask ... ok
+test pipeline::tests::precomputed_alignment_preserves_calibration_and_renders_with_offset ... ok
+test pipeline::tests::compatibility_pipeline_uses_only_supplied_optional_gpano_fields ... ok
+test session::tests::session_manifest_rejects_unknown_version ... ok
+test session::tests::final_stitch_report_keeps_incremental_alignment_statistics ... ok
+test session_storage::tests::checksum_mismatch_is_rejected ... ok
+test session_storage::tests::native_frame_conversion_uses_d_r_d ... ok
+test session_storage::tests::native_reader_accepts_source_count_and_atof_style_integer_fields ... ok
+test session_storage::tests::orientation_record_round_trip_and_checksum ... ok
+test session_storage::tests::orientations_file_round_trip ... ok
+test session_storage::tests::session_import_preserves_raw_java_metadata_and_applies_it_to_config ... ok
+test session_storage::tests::session_import_uses_unpadded_numeric_jpeg_names_in_pose_order ... ok
+test session_storage::tests::session_meta_last_duplicate_key_wins ... ok
+test session_storage::tests::typed_metadata_reader_trims_java_values_and_splits_first_comma_only ... ok
+test source_mask::tests::base_unit_mask_pyramid_matches_original_world_grid_and_raw_bytes ... ok
+test source_mask::tests::clamped_all_one_masks_preserve_edge_coefficients_and_minimal_rows ... ok
+test source_mask::tests::matches_complete_native_source_mask_caller_fixtures ... ok
+test source_mask::tests::rejects_late_mask_owner_and_phase_errors_before_any_coefficient_write ... ok
+test source_mask::tests::signed_attenuation_clamps_to_phase_region_and_truncates_toward_zero ... ok
+test source_pyramid::tests::constant_bytes_have_zero_residuals_and_keep_q7_coarsest_level ... ok
+test source_pyramid::tests::matches_native_whole_builder_numeric_fixtures ... ok
+test source_pyramid::tests::phase_builder_collapse_matches_both_native_paths ... ok
+test source_pyramid::tests::phase_builder_matches_complete_native_owners ... ok
+test source_pyramid::tests::phase_builder_rejects_unsupported_origin_and_layouts ... ok
+test source_pyramid::tests::rejects_invalid_source_layout_and_level_count ... ok
+test stitch::tests::cropped_render_reserves_only_tile_aligned_crop_workspace ... ok
+test stitch::tests::cropped_report_counts_only_pixels_written_inside_the_crop ... ok
+test stitch::tests::native_bilinear_sampler_uses_value_plus_half_integer_rounding ... ok
+test stitch::tests::native_contrast_depth_matches_mask_feather_threshold ... ok
+test stitch::tests::native_fast_live_grid_matches_original_coordinate_bits ... ok
+test stitch::tests::native_fast_mapper_interpolates_fully_valid_cell ... ok
+test stitch::tests::native_fast_mapper_recomputes_mixed_validity_cell ... ok
+test stitch::tests::native_fast_mapper_rejects_fully_invalid_cell ... ok
+test stitch::tests::native_jpeg_crop_keeps_render_coverage_and_metadata_consistent ... ok
+test stitch::tests::native_live_sampler_matches_original_half_byte_boundaries ... ok
+test stitch::tests::opposite_cones_are_culled ... ok
+test stitch::tests::precomputed_cone_culling_matches_direct_cosine_grid ... ok
+test stitch::tests::recovered_contrast_factory_caps_shared_level ... ok
+test stitch::tests::recovered_contrast_formula_boosts_only_weaker_same_sign_coefficients ... ok
+test stitch::tests::recovered_contrast_ratio_is_clamped_to_two_point_five ... ok
+test stitch::tests::smoothstep_bounds ... ok
+test stitch::tests::touching_cones_are_kept ... ok
+test targets::tests::adaptive_hit_tolerance_matches_recovered_range ... ok
+test targets::tests::coverage_planner_closes_portrait_and_landscape_frustum_gaps ... ok
+test targets::tests::coverage_planner_extends_narrow_vertical_fov_through_poles ... ok
+test targets::tests::coverage_planner_rejects_unbounded_target_counts_before_allocation ... ok
+test targets::tests::device_orientation_classifier_matches_recovered_ranges ... ok
+test targets::tests::exposure_motion_gate_matches_recovered_limits ... ok
+test targets::tests::invalid_camera_direction_never_triggers_capture ... ok
+test targets::tests::pitch_aware_coverage_closes_full_sphere_gaps_from_positive_and_negative_starts ... ok
+test targets::tests::pitch_aware_coverage_preserves_zero_pitch_target_ids_and_coordinates ... ok
+test targets::tests::pitch_aware_coverage_starts_center_ring_at_camera_pitch ... ok
+test targets::tests::production_full_ring_starts_each_band_at_zero_azimuth ... ok
+test targets::tests::production_generator_accepts_start_pitch_and_rejects_nonphysical_pitch ... ok
+test targets::tests::reaches_both_polar_caps ... ok
+test targets::tests::selector0_pole_target_uses_pi_azimuth ... ok
+test targets::tests::selector0_ring_count_uses_native_two_stage_truncation ... ok
+test targets::tests::selector0_target_ids_follow_native_north_then_south_order ... ok
+test targets::tests::target_graph_connects_ring_and_adjacent_bands ... ok
+test targets::tests::target_manager_activates_neighbors_after_capture ... ok
+test targets::tests::target_vectors_are_unit_length ... ok
+test types::config_tests::contrast_disable_maps_to_native_zero_shared_level_semantics ... ok
+test types::config_tests::google_camera_compatibility_profile_pins_recovered_render_defaults ... ok
+test types::config_tests::legacy_serialized_configs_retain_inferred_gpano_fields ... ok
+test seam::tests::row_cull_never_drops_valid_samples_near_poles_or_longitude_wrap ... ok
+test native_thumbnail::tests::stock_thumbnail_from_full_jpeg_scanlines_matches_full_decoded_rgb ... ok
+test session::tests::session_add_and_undo_keep_incremental_counts_consistent ... ok
+test alignment::tests::visual_alignment_reduces_sensor_pose_error ... ok
+test multiband::tests::maximum_quality_builds_ten_levels_for_phone_sized_source ... ok
+test session::tests::session_manifest_roundtrip_rebuilds_ordered_sources ... ok
+test alignment::tests::incremental_alignment_reuses_edges_and_matches_batch_result ... ok
+
+test result: ok. 326 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.22s
+
+     Running tests/coverage_holes.rs (../target189/debug/deps/coverage_holes-d514367f46fbbc2c)
+
+running 1 test
+test low_resolution_seam_labels_do_not_create_holes_in_fully_covered_sphere ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.54s
+
+     Running tests/cropped_coverage.rs (../target189/debug/deps/cropped_coverage-e34e330845d3d618)
+
+running 1 test
+test crop_coverage_tracks_actual_uniform_jpeg_for_ordinary_and_wrapping_crops ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/gamma_balance.rs (../target189/debug/deps/gamma_balance-2527356d327227bb)
+
+running 1 test
+test gamma_adjusts_each_sources_own_brightness_in_either_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests/java_metadata_compat.rs (../target189/debug/deps/java_metadata_compat-bca350494b9cdcc2)
+
+running 7 tests
+test strict_raw_parser_remains_distinct_from_java_consumer ... ok
+test java_reader_ignores_malformed_lines_in_otherwise_valid_metadata ... ok
+test java_reader_supports_cr_only_lines_and_preserves_first_comma_values ... ok
+test java_reader_last_duplicate_wins_after_malformed_and_empty_lines ... ok
+test java_reader_preserves_unicode_whitespace_in_values ... ok
+test typed_reader_still_requires_valid_required_fields ... ok
+test java_reader_trims_ascii_controls_and_ignores_unknown_empty_key ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/jpeg_sampling.rs (../target189/debug/deps/jpeg_sampling-5e78a7eedaa8561b)
+
+running 2 tests
+test compatibility_jpeg_uses_yuv420_frame_sampling ... ok
+test balanced_jpeg_preserves_existing_yuv444_choice ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/partial_crop.rs (../target189/debug/deps/partial_crop-74902f98d0eb3eb2)
+
+running 1 test
+test partial_panorama_is_cropped_and_gpano_keeps_virtual_sphere_geometry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/smoke.rs (../target189/debug/deps/smoke-056c5e2201086c12)
+
+running 10 tests
+test preallocated_fast_jpeg_matches_builder_bytes ... ok
+test full_quality_pipeline_exercises_alignment_photometric_seam_multiband_gpano ... ok
+test exposure_analysis_reuses_decoded_sources ... ok
+test six_wide_views_cover_the_sphere ... ok
+test heap_and_file_backed_output_are_pixel_equivalent ... ok
+test direct_and_bounded_paths_are_pixel_equivalent ... ok
+test serial_and_parallel_exposure_paths_are_pixel_equivalent ... ok
+test cropped_and_full_exposure_paths_are_pixel_equivalent ... ok
+test grouped_bounded_path_matches_direct_pixels ... ok
+test cropped_exposure_matches_full_decode_reference has been running for over 60 seconds
+test cropped_exposure_matches_full_decode_reference ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.04s
+
+     Running tests/stitch_progress.rs (../target189/debug/deps/stitch_progress-8d1d9d9e3a826530)
+
+running 2 tests
+test progress_counts_real_rows_and_completes_after_metadata_without_changing_pixels ... ok
+test seam_progress_counts_source_passes_and_finishes_after_map_construction ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/target_acceptance.rs (../target189/debug/deps/target_acceptance-d37999807bdbb71e)
+
+running 5 tests
+test in_range_boundary_uses_strict_native_dot_comparison ... ok
+test nearest_captured_target_blocks_nearby_active_capture ... ok
+test undo_reenables_starting_target_after_nearest_captured_block ... ok
+test nearest_inactive_target_is_still_reported_in_range ... ok
+test active_hit_survives_independent_motion_and_capture_gates ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/crop_workspace_probe.rs (../target189/debug/examples/crop_workspace_probe-f8ba9bccb47d22aa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/mobile_bench.rs (../target189/debug/examples/mobile_bench-8d5718ac730ea2aa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/phone_source_bench.rs (../target189/debug/examples/phone_source_bench-c699b60c0a1f244c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/quality_compare.rs (../target189/debug/examples/quality_compare-5527f94bd675ac7e)
+
+running 2 tests
+test tests::identical_panorama_has_perfect_score ... ok
+test tests::circular_yaw_shift_is_recovered ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests examples/stitch_session.rs (../target189/debug/examples/stitch_session-5f6678990263b656)
+
+running 4 tests
+test tests::cli_rejects_uncalibrated_or_invalid_fov_without_creating_output ... ok
+test tests::cli_rejects_invalid_width_and_corrupt_orientation ... ok
+test tests::cli_rejects_mixed_source_dimensions_before_rendering ... ok
+test tests::cli_render_is_decodable_has_gpano_and_preserves_original_session ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running unittests examples/stitch_speed.rs (../target189/debug/examples/stitch_speed-50f7b1a7987d8835)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/synthetic_bench.rs (../target189/debug/examples/synthetic_bench-269625132da374f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
