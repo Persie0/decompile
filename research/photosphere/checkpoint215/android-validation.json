@@ -1,15 +1,32 @@
 {
-  "status": "in_progress",
+  "status": "success",
   "source": "7de49499b8b3a50a19373c6c0757d48166471e84",
   "run": 40054108458,
   "job": 120753126632,
   "run_url": "https://github.com/Persie0/Playground/actions/runs/40054108458",
-  "pending": [
-    "release JNI both ABIs",
-    "JVM regressions",
-    "lint",
-    "debug APK/instrumentation",
-    "16 KiB ELF alignment",
-    "Android instrumentation"
-  ]
+  "workflow_commit": "4fddc00fbeb9083ba1dfd332c44e4954cbed52d7",
+  "release_jni_abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "jvm_tests": "passed",
+  "android_lint": "passed",
+  "debug_apk": "passed",
+  "instrumentation_apk": "passed",
+  "elf_load_alignment_bytes": 16384,
+  "instrumentation": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "api": 35,
+    "abi": "x86_64"
+  },
+  "diagnostics_pr": 23,
+  "diagnostics_branch": "ci/capture215-40054108458",
+  "diagnostics_path": "docs/validation/runs/40054108458/",
+  "rust": {
+    "passed": 357,
+    "failed": 0,
+    "targets": 17
+  }
 }

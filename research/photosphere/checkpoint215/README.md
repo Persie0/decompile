@@ -2,7 +2,7 @@
 
 Baseline app: `a8293331434263fc12ce80cb34a62ea6bfc28b54`.
 Tested product source: `7de49499b8b3a50a19373c6c0757d48166471e84`.
-App PR: https://github.com/Persie0/PhotosphereCleanroom/pull/22.
+App PR: https://github.com/Persie0/PhotosphereCleanroom/pull/22 (merged main `307a7502956daca977699de12b2467dd7b63d692`).
 Android exact-source workflow: https://github.com/Persie0/Playground/actions/runs/40054108458.
 Target ELF SHA256: `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
 
@@ -33,3 +33,5 @@ python research/photosphere/checkpoint215/coverage/reproduce_coverage_probe.py
 The camera comparison consumes the retained Rust reference JSON; regenerate it by compiling the adjacent `rust_projection_reference.rs` against the pinned app's `photosphere` library. The photometry reproduction is a private Rust unit-test snippet because it exercises nonpublic solver functions; the retained patch/log identify exactly where it was inserted in an isolated baseline copy.
 
 The production renderer remains RGB. Full 1:1 camera/seam/native-worker, encoding and physical-device parity remain unverified. The dark frame's exact cause is not established by the flattened photograph.
+
+Final exact-source validation passed: 357 Rust checks / 17 targets, 29 Android instrumentation tests, JVM tests, lint, both release JNI ABIs, APK/instrumentation builds and 16 KiB ELF alignment. All 141 merged app product blobs match the tested source. Research PR: https://github.com/Persie0/decompile/pull/25.

@@ -15,3 +15,5 @@ Product implementation complete: coverage interior selection, complete private s
 Correction: the photometry investigator initially copied stale engine instead of engine215. That assertion was withdrawn and the source-level probe rerun against baseline digests; all-invalid pairs return identity, not None. The hybrid gain fallback remains unselected because its naive cost conflicts with the speed goal.
 
 Correction: output-camera comparison initially counted invalid outputs as successful bit checks. It now asserts 64 validity comparisons separately and counts 228 valid scalar f32 comparisons, zero mismatches, under imported host-math stubs.
+
+Integration complete: app PR23 private diagnostics merged into the feature, then app PR22 merged into main307a7502956daca977699de12b2467dd7b63d692. Android run40054108458 passed all29 instrumentation tests, JVM tests/lint, both release JNI ABIs, APK builds and16KiB alignment. All141 merged product blobs match tested source7de49499b8b3a50a19373c6c0757d48166471e84 exactly. Research PR25 retains all findings and final index/provenance updates. Full1:1 and physical dark-frame attribution remain unverified.

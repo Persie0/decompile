@@ -15,7 +15,12 @@
   "rust_checks": 357,
   "rust_targets": 17,
   "rust_failures": 0,
-  "app_merged_main": null,
-  "android_status": "in_progress",
-  "parity_complete": false
+  "app_merged_main": "307a7502956daca977699de12b2467dd7b63d692",
+  "android_status": "success",
+  "parity_complete": false,
+  "app_feature_evidence_head": "864ee1a785c5c234eb25b16a20fc716d8548b061",
+  "android_instrumentation_passed": 29,
+  "android_failed": 0,
+  "merged_product_mismatches": 0,
+  "research_pr": 25
 }

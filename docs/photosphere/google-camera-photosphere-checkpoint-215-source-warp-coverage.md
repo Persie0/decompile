@@ -31,6 +31,6 @@ Applying a second estimator only when every Gamma LUT is identity avoids double 
 
 ## Integration and validation
 
-The exact source pin, grouped Rust results, Android build/runtime results and merged refs are recorded in the checkpoint215 provenance files. Original artifacts remain private; the public Playground workflow receives only the app source commit and retains detailed diagnostics in the private app repository. No original binary, decompiled source archive or user's photograph is published to the runner repository.
+App PR22 merged as `307a7502956daca977699de12b2467dd7b63d692`; all 141 product blobs match tested source `7de49499b8b3a50a19373c6c0757d48166471e84`. That source passed 357 Rust checks / 17 targets, 29 Android instrumentation tests, JVM tests/lint, both release JNI ABIs, APK builds and 16 KiB ELF alignment in run40054108458. The exact source pin, grouped Rust results, Android build/runtime results and merged refs are recorded in the checkpoint215 provenance files. Original artifacts remain private; the public Playground workflow receives only the app source commit and retains detailed diagnostics in the private app repository. No original binary, decompiled source archive or user's photograph is published to the runner repository.
 
 Full 1:1 parity remains unverified. The next major boundary is a complete source-camera/seam-mask/warped-patch/native-color-worker join with bounded memory, followed by physical capture and output comparisons. Individual arithmetic matches are not substitutes for that integration.

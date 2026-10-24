@@ -13,7 +13,7 @@ Constraints: retain saved target IDs and source order; preserve old engine/engin
 - [x] Coverage: reproduce degenerate spherical centroid/annular gap omission; update src/capture_coverage.rs with a deterministic interior selector; retain stable IDs, area filtering, wrap and pole topology. Add belt, annulus and edge cases.
 - [x] Native ports: review each original-instruction/runtime finding against current product. Port only confirmed mismatches with original-output fixtures and bounded memory. Record unsupported proposals as open, not completed.
 - [x] Capture/photometry: compare current shutter/FOV/lock and native Gamma caller before changing behavior. Require a reproducible mismatch; do not infer exposure cause from a flattened panorama.
-- [ ] Integration: review combined diffs, run one Rust suite and relevant Android/JVM validation for changed boundaries, source-pin results, publish and merge app/research branches.
-- [ ] Preserve all probes, outputs, corrections, source hashes and remaining parity gaps in decompile checkpoint215 and update all three research indexes.
+- [x] Integration: review combined diffs, run one Rust suite and relevant Android/JVM validation for changed boundaries, source-pin results, publish and merge app/research branches.
+- [x] Preserve all probes, outputs, corrections, source hashes and remaining parity gaps in decompile checkpoint215 and update all three research indexes.
 
 Review focus: thin wrapping gap with zero resultant; annular mean inside covered pixels; tiny polar cells; broad unscanned hemisphere; accidental double photometric correction; original projection selector versus capture-mode selector; native nonwrapping borders and world-even origins.

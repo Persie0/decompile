@@ -853,5 +853,8 @@
       "local_blob": "42fdf9bd22afbe0831660215d11a7068576da6ec",
       "matches": true
     }
-  ]
+  ],
+  "merged_main": "307a7502956daca977699de12b2467dd7b63d692",
+  "merged_main_product_blobs": 141,
+  "merged_main_product_mismatches": 0
 }

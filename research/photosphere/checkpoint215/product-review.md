@@ -14,3 +14,7 @@
 ## Review limits
 
 I reviewed source, native probe code, and recorded fixture provenance without rerunning tests. The root run reports 356 Rust checks passing; I did not repeat it. The separate native probe run reported exit 0 with 3 cases and 671 samples. Real camera selection and production integration remain open by design.
+
+## Final root verification
+
+Final exact source7de49499b8b3a50a19373c6c0757d48166471e84 passed357 Rust checks and29 Android instrumentation tests, JVM tests/lint, both release JNI builds, APK/instrumentation builds and16KiB ELF alignment. App main307a7502956daca977699de12b2467dd7b63d692 retains all141 tested product blobs withzero differences. Original camera/driver/warp and host coverage probes were rechecked by the root; imported math and controlled callback limitations remain explicit.
