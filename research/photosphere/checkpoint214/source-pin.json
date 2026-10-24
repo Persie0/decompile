@@ -1,0 +1,38 @@
+{
+  "checkpoint": 214,
+  "app_main": "a8293331434263fc12ce80cb34a62ea6bfc28b54",
+  "app_pr": 20,
+  "diagnostics_pr": 21,
+  "tested_source": "04836bb71f02a901f193cab53323c661a40e5f8b",
+  "feature_head": "f165c5802e832e55e7b64ee46d58e0759d534b36",
+  "product_blobs": 139,
+  "mismatches": [],
+  "rust": {
+    "passed": 351,
+    "failed": 0,
+    "targets": 17
+  },
+  "local_jvm_policy_tests": 6,
+  "android": {
+    "source_sha": "04836bb71f02a901f193cab53323c661a40e5f8b",
+    "workflow_run": 40048442582,
+    "workflow_url": "https://github.com/Persie0/Playground/actions/runs/40048442582",
+    "workflow_commit": "870aa5219c49aef87e82a5ce090e6573b29ce47e",
+    "job_id": 120735407236,
+    "status": "completed",
+    "conclusion": "success",
+    "release_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "jvm": "passed",
+    "lint": "passed",
+    "android_tests": 29,
+    "failed": 0,
+    "native_elf_alignment": 16384,
+    "diagnostics_pr": 21,
+    "scope": "Emulator and synthetic/session regressions; original device/capture exposure and scene are not reproduced."
+  },
+  "research_base": "87bfd32142fc4d73e1603a2a293cf361a97f05e0",
+  "scope": "Native width caller port plus host coverage repair and metering safeguards. Original uploaded capture was not rerendered; physical/native camera/YUV parity remains unverified."
+}
