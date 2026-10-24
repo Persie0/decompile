@@ -1,0 +1,857 @@
+{
+  "source_sha": "7de49499b8b3a50a19373c6c0757d48166471e84",
+  "base_sha": "a8293331434263fc12ce80cb34a62ea6bfc28b54",
+  "source_tree": "890f67438e6d533b9dd94f189ab93eaa1b72a0f8",
+  "product_blobs": 141,
+  "mismatches": 0,
+  "rust_checks": 357,
+  "rust_targets": 17,
+  "files": [
+    {
+      "path": ".gitignore",
+      "expected_blob": "6e6e7421e37464549b82c21b859d51a054fc9968",
+      "local_blob": "6e6e7421e37464549b82c21b859d51a054fc9968",
+      "matches": true
+    },
+    {
+      "path": "Cargo.lock",
+      "expected_blob": "d43583f5c2f49148d742ff788eeb0c3a760e75f8",
+      "local_blob": "d43583f5c2f49148d742ff788eeb0c3a760e75f8",
+      "matches": true
+    },
+    {
+      "path": "Cargo.toml",
+      "expected_blob": "1cb920e3337b73b4a3d642d62f8f2e6fa51ab056",
+      "local_blob": "1cb920e3337b73b4a3d642d62f8f2e6fa51ab056",
+      "matches": true
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "expected_blob": "22f1f1376137bad6b5b8b65264d6036f8bf44c78",
+      "local_blob": "22f1f1376137bad6b5b8b65264d6036f8bf44c78",
+      "matches": true
+    },
+    {
+      "path": "LICENSE-MIT",
+      "expected_blob": "6a373ce84eb4af387afcee38fc0dfc6bde6213ee",
+      "local_blob": "6a373ce84eb4af387afcee38fc0dfc6bde6213ee",
+      "matches": true
+    },
+    {
+      "path": "android/app/build.gradle.kts",
+      "expected_blob": "6714ab8c93918bdeb581f512487707ddf78762f6",
+      "local_blob": "6714ab8c93918bdeb581f512487707ddf78762f6",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/CaptureCoverageTest.kt",
+      "expected_blob": "683eda84e1686d85af8f868a183ef754d9abf66a",
+      "local_blob": "683eda84e1686d85af8f868a183ef754d9abf66a",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/GuidanceOverlayTest.kt",
+      "expected_blob": "5136746d8ed4caff510fc8456becfe861fa67c57",
+      "local_blob": "5136746d8ed4caff510fc8456becfe861fa67c57",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/NativeCaptureFlowTest.kt",
+      "expected_blob": "e77d2a103964656ba5b24572199bf614f2c09548",
+      "local_blob": "e77d2a103964656ba5b24572199bf614f2c09548",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/RenderServiceLifecycleTest.kt",
+      "expected_blob": "4824fb2afc9abf296fa8ac9f5b7a013434e342c4",
+      "local_blob": "4824fb2afc9abf296fa8ac9f5b7a013434e342c4",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/androidTest/java/at/persie0/photosphere/SensorPoseTest.kt",
+      "expected_blob": "f4cb82f431d6bf75e6dd4f2569e90054884ff579",
+      "local_blob": "f4cb82f431d6bf75e6dd4f2569e90054884ff579",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "expected_blob": "9daf62f2af1c1383d703976975501361888cd0bd",
+      "local_blob": "9daf62f2af1c1383d703976975501361888cd0bd",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/AutofocusPolicy.kt",
+      "expected_blob": "13b8941cf65aa3595aa38870367e4808c901115f",
+      "local_blob": "13b8941cf65aa3595aa38870367e4808c901115f",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt",
+      "expected_blob": "3494946e6413386c1a0f9b70888c09f278cf8753",
+      "local_blob": "3494946e6413386c1a0f9b70888c09f278cf8753",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureActivity.kt",
+      "expected_blob": "b176531bc0457959466cbef5f5645096cdfe4d2a",
+      "local_blob": "b176531bc0457959466cbef5f5645096cdfe4d2a",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureGeometry.kt",
+      "expected_blob": "de7381414b5307bb8ccdeb4d1c2f6584d7eece0c",
+      "local_blob": "de7381414b5307bb8ccdeb4d1c2f6584d7eece0c",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureSequence.kt",
+      "expected_blob": "54208a0b89e7f5f010717c126fb9d506cb8791fc",
+      "local_blob": "54208a0b89e7f5f010717c126fb9d506cb8791fc",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CaptureStore.kt",
+      "expected_blob": "2cd82b9ac74b3b04688c8b8fd054e85af3e670d0",
+      "local_blob": "2cd82b9ac74b3b04688c8b8fd054e85af3e670d0",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CoverageOrientationPolicy.kt",
+      "expected_blob": "e0dcde2e79c4a3a3fcdc06222d56b67ca23cfa77",
+      "local_blob": "e0dcde2e79c4a3a3fcdc06222d56b67ca23cfa77",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/CoverageRepairPolicy.kt",
+      "expected_blob": "3eca00d8ba840b77b2a93a5fc3dd5b401a5ca086",
+      "local_blob": "3eca00d8ba840b77b2a93a5fc3dd5b401a5ca086",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/ExposureLockPolicy.kt",
+      "expected_blob": "5dbad323725f60ca4d4114ef7aae6eb9d3071225",
+      "local_blob": "5dbad323725f60ca4d4114ef7aae6eb9d3071225",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/GalleryPublisher.kt",
+      "expected_blob": "2cd085b1eb4ee0d0f2de351235b7f12ade35e20b",
+      "local_blob": "2cd085b1eb4ee0d0f2de351235b7f12ade35e20b",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/GuidanceOverlay.kt",
+      "expected_blob": "51bac2bbff561ebd705ca8312ce12b8228f8df98",
+      "local_blob": "51bac2bbff561ebd705ca8312ce12b8228f8df98",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/NativeEngine.kt",
+      "expected_blob": "077f69305a681da43776375892fae64e139fdbac",
+      "local_blob": "077f69305a681da43776375892fae64e139fdbac",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/OrientationFilter.kt",
+      "expected_blob": "cf875166bada5df7d99d7bb76fa441ac73426980",
+      "local_blob": "cf875166bada5df7d99d7bb76fa441ac73426980",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/RenderProgress.kt",
+      "expected_blob": "4e4c229f274bd57c0edafb390e609f3fb10290d4",
+      "local_blob": "4e4c229f274bd57c0edafb390e609f3fb10290d4",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/RenderService.kt",
+      "expected_blob": "6cf48c7da9b5445916d938fbd59e68ff1b11578f",
+      "local_blob": "6cf48c7da9b5445916d938fbd59e68ff1b11578f",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/ScreenGuidance.kt",
+      "expected_blob": "d35af393176978460ae3fc4118dd67ffd4d84ba2",
+      "local_blob": "d35af393176978460ae3fc4118dd67ffd4d84ba2",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/SensorPose.kt",
+      "expected_blob": "a476064f57339768d31af9912c923b0bdb688229",
+      "local_blob": "a476064f57339768d31af9912c923b0bdb688229",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/java/at/persie0/photosphere/SensorPoseEstimator.kt",
+      "expected_blob": "529e7fc6d4b27dd2cc892cb7f198eeb99293d57e",
+      "local_blob": "529e7fc6d4b27dd2cc892cb7f198eeb99293d57e",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/res/values/ids.xml",
+      "expected_blob": "fe99d4b9f406455204fb9e80d0cbc47e2f97062d",
+      "local_blob": "fe99d4b9f406455204fb9e80d0cbc47e2f97062d",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "expected_blob": "f954bbbc4c182dcb1783f2aff569ff8401ca8a11",
+      "local_blob": "f954bbbc4c182dcb1783f2aff569ff8401ca8a11",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/AutofocusPolicyTest.kt",
+      "expected_blob": "95347433dcb08b99ff9075168846eacf8c5c2faf",
+      "local_blob": "95347433dcb08b99ff9075168846eacf8c5c2faf",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CaptureGeometryTest.kt",
+      "expected_blob": "81b55c891686092a183e684d0127a6d31111f6a0",
+      "local_blob": "81b55c891686092a183e684d0127a6d31111f6a0",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CaptureSequenceTest.kt",
+      "expected_blob": "a5768aba7a5c6e1e1efdf99544a5fda174e5ad92",
+      "local_blob": "a5768aba7a5c6e1e1efdf99544a5fda174e5ad92",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CoverageOrientationPolicyTest.kt",
+      "expected_blob": "c8cba707a80c0bac51d76f953c504dc0abe2dbb2",
+      "local_blob": "c8cba707a80c0bac51d76f953c504dc0abe2dbb2",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/CoverageRepairPolicyTest.kt",
+      "expected_blob": "29b960c5901bf3f53319294d8291ca9d43394f7e",
+      "local_blob": "29b960c5901bf3f53319294d8291ca9d43394f7e",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/ExposureLockPolicyTest.kt",
+      "expected_blob": "1c00b2080805b29504726eab8c5b96b7c304d827",
+      "local_blob": "1c00b2080805b29504726eab8c5b96b7c304d827",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/OrientationFilterTest.kt",
+      "expected_blob": "adc860aee2ba61cd04a6cf537c172e34f62bcf0b",
+      "local_blob": "adc860aee2ba61cd04a6cf537c172e34f62bcf0b",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/RenderProgressTest.kt",
+      "expected_blob": "db8f511f07079f3846084b2ac3f4d6a6c541c4bf",
+      "local_blob": "db8f511f07079f3846084b2ac3f4d6a6c541c4bf",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/ScreenGuidanceTest.kt",
+      "expected_blob": "c15bc93900a9c0c1201453cf9e6c07b3e6ab6288",
+      "local_blob": "c15bc93900a9c0c1201453cf9e6c07b3e6ab6288",
+      "matches": true
+    },
+    {
+      "path": "android/app/src/test/java/at/persie0/photosphere/SensorPoseEstimatorTest.kt",
+      "expected_blob": "c1cab225de8480f6c8698978dd59727b3c2da620",
+      "local_blob": "c1cab225de8480f6c8698978dd59727b3c2da620",
+      "matches": true
+    },
+    {
+      "path": "android/build.gradle.kts",
+      "expected_blob": "c7ad7549e74f63b6958ba4e171cc08161976da49",
+      "local_blob": "c7ad7549e74f63b6958ba4e171cc08161976da49",
+      "matches": true
+    },
+    {
+      "path": "android/gradle.properties",
+      "expected_blob": "2430f7ad2eea8cb2f5f18dc918246e09626d8687",
+      "local_blob": "2430f7ad2eea8cb2f5f18dc918246e09626d8687",
+      "matches": true
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "expected_blob": "2c3521197d7c4586c843d1d3e9090525f1898cde",
+      "local_blob": "2c3521197d7c4586c843d1d3e9090525f1898cde",
+      "matches": true
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "expected_blob": "09523c0e5490700d1a647ecf95309b5f7f9a8199",
+      "local_blob": "09523c0e5490700d1a647ecf95309b5f7f9a8199",
+      "matches": true
+    },
+    {
+      "path": "android/gradlew",
+      "expected_blob": "f5feea6d6b116baaca5a2642d4d9fa1f47d574a7",
+      "local_blob": "f5feea6d6b116baaca5a2642d4d9fa1f47d574a7",
+      "matches": true
+    },
+    {
+      "path": "android/gradlew.bat",
+      "expected_blob": "9b42019c7915b971238526075306ffba3b666dd5",
+      "local_blob": "9b42019c7915b971238526075306ffba3b666dd5",
+      "matches": true
+    },
+    {
+      "path": "android/settings.gradle.kts",
+      "expected_blob": "f46ee07b0eb27266908425845c627a802498e859",
+      "local_blob": "f46ee07b0eb27266908425845c627a802498e859",
+      "matches": true
+    },
+    {
+      "path": "bindings/android/PhotoSphereNative.kt",
+      "expected_blob": "51508137be48fe916ef184977157354108ba071c",
+      "local_blob": "51508137be48fe916ef184977157354108ba071c",
+      "matches": true
+    },
+    {
+      "path": "bindings/ios/PhotoSphereRust.swift",
+      "expected_blob": "5a96323e55ae9f708e1f838a793e841f2b23c7bc",
+      "local_blob": "5a96323e55ae9f708e1f838a793e841f2b23c7bc",
+      "matches": true
+    },
+    {
+      "path": "examples/crop_workspace_probe.rs",
+      "expected_blob": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "local_blob": "da3851f833a10b1712258e0a1a209af1d9370a62",
+      "matches": true
+    },
+    {
+      "path": "examples/mobile_bench.rs",
+      "expected_blob": "2ee5adfd0610df3609640df0c4f91431b960436b",
+      "local_blob": "2ee5adfd0610df3609640df0c4f91431b960436b",
+      "matches": true
+    },
+    {
+      "path": "examples/phone_source_bench.rs",
+      "expected_blob": "08aff2f5772667f9cbc99c90edfc6d7c7e4ba321",
+      "local_blob": "08aff2f5772667f9cbc99c90edfc6d7c7e4ba321",
+      "matches": true
+    },
+    {
+      "path": "examples/quality_compare.rs",
+      "expected_blob": "7683d40cf3c4ad61a4aab01789e7d5006f30ff8a",
+      "local_blob": "7683d40cf3c4ad61a4aab01789e7d5006f30ff8a",
+      "matches": true
+    },
+    {
+      "path": "examples/stitch_session.rs",
+      "expected_blob": "5e930de8ea6ccdf37d06773c6ae13d45c838534d",
+      "local_blob": "5e930de8ea6ccdf37d06773c6ae13d45c838534d",
+      "matches": true
+    },
+    {
+      "path": "examples/stitch_speed.rs",
+      "expected_blob": "13aead2d2e0cbe3497a13a9b5166a80b382cca70",
+      "local_blob": "13aead2d2e0cbe3497a13a9b5166a80b382cca70",
+      "matches": true
+    },
+    {
+      "path": "examples/synthetic_bench.rs",
+      "expected_blob": "3081e4d570c96046482c552ad54df484f8736586",
+      "local_blob": "3081e4d570c96046482c552ad54df484f8736586",
+      "matches": true
+    },
+    {
+      "path": "include/photosphere.h",
+      "expected_blob": "4b554db36927a317613013e4e8d4f3dadbbd7691",
+      "local_blob": "4b554db36927a317613013e4e8d4f3dadbbd7691",
+      "matches": true
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "expected_blob": "72986df034fd5b8ee67af390440ae2d4242a818d",
+      "local_blob": "72986df034fd5b8ee67af390440ae2d4242a818d",
+      "matches": true
+    },
+    {
+      "path": "src/alignment.rs",
+      "expected_blob": "b36c5cad02a83eb42491ae323f5259ff2ee34163",
+      "local_blob": "b36c5cad02a83eb42491ae323f5259ff2ee34163",
+      "matches": true
+    },
+    {
+      "path": "src/android_jni.rs",
+      "expected_blob": "ed07c0e6ac69af089492fca790fd98cebd9d3932",
+      "local_blob": "ed07c0e6ac69af089492fca790fd98cebd9d3932",
+      "matches": true
+    },
+    {
+      "path": "src/camera_models.rs",
+      "expected_blob": "a673205c9678472a29a7139e75074da58b8ccb0a",
+      "local_blob": "a673205c9678472a29a7139e75074da58b8ccb0a",
+      "matches": true
+    },
+    {
+      "path": "src/capture.rs",
+      "expected_blob": "15725186299f3d35a78bbf3b67cc078ca8b8a3e7",
+      "local_blob": "15725186299f3d35a78bbf3b67cc078ca8b8a3e7",
+      "matches": true
+    },
+    {
+      "path": "src/capture_coverage.rs",
+      "expected_blob": "9c4c250618234eb5960a5c0c166aa48e51a26485",
+      "local_blob": "9c4c250618234eb5960a5c0c166aa48e51a26485",
+      "matches": true
+    },
+    {
+      "path": "src/error.rs",
+      "expected_blob": "2838e41a685d0a03f9dbbefcd3a90a9495547a26",
+      "local_blob": "2838e41a685d0a03f9dbbefcd3a90a9495547a26",
+      "matches": true
+    },
+    {
+      "path": "src/ffi.rs",
+      "expected_blob": "44572bb1c07b69924b8c6b5e6cce25d52daf9c4d",
+      "local_blob": "44572bb1c07b69924b8c6b5e6cce25d52daf9c4d",
+      "matches": true
+    },
+    {
+      "path": "src/fixed_point.rs",
+      "expected_blob": "7cb6d1ae7d9aca12d753d9e44d192cc43d12393c",
+      "local_blob": "7cb6d1ae7d9aca12d753d9e44d192cc43d12393c",
+      "matches": true
+    },
+    {
+      "path": "src/google_lightcycle.rs",
+      "expected_blob": "3fe6287b4f8a0f8b0951fc3887240fb7682ddaf6",
+      "local_blob": "3fe6287b4f8a0f8b0951fc3887240fb7682ddaf6",
+      "matches": true
+    },
+    {
+      "path": "src/gpano.rs",
+      "expected_blob": "e5a021f4ac113ea710650afc21fa1f9f9b61fcda",
+      "local_blob": "e5a021f4ac113ea710650afc21fa1f9f9b61fcda",
+      "matches": true
+    },
+    {
+      "path": "src/java_metadata.rs",
+      "expected_blob": "278e7fdb4990ebdf18803cd2a30f77d7c8bae16d",
+      "local_blob": "278e7fdb4990ebdf18803cd2a30f77d7c8bae16d",
+      "matches": true
+    },
+    {
+      "path": "src/lib.rs",
+      "expected_blob": "d4fb95f2502d295c8e7de2000a04b59f81482375",
+      "local_blob": "d4fb95f2502d295c8e7de2000a04b59f81482375",
+      "matches": true
+    },
+    {
+      "path": "src/multiband.rs",
+      "expected_blob": "2e98d6d9719c22967e9b42b1b7f6de6fee1f802e",
+      "local_blob": "2e98d6d9719c22967e9b42b1b7f6de6fee1f802e",
+      "matches": true
+    },
+    {
+      "path": "src/native_accumulation.rs",
+      "expected_blob": "03349b77daa8b56c627d58ad96ac64e398cef89d",
+      "local_blob": "03349b77daa8b56c627d58ad96ac64e398cef89d",
+      "matches": true
+    },
+    {
+      "path": "src/native_blend.rs",
+      "expected_blob": "ab91e1686eeeb942a951f0329a41f873caa68803",
+      "local_blob": "ab91e1686eeeb942a951f0329a41f873caa68803",
+      "matches": true
+    },
+    {
+      "path": "src/native_blend_plan.rs",
+      "expected_blob": "776e0f2449c8486ae60580d50134b832ce157926",
+      "local_blob": "776e0f2449c8486ae60580d50134b832ce157926",
+      "matches": true
+    },
+    {
+      "path": "src/native_canvas.rs",
+      "expected_blob": "b1c71785149b50e1080c7f095c36d261e2b107a7",
+      "local_blob": "b1c71785149b50e1080c7f095c36d261e2b107a7",
+      "matches": true
+    },
+    {
+      "path": "src/native_chroma.rs",
+      "expected_blob": "b323ff6b2cf8ec8c4525a30b9ff0d783b2c5d5c2",
+      "local_blob": "b323ff6b2cf8ec8c4525a30b9ff0d783b2c5d5c2",
+      "matches": true
+    },
+    {
+      "path": "src/native_color.rs",
+      "expected_blob": "ab1cab4b2875145a56aca4ac6eb35abc969bfd07",
+      "local_blob": "ab1cab4b2875145a56aca4ac6eb35abc969bfd07",
+      "matches": true
+    },
+    {
+      "path": "src/native_color_pyramid.rs",
+      "expected_blob": "446ac5e96da91bd0e5db7c70f2342e3b581b331c",
+      "local_blob": "446ac5e96da91bd0e5db7c70f2342e3b581b331c",
+      "matches": true
+    },
+    {
+      "path": "src/native_mask_bounds.rs",
+      "expected_blob": "8fea7837065d38cc7229e234a2f405f3618c164e",
+      "local_blob": "8fea7837065d38cc7229e234a2f405f3618c164e",
+      "matches": true
+    },
+    {
+      "path": "src/native_occupancy.rs",
+      "expected_blob": "5ed7542955c6173afa7a402df2f7f177a1a00707",
+      "local_blob": "5ed7542955c6173afa7a402df2f7f177a1a00707",
+      "matches": true
+    },
+    {
+      "path": "src/native_patch.rs",
+      "expected_blob": "765fa602782d89cd3ab43386300958135fa8ec93",
+      "local_blob": "765fa602782d89cd3ab43386300958135fa8ec93",
+      "matches": true
+    },
+    {
+      "path": "src/native_patch_warp.rs",
+      "expected_blob": "eb892a2f51bb287b1a6899dfec811c935a5a0ad1",
+      "local_blob": "eb892a2f51bb287b1a6899dfec811c935a5a0ad1",
+      "matches": true
+    },
+    {
+      "path": "src/native_thumbnail.rs",
+      "expected_blob": "7d84dc90191b0cf44194a5df5d03e38371ef8803",
+      "local_blob": "7d84dc90191b0cf44194a5df5d03e38371ef8803",
+      "matches": true
+    },
+    {
+      "path": "src/native_unit_mask.rs",
+      "expected_blob": "dcecc68a763ec4bfba84575310898943bcac2d09",
+      "local_blob": "dcecc68a763ec4bfba84575310898943bcac2d09",
+      "matches": true
+    },
+    {
+      "path": "src/native_warp.rs",
+      "expected_blob": "7c579d687083cebb5de0904ad7ce9866718799bb",
+      "local_blob": "7c579d687083cebb5de0904ad7ce9866718799bb",
+      "matches": true
+    },
+    {
+      "path": "src/photometric.rs",
+      "expected_blob": "f8b13046c361cd23ce07263d8072cd6541ff6b25",
+      "local_blob": "f8b13046c361cd23ce07263d8072cd6541ff6b25",
+      "matches": true
+    },
+    {
+      "path": "src/pipeline.rs",
+      "expected_blob": "51827f0cac711b8e02d8e9246e0d416b399c99ce",
+      "local_blob": "51827f0cac711b8e02d8e9246e0d416b399c99ce",
+      "matches": true
+    },
+    {
+      "path": "src/progress.rs",
+      "expected_blob": "83e434d389673260abc9e3329876b5dc1fea70a7",
+      "local_blob": "83e434d389673260abc9e3329876b5dc1fea70a7",
+      "matches": true
+    },
+    {
+      "path": "src/projection.rs",
+      "expected_blob": "02a1c16188f79b0cd1fcb0c2ee46dcbed9a0ca93",
+      "local_blob": "02a1c16188f79b0cd1fcb0c2ee46dcbed9a0ca93",
+      "matches": true
+    },
+    {
+      "path": "src/pyramid_collapse.rs",
+      "expected_blob": "711ca8b4b28926222a04d59c62f23bafa6aaa87f",
+      "local_blob": "711ca8b4b28926222a04d59c62f23bafa6aaa87f",
+      "matches": true
+    },
+    {
+      "path": "src/seam.rs",
+      "expected_blob": "f4b2efbd4d90771a818f1f1e253a6a964a6db08e",
+      "local_blob": "f4b2efbd4d90771a818f1f1e253a6a964a6db08e",
+      "matches": true
+    },
+    {
+      "path": "src/session.rs",
+      "expected_blob": "49f0f644e15beb4713780d029b2b9f85d7988448",
+      "local_blob": "49f0f644e15beb4713780d029b2b9f85d7988448",
+      "matches": true
+    },
+    {
+      "path": "src/session_storage.rs",
+      "expected_blob": "9e9464a551f2d9c331944c5894907da938dcdbd2",
+      "local_blob": "9e9464a551f2d9c331944c5894907da938dcdbd2",
+      "matches": true
+    },
+    {
+      "path": "src/source_mask.rs",
+      "expected_blob": "30cdaa72db947dfbbf6968d00520580fcdeccce7",
+      "local_blob": "30cdaa72db947dfbbf6968d00520580fcdeccce7",
+      "matches": true
+    },
+    {
+      "path": "src/source_pyramid.rs",
+      "expected_blob": "ccf424478cfea2e2467beaa00883cefe789a8417",
+      "local_blob": "ccf424478cfea2e2467beaa00883cefe789a8417",
+      "matches": true
+    },
+    {
+      "path": "src/stitch.rs",
+      "expected_blob": "7b74265fdaa066a1df91d5f7713a1060d87329e6",
+      "local_blob": "7b74265fdaa066a1df91d5f7713a1060d87329e6",
+      "matches": true
+    },
+    {
+      "path": "src/targets.rs",
+      "expected_blob": "3810d1db766596900d17ed4781415c2776402cae",
+      "local_blob": "3810d1db766596900d17ed4781415c2776402cae",
+      "matches": true
+    },
+    {
+      "path": "src/types.rs",
+      "expected_blob": "417f22fd4a30f6aa076ac552cb3367b570c60229",
+      "local_blob": "417f22fd4a30f6aa076ac552cb3367b570c60229",
+      "matches": true
+    },
+    {
+      "path": "tests/coverage_holes.rs",
+      "expected_blob": "92002c6c474473c482e8f981dd7ac96b5608e0fd",
+      "local_blob": "92002c6c474473c482e8f981dd7ac96b5608e0fd",
+      "matches": true
+    },
+    {
+      "path": "tests/cropped_coverage.rs",
+      "expected_blob": "6656813ffc508aec037fd0fb9a0004c5d71a79d8",
+      "local_blob": "6656813ffc508aec037fd0fb9a0004c5d71a79d8",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_additive_merge.json",
+      "expected_blob": "b59b588ff0d79d67570503c6da5325a2a2decbb2",
+      "local_blob": "b59b588ff0d79d67570503c6da5325a2a2decbb2",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_base_masks.json",
+      "expected_blob": "cbdf5d140e0a942d7976c6d381c4d4d8f98173f9",
+      "local_blob": "cbdf5d140e0a942d7976c6d381c4d4d8f98173f9",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_blend_bounds.json",
+      "expected_blob": "d4ebe73f282ef3f98aee4bbc490edc4fa4d7dcdf",
+      "local_blob": "d4ebe73f282ef3f98aee4bbc490edc4fa4d7dcdf",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_canvas_output.json",
+      "expected_blob": "c1f1f2350efbea3a270c8ccabfb1ffc78eb3406d",
+      "local_blob": "c1f1f2350efbea3a270c8ccabfb1ffc78eb3406d",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_chroma_resize.json",
+      "expected_blob": "1f92d854a2a3250564c1862312bb12d0c54126d5",
+      "local_blob": "1f92d854a2a3250564c1862312bb12d0c54126d5",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_color_pyramid.json",
+      "expected_blob": "e959fe2c031cee962b402b0c647ac6abd4d451fd",
+      "local_blob": "e959fe2c031cee962b402b0c647ac6abd4d451fd",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_expand_source.json",
+      "expected_blob": "1b65fcbb24419c9839a1a7d1606c66539b69fc10",
+      "local_blob": "1b65fcbb24419c9839a1a7d1606c66539b69fc10",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_fast_warp.json",
+      "expected_blob": "017a7ac646668e6b7cfefc360660feef336899ee",
+      "local_blob": "017a7ac646668e6b7cfefc360660feef336899ee",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_flow_constraints.json",
+      "expected_blob": "7822a0c1a5a07d64c6da91b6bb7d15534682d510",
+      "local_blob": "7822a0c1a5a07d64c6da91b6bb7d15534682d510",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_flow_sampling.json",
+      "expected_blob": "5bac68bc04c9c18677591d4fc7d81ba4a152d9f8",
+      "local_blob": "5bac68bc04c9c18677591d4fc7d81ba4a152d9f8",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_gamma_system.json",
+      "expected_blob": "4c789d7fb108752c471432887a1d4a8b6d35fb95",
+      "local_blob": "4c789d7fb108752c471432887a1d4a8b6d35fb95",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_linear_camera_resize.json",
+      "expected_blob": "2a7f4b39acd2e912dc27b29b7bb602f049c2f4fa",
+      "local_blob": "2a7f4b39acd2e912dc27b29b7bb602f049c2f4fa",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_mapper.json",
+      "expected_blob": "72e1fa560599fbbdf1ef6ed3b18ca6de583a48b2",
+      "local_blob": "72e1fa560599fbbdf1ef6ed3b18ca6de583a48b2",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_occupancy.json",
+      "expected_blob": "0dd8504d1f76f05cd163c47afbe0831e5324c97c",
+      "local_blob": "0dd8504d1f76f05cd163c47afbe0831e5324c97c",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_origin_pyramid.json",
+      "expected_blob": "68b7ae328655a94f134095610c4d55de619d41de",
+      "local_blob": "68b7ae328655a94f134095610c4d55de619d41de",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_output_width.json",
+      "expected_blob": "89308c0e5d2192a00277f2e56bde5357a2b7606f",
+      "local_blob": "89308c0e5d2192a00277f2e56bde5357a2b7606f",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_patch.json",
+      "expected_blob": "ba6be6511976ed4ffa45b35de3e095da3ad71023",
+      "local_blob": "ba6be6511976ed4ffa45b35de3e095da3ad71023",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_patch_warp.json",
+      "expected_blob": "13faed27ab3a629e1dc420f8f7225eb601789a34",
+      "local_blob": "13faed27ab3a629e1dc420f8f7225eb601789a34",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_pyramid_collapse.json",
+      "expected_blob": "c449e267e043d288cf76a3b8fc76f1bd37cb6155",
+      "local_blob": "c449e267e043d288cf76a3b8fc76f1bd37cb6155",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_sampler.json",
+      "expected_blob": "0558257d039a34033abd1769d0cc2781af87110d",
+      "local_blob": "0558257d039a34033abd1769d0cc2781af87110d",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_seam_partition.json",
+      "expected_blob": "23c98eb8e5d47946efefa6d82f68c8662e86df8d",
+      "local_blob": "23c98eb8e5d47946efefa6d82f68c8662e86df8d",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_mask.json",
+      "expected_blob": "c8b61d18cf2155f3a9c973020c8f1d5948f95abf",
+      "local_blob": "c8b61d18cf2155f3a9c973020c8f1d5948f95abf",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_pyramid.json",
+      "expected_blob": "ca9aeb104ead2696522c0db52737a49291dd586f",
+      "local_blob": "ca9aeb104ead2696522c0db52737a49291dd586f",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_source_reduce.json",
+      "expected_blob": "dfc5bbf7ecb79803e06bca9cf28b09f47076127e",
+      "local_blob": "dfc5bbf7ecb79803e06bca9cf28b09f47076127e",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_unit_mask.json",
+      "expected_blob": "40c9f5d2b4d3556cb40bafc5aa8c6ad6333c1c22",
+      "local_blob": "40c9f5d2b4d3556cb40bafc5aa8c6ad6333c1c22",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_weighted_merge.json",
+      "expected_blob": "6d174c718e6b519000823803c56302879be98d39",
+      "local_blob": "6d174c718e6b519000823803c56302879be98d39",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_whole_blend.json",
+      "expected_blob": "60bb6d7397aff26416a263f3e0c5a32ae61e8136",
+      "local_blob": "60bb6d7397aff26416a263f3e0c5a32ae61e8136",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_worker.json",
+      "expected_blob": "9d936e18c16efec2be7e3ef46085bc0e368c742d",
+      "local_blob": "9d936e18c16efec2be7e3ef46085bc0e368c742d",
+      "matches": true
+    },
+    {
+      "path": "tests/fixtures/native_yuv_interleave.json",
+      "expected_blob": "23ba3fbe650ff9ce5a3776e726d0862ebcc3b214",
+      "local_blob": "23ba3fbe650ff9ce5a3776e726d0862ebcc3b214",
+      "matches": true
+    },
+    {
+      "path": "tests/gamma_balance.rs",
+      "expected_blob": "457e1563e77c54e58f5628bdd50cb7d5fc9dccc7",
+      "local_blob": "457e1563e77c54e58f5628bdd50cb7d5fc9dccc7",
+      "matches": true
+    },
+    {
+      "path": "tests/java_metadata_compat.rs",
+      "expected_blob": "04e51abb3a10e3def764702f9965c478fcef7c1d",
+      "local_blob": "04e51abb3a10e3def764702f9965c478fcef7c1d",
+      "matches": true
+    },
+    {
+      "path": "tests/jpeg_sampling.rs",
+      "expected_blob": "54dce4604ca6ddd59a377f6eaa9802c99bef0a74",
+      "local_blob": "54dce4604ca6ddd59a377f6eaa9802c99bef0a74",
+      "matches": true
+    },
+    {
+      "path": "tests/partial_crop.rs",
+      "expected_blob": "cb0911d0c0a4761bbf4ede98eb252d85cb5a3057",
+      "local_blob": "cb0911d0c0a4761bbf4ede98eb252d85cb5a3057",
+      "matches": true
+    },
+    {
+      "path": "tests/smoke.rs",
+      "expected_blob": "ee4dee0e8935c7dccfc679906915aaaed09abeea",
+      "local_blob": "ee4dee0e8935c7dccfc679906915aaaed09abeea",
+      "matches": true
+    },
+    {
+      "path": "tests/stitch_progress.rs",
+      "expected_blob": "8dbe9e428c9132d63eeadd764991182cd265d3e5",
+      "local_blob": "8dbe9e428c9132d63eeadd764991182cd265d3e5",
+      "matches": true
+    },
+    {
+      "path": "tests/target_acceptance.rs",
+      "expected_blob": "2ffdc6fb39f6c51adce986e777cb74c0b951e4f8",
+      "local_blob": "2ffdc6fb39f6c51adce986e777cb74c0b951e4f8",
+      "matches": true
+    },
+    {
+      "path": "tools/apply_metadata_contract.py",
+      "expected_blob": "d47088d02192d1a3b83b1b0fd6fdcdc20f2639fc",
+      "local_blob": "d47088d02192d1a3b83b1b0fd6fdcdc20f2639fc",
+      "matches": true
+    },
+    {
+      "path": "tools/build_android.py",
+      "expected_blob": "0f99d0704702b9d55e13c67cfa344b4f6145a0f1",
+      "local_blob": "0f99d0704702b9d55e13c67cfa344b4f6145a0f1",
+      "matches": true
+    },
+    {
+      "path": "tools/prepare_baseline.py",
+      "expected_blob": "42fdf9bd22afbe0831660215d11a7068576da6ec",
+      "local_blob": "42fdf9bd22afbe0831660215d11a7068576da6ec",
+      "matches": true
+    }
+  ]
+}

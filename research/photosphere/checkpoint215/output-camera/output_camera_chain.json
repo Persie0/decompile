@@ -1,0 +1,31 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "selector_table_va": "0x62e27",
+  "selector_table_bytes": "0000060c1e00",
+  "selector_targets": [
+    "0x118a0c",
+    "0x118a0c",
+    "0x118a24",
+    "0x118a3c",
+    "0x118a84",
+    "0x118a0c"
+  ],
+  "selectors": {
+    "0": "equirectangular",
+    "1": "equirectangular",
+    "2": "rotated_vertical_equirectangular",
+    "3": "linear_perspective",
+    "4": "fisheye",
+    "5": "equirectangular"
+  },
+  "constructors": {
+    "equirectangular": "0x3305bc",
+    "rotated_vertical_equirectangular": "0x31b154",
+    "linear_perspective": "0x331344",
+    "fisheye": "0x330978"
+  },
+  "selector_source": "FinishCapture global 0x4170d0 vtable+0x98 then returned object's vtable+0x70",
+  "reset_id_0_provider_case": 0,
+  "reset_id_0_to_output_selector_join_proven": false,
+  "finish_capture_selector_dispatch": "0x4170d0 vtable+0x98 -> returned object vtable+0x70 -> w0 at 0xee414"
+}

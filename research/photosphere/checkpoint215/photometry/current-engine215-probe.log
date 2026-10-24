@@ -1,0 +1,53 @@
+warning: method `resized_to_width` is never used
+   --> src/camera_models.rs:218:12
+    |
+128 | impl EquidistantFisheyeCamera {
+    | ----------------------------- method in this implementation
+...
+218 |     pub fn resized_to_width(&self, new_width: u32) -> Option<Self> {
+    |            ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `FIELDS_PER_ROTATION` is never used
+  --> src/google_lightcycle.rs:18:7
+   |
+18 | const FIELDS_PER_ROTATION: usize = 10;
+   |       ^^^^^^^^^^^^^^^^^^^
+
+warning: field `graph_cuts` is never read
+   --> src/seam.rs:123:9
+    |
+116 | pub(crate) struct SeamMap {
+    |                   ------- field in this struct
+...
+123 |     pub graph_cuts: usize,
+    |         ^^^^^^^^^^
+    |
+    = note: `SeamMap` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: method `tile_near_boundary` is never used
+   --> src/seam.rs:253:19
+    |
+203 | impl SeamMap {
+    | ------------ method in this implementation
+...
+253 |     pub(crate) fn tile_near_boundary(
+    |                   ^^^^^^^^^^^^^^^^^^
+
+warning: function `stitch_to_jpeg` is never used
+   --> src/stitch.rs:409:8
+    |
+409 | pub fn stitch_to_jpeg(
+    |        ^^^^^^^^^^^^^^
+
+warning: `photosphere-cleanroom` (lib test) generated 5 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (target/debug/deps/photosphere-e753b2d9621efc3b)
+
+running 1 test
+Gamma=[0.9999999999999999, 0.9999999999999999]; robust delta=0.693147180560, kept=1144, gains=[0.70826155, 1.4119078], ratio=1.99348366
+test photometric::tests::identity_gamma_still_has_usable_robust_overlap_observation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.09s
+

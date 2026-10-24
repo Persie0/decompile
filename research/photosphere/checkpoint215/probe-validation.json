@@ -1,0 +1,49 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_sha": "7de49499b8b3a50a19373c6c0757d48166471e84",
+  "root_rechecked": [
+    {
+      "label": "warp",
+      "exit_code": 0,
+      "stdout_sha256": "6e304832556594b383b9693beaaea626a12cbc9c3b1dd2adcd2cb07347a03809",
+      "stdout_bytes": 101
+    },
+    {
+      "label": "source-camera",
+      "exit_code": 0,
+      "stdout_sha256": "9874cb5cf817a0d3ef1643b9e683d7279b25347d122f0a7137b1e56fcdbe2bb1",
+      "stdout_bytes": 348
+    },
+    {
+      "label": "output-camera",
+      "exit_code": 0,
+      "stdout_sha256": "8016b5e4033f7459e94413adacee1e28408868339c5ea29f8776189a286ade4b",
+      "stdout_bytes": 640
+    },
+    {
+      "label": "driver",
+      "exit_code": 0,
+      "stdout_sha256": "eec6ae25ea24b408181cf56abd7b24bf5393912fafc29ce8374c4c4e517a2acc",
+      "stdout_bytes": 185
+    },
+    {
+      "label": "bounds",
+      "exit_code": 0,
+      "stdout_sha256": "e211a6a93a7fa2a41aae61e13695d38c13ca3f3bf3a1d8590917a474b2de4e2a",
+      "stdout_bytes": 311
+    },
+    {
+      "label": "coverage",
+      "exit_code": 0,
+      "stdout_sha256": "f62125be0f757eefde312f7be76259e3fb475b66f8f057626ed0fe111760fa95",
+      "stdout_bytes": 364
+    },
+    {
+      "label": "comparison",
+      "exit_code": 0,
+      "stdout_sha256": "188900867595b5e35fe28b10b5d270f02a988b6a9723e2c55df3d703b76972b5",
+      "stdout_bytes": 565
+    }
+  ],
+  "scope": "Original native entry probes use declared callback/storage controls and output-camera imported math stubs. Coverage is a host geometry probe. No original device output or full live native-worker claim."
+}
