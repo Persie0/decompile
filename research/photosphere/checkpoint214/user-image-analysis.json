@@ -1,0 +1,91 @@
+{
+  "sha256": "6b20aa594e4327144141d14b96a83c334a0c4195fe16fe52cf87d94f0ea2035a",
+  "dimensions": [
+    2048,
+    976
+  ],
+  "exif_present": false,
+  "scope": "Near-black component measurements on the supplied flattened JPEG; source exposure, poses and missing originals cannot be recovered. No photo bytes republished.",
+  "components": [
+    {
+      "pixels": 415961,
+      "bounds": [
+        891,
+        0,
+        2047,
+        884
+      ],
+      "touches_image_edge": true
+    },
+    {
+      "pixels": 280966,
+      "bounds": [
+        0,
+        0,
+        657,
+        884
+      ],
+      "touches_image_edge": true
+    },
+    {
+      "pixels": 17759,
+      "bounds": [
+        920,
+        85,
+        1116,
+        237
+      ],
+      "touches_image_edge": false
+    },
+    {
+      "pixels": 13305,
+      "bounds": [
+        700,
+        476,
+        1074,
+        744
+      ],
+      "touches_image_edge": false
+    },
+    {
+      "pixels": 4961,
+      "bounds": [
+        686,
+        516,
+        784,
+        593
+      ],
+      "touches_image_edge": false
+    },
+    {
+      "pixels": 2885,
+      "bounds": [
+        686,
+        443,
+        737,
+        513
+      ],
+      "touches_image_edge": false
+    },
+    {
+      "pixels": 2363,
+      "bounds": [
+        742,
+        447,
+        784,
+        512
+      ],
+      "touches_image_edge": false
+    },
+    {
+      "pixels": 2058,
+      "bounds": [
+        681,
+        578,
+        775,
+        629
+      ],
+      "touches_image_edge": false
+    }
+  ]
+}
