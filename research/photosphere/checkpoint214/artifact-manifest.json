@@ -1,0 +1,20 @@
+{
+  "source_sha": "04836bb71f02a901f193cab53323c661a40e5f8b",
+  "app_main": "a8293331434263fc12ce80cb34a62ea6bfc28b54",
+  "files": {
+    "README.md": "ab55d522daad953ef60f0caa39b721e71dd943dd35b9ea01ad211a1b9ff06a33",
+    "android-validation.json": "848a2d16d2b39cc8083037629bce20582a166660fea82b2c2292c13f17bd3083",
+    "implementation-plan.md": "6bba7b84322c5561cc7b2fac5fd26808ac37c72466bf590460af9e6888562653",
+    "native-width-callers.json": "664592c6cfedb1f96f00ea01ae0e0f5ccf10f36682f4ff74f65188f72cd93b94",
+    "native-width-fixtures.json": "23db5cbc9fc6f53253dce97d99abf8926c49dc5e8ad56dfc4e84849a84599baf",
+    "native_width_callers.py": "6ef3c1e73fc42bf3c7d52291254ef980d58b80b33045d47697a72f13610de14a",
+    "native_width_probe.py": "06024d28dbaa5e6c7c931d4fc58575976ca86a2abdc9f71dcf51e990ffd58bff",
+    "nominal-layout-results.json": "173ab59515db87030094b57eff385a35274e4816685baf74de33b4aa18980dd2",
+    "nominal_layout_probe.py": "c87c6acf3c77f65c1fc57cf23d0d3b9ef9282c8aff6e7f290cddb2ee13d42b50",
+    "progress-ledger.md": "6da738f5186215f3450442113da3cb036d46ff1b7f8ea79263bbf0f0b541cecf",
+    "review.md": "66fc49ca18455f75e9204d47e95055471749f90b78f82e56e56499aed64fd3c4",
+    "source-pin.json": "828c04d1f39f54d4710984da4d8a355dd38ef4d1c06ada3e4298cce6ab9495bd",
+    "source-proof.json": "0e003f8490056e861854141619037053e317a12c8607645bb485b23d5a4c0dfa",
+    "user-image-analysis.json": "03acb91f9f6d9a6c0a94578318c2ffc75b36be852d7725c2af877d5652961842"
+  }
+}
