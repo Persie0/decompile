@@ -1,0 +1,14 @@
+# Read-only UI/service audit
+
+Scope: inspected `CaptureActivity`, `GuidanceOverlay`, `ScreenGuidance`, `RenderService`, `GalleryPublisher`, relevant JVM/instrumentation tests, native seam progress implementation and the validation notes. No repository files were edited and no test/build checks were run. The worktree already had an unrelated modification in `CameraCapture.kt`; I left it untouched.
+
+## Findings
+
+- **Stationary preview while status/count changes:** no concrete remaining layout defect found. The status view is fixed to two lines and ellipsized; count is single-line/ellipsized. The instrumentation test `changingStatusTextKeepsCameraPreviewBoundsStable` varies status/count text and available widths while checking preview bounds. This verifies layout bounds on the test device, not that a physical camera preview looks stationary across devices, font settings, or rotations. That latter claim remains device behavior to verify.
+- **Next-point direction/corner indicator:** implementation and tests are present. `GuidanceOverlay` draws the selected target separately, projects it using actual preview bounds, renders an always-visible “Next scan · direction” badge at the top end, and uses an edge arrow for off-screen targets. `GuidanceOverlayTest` covers center, letterboxed preview, faded selected target, behind-camera bearing, and RTL/narrow large-font behavior. I found no concrete code defect in this path; physical-device legibility/placement is unverified.
+- **Seam progress:** native seam solving emits a `Seams` stage with source-pass counts and a final completed event; `tests/stitch_progress.rs` asserts the sequence and transition into blending. Android maps that stage to “Finding seams…” with a percent/count, and instrumentation covers progress formatting. No concrete missing seam-progress path found.
+- **Foreground notification stuck on “Saving”:** normal completion has explicit protection. Gallery copying reports byte counts; service publishes terminal complete/failed states, captures the terminal state before engine teardown, removes the shared foreground notification, then posts a separate non-ongoing result notification. `RenderServiceLifecycleTest` checks that the foreground notification disappears and a terminal result remains after a successful render. No reproducible implementation defect found for normal completion. A genuine indefinite block in MediaStore/kernel I/O cannot be ruled out from these tests; that's an external/device runtime behavior. Timeout code also removes the foreground notification, but this audit did not exercise timeout behavior.
+
+## Evidence limits
+
+These are source/test inspections, not a fresh execution of the tests or a physical-device run. The repository’s `DEVICE_VALIDATION.md` explicitly says physical capture/device timing and stock-camera comparisons remain required. Thus the noted device-specific observations remain unverified rather than demonstrated code defects.

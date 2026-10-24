@@ -1,0 +1,22 @@
+# Exposure/darker-frame parity audit (read-only)
+
+## Findings
+
+- **Proven host behavior:** `engine218/android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt` calls `ensureMeteringLocks()` before every still. When Camera1 reports AE/AWB lock support and readback says unlocked, the host sets both locks and applies them; if it changed the parameters, it waits for a preview callback before shuttering. It reasserts a lock later if a driver drops it. This host policy is explicitly recorded in `engine218/docs/CAPTURE_QUALITY.md`: locks persist for that camera instance and releasing/reopening it remeters. Camera1 lacks a standard AE-convergence callback, so the implementation does not prove first-shot convergence or equal exposure after camera reopen.
+- **Proven stock-path contrast:** the same capture-quality doc records that the inspected stock PhotoSphere Camera1 path leaves AE/AWB locks off. Therefore the host's session lock is a known behavioral difference from GCam. It can preserve the first accepted metering across later views, while stock may continue to remeter; on scene changes this can yield different source brightness. This is a plausible explanation for a dark frame, not attribution of the user's specific frame.
+- **Proven rendering behavior:** LightCycle's renderer has a native gamma adjustment path; `engine218/src/photometric.rs` reconstructs that solver, and `engine218/docs/CAPTURE_QUALITY.md` records a prior proved source-index reversal fix. Its synthetic gray-pair test changed source-only output from 93/128 before the fix to 108/113 after it (100/120 input). That correction is established for the fixture, but it does not establish that any real dark frame is caused by rendering. Existing records explicitly say original-device source images, sensor/exposure timing, and output pixels remain unverified.
+- **Unproven for the reported image:** no original source JPEGs/session, EXIF exposure/ISO, measured decoded pixel statistics, or comparable GCam capture was present in the inspected retained material. Same apparent lighting does not establish identical metering: framing, highlight/shadow distribution, AE convergence timing, and a camera reopen can change the result. AWB differences primarily affect color; AE is the direct brightness candidate.
+
+## Evidence and paths
+
+- Capture lock implementation: `engine218/android/app/src/main/java/at/persie0/photosphere/CameraCapture.kt` (`capture`/`ensureMeteringLocks`). Policy tests: `engine218/android/app/src/test/java/at/persie0/photosphere/ExposureLockPolicyTest.kt`.
+- Host-vs-stock lock statement, convergence caveat, gamma result and physical-evidence limits: `engine218/docs/CAPTURE_QUALITY.md`.
+- Native gamma solver and image sampling: `engine218/src/photometric.rs`; native equation oracle: `engine218/tests/fixtures/native_gamma_system.json`.
+- Current capture validation is emulator/packaged-flow validation, not original-device parity: `engine218/docs/DEVICE_VALIDATION.md` and `engine218/docs/ANDROID_REVIEW.md`.
+- Checkpoint 218 camera reconstruction (`decompile218/research/photosphere/checkpoint218/README.md`) proves native camera model reconstruction details, but explicitly leaves actual device FOV/correction and physical capture/exposure comparisons open. It does not establish a darker-frame cause.
+
+## Recommended next evidence-backed probe
+
+Use two consecutive overlapping source views from the same uninterrupted capture session and retain the original on-disk JPEGs. For each, record EXIF exposure time, ISO, aperture (if present), white-balance tags, dimensions, and capture timestamps; compare linearized luminance percentiles and a matched static overlap region. Also capture the same scene/orientation sequence with stock GCam, keeping its original source files. First classify: metadata exposure shift plus a broad luminance shift supports capture AE; similar metadata but localized changes suggest scene/motion/content; similar source pixels but different stitched brightness points toward renderer/gamma. Include whether the host camera was reopened between frames.
+
+A controlled A/B with host AE/AWB locking enabled versus disabled on the same device/session can quantify the known policy difference, but should follow source-metadata collection. Do not change lock policy or gamma math from the anecdote alone: current evidence makes AE policy a concrete parity gap, while the actual dark-frame cause remains undetermined.

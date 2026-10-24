@@ -1,0 +1,45 @@
+{
+  "scope": "all checkpoint219 files except this manifest",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 1938,
+      "sha256": "21bd3f1de9b333ed1207e6de3dd2a875ee74aa4b880cda73c212e0ef72e5c7b7"
+    },
+    {
+      "path": "camera-investigation.md",
+      "bytes": 3703,
+      "sha256": "290ba909a8287acd8b06a47390ebbc2290dd8606c5fa731085a8dd17a113a961"
+    },
+    {
+      "path": "coverage-investigation.md",
+      "bytes": 4106,
+      "sha256": "73272984bce44b05470b525200e963550b762983093ff3512b1db89256282802"
+    },
+    {
+      "path": "exposure-investigation.md",
+      "bytes": 4459,
+      "sha256": "ec31231866e621750ea87809c94110e23b51b9364f4aeef219121769eb011d41"
+    },
+    {
+      "path": "parity-investigation.md",
+      "bytes": 6924,
+      "sha256": "c2d4cf6bb04ab9b671a6bfcb9e9cdea56c1b643dfc7b4a0058648045acd9c79f"
+    },
+    {
+      "path": "progress-investigation.md",
+      "bytes": 2981,
+      "sha256": "328d8dbd4e8358752d427e32d7c1a4c9c6938d5bb8e14db99cf51bd4de2a138e"
+    },
+    {
+      "path": "seam-investigation.md",
+      "bytes": 3659,
+      "sha256": "9fea916b98a6706b9ab3f8bde33589c4846fc84e9b10bc9bedb311085f033b12"
+    },
+    {
+      "path": "source-pin.json",
+      "bytes": 344,
+      "sha256": "90b2c572350027a0db6ea580385c7f0eab83f2f8f9ba7f181311ccf16c4b4f78"
+    }
+  ]
+}
