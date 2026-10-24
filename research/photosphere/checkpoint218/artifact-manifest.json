@@ -1,0 +1,95 @@
+{
+  "scope": "Other checkpoint218 files; excludes this manifest",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3702,
+      "sha256": "5295eb93401331f48b636ba3263a3955402fdc59a56e48f1724d309af1b26e63"
+    },
+    {
+      "path": "arithmetic-counterexamples.json",
+      "bytes": 3025,
+      "sha256": "7256f40dd2a18fc732573f0d4b379dba85296e52afeb8d80d714d0b68d54c7c0"
+    },
+    {
+      "path": "arithmetic_counterexamples.py",
+      "bytes": 1393,
+      "sha256": "06c5629b3b41636832efc6419f46bbed52916c1fcc40b63fc075d618bad3d264"
+    },
+    {
+      "path": "implementation-plan.md",
+      "bytes": 1177,
+      "sha256": "4428a9087085a959c086d017b4263ec8feb858345669b11575d33503b2dd2e71"
+    },
+    {
+      "path": "native-linear-clone-fixtures.json",
+      "bytes": 131395,
+      "sha256": "484b7d5e03b242a32d01f3fe6d400bbb53f8be9d9d357c8a6b52422a452cd8b4"
+    },
+    {
+      "path": "native-linear-clone-probe.log",
+      "bytes": 167,
+      "sha256": "f182a4dbb90dac024b68e29a2db039ecfaa9ef67f36b7e46a2df48b426c87c39"
+    },
+    {
+      "path": "native_linear_clone_probe.py",
+      "bytes": 5009,
+      "sha256": "48ff873c9181ea1d6cf2180e0c1ca0d14108a7aae043527a4cabbf9386bc80ae"
+    },
+    {
+      "path": "probe-validation.json",
+      "bytes": 8195,
+      "sha256": "9626d2439b1f09973ae761b048eeddac6cf844c9b70a49c2a1b1ab8fe4e3b33c"
+    },
+    {
+      "path": "product-review.md",
+      "bytes": 2154,
+      "sha256": "6a94bdfb3a84e8c4bb623cca2bca6f0bec251b68fc2061a9be09bce10e7ec968"
+    },
+    {
+      "path": "progress-ledger.md",
+      "bytes": 2303,
+      "sha256": "ae69d91bbd1987d1bc40222c21223d8945cb474973ea111441e2f66faa704295"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 48,
+      "sha256": "04d77af45bc8da83e1b18069eec9c10f7a767b1770237ba52c3434eaed63f3a1"
+    },
+    {
+      "path": "rust-all-targets.log",
+      "bytes": 60367,
+      "sha256": "6d57cdd537012a581c2ea103dce861a478b250f4c7593a890a4951559697b60a"
+    },
+    {
+      "path": "rust-camera-only-preliminary.log",
+      "bytes": 60262,
+      "sha256": "2b803feaf4bbf5d752921cf5d32d895db78031833439a36a8b23b41bb456392a"
+    },
+    {
+      "path": "source-pin.json",
+      "bytes": 850,
+      "sha256": "d13510c57d64d995fbe2b7cea1a10589275a2919089f83e427333b2971eb661f"
+    },
+    {
+      "path": "source-proof.json",
+      "bytes": 47602,
+      "sha256": "b4d4711de2863f1cb45af43b8c5f3734132287d2f47d88911a6bb1ef797a7049"
+    },
+    {
+      "path": "strip-overlap-budget.json",
+      "bytes": 6857,
+      "sha256": "adee472b63e83e198e94b3bd482756509af966c465beeb111cbb238d9c9cd950"
+    },
+    {
+      "path": "strip-overlap-budget.log",
+      "bytes": 112,
+      "sha256": "08e77e42f05e8d0c20f9a4f8f53d19690506514cafc1a2bd402f6e7c648c41f8"
+    },
+    {
+      "path": "strip_overlap_budget_probe.py",
+      "bytes": 1952,
+      "sha256": "4f73a44db6831e0a9f42daf28e721c7bde56a58c2107a0f1117f9a112562d5e1"
+    }
+  ]
+}

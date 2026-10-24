@@ -1,0 +1,154 @@
+{
+  "unprojection_pairs_differing": 50,
+  "examples": [
+    {
+      "case": "fresh62",
+      "operation": "new",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206130966,
+        1055277042,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206130966,
+        1055277043,
+        3212836864
+      ]
+    },
+    {
+      "case": "fresh62",
+      "operation": "clone",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206130966,
+        1055277042,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206130966,
+        1055277043,
+        3212836864
+      ]
+    },
+    {
+      "case": "fresh62",
+      "operation": "clone",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206130966,
+        1055277042,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206130966,
+        1055277043,
+        3212836864
+      ]
+    },
+    {
+      "case": "fresh62",
+      "operation": "resize",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206093162,
+        1055151032,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206093163,
+        1055151032,
+        3212836864
+      ]
+    },
+    {
+      "case": "fresh62",
+      "operation": "resize",
+      "input_bits": [
+        3221225472,
+        1077936128
+      ],
+      "old_division_bits": [
+        3206234923,
+        1054867510,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206234923,
+        1054867511,
+        3212836864
+      ]
+    },
+    {
+      "case": "portrait62",
+      "operation": "new",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206130966,
+        1055277042,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206130966,
+        1055277043,
+        3212836864
+      ]
+    },
+    {
+      "case": "portrait62",
+      "operation": "clone",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206130966,
+        1055277042,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206130966,
+        1055277043,
+        3212836864
+      ]
+    },
+    {
+      "case": "portrait62",
+      "operation": "clone",
+      "input_bits": [
+        1048576000,
+        1061158912
+      ],
+      "old_division_bits": [
+        3206130966,
+        1055277042,
+        3212836864
+      ],
+      "native_reciprocal_multiply_bits": [
+        3206130966,
+        1055277043,
+        3212836864
+      ]
+    }
+  ],
+  "other_counterexamples": [
+    "same-width resize preserves sub-half-ulp centers",
+    "width-only shrink may produce zero height",
+    "center subtracts one after converting native i32 dimension to float"
+  ]
+}
