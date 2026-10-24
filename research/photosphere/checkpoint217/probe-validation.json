@@ -37,5 +37,13 @@
     "failed": 0,
     "phase": "final frozen product source"
   },
-  "product_blobs": 145
+  "product_blobs": 145,
+  "camera_lineage": {
+    "static_instructions": 129,
+    "clone_initializer_handoffs": 3,
+    "constructor_entry": "0x11a204",
+    "fresh_lineage_statically_joined": true,
+    "clone_initializer_intercepted": true,
+    "clone_pixels_proved": false
+  }
 }

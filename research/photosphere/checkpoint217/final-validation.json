@@ -1,0 +1,71 @@
+{
+  "app_main": "024a74f8f86f7cee4973e63e84ecb2fa88816cab",
+  "app_feature_head": "95e3f852cc7b9f72bb633a51798232468b9207f6",
+  "tested_source": "54e9bce6d14234665fc73dd14fae9c82dec4b1e6",
+  "product_blobs": 145,
+  "product_mismatches": 0,
+  "merged_tree_identical_to_verified_feature": true,
+  "rust_full": {
+    "exit_code": 0,
+    "targets": 17,
+    "passed": 362,
+    "failed": 0,
+    "phase": "before final formatting"
+  },
+  "rust_final_library": {
+    "exit_code": 0,
+    "targets": 1,
+    "passed": 326,
+    "failed": 0,
+    "phase": "final frozen product source"
+  },
+  "android": {
+    "run": 40098236024,
+    "job": 120884880606,
+    "status": "success",
+    "instrumentation_passed": 29,
+    "instrumentation_failed": 0,
+    "release_jni_abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "jvm": "passed",
+    "lint": "passed",
+    "apk": "passed",
+    "alignment_bytes": 16384
+  },
+  "narrow": {
+    "cases": 6,
+    "sources": 6,
+    "worker_calls": 6,
+    "callbacks": 32,
+    "sampler_calls": 138,
+    "captured_worker_planes": 60,
+    "compared_canvas_planes": 60,
+    "final_rgb_bytes": 4608
+  },
+  "reducers": {
+    "cases": 10,
+    "active_samples": 96
+  },
+  "driver": {
+    "cases": 11,
+    "sources": 12,
+    "worker_calls": 36,
+    "callbacks": 216,
+    "sampler_calls": 999,
+    "captured_worker_planes": 360,
+    "compared_canvas_planes": 120,
+    "final_rgb_bytes": 8448
+  },
+  "camera_lineage": {
+    "static_instructions": 129,
+    "clone_initializer_handoffs": 3,
+    "constructor_entry": "0x11a204",
+    "fresh_lineage_statically_joined": true,
+    "clone_initializer_intercepted": true,
+    "clone_pixels_proved": false
+  },
+  "review": "author only; sequential",
+  "full_1_to_1_parity": false
+}

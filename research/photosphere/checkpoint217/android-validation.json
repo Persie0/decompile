@@ -1,0 +1,36 @@
+{
+  "status": "success",
+  "public_runner_repository": "Persie0/Playground",
+  "workflow": ".github/workflows/photosphere-native-blend-217.yml",
+  "workflow_commit": "1d3998f045e45bbb4388402fd6e861656e67757a",
+  "run_id": 40098236024,
+  "job_id": 120884880606,
+  "tested_source": "54e9bce6d14234665fc73dd14fae9c82dec4b1e6",
+  "product_blobs": 145,
+  "release_jni_abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "jvm_tests": "passed",
+  "android_lint": "passed",
+  "debug_apk": "passed",
+  "instrumentation_apk": "passed",
+  "elf_load_alignment_bytes": 16384,
+  "instrumentation": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "api_level": 35,
+    "arch": "x86_64"
+  },
+  "diagnostics_branch": "ci/capture217-40098236024",
+  "diagnostics_commit": "7db73bfce0ee63607569d13596111b0373f9e729",
+  "diagnostics_pr": 27,
+  "diagnostics_merge_into_feature": "3bd982680e341c5050d70592ea14af3a88fb81f3",
+  "diagnostics_path": "docs/validation/runs/40098236024",
+  "physical_device_validation": false,
+  "app_merged_main": "024a74f8f86f7cee4973e63e84ecb2fa88816cab",
+  "app_final_feature_head": "95e3f852cc7b9f72bb633a51798232468b9207f6",
+  "app_merged_tree": "e0c569f6514a6497c35bed799d183fb9df4ebd08",
+  "merged_tree_identical_to_verified_feature": true
+}

@@ -10,5 +10,11 @@
   "workflow_commit": "1d3998f045e45bbb4388402fd6e861656e67757a",
   "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
   "full_gcam_parity": false,
-  "workflow_run": 40098236024
+  "workflow_run": 40098236024,
+  "app_merged_main": "024a74f8f86f7cee4973e63e84ecb2fa88816cab",
+  "app_final_feature_head": "95e3f852cc7b9f72bb633a51798232468b9207f6",
+  "app_merged_tree": "e0c569f6514a6497c35bed799d183fb9df4ebd08",
+  "merged_tree_identical_to_verified_feature": true,
+  "research_pr": 27,
+  "android_status": "success"
 }
