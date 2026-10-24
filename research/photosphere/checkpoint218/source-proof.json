@@ -1181,5 +1181,9 @@
       "sha256": "277b539b1ba6f766038ea52bf5024125043cb908e69e813d38da2b5a134fcc9d",
       "matches": true
     }
-  ]
+  ],
+  "app_merged_main": "052a902ba154e34958c8cf554cf3f414ccd84a87",
+  "app_final_feature_head": "f80378b61acc99e6d02bf7b394be27b50a3657ac",
+  "app_merged_tree": "59b4749886d77432947f1d4a2a9033592ae9e4bb",
+  "merged_tree_identical_to_verified_feature": true
 }

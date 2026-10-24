@@ -1,0 +1,13 @@
+{
+  "preliminary": true,
+  "scope": "camera-only before overlap allowance",
+  "source": "dd5c243991537e11286481c364dd24c860b1408f",
+  "workflow_commit": "c2f95783284878d6fc508630fa8dcfd51339618d",
+  "run": 40103094149,
+  "status": "success",
+  "rust_passed": 365,
+  "rust_targets": 17,
+  "android_passed": 29,
+  "diagnostics_pr": 29,
+  "diagnostics_merge_into_feature": "2e899d4acd4d6a3e2234e05086e331aa01af0bec"
+}

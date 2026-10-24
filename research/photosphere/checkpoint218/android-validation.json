@@ -1,0 +1,36 @@
+{
+  "status": "success",
+  "public_runner_repository": "Persie0/Playground",
+  "workflow": ".github/workflows/photosphere-camera-reconstruction-218.yml",
+  "workflow_commit": "bff55d67ca24891c9e223ad75edf8ae3bc1dbb33",
+  "run_id": 40103932978,
+  "job_id": 120901584221,
+  "tested_source": "43d17ccddb93a8e6b3f06f49c708df1b34c242ab",
+  "product_blobs": 147,
+  "release_jni_abis": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "jvm_tests": "passed",
+  "android_lint": "passed",
+  "debug_apk": "passed",
+  "instrumentation_apk": "passed",
+  "elf_load_alignment_bytes": 16384,
+  "instrumentation": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "api_level": 35,
+    "arch": "x86_64"
+  },
+  "diagnostics_branch": "ci/capture218-40103932978",
+  "diagnostics_commit": "e4b0e59462c667ffd017016e50ed1de4b0586ccc",
+  "diagnostics_pr": 30,
+  "diagnostics_merge_into_feature": "3ae27ca8cec98aa569b768fa20b7a1c4bc97be07",
+  "diagnostics_path": "docs/validation/runs/40103932978",
+  "physical_device_validation": false,
+  "app_merged_main": "052a902ba154e34958c8cf554cf3f414ccd84a87",
+  "app_final_feature_head": "f80378b61acc99e6d02bf7b394be27b50a3657ac",
+  "app_merged_tree": "59b4749886d77432947f1d4a2a9033592ae9e4bb",
+  "merged_tree_identical_to_verified_feature": true
+}

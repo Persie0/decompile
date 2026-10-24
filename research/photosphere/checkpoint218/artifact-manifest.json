@@ -3,8 +3,13 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 3702,
-      "sha256": "5295eb93401331f48b636ba3263a3955402fdc59a56e48f1724d309af1b26e63"
+      "bytes": 4307,
+      "sha256": "ad094103bcfa237ff940c11f89bb1f20e873e41b7c07e196d395aacf7d52686a"
+    },
+    {
+      "path": "android-validation.json",
+      "bytes": 1267,
+      "sha256": "e5771539944f600c205a4e8e33399f56f21554773e99904e4c42765cbb03513d"
     },
     {
       "path": "arithmetic-counterexamples.json",
@@ -15,6 +20,11 @@
       "path": "arithmetic_counterexamples.py",
       "bytes": 1393,
       "sha256": "06c5629b3b41636832efc6419f46bbed52916c1fcc40b63fc075d618bad3d264"
+    },
+    {
+      "path": "final-validation.json",
+      "bytes": 2734,
+      "sha256": "cbb5bf0e4d55ca0de5d8e7f3699b11154f05aa90e0bb4494315eb517b620eedb"
     },
     {
       "path": "implementation-plan.md",
@@ -37,19 +47,24 @@
       "sha256": "48ff873c9181ea1d6cf2180e0c1ca0d14108a7aae043527a4cabbf9386bc80ae"
     },
     {
+      "path": "preliminary-validation.json",
+      "bytes": 415,
+      "sha256": "89886f0b3d5c2d513775089b78bc48457b56c6e9753054806bd8bee020aa62eb"
+    },
+    {
       "path": "probe-validation.json",
       "bytes": 8195,
       "sha256": "9626d2439b1f09973ae761b048eeddac6cf844c9b70a49c2a1b1ab8fe4e3b33c"
     },
     {
       "path": "product-review.md",
-      "bytes": 2154,
-      "sha256": "6a94bdfb3a84e8c4bb623cca2bca6f0bec251b68fc2061a9be09bce10e7ec968"
+      "bytes": 2315,
+      "sha256": "0e0aa272d8c1f7ff8de182477d422f8d64631cd5ec9d305da49fff4834a3f69b"
     },
     {
       "path": "progress-ledger.md",
-      "bytes": 2303,
-      "sha256": "ae69d91bbd1987d1bc40222c21223d8945cb474973ea111441e2f66faa704295"
+      "bytes": 2707,
+      "sha256": "8a4f6147df8ae8f874b1346c852bd3fad0cccea672d23a7f127da4234c690d6f"
     },
     {
       "path": "requirements.txt",
@@ -68,13 +83,13 @@
     },
     {
       "path": "source-pin.json",
-      "bytes": 850,
-      "sha256": "d13510c57d64d995fbe2b7cea1a10589275a2919089f83e427333b2971eb661f"
+      "bytes": 1157,
+      "sha256": "b3eb174b7331bfa28cd18256f5c0220571355dd75f20dbc2d3882277794b9fd2"
     },
     {
       "path": "source-proof.json",
-      "bytes": 47602,
-      "sha256": "b4d4711de2863f1cb45af43b8c5f3734132287d2f47d88911a6bb1ef797a7049"
+      "bytes": 47857,
+      "sha256": "ca5e5a211469b618fd65c6433ea51c88ca347616417ab277dbd41093bfb925d9"
     },
     {
       "path": "strip-overlap-budget.json",
