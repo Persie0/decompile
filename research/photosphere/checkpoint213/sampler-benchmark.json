@@ -1,0 +1,48 @@
+{
+  "scope": "Local scalar RGB sampler microbenchmark only; one million samples per trial, ABBA twice, release rustc -O. No phone or whole-stitch speed claim.",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "baseline_ref": "e79f003",
+  "samples": {
+    "former": [
+      {
+        "milliseconds": 35.186319,
+        "checksum": 382435657
+      },
+      {
+        "milliseconds": 35.960469,
+        "checksum": 382435657
+      },
+      {
+        "milliseconds": 33.81628,
+        "checksum": 382435657
+      },
+      {
+        "milliseconds": 33.141781,
+        "checksum": 382435657
+      }
+    ],
+    "new": [
+      {
+        "milliseconds": 18.913573,
+        "checksum": 382435657
+      },
+      {
+        "milliseconds": 19.900935,
+        "checksum": 382435657
+      },
+      {
+        "milliseconds": 18.942638000000002,
+        "checksum": 382435657
+      },
+      {
+        "milliseconds": 18.635814,
+        "checksum": 382435657
+      }
+    ]
+  },
+  "median_ms": {
+    "former": 34.5012995,
+    "new": 18.9281055
+  },
+  "speedup": 1.8227550295511614
+}
