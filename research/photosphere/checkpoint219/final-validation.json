@@ -1,0 +1,31 @@
+{
+  "source": "d5851225e80ca5838e37887f1bf40d1c10900edc",
+  "workflow_commit": "314c6bbcf0da881d8f664170510319d56865a36a",
+  "workflow_run": 40106170776,
+  "workflow_job": 120908194840,
+  "status": "completed",
+  "conclusion": "success",
+  "android_tests": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    "arm64-v8a release JNI",
+    "x86_64 release JNI",
+    "JVM tests",
+    "Android lint",
+    "debug APK and instrumentation APK",
+    "16KiB ELF alignment",
+    "Android instrumentation, including two JPEGs and reopen"
+  ],
+  "diagnostics_sha": "ce4620aec6073ea96661841862b17084543e48f5",
+  "diagnostics_pr": 32,
+  "diagnostics_merge": "cbe968a08a102ccdb3dc4d2a76b60b3e1d5e7c86",
+  "app_pr": 31,
+  "app_main": "797e0683b1aa404abbbd415245ce0d0b354c5dac",
+  "product_files_identical": 148,
+  "merged_tree_identical": true,
+  "rust": "No Rust source changed; previous checkpoint218 group 366 passed, not repeated",
+  "limits": "Emulator flow, not physical GCam pixel/exposure/performance equality"
+}
