@@ -1,5 +1,12 @@
 # Original native camera constructor and correction branch
 
+> **Correction:** The provider interpretation below is superseded by the
+> [live registration handoff trace](live-registration-handoff.md). `0x31a6bc`
+> is a storage helper; `0x3440ec` obtains an image count and repeatedly clones
+> one camera prototype to build a `StandardRosette`. It does not enumerate an
+> opaque lens-correction provider. The remaining live correction-state and host
+> integration gaps are described in the linked trace.
+
 Inspected `/workspace/scratch/a2ee55373e22/decompile189/research/native/liblightcycle.so`, SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1` (stripped AArch64 ELF). The focused Capstone script and captured disassembly are in this directory. No native or application sources were changed; no Unicorn camera/renderer probe was run.
 
 The strongest exact evidence is the camera object layout/control flow:
