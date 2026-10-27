@@ -18,6 +18,6 @@ Source: d5851225e80ca5838e37887f1bf40d1c10900edc
 
 ## Additional original-code investigation
 
-The retained [camera investigation](native-camera/findings.md) identifies the constructor's unconditional null correction slot at object+0x30 and the initializer's exact null guard at 0x33120c. The caller at 0x31a750 subsequently enters an opaque provider/wrapper stage; no factory-selection or lens-correction semantics are inferred from that stage. Scripts and captured instruction evidence are retained privately.
+The retained [camera investigation](native-camera/findings.md) identifies the constructor's unconditional null correction slot at object+0x30 and the initializer's exact null guard at 0x33120c. Its earlier provider interpretation is corrected by the [live registration handoff trace](native-camera/live-registration-handoff.md): the storage helper builds a `StandardRosette` by repeatedly cloning one camera prototype. The trace also joins the fresh session camera to the registration rosette and identifies the remaining correction-state and host provenance gaps. Scripts and captured instruction evidence are retained privately.
 
 App PR31 and diagnostic PR32 are merged. App main is `797e0683b1aa404abbbd415245ce0d0b354c5dac`; all 148 product files match the tested source and the merged tree matches the verified feature tree. See [final validation](final-validation.json).
