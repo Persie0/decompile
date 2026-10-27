@@ -14,6 +14,8 @@ Isolated pyramid sourcee6ae443a passed [full public validation39803603034](https
 
 Target: Google Camera 8.8.225.510547499.09. Latest fresh native probes: checkpoints197–208. Checkpoint195's checked interleave helper is merged to app main and passed exact-source public validation; it remains isolated from production rendering. The checkpoint193–194 handoff remains indexed below; its raw probes were pruned before publication and its transcribed results still need fresh reproduction.
 
+- [Checkpoint 221: native point-row reducer](google-camera-photosphere-checkpoint-221-point-row-reducer.md) — static bucket and heap mechanics, caller camera values and evidence limits.
+
 - [Checkpoint 220: native patch-selection corrections](google-camera-photosphere-checkpoint-220-native-patch-selection.md) — static evidence for 30 latitude bins, previous-record-minimum descriptor selection and the separate 35-row cap; corrects checkpoint 19's accepted-match-cap interpretation.
 
 - [Checkpoint 206: native seam defaults, flow basis, Undo focus and reduced work](google-camera-photosphere-checkpoint-206-native-flow-seams-autofocus.md)
