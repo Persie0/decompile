@@ -1,5 +1,7 @@
 # Pixel Camera Photo Sphere reverse engineering — checkpoint 7
 
+> **Correction, checkpoint 220:** the distance historically labeled "second-best" below is the previous record minimum. The native loop updates it only when a new strict best appears, so candidate order affects acceptance and eligible singleton candidates can pass. See the [corrected loop, bin construction and evidence](../../research/photosphere/checkpoint220/native-patch-selection.md).
+
 This checkpoint continues the native pass after `google-camera-photosphere-checkpoint-6-estimator-add-image.md`.
 
 Focus: the `PatchPairwiseMatcher` path reached downstream of `BundleAdjustedEstimator::AddImage`, the feature-bin candidate pruning logic, byte-descriptor distance tests, and the bridge into spherical pairwise matching.
@@ -110,7 +112,7 @@ for every bin in set1:
         scan candidate f2 features from set2
         reject if feature direction differs too much
         compute squared byte-descriptor distance
-        track best and second-best candidates
+        track best candidate and previous record minimum
         accept only if all acceptance tests pass
         append a 20-byte match record
 ```
@@ -146,16 +148,18 @@ After scanning candidates, a match is accepted only if:
 
 ```text
 best_distance <= max_distance^2
-second_best_distance != 0
-best_distance / second_best_distance <= 0.64000005
+previous_record_minimum != 0
+float32(best_distance) / float32(previous_record_minimum) <= float32_from_bits(0x3f23d70b)
 ```
 
-The value `0.64000005` is the squared form of a Lowe-style `0.8` nearest/second-nearest ratio test.
+The ratio threshold is numerically the binary32 form of `0.8²`; the native previous-record-minimum state differs from a conventional nearest/second-nearest test.
+
+Both distances start at signed `INT_MAX`. The variable historically called `second_best_distance` is set to the old best only on a new strict minimum; greater or equal candidates do not update it. The explicit zero-distance check above concerns this previous record minimum. See [checkpoint 220](../../research/photosphere/checkpoint220/native-patch-selection.md) for singleton and order-dependent cases.
 
 Therefore this Pixel Camera build applies both:
 
 1. an absolute descriptor-distance cap; and
-2. a nearest-neighbor ambiguity rejection test.
+2. a ratio gate against the previous record minimum.
 
 The absolute cap comes from matcher object offset `+0x130`; its constructor value is still not recovered in this checkpoint.
 
