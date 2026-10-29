@@ -139,6 +139,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
             observed["estimator_offset_0x90_word"] = vm.u64(estimator + 0x90)
         elif pc == 0x11d728:
             observed["feature_prelude_reached"] = True
+        elif pc == 0x345300:
+            import unicorn.arm64_const as arm
+            observed["fault_registers"] = {
+                "x"+str(i):hex(uc.reg_read(getattr(arm, "UC_ARM64_REG_X"+str(i))))
+                for i in [0,1,2,3,4,5,6,7,8,9,10,11,19,20,21,22,23,24,25,26,27,28,30]
+            }
         elif pc == 0x11d7d8:
             p = observed.get("clone_pointer")
             assert p, "no camera clone produced"
@@ -177,6 +183,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_words": original, **observed, "tanf_calls": tangent,
     }
 
+vm_disasm=mod.VM()
+md=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+print("NATIVE_ROSETTE_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x3450dc,0x280)),0x3450dc):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_ROSETTE_DISASM_END",file=__import__("sys").stderr)
 cases=[]
 for name,fov,decoded,index,matcher in [
     ("first_match",62.,(1600,1200),0,1600),
