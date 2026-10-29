@@ -121,12 +121,12 @@ cases = []
 for name, fov, decoded, index, matcher in [
     ("first_match", 62., (1600,1200), 0, 1600),
     ("first_resized", 62., (1280,960), 0, 1600),
-    ("second_match", 68.25, (1600,1200), 1, 1600),
-    ("third_portrait", 68.25, (3024,4032), 2, 1600),
+    ("fresh_wide", 68.25, (1600,1200), 0, 1600),
+    ("fresh_portrait", 68.25, (3024,4032), 0, 1600),
 ]:
     c=execute(name,fov,decoded,index,matcher)
     assert c["entered_native_feature_setup"] and c["allocated_feature_record"]
     cases.append(c)
     print("LIFECYCLE_CASE",name,c["terminated_at"],c["feature_record_ptr"],file=__import__("sys").stderr)
 print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x11d728",
-    scope="Original AddImage camera clone, C++ feature record allocation/initialization and initial vector housekeeping. Android logger-only mismatch block bypassed. Count provider and tanf injected. Feature extractor NOT called.",cases=cases),separators=(",",":")))
+    scope="Original first-image AddImage camera clone, C++ feature record allocation/initialization and empty-vector housekeeping. Android logger-only mismatch block bypassed. Count provider and tanf injected. Feature extractor NOT called.",cases=cases),separators=(",",":")))
