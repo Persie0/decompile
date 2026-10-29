@@ -77,7 +77,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 cloned_words=words(vm, p),
                 clone_correction_pointer=vm.u64(p + 0x30))
         elif pc == 0x11e0b0:
+            # 0x11e0b0..0x11e144 only formats the width-mismatch
+            # diagnostic using uninitialized Android logging globals.
+            # Bypass ONLY that diagnostic; the original +0x68 camera
+            # virtual call at 0x11e148..0x11e158 executes unchanged.
             observed["width_mismatch_branch"] = True
+            observed["native_logging_skipped"] = True
+            uc.reg_write(UC_ARM64_REG_PC, 0x11e148)
         elif pc == 0x11d5f0:
             p = uc.reg_read(UC_ARM64_REG_X28) if False else observed.get("clone_pointer")
             assert p, "no camera clone produced"
@@ -107,6 +113,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert observed["source_unchanged"]
     assert observed["clone_correction_pointer"] == 0
     assert observed["final_camera_correction_pointer"] == 0
+    assert observed["width_mismatch_branch"] == (decoded_size[0] != matcher_width)
     return {
         "name": name, "source_fov_bits": mod.bits(fov), "decoded_size": list(decoded_size),
         "index": index, "matcher_width": matcher_width,
@@ -131,5 +138,5 @@ for name, fov, decoded_size, idx, matcher in [
     print("PASSED CASE:",name,case["final_cloned_words"],file=__import__("sys").stderr)
 print(json.dumps({"elf_sha256": SHA, "entry": "0x11d570",
                   "stop_before": "0x11d5f0",
-                  "scope": "Original integrated AddImage clone and mismatch-width branch only, with injected count provider and tanf. No image features, per-image rosette child, finalizer, correction provenance or device equality.",
+                  "scope": "Original integrated AddImage clone and original width-resize virtual call, bypassing ONLY Android logging in the mismatch branch. Injected count provider and tanf. No image features, per-image rosette child, finalizer, correction provenance or device equality.",
                   "cases": cases}, separators=(",", ":")))
