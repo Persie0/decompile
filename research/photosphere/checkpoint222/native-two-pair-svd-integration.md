@@ -60,3 +60,7 @@ do not infer whole-system parity from the 50-model corpus.
 The public `Persie0/Playground` workflow
 `.github/workflows/photosphere-native-ransac-222.yml`
 is the isolated validation surface; do not execute CI on the private app repo.
+
+## Final source validation
+
+The third public Playground attempt passed 378 Rust library tests (0 failures, 1 ignored) on app source `43a710430e472531b109df161eda553e4df13244`, merged as `8be4d905`. See [checkpoint222 validation](validation.md). No Android or device-parity checks were executed for this checkpoint.
