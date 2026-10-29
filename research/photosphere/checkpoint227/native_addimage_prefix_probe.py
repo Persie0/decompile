@@ -13,6 +13,8 @@ import math
 import struct
 from pathlib import Path
 from unicorn import UC_HOOK_CODE
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+import traceback
 from unicorn.arm64_const import (
     UC_ARM64_REG_S0, UC_ARM64_REG_X0, UC_ARM64_REG_X1,
     UC_ARM64_REG_X2, UC_ARM64_REG_X3, UC_ARM64_REG_X4,
@@ -84,12 +86,22 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 final_camera_correction_pointer=vm.u64(p + 0x30),
                 source_unchanged=original == words(vm, camera))
             uc.reg_write(UC_ARM64_REG_PC, vm.ns["RET"])
+    trace = []
+    def trace_width_branch(uc, pc, size, _):
+        if 0x11e0b0 <= pc < 0x11e230 or 0x3fb000 <= pc < 0x3fc100:
+            trace.append(hex(pc))
     vm.uc.hook_add(UC_HOOK_CODE, native_hook)
+    vm.uc.hook_add(UC_HOOK_CODE, trace_width_branch)
 
     # The native AddImage prefix reads only estimator+0x78/+0x88,
     # input camera x3, and index-provider vcall; x1/x2/x4 are saved,
     # but not dereferenced before the bounded stop.
-    vm.call(0x11d570, estimator, 0, 0, camera, pose)
+    try:
+        vm.call(0x11d570, estimator, 0, 0, camera, pose)
+    except Exception:
+        print("FAILED CASE:", name, "OBSERVED:", observed, "TRACE:", trace[-150:],
+            "ORIGINAL SOURCE WORDS:", original, file=__import__("sys").stderr)
+        raise
     assert observed.get("terminated_at") == "0x11d5f0", observed
     assert observed["index_calls"] == 1
     assert observed["source_unchanged"]
@@ -101,12 +113,22 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_words": original, **observed, "tanf_calls": tangent,
     }
 
-cases = [
-    execute("identity_width", 62., (1600, 1200), 0, 1600),
-    execute("match_image_1280", 62., (1280, 960), 1, 1280),
-    execute("normalize_1280", 62., (1280, 960), 1, 1600),
-    execute("normalize_portrait", 68.25, (3024, 4032), 2, 1600),
-]
+vm_disasm = mod.VM()
+md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+print("WIDTH_BRANCH_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x11e0b0, 0x160)), 0x11e0b0):
+    print(hex(ins.address), ins.mnemonic, ins.op_str, file=__import__("sys").stderr)
+print("WIDTH_BRANCH_DISASM_END",file=__import__("sys").stderr)
+cases = []
+for name, fov, decoded_size, idx, matcher in [
+    ("identity_width", 62., (1600, 1200), 0, 1600),
+    ("match_image_1280", 62., (1280, 960), 1, 1280),
+    ("normalize_1280", 62., (1280, 960), 1, 1600),
+    ("normalize_portrait", 68.25, (3024, 4032), 2, 1600),
+]:
+    case = execute(name, fov, decoded_size, idx, matcher)
+    cases.append(case)
+    print("PASSED CASE:",name,case["final_cloned_words"],file=__import__("sys").stderr)
 print(json.dumps({"elf_sha256": SHA, "entry": "0x11d570",
                   "stop_before": "0x11d5f0",
                   "scope": "Original integrated AddImage clone and mismatch-width branch only, with injected count provider and tanf. No image features, per-image rosette child, finalizer, correction provenance or device equality.",
