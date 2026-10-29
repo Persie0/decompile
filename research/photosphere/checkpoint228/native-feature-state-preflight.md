@@ -66,3 +66,11 @@ The first bounded [original rosette test 40915050968](https://github.com/Persie0
 The original `0x3450dc` routine's dynamic object members are now recovered sufficiently for bounded first-frame injection: `+0x08` provider pointer (count vcall `+0x20`), `+0x10/+0x18/+0x20` orientation/pose vector (36-byte elements), `+0x28/+0x30/+0x38` camera-pointer vector (8-byte elements). The controlled follow-up supplies two independent count/append provider mocks and actual `StandardRosette` camera insertion functions, avoiding any bypass of the count-invariant instruction. Even a successful follow-up would **not** execute real image descriptors or matching, because the image providers remain mocked.
 
 A separate observation in that test confirms that the original C++ vector's first element at `[estimator+0x98]` equals the allocated native 48-byte feature record pointer. The member at `estimator+0x90` is zero and must not be confused with that vector element.
+
+## Completed four-case original native camera/pose insertion
+
+[Public run 40917777851](https://github.com/Persie0/Playground/actions/runs/40917777851) passed all four first-image cases up to `0x11d7d8` with **both original StandardRosette +0x60 methods executed**. Every child stores one independent native camera clone (native `LinearCamera` vptr, null correction pointer) and one 36-byte pose. The two declared image providers each append once, and original count consistency calls complete without bypass.
+
+The native output `native-addimage-rosette.json` retains 4 × 2 complete nine-word camera states, record pointers, native camera vector descriptors and 36-byte pose vector descriptors. A key difference not provable by pointer-copy simulation: a portrait 3024×4032 source normalized to 1600×2133 enters the rosette with native estimator `fx` bits `1150521223`, but both original rosette clones have `fx` bits `1150521222` due to stored-FOV reconstruction. Never simply copy the native estimator camera when inserting it into a rosette.
+
+The complete native feature extraction and registration still do not execute. Image providers' `+0x48` append/count are explicit callbacks, not C++ image processing; real device calibration, correction objects, feature rays and final pixels remain open.
