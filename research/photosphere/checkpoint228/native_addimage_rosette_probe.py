@@ -89,10 +89,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
     native_vtable = 0x40dc10
     assert vm.u64(native_vtable + 0x60) == 0x3450dc
     rosettes = []
-    for _ in range(2):
+    for index_for_child in range(2):
         child = vm.alloc(0x120)
         vm.uc.mem_write(child, bytes(0x120))
         vm.uc.mem_write(child, struct.pack("<Q", native_vtable))
+        # StandardRosette+0x08 stores the corresponding image source
+        # provider. Its original +0x60 method calls provider virtual
+        # +0x20 to assert the camera/pose vector matches image count.
+        vm.uc.mem_write(child+8, struct.pack("<Q",
+            provider if index_for_child == 0 else second_provider))
         rosettes.append(child)
 
     estimator = vm.alloc(0x130)
