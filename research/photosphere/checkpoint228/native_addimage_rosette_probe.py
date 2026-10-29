@@ -125,10 +125,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
             observed["feature_malloc_ptr"] = uc.reg_read(UC_ARM64_REG_X0)
         elif pc == 0x11d628:
             q = observed["feature_malloc_ptr"]
+            descriptor = list(struct.unpack("<6Q", bytes(vm.uc.mem_read(estimator + 0x90, 0x30))))
+            record_ref = vm.u64(descriptor[1]) if descriptor[1] else None
+            assert record_ref == q, ("feature record not retained by native vector", descriptor, q, record_ref)
             observed["after_native_feature_insert"] = {
                 "record_words64": list(struct.unpack("<6Q", bytes(vm.uc.mem_read(q, 0x30)))),
-                "estimator_0x90_0xc0_words64": list(struct.unpack("<6Q",
-                    bytes(vm.uc.mem_read(estimator + 0x90, 0x30)))),
+                "estimator_0x90_0xc0_words64": descriptor,
+                "native_vector_first_record_ptr": record_ref,
+                "owns_allocated_record": record_ref == q,
             }
         elif pc == 0x11d650:
             observed["allocated_feature_record"] = True
