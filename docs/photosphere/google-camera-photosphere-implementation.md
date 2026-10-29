@@ -1,5 +1,8 @@
 # Google / Pixel Camera 8.8 Photo Sphere implementation map
 
+**Checkpoint 225 (2026-10-29):** Repaired two stale Android coverage/guidance instrumentation assertions without changing runtime behavior; the corrected combined app passed all 35 API35 emulator instrumentation tests, JVM/lint, APK/JNI builds and 16 KiB ELF alignment in [public Playground CI](https://github.com/Persie0/Playground/actions/runs/40812700397). [Reproduced failures and fix](../../research/photosphere/checkpoint225/android-instrumentation.md) · [Final verification](../../research/photosphere/checkpoint225/validation.md). Original physical-device image equality remains unverified.
+
+
 **Checkpoint 224 (2026-10-29):** Executed original ARM64 complete RANSAC refit on five controlled ray sets and preserved 45 output float32 words; the app's native-SVD refit matched all 45 bits and is connected to production. [Source evidence, native oracle and limits](../../research/photosphere/checkpoint224/full-refit.md). The RNG stream and physical-device parity remain unresolved.
 
 
