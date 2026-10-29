@@ -1,0 +1,272 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x11d570",
+  "stop_before": "0x11d728",
+  "scope": "Original first-image AddImage camera clone, C++ feature record allocation/initialization and empty-vector housekeeping. Android logger-only mismatch block bypassed. Count provider and tanf injected. Feature extractor NOT called.",
+  "cases": [
+    {
+      "name": "first_match",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1600,
+        1200
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "clone_correction_pointer": 0,
+      "entered_native_feature_setup": true,
+      "allocated_feature_record": true,
+      "feature_record_ptr": 0,
+      "terminated_at": "0x11d728",
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "first_resized",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "entered_native_feature_setup": true,
+      "allocated_feature_record": true,
+      "feature_record_ptr": 0,
+      "terminated_at": "0x11d728",
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "fresh_wide",
+      "source_fov_bits": 1116241920,
+      "decoded_size": [
+        1600,
+        1200
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066957011,
+        1150521222,
+        1150521222,
+        979243148,
+        979243148,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066957011,
+        1150521222,
+        1150521222,
+        979243148,
+        979243148,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "clone_correction_pointer": 0,
+      "entered_native_feature_setup": true,
+      "allocated_feature_record": true,
+      "feature_record_ptr": 0,
+      "terminated_at": "0x11d728",
+      "final_cloned_words": [
+        1066957011,
+        1150521222,
+        1150521222,
+        979243148,
+        979243148,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    },
+    {
+      "name": "fresh_portrait",
+      "source_fov_bits": 1116241920,
+      "decoded_size": [
+        3024,
+        4032
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "entered_native_feature_setup": true,
+      "allocated_feature_record": true,
+      "feature_record_ptr": 0,
+      "terminated_at": "0x11d728",
+      "final_cloned_words": [
+        1066957011,
+        1150521223,
+        1150521223,
+        979243147,
+        979243147,
+        1145561088,
+        1149584725,
+        1600,
+        2133
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "public_run": "https://github.com/Persie0/Playground/actions/runs/40913585447",
+    "job_id": 123587761958,
+    "script_sha": "8f4af7127a74ca5a784fbd132d754103ae0bb21f",
+    "scope": "actual original AddImage from entry to 0x11d728, fake provider count/index=0, Android logger-only shim, f32 tanf stub"
+  }
+}
