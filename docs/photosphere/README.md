@@ -1,5 +1,8 @@
 # Photo Sphere mapping index
 
+**Checkpoint 222 (2026-10-29):** The recovered finite-input f32 SVD and two-pair RANSAC rotation model is now connected to the [app parity branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/native-two-pair-svd-model). [Native evidence, implementation scope and unresolved sampler/refit/camera/seam limits](../../research/photosphere/checkpoint222/native-two-pair-svd-integration.md). Full native estimator and device parity are not claimed.
+
+
 [Checkpoint 210](google-camera-photosphere-checkpoint-210-mask-occupancy.md) adds base-unit-mask pyramids, Y world occupancy and the full private masked-color join. App main `5ed46544b231`; final 332 Rust checks pass, with 18 new original cases. No fresh Android run for private unselected helpers; camera/seam-derived warped patches, unit-mask provenance and physical equality remain open.
 
 [Checkpoint 209](google-camera-photosphere-checkpoint-209-native-canvas-output.md) adds native canvas preparation and actual reduced-chroma output, plus the live compatibility JPEG even-extent crop rule. App main `98d2f25fc6c7`; final 327 Rust checks, 28 Android tests, both JNI/APKs and 16 KB alignment pass. Production warp/mask/occupancy joins and original-device equality remain open.

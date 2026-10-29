@@ -1,5 +1,8 @@
 # Google / Pixel Camera 8.8 Photo Sphere implementation map
 
+**Checkpoint 222 (2026-10-29):** The recovered finite-input f32 SVD and two-pair RANSAC rotation model is now connected to the [app parity branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/native-two-pair-svd-model). [Native evidence, implementation scope and unresolved sampler/refit/camera/seam limits](../../research/photosphere/checkpoint222/native-two-pair-svd-integration.md). Full native estimator and device parity are not claimed.
+
+
 This document traces the Photo Sphere implementation in **Google/Pixel Camera 8.8.225.510547499.09** from the decompiled APK and from static inspection of its native LightCycle library.
 
 It is intended as an engineering map for implementing a compatible on-device Photo Sphere pipeline, not as a claim that the original Google source code has been recovered.
