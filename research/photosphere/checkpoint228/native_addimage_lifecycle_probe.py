@@ -78,9 +78,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
             uc.reg_write(UC_ARM64_REG_PC, 0x11e148)
         elif pc == 0x11d5f0:
             observed["entered_native_feature_setup"] = True
+        elif pc == 0x11d5fc:
+            # The original malloc(0x30) has returned x0, before its
+            # 0x30-byte record is initialized and handed to 0x11f2c8.
+            observed["feature_malloc_ptr"] = uc.reg_read(UC_ARM64_REG_X0)
+        elif pc == 0x11d628:
+            q = observed["feature_malloc_ptr"]
+            observed["after_native_feature_insert"] = {
+                "record_words64": list(struct.unpack("<6Q", bytes(vm.uc.mem_read(q, 0x30)))),
+                "estimator_0x90_0xc0_words64": list(struct.unpack("<6Q",
+                    bytes(vm.uc.mem_read(estimator + 0x90, 0x30)))),
+            }
         elif pc == 0x11d650:
             observed["allocated_feature_record"] = True
-            observed["feature_record_ptr"] = vm.u64(estimator + 0x90)
+            observed["estimator_offset_0x90_word"] = vm.u64(estimator + 0x90)
         elif pc == 0x11d728:
             p = observed.get("clone_pointer")
             assert p, "no camera clone produced"
@@ -127,6 +138,6 @@ for name, fov, decoded, index, matcher in [
     c=execute(name,fov,decoded,index,matcher)
     assert c["entered_native_feature_setup"] and c["allocated_feature_record"]
     cases.append(c)
-    print("LIFECYCLE_CASE",name,c["terminated_at"],c["feature_record_ptr"],file=__import__("sys").stderr)
+    print("LIFECYCLE_CASE",name,c["terminated_at"],c["feature_malloc_ptr"],file=__import__("sys").stderr)
 print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x11d728",
     scope="Original first-image AddImage camera clone, C++ feature record allocation/initialization and empty-vector housekeeping. Android logger-only mismatch block bypassed. Count provider and tanf injected. Feature extractor NOT called.",cases=cases),separators=(",",":")))
