@@ -180,7 +180,31 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert observed["source_unchanged"]
     assert observed["clone_correction_pointer"] == 0
     assert observed["final_camera_correction_pointer"] == 0
-    observed["rosette_vector_words"] = [list(struct.unpack("<3Q", bytes(vm.uc.mem_read(p+0x28,24)))) for p in rosettes]
+    observed["rosette_vector_words"] = [
+        list(struct.unpack("<3Q", bytes(vm.uc.mem_read(p+0x28,24))))
+        for p in rosettes
+    ]
+    observed["rosette_pose_vector_words"] = [
+        list(struct.unpack("<3Q", bytes(vm.uc.mem_read(p+0x10,24))))
+        for p in rosettes
+    ]
+    observed["rosette_native_clones"] = []
+    for child in rosettes:
+        begin,end,cap=struct.unpack("<3Q", bytes(vm.uc.mem_read(child+0x28,24)))
+        assert begin != 0 and end == begin + 8 and cap >= end
+        cloned_pointer=vm.u64(begin)
+        assert cloned_pointer not in (0,camera,observed["clone_pointer"])
+        assert vm.u64(cloned_pointer) == 0x40d540
+        assert vm.u64(cloned_pointer + 0x30) == 0
+        observed["rosette_native_clones"].append({
+            "camera_words":words(vm,cloned_pointer),
+            "camera_vptr":vm.u64(cloned_pointer),
+            "correction_pointer":vm.u64(cloned_pointer + 0x30),
+            "distinct_from_addimage_clone":cloned_pointer != observed["clone_pointer"],
+        })
+        pbegin,pend,pcap=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x10,24)))
+        assert pbegin != 0 and pend == pbegin + 0x24 and pcap >= pend
+    assert observed["feature_provider_appends"] == [1,1]
     assert observed["width_mismatch_branch"] == (decoded_size[0] != matcher_width)
     return {
         "name": name, "source_fov_bits": mod.bits(fov), "decoded_size": list(decoded_size),
@@ -197,6 +221,9 @@ print("NATIVE_ROSETTE_DISASM_END",file=__import__("sys").stderr)
 cases=[]
 for name,fov,decoded,index,matcher in [
     ("first_match",62.,(1600,1200),0,1600),
+    ("first_1280_match",62.,(1280,960),0,1280),
+    ("first_1280_normalize",62.,(1280,960),0,1600),
+    ("first_portrait_normalize",68.25,(3024,4032),0,1600),
 ]:
     try:
         c=execute(name,fov,decoded,index,matcher)
