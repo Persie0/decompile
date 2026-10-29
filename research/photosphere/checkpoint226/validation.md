@@ -27,10 +27,17 @@ and a physical handset session do not execute.
 App PR [#74](https://github.com/Persie0/PhotosphereCleanroom/pull/74)
 adds an **explicit opt-in only** fresh-null-correction camera lineage helper
 and a Rust regression comparing all 531 native camera words and
-point outputs. Public [Playground run 40873359698](https://github.com/Persie0/Playground/actions/runs/40873359698)
-was queued when this record was authored. **No passing Rust result has
-yet been observed**. App PR #74 must remain unmerged until the exact
-native comparison and broader Rust regressions pass.
+point outputs. Public [focused Rust oracle run 40873359698](https://github.com/Persie0/Playground/actions/runs/40873359698)
+**passed** (one targeted fixture test, zero failures), testing source
+`1ab1bbe664942dcdd2ac61881daa04202b82479a`.
+The [full pinned Rust run 40874364851](https://github.com/Persie0/Playground/actions/runs/40874364851)
+then passed **412 tests, 0 failures, 1 ignored** under Rust 1.99.1,
+using exact app PR head
+`ceb6ecf94b0928e929e82614f8b782ce2f3f59f5`.
+App [PR #74](https://github.com/Persie0/PhotosphereCleanroom/pull/74)
+was squash-merged as `0d48cb454a93fb3d45bdb430c354440b7904bc23`.
+All testing ran through the **public Playground** repository; no private
+GitHub Actions credits were consumed.
 
 Research PR [#37](https://github.com/Persie0/decompile/pull/37)
 merged as `f616b80beae39dbcff8347084121454dc8a2e4b1`.
