@@ -1,0 +1,2636 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_apk_sha256": "9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47",
+  "scope": "Executed original camera ctor/clone/resize/project/unproject instructions in statically recovered fresh-Init, AddImage and finalizer call order. Not original full AddImage entry, camera correction setter, camera factory choice or physical session.",
+  "tanf_scope": "Imported tanf is Python math.tan rounded to f32; not an Android Bionic libm comparison",
+  "word_fields": [
+    "stored_fov_radians",
+    "fx",
+    "fy",
+    "inv_fx",
+    "inv_fy",
+    "cx",
+    "cy",
+    "width",
+    "height"
+  ],
+  "cases": [
+    {
+      "name": "same_size",
+      "fov_bits": 1115160576,
+      "decoded_size": [
+        1600,
+        1200
+      ],
+      "stages": [
+        {
+          "stage": "fresh_builder",
+          "operation": "new",
+          "args": [
+            1115160576,
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "builder_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "factory_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "session_image_resize",
+          "operation": "resize",
+          "args": [
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_add_image_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "rosette_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_image_resize",
+          "operation": "resize",
+          "args": [
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "accessor_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        }
+      ],
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "downscaled",
+      "fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "stages": [
+        {
+          "stage": "fresh_builder",
+          "operation": "new",
+          "args": [
+            1115160576,
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "builder_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "factory_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "session_image_resize",
+          "operation": "resize",
+          "args": [
+            1280,
+            960
+          ],
+          "camera_words": [
+            1066041955,
+            1149576306,
+            1149576306,
+            980819149,
+            980819149,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1142939648,
+              1139785728
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206128603,
+              1055269166,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_add_image_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1149576306,
+            1149576306,
+            980819149,
+            980819149,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1142939648,
+              1139785728
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206128603,
+              1055269166,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_match_width_1600",
+          "operation": "width",
+          "args": [
+            1600
+          ],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "rosette_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206130966,
+              1055277043,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_image_resize",
+          "operation": "resize",
+          "args": [
+            1280,
+            960
+          ],
+          "camera_words": [
+            1066041955,
+            1149576306,
+            1149576306,
+            980819149,
+            980819149,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1142939648,
+              1139785728
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206128603,
+              1055269166,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "accessor_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066041955,
+            1149576306,
+            1149576306,
+            980819149,
+            980819149,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1142939648,
+              1139785728
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3206128603,
+              1055269166,
+              3212836864
+            ]
+          }
+        }
+      ],
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "phone_4x3",
+      "fov_bits": 1116241920,
+      "decoded_size": [
+        4032,
+        3024
+      ],
+      "stages": [
+        {
+          "stage": "fresh_builder",
+          "operation": "new",
+          "args": [
+            1116241920,
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "builder_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "factory_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "session_image_resize",
+          "operation": "resize",
+          "args": [
+            4032,
+            3024
+          ],
+          "camera_words": [
+            1066957011,
+            1161424169,
+            1161424169,
+            967851493,
+            967851493,
+            1157361664,
+            1153232896,
+            4032,
+            3024
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1157361664,
+              1153232896
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207425128,
+              1057096232,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_add_image_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1161424169,
+            1161424169,
+            967851493,
+            967851493,
+            1157361664,
+            1153232896,
+            4032,
+            3024
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1157361664,
+              1153232896
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207425128,
+              1057096232,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_match_width_1600",
+          "operation": "width",
+          "args": [
+            1600
+          ],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "rosette_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_image_resize",
+          "operation": "resize",
+          "args": [
+            4032,
+            3024
+          ],
+          "camera_words": [
+            1066957011,
+            1161424169,
+            1161424169,
+            967851493,
+            967851493,
+            1157361664,
+            1153232896,
+            4032,
+            3024
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1157361664,
+              1153232896
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207425128,
+              1057096232,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "accessor_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1161424169,
+            1161424169,
+            967851493,
+            967851493,
+            1157361664,
+            1153232896,
+            4032,
+            3024
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1157361664,
+              1153232896
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207425128,
+              1057096232,
+              3212836864
+            ]
+          }
+        }
+      ],
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    },
+    {
+      "name": "portrait",
+      "fov_bits": 1116241920,
+      "decoded_size": [
+        3024,
+        4032
+      ],
+      "stages": [
+        {
+          "stage": "fresh_builder",
+          "operation": "new",
+          "args": [
+            1116241920,
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "builder_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "factory_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1057085517,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "session_image_resize",
+          "operation": "resize",
+          "args": [
+            3024,
+            4032
+          ],
+          "camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1153232896,
+              1157361664
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207423717,
+              1063726213,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_add_image_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1153232896,
+              1157361664
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207423717,
+              1063726213,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_match_width_1600",
+          "operation": "width",
+          "args": [
+            1600
+          ],
+          "camera_words": [
+            1066957011,
+            1150521223,
+            1150521223,
+            979243147,
+            979243147,
+            1145561088,
+            1149584725,
+            1600,
+            2133
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1149584725
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418697,
+              1063717846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "rosette_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1149583360,
+            1600,
+            2133
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1149583360
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1063715479,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1149583360,
+            1600,
+            2133
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1149583360
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207418698,
+              1063715479,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_image_resize",
+          "operation": "resize",
+          "args": [
+            3024,
+            4032
+          ],
+          "camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1153232896,
+              1157361664
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207423717,
+              1063726213,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "accessor_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1153232896,
+              1157361664
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3207423717,
+              1063726213,
+              3212836864
+            ]
+          }
+        }
+      ],
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    },
+    {
+      "name": "tiny",
+      "fov_bits": 1119813632,
+      "decoded_size": [
+        320,
+        240
+      ],
+      "stages": [
+        {
+          "stage": "fresh_builder",
+          "operation": "new",
+          "args": [
+            1119813632,
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1070946651,
+            1144367822,
+            1144367822,
+            984899504,
+            984899504,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213674736,
+              1062399846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "builder_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1070946651,
+            1144367822,
+            1144367822,
+            984899504,
+            984899504,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213674736,
+              1062399846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "factory_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1070946651,
+            1144367822,
+            1144367822,
+            984899504,
+            984899504,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213674736,
+              1062399846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "session_image_resize",
+          "operation": "resize",
+          "args": [
+            320,
+            240
+          ],
+          "camera_words": [
+            1070946651,
+            1125209458,
+            1125209458,
+            1004631963,
+            1004631963,
+            1126137856,
+            1122959360,
+            320,
+            240
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1126137856,
+              1122959360
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213640103,
+              1062284406,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_add_image_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1070946651,
+            1125209458,
+            1125209458,
+            1004631963,
+            1004631963,
+            1126137856,
+            1122959360,
+            320,
+            240
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1126137856,
+              1122959360
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213640103,
+              1062284406,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_match_width_1600",
+          "operation": "width",
+          "args": [
+            1600
+          ],
+          "camera_words": [
+            1070946651,
+            1144367822,
+            1144367822,
+            984899504,
+            984899504,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213674736,
+              1062399846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "rosette_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1070946651,
+            1144367822,
+            1144367822,
+            984899504,
+            984899504,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213674736,
+              1062399846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1070946651,
+            1144367822,
+            1144367822,
+            984899504,
+            984899504,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213674736,
+              1062399846,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_image_resize",
+          "operation": "resize",
+          "args": [
+            320,
+            240
+          ],
+          "camera_words": [
+            1070946651,
+            1125209458,
+            1125209458,
+            1004631963,
+            1004631963,
+            1126137856,
+            1122959360,
+            320,
+            240
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1126137856,
+              1122959360
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213640103,
+              1062284406,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "accessor_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1070946651,
+            1125209458,
+            1125209458,
+            1004631963,
+            1004631963,
+            1126137856,
+            1122959360,
+            320,
+            240
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1126137856,
+              1122959360
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3213640103,
+              1062284406,
+              3212836864
+            ]
+          }
+        }
+      ],
+      "tanf_calls": [
+        [
+          1062558043,
+          1066199745
+        ],
+        [
+          1062558043,
+          1066199745
+        ],
+        [
+          1062558043,
+          1066199745
+        ],
+        [
+          1062558043,
+          1066199745
+        ],
+        [
+          1062558043,
+          1066199745
+        ],
+        [
+          1062558043,
+          1066199745
+        ],
+        [
+          1062558043,
+          1066199745
+        ]
+      ]
+    },
+    {
+      "name": "odd_aspect",
+      "fov_bits": 1114046464,
+      "decoded_size": [
+        601,
+        799
+      ],
+      "stages": [
+        {
+          "stage": "fresh_builder",
+          "operation": "new",
+          "args": [
+            1114046464,
+            1600,
+            1200
+          ],
+          "camera_words": [
+            1065419718,
+            1152734767,
+            1152734767,
+            976532444,
+            976532444,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205302946,
+              1054036437,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "builder_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1065419718,
+            1152734767,
+            1152734767,
+            976532444,
+            976532444,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205302946,
+              1054036437,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "factory_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1065419718,
+            1152734767,
+            1152734767,
+            976532444,
+            976532444,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1142284288
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205302946,
+              1054036437,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "session_image_resize",
+          "operation": "resize",
+          "args": [
+            601,
+            799
+          ],
+          "camera_words": [
+            1065419718,
+            1141389995,
+            1141389995,
+            988842286,
+            988842286,
+            1133903872,
+            1137147904,
+            601,
+            799
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1133903872,
+              1137147904
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205288528,
+              1060837556,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_add_image_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1065419718,
+            1141389994,
+            1141389994,
+            988842287,
+            988842287,
+            1133903872,
+            1137147904,
+            601,
+            799
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1133903872,
+              1137147904
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205288528,
+              1060837557,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "estimator_match_width_1600",
+          "operation": "width",
+          "args": [
+            1600
+          ],
+          "camera_words": [
+            1065419718,
+            1152734766,
+            1152734766,
+            976532445,
+            976532445,
+            1145561088,
+            1149559281,
+            1600,
+            2127
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1149559281
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205302947,
+              1060861587,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "rosette_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1065419718,
+            1152734767,
+            1152734767,
+            976532444,
+            976532444,
+            1145561088,
+            1149558784,
+            1600,
+            2127
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1149558784
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205302946,
+              1060860884,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1065419718,
+            1152734767,
+            1152734767,
+            976532444,
+            976532444,
+            1145561088,
+            1149558784,
+            1600,
+            2127
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1145561088,
+              1149558784
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205302946,
+              1060860884,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "finalizer_image_resize",
+          "operation": "resize",
+          "args": [
+            601,
+            799
+          ],
+          "camera_words": [
+            1065419718,
+            1141389995,
+            1141389995,
+            988842286,
+            988842286,
+            1133903872,
+            1137147904,
+            601,
+            799
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1133903872,
+              1137147904
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205288528,
+              1060837556,
+              3212836864
+            ]
+          }
+        },
+        {
+          "stage": "accessor_camera_clone",
+          "operation": "clone",
+          "args": [],
+          "camera_words": [
+            1065419718,
+            1141389994,
+            1141389994,
+            988842287,
+            988842287,
+            1133903872,
+            1137147904,
+            601,
+            799
+          ],
+          "center_projection": {
+            "input_bits": [
+              0,
+              0,
+              3212836864
+            ],
+            "valid": true,
+            "output_bits": [
+              1133903872,
+              1137147904
+            ]
+          },
+          "quarter_pixel_unprojection": {
+            "input_bits": [
+              1048576000,
+              1061158912
+            ],
+            "output_bits": [
+              3205288528,
+              1060837557,
+              3212836864
+            ]
+          }
+        }
+      ],
+      "tanf_calls": [
+        [
+          1057031110,
+          1057827972
+        ],
+        [
+          1057031110,
+          1057827972
+        ],
+        [
+          1057031110,
+          1057827972
+        ],
+        [
+          1057031110,
+          1057827972
+        ],
+        [
+          1057031110,
+          1057827972
+        ],
+        [
+          1057031110,
+          1057827972
+        ],
+        [
+          1057031110,
+          1057827972
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "run": "https://github.com/Persie0/Playground/actions/runs/40872896706",
+    "job_id": 123444231871,
+    "probe_sha": "8f0d33298c83dcd605e6a4296aacb3fb40617fc5",
+    "source": "original GCam ARM64 camera methods executed in mapped static call order, imported tanf stubbed"
+  }
+}
