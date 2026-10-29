@@ -1,0 +1,260 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x11d570",
+  "stop_before": "0x11d5f0",
+  "scope": "Original integrated AddImage clone and original width-resize virtual call, bypassing ONLY Android logging in the mismatch branch. Injected count provider and tanf. No image features, per-image rosette child, finalizer, correction provenance or device equality.",
+  "cases": [
+    {
+      "name": "identity_width",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1600,
+        1200
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "clone_correction_pointer": 0,
+      "terminated_at": "0x11d5f0",
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "match_image_1280",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "index": 1,
+      "matcher_width": 1280,
+      "source_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "clone_correction_pointer": 0,
+      "terminated_at": "0x11d5f0",
+      "final_cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "normalize_1280",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "index": 1,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "terminated_at": "0x11d5f0",
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "normalize_portrait",
+      "source_fov_bits": 1116241920,
+      "decoded_size": [
+        3024,
+        4032
+      ],
+      "index": 2,
+      "matcher_width": 1600,
+      "source_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "index_calls": 1,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "terminated_at": "0x11d5f0",
+      "final_cloned_words": [
+        1066957011,
+        1150521223,
+        1150521223,
+        979243147,
+        979243147,
+        1145561088,
+        1149584725,
+        1600,
+        2133
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    }
+  ],
+  "provenance": {
+    "run": "https://github.com/Persie0/Playground/actions/runs/40909723533",
+    "job_id": 123574075512,
+    "source_sha": "a8ada9290b33cc0a592d280210eb1efeb17e3387",
+    "note": "Original AddImage entry, diagnostic-only mismatch logging skipped, real clone and resize virtual methods executed"
+  }
+}
