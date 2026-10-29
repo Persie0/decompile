@@ -22,7 +22,7 @@ constructed camera tracker.
 
 ## Native control flow under investigation
 
-The recovered AArch64 block, *not yet an observed successful run*,
+The recovered AArch64 block, now supported by successful original-code runs,
 contains the following operations:
 
 | Entry range | Original operations |
@@ -32,8 +32,7 @@ contains the following operations:
 | `0x11d654–0x11d728` | reconcile a 24-byte record vector at +0x38/+0x40 with the returned provider count; optionally grow with `0x11f4f0` and shorten while releasing referenced memory |
 | `0x11d728+` | call child `estimator+0x78` virtual +0x48 with original image pointer; insert cloned camera into downstream tracker at `estimator+0x68` virtual +0x60; then second image provider +0x80 and camera child +0x70 |
 
-The uninitialized synthetic estimator can model a *first* add only
-if the original vector methods accept an empty vector. Later index
+The synthetic estimator is limited to the *first* AddImage. The original C++ vector methods accepted an empty first-image state in all four cases. Later index
 values require actual prior image/feature state and must not be
 described as successful native second-frame integration merely from
 declaring an index.
@@ -51,3 +50,11 @@ descriptor equality, multi-image seam and physical-device pixel
 equality remain unproved.
 
 Public runner: [Checkpoint228 original AddImage lifecycle probe](https://github.com/Persie0/Playground/actions/workflows/photosphere-addimage-lifecycle-228.yml).
+
+## First observed results
+
+The pinned original ELF was verified and executed in [public run 40913585447](https://github.com/Persie0/Playground/actions/runs/40913585447) and the instrumented [run 40914560473](https://github.com/Persie0/Playground/actions/runs/40914560473). Both succeeded for four first-image cases; every original entry reached `0x11d728` and retained its native camera clone. The instrumentation proves the original `malloc(0x30)` returned a nonzero record pointer `0x78180040` in the deterministic VM, and its six 64-bit words at the post-insertion boundary were `[0x3fdd80,0,0,0,0,0]`. Native state near the estimator's `+0x90` field was `[0,0x78180070,0x78180078,0x78180078,0,0]` for each first-image case.
+
+**Correction to initial observation:** The pointer at estimator offset `+0x90` is *zero* and is not the allocated feature record. A separate vector-like descriptor at `+0x98/+0xa0/+0xa8` has begin/end/capacity pointers for one 8-byte element, with the begin at `0x78180070` and end at `0x78180078`. The follow-up rosette-handoff probe explicitly dereferences this vector's first element to verify that it equals the newly allocated record. Do not present this as proved until that assertion succeeds.
+
+The original methods after `0x11d728`, including image-provider updates and actual StandardRosette camera insertion, have not been established by these two passing runs.
