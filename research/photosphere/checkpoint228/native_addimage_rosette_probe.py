@@ -149,7 +149,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
             uc.reg_write(UC_ARM64_REG_PC, vm.ns["RET"])
     trace = []
     def trace_width_branch(uc, pc, size, _):
-        if 0x11e0b0 <= pc < 0x11e230 or 0x3fb000 <= pc < 0x3fc100:
+        if (0x11e0b0 <= pc < 0x11e230 or 0x3fb000 <= pc < 0x3fc100 or 0x11d728 <= pc <= 0x11d7d8 or 0x3450dc <= pc < 0x345240):
             trace.append(hex(pc))
     vm.uc.hook_add(UC_HOOK_CODE, native_hook)
     vm.uc.hook_add(UC_HOOK_CODE, trace_width_branch)
