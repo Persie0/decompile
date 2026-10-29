@@ -1,6 +1,8 @@
 # Google / Pixel Camera 8.8 Photo Sphere implementation map
 
-**Checkpoint 223 (2026-10-29):** Integrated the recovered original RANSAC two-index retry and 50-failure fallback behavior into the [app branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/checkpoint223-native-ransac-sampler). [Detailed native evidence and RNG parity limits](../../research/photosphere/checkpoint223/native-ransac-sampler.md). Process-global Bionic RNG state, native refit and device output still differ or are unverified.\n\n
+**Checkpoint 223 (2026-10-29):** Integrated the recovered original RANSAC two-index retry and 50-failure fallback behavior into the [app branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/checkpoint223-native-ransac-sampler). [Detailed native evidence and RNG parity limits](../../research/photosphere/checkpoint223/native-ransac-sampler.md). Process-global Bionic RNG state, native refit and device output still differ or are unverified.
+
+
 **Checkpoint 222 (2026-10-29):** The recovered finite-input f32 SVD and two-pair RANSAC rotation model is now connected to the [app parity branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/native-two-pair-svd-model). [Native evidence, implementation scope and unresolved sampler/refit/camera/seam limits](../../research/photosphere/checkpoint222/native-two-pair-svd-integration.md). Full native estimator and device parity are not claimed.
 
 
