@@ -1,5 +1,8 @@
 # Pixel Camera Photo Sphere reverse-engineering progress
 
+**Checkpoint 224 (2026-10-29):** Executed original ARM64 complete RANSAC refit on five controlled ray sets and preserved 45 output float32 words; the app's native-SVD refit matched all 45 bits and is connected to production. [Source evidence, native oracle and limits](../../research/photosphere/checkpoint224/full-refit.md). The RNG stream and physical-device parity remain unresolved.
+
+
 **Checkpoint 223 (2026-10-29):** Integrated the recovered original RANSAC two-index retry and 50-failure fallback behavior into the [app branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/checkpoint223-native-ransac-sampler). [Detailed native evidence and RNG parity limits](../../research/photosphere/checkpoint223/native-ransac-sampler.md). Process-global Bionic RNG state, native refit and device output still differ or are unverified.
 
 
