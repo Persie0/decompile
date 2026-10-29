@@ -1,5 +1,8 @@
 # Google / Pixel Camera 8.8 Photo Sphere implementation map
 
+**Checkpoint 227 (2026-10-29):** Executed the **original native `AlignmentEstimator::AddImage` entry** through the camera clone and width-normalization branch (four cases, original camera vtable calls; only Android logging formatting bypassed). 3024×4032 portrait normalizes to 1600×2133. [Native execution evidence](../../research/photosphere/checkpoint227/original-addimage-prefix.md). Feature extraction and original full-session/device parity remain open.
+
+
 **Checkpoint 226 (2026-10-29):** The original camera constructor/clone/resize/pixel methods were executed in the statically recovered fresh-session order for six controlled decoded image sizes (59 camera states). The Rust null-correction lineage helper matches all retained native camera words/projections; [full Rust CI](../../research/photosphere/checkpoint226/validation.md) passed 412 tests. It is not selected without verified camera provenance. [Native evidence and remaining gaps](../../research/photosphere/checkpoint226/live-camera-lineage.md).
 
 
