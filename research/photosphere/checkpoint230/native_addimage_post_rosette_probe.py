@@ -153,9 +153,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
         elif pc == 0x11d7d8:
             observed["rosette_handoff_complete"] = True
         elif pc == 0x11d820:
+            observed["first_rosette_count_call_entered"] = True
+        elif pc == 0x11d82c:
+            observed["first_rosette_count"] = uc.reg_read(UC_ARM64_REG_W0)
+        elif pc == 0x11d844:
+            observed["second_rosette_count"] = uc.reg_read(UC_ARM64_REG_W0)
+        elif pc == 0x11d8d8:
             p = observed.get("clone_pointer")
             assert p, "no camera clone produced"
-            observed.update(terminated_at="0x11d820",
+            observed.update(terminated_at="0x11d8d8",
                 final_cloned_words=words(vm, p),
                 final_camera_correction_pointer=vm.u64(p + 0x30),
                 source_unchanged=original == words(vm, camera))
@@ -176,7 +182,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
         print("FAILED CASE:", name, "OBSERVED:", observed, "TRACE:", trace[-150:],
             "ORIGINAL SOURCE WORDS:", original, file=__import__("sys").stderr)
         raise
-    assert observed.get("terminated_at") == "0x11d820", observed
+    assert observed.get("terminated_at") == "0x11d8d8", observed
     assert observed["index_calls"] >= 2
     observed["feature_provider_appends"] = [first_count["append"], second_count["append"]]
     assert observed["source_unchanged"]
@@ -207,6 +213,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
         pbegin,pend,pcap=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x10,24)))
         assert pbegin != 0 and pend == pbegin + 0x24 and pcap >= pend
     assert observed["feature_provider_appends"] == [1,1]
+    assert observed["first_rosette_count"] == index + 1
+    assert observed["second_rosette_count"] == index + 1
+    bitset_addr = vm.u64(estimator+0x50)
+    bitset_count = vm.u64(estimator+0x58)
+    bitset_capacity_words = vm.u64(estimator+0x60)
+    assert bitset_addr != 0 and bitset_count == 1
+    assert bitset_capacity_words >= 1
+    observed["native_registration_bitset"] = {
+        "begin_pointer": bitset_addr,
+        "count": bitset_count,
+        "capacity_words": bitset_capacity_words,
+        "word0": vm.u64(bitset_addr),
+    }
     assert observed["width_mismatch_branch"] == (decoded_size[0] != matcher_width)
     return {
         "name": name, "source_fov_bits": mod.bits(fov), "decoded_size": list(decoded_size),
@@ -236,5 +255,5 @@ for name,fov,decoded,index,matcher in [
     except Exception:
         raise
     cases.append(c)
-print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x11d820",
-    scope="Original AddImage through post-rosette count checks before 0x11d820. Original StandardRosette and C++ vectors, synthetic image provider callbacks, tanf and Android diagnostic logging skipped. No feature matching or physical-device parity.",cases=cases),separators=(",",":")))
+print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x11d8d8",
+    scope="Original AddImage through both original rosette count checks and per-image bitset initialization to 0x11d8d8, before dereferencing source-image descriptor. Original StandardRosette C++ vectors; injected image provider callbacks/tanf and skipped Android diagnostic logging. No feature extraction.",cases=cases),separators=(",",":")))
