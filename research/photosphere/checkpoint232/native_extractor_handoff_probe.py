@@ -8,7 +8,7 @@ from unicorn import UC_HOOK_CODE
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 import traceback
 from unicorn.arm64_const import (
-    UC_ARM64_REG_S0, UC_ARM64_REG_X0, UC_ARM64_REG_X1,
+    UC_ARM64_REG_S0, UC_ARM64_REG_S1, UC_ARM64_REG_X0, UC_ARM64_REG_X1,
     UC_ARM64_REG_X2, UC_ARM64_REG_X3, UC_ARM64_REG_X4,
     UC_ARM64_REG_X8, UC_ARM64_REG_SP, UC_ARM64_REG_X30,
     UC_ARM64_REG_PC, UC_ARM64_REG_W0,
@@ -61,15 +61,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
     # The original shared library calls this unresolved Bionic PLT entry.
     # Resolve it from the ELF's relocations; emulate only its externally
     # imported scalar libm behavior, not any original GCam instructions.
-    assert MATH_IMPORT in ("asinf", "acosf", "atanf", "sinf", "cosf"), MATH_IMPORT
+    assert MATH_IMPORT == "atan2f", MATH_IMPORT
     imported_math_calls=[]
     def imported_math(v):
-        arg_bits=v.uc.reg_read(UC_ARM64_REG_S0)
-        x=mod.value(arg_bits)
-        method={"asinf":math.asin,"acosf":math.acos,"atanf":math.atan,
-            "sinf":math.sin,"cosf":math.cos}[MATH_IMPORT]
-        out=mod.bits(method(x))
-        imported_math_calls.append([arg_bits,out])
+        # AArch64 scalar-f32 ABI passes atan2f(y,x) in S0 and S1.
+        ybits=v.uc.reg_read(UC_ARM64_REG_S0)
+        xbits=v.uc.reg_read(UC_ARM64_REG_S1)
+        out=mod.bits(math.atan2(mod.value(ybits),mod.value(xbits)))
+        imported_math_calls.append([ybits,xbits,out])
         v.uc.reg_write(UC_ARM64_REG_S0,out)
         v.ret()
     vm.overrides[0x3fbc30]=imported_math
