@@ -1,0 +1,56 @@
+# Checkpoint 230 — original AddImage after two rosette insertions
+
+## Target and scope
+
+Google Camera `8.8.225.510547499.09` (versionCode `66251366`).
+Original ARM64 `liblightcycle.so` SHA-256:
+`878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
+All addresses are ELF relative virtual addresses.
+
+Checkpoint 229 confirmed the real C++ `AlignmentEstimator::AddImage`
+entry `0x11d570` through both original `StandardRosette::+0x60`
+camera/pose insertions for four first-image shapes, stopping
+at `0x11d7d8` before the caller's post-insertion checks.
+The input provider append and count callbacks, plus imported `tanf`,
+are synthetic; this is **not** a complete original camera session.
+
+## Next original caller checks
+
+The checkpoint187 independent static disassembly
+`research/photosphere/checkpoint187/live-rosette-camera-calibration.json`
+confirms:
+
+| Address | Original effect |
+|---|---|
+| `0x11d7d8` | `ldr x0,[estimator+0x78]`: first image-provider object |
+| `0x11d7dc–0x11d7ec` | read native feature-record vector begin/end at estimator `+0x98/+0xa0`; its count is `(end-begin)/8`; fetch first provider's virtual count slot `+0x20` |
+| `0x11d7f0–0x11d7f8` | call first count, compare with native record count, branch to failure handling `0x11e1d8` on mismatch |
+| `0x11d7fc–0x11d80c` | call second provider `+0x80` virtual count slot `+0x20`, compare with same native feature-record count |
+| `0x11d810+` | pending disassembly and native execution; do not assume this reaches feature extraction |
+
+This is a **three-way consistency invariant**: two appended image
+source counts and native feature-state pointer record count must agree
+for a successful first-frame native path.
+
+The reproducible
+`research/photosphere/checkpoint230/native_addimage_post_rosette_probe.py`
+enters the original function at `0x11d570`, retains original camera
+allocation, camera cloning, C++ feature-record vector and both original
+rosette methods, and attempts execution through `0x11d820`.
+It captures original native disassembly for the following `0x350`
+bytes and records the first-image count-provider observations.
+For these controlled cases, provider counts increase from 0 to 1
+on the prior image append stubs.
+
+## Validation plan and limits
+
+The public [Playground checkpoint230 workflow](https://github.com/Persie0/Playground/actions/workflows/photosphere-addimage-post-rosette-230.yml)
+checks the original GCam APK and ELF hashes before the Unicorn
+probe; no private GitHub Actions workflows are run. An actual
+workflow success must be observed and the native outputs retained
+before describing any newly reached address as validated.
+
+Exact image extraction, first feature pixel/ray, real Android
+provider object ownership, non-null camera corrections, global
+registration, seam masks and physical-device image parity are all
+outstanding.
