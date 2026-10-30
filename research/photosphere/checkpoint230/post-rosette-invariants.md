@@ -68,13 +68,32 @@ bytes and records the first-image count-provider observations.
 For these controlled cases, provider counts increase from 0 to 1
 on the prior image append stubs.
 
+## Second native execution: original bitset allocator
+
+The [follow-up original ARM64 run 40989582549](https://github.com/Persie0/Playground/actions/runs/40989582549)
+**passed all four cases** through `0x11d8d8`. It executed the
+original native `StandardRosette` count calls at `0x11d820` and
+`0x11d838`, both returning **1**. The original feature record
+count is also one, so all four consistency checks passed.
+
+It then executed the original per-image bitset growth helper
+`0x11f6ec` and original instructions `0x11d890–0x11d8c4`:
+the bitset's pointer was non-null, its image count became **1**,
+capacity became **one 64-bit word**, and its first word was
+**0** (the native code clears bit 0). The 4-case native corpus
+is preserved in `native-post-rosette-bitset.json`. The incoming
+image pointer is intentionally still null because the execution
+stops immediately **before** its first descriptor dereference
+at `0x11d8d8`.
+
+This proves the controlled original native pre-image registration
+bookkeeping, not image extraction or per-image feature rays.
+
 ## Validation plan and limits
 
 The public [Playground checkpoint230 workflow](https://github.com/Persie0/Playground/actions/workflows/photosphere-addimage-post-rosette-230.yml)
 checks the original GCam APK and ELF hashes before the Unicorn
-probe; no private GitHub Actions workflows are run. An actual
-workflow success must be observed and the native outputs retained
-before describing a newly reached bitset/descriptor address as validated.
+probe; no private GitHub Actions workflows are run. Both original count and bitset native runs succeeded and are retained. The following synthetic-image feature entry is a separate, still-unverified checkpoint231 probe.
 
 Exact image extraction, first feature pixel/ray, real Android
 provider object ownership, non-null camera corrections, global
