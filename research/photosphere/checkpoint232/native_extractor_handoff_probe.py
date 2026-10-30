@@ -40,6 +40,8 @@ def original_plt_symbol(address):
         return symtab.get_symbol(rel.get_relocation(idx)["r_info_sym"]).name
 
 MATH_IMPORT = original_plt_symbol(0x3fbc30)
+SINCOS_IMPORT = original_plt_symbol(0x3fbbc0)
+assert SINCOS_IMPORT == "sincosf"
 print("ORIGINAL_0X3FBC30_IMPORT",MATH_IMPORT,file=__import__("sys").stderr)
 
 def words(v, obj):
@@ -73,6 +75,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
         v.ret()
     vm.overrides[0x3fbc30]=imported_math
     observed_math_calls=imported_math_calls
+    sincos_calls=[]
+    def imported_sincos(v):
+        angle_bits=v.uc.reg_read(UC_ARM64_REG_S0)
+        angle=mod.value(angle_bits)
+        sp=v.uc.reg_read(UC_ARM64_REG_X0)
+        cp=v.uc.reg_read(UC_ARM64_REG_X1)
+        sin_bits,cos_bits=mod.bits(math.sin(angle)),mod.bits(math.cos(angle))
+        v.uc.mem_write(sp,struct.pack("<I",sin_bits))
+        v.uc.mem_write(cp,struct.pack("<I",cos_bits))
+        sincos_calls.append([angle_bits,sin_bits,cos_bits])
+        v.ret()
+    vm.overrides[0x3fbbc0]=imported_sincos
 
     camera = vm.alloc(0x38)
     vm.uc.reg_write(UC_ARM64_REG_S0, mod.bits(fov))
@@ -147,8 +161,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
     # orientation lookup without an invalid all-zero pose.
     vm.uc.mem_write(pose, struct.pack("<9f", 1,0,0,0,1,0,0,0,1))
     processor = vm.alloc(0x300)
+    vm.call(0x125998, processor)  # Original native C++ parent constructor.
+    initialized=vm.uc.mem_read(processor+0x10+0xd9,1)[0]
+    assert initialized==1, initialized
     vm.uc.mem_write(estimator+8, struct.pack("<Q", processor))
-    observed["synthetic_processor_ptr"] = processor
+    observed["original_processor_ctor"]={
+        "entry":"0x125998","initialized_flag":initialized,
+        "radius":struct.unpack("<I",vm.uc.mem_read(processor+0x10+8,4))[0],
+        "patch_grid":struct.unpack("<I",vm.uc.mem_read(processor+0x10+0xc,4))[0],
+        "detector_pointer":vm.u64(processor+0x78),
+        "native_sincos_calls":len(sincos_calls),
+    }
+    assert observed["original_processor_ctor"]["native_sincos_calls"]==16
     # The original image pointer x1 is dereferenced only after bitset
     # setup, at 0x11d8d8: [image+8] -> image descriptor;
     # descriptor+8 contains its width. Supply a synthetic registration
@@ -274,6 +298,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert observed.get("entered_original_feature_wrapper"), observed
     assert observed.get("entered_original_extractor_pose_configuration"), observed
     assert observed["original_extractor_args"]["x0"] == processor+0x10
+    assert observed["original_extractor_args"]["enabled_byte"]==1
+    assert observed.get("after_extractor_pose_configuration"), observed
     assert observed["original_feature_wrapper_args"]["x0"] == processor
     assert observed["index_calls"] >= 2
     observed["feature_provider_appends"] = [first_count["append"], second_count["append"]]
@@ -324,6 +350,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "index": index, "matcher_width": matcher_width,
         "source_words": original, **observed, "tanf_calls": tangent,
         "imported_math_calls": observed_math_calls,
+        "native_sincos_calls": sincos_calls,
     }
 
 vm_disasm=mod.VM()
@@ -347,4 +374,4 @@ for name,fov,decoded,index,matcher in [
         raise
     cases.append(c)
 print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x3a2560",
-    scope="Original AddImage enters wrapper 0x126188, original rosette pose getter, original extractor pose-config 0x3a1da0 and original floating-point angular update, then stops at original feature extractor 0x3a2560 before entry. Synthetic processing parent and image, provider callbacks, tanf and ELF-resolved imported scalar libm shim; no actual feature extraction.",cases=cases),separators=(",",":")))
+    scope="Original AddImage enters wrapper 0x126188, original rosette pose getter, original extractor pose-config 0x3a1da0 and original floating-point angular update, then stops at original feature extractor 0x3a2560 before entry. Real original processing parent constructor 0x125998 and oriented-patch setup 0x3a1808, synthetic input image/provider callbacks, imported tanf/sincosf/atan2f shims. Stops before original extractor body; no actual pixel or feature extraction.",cases=cases),separators=(",",":")))
