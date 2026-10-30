@@ -1,5 +1,8 @@
 # Photo Sphere mapping index
 
+**Checkpoint 233 (2026-10-30):** Executed the original ARM64 oriented-patch processor parent and table constructor to recover 16×64 integer pixel-offset pairs (8×8 descriptor grid, radius 6); these differ significantly from the active Rust approximation. The exact native-generated fixture and reproducible probe are [archived here](../../research/photosphere/checkpoint233/oriented-patch-grid.md). Original `sincosf` used an injected host f32 substitute, so independent Android libm bit equality is open. App replacement/regression is in [PhotosphereCleanroom PR #79](https://github.com/Persie0/PhotosphereCleanroom/pull/79); real feature extraction and device pixel equality remain open.
+
+
 **Checkpoint 230–231 (2026-10-30):** Original pinned ARM64 `AlignmentEstimator::AddImage` was executed through both post-rosette camera/feature provider count checks and its first-image registration bitset allocation (`0x11d8d8`), then (with a controlled synthetic image descriptor) up to the native feature-wrapper call `0x11d9c8 → 0x126188`. Four-case native probes passed. At the wrapper boundary `x0` is null in the synthetic estimator, identifying the missing feature processor at estimator `+0x08`. The wrapper/extractor were **not** executed in checkpoint231. [Count/bitset original evidence](../../research/photosphere/checkpoint230/post-rosette-invariants.md) and [feature call boundary](../../research/photosphere/checkpoint231/feature-entry-handoff.md). The test-only Rust bitset fixture passed **416 tests** in public Playground.
 
 
