@@ -71,3 +71,32 @@ The next original-extractor milestone requires reconstructing real
 image-buffer objects, the feature wrapper's parent state and point
 ownership, then executing `0x126188` on controlled image content.
 Do not replace those with fabricated features when claiming 1:1.
+
+## Original wrapper and extractor disassembly
+
+The separately verified [public disassembly/execution run 40990779462](https://github.com/Persie0/Playground/actions/runs/40990779462)
+passed the four controlled AddImage entries and disassembled the
+**pinned original ARM64 instructions** at `0x126188` and `0x3a2560`.
+
+The original wrapper first calls StandardRosette virtual `+0x30`
+(`0x1261a0–0x1261c8`) to obtain pose/matrix data, then uses the
+processing parent at `x0` to initialize/update the extractor
+subobject at parent `+0x10` (`0x1261d0–0x126220`).
+It reads a feature count at parent `+0x134`, passes image and
+a feature-vector address at parent `+0x170` to original extractor
+`0x3a2560` (`0x126224–0x126234`), resizes the caller's
+feature records via `0x126308`, then performs matching and
+other row handling if the feature count is positive.
+
+Original extractor entry `0x3a2560` first reads byte
+`[extractor+0xd9]`, branching to `0x3a2824` if zero.
+This supports a **bounded empty-feature control-flow experiment**,
+but interpreting all-zero synthetic memory as a genuinely configured
+feature extractor would be incorrect. On the nonzero branch the
+extractor accesses original image state and builds per-feature
+records; no live source image and no feature pixels were executed
+or compared in this checkpoint.
+
+These are recovered call dependencies and guard branches from
+actual original instructions, not a completed full native
+feature-extraction or matching run.
