@@ -266,6 +266,14 @@ print("ORIGINAL_ADDIMAGE_AFTER_ROSETTE_BEGIN",file=__import__("sys").stderr)
 for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x11d7d8,0x350)),0x11d7d8):
     print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
 print("ORIGINAL_ADDIMAGE_AFTER_ROSETTE_END",file=__import__("sys").stderr)
+print("NATIVE_FEATURE_WRAPPER_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x126188,0x300)),0x126188):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_FEATURE_WRAPPER_DISASM_END",file=__import__("sys").stderr)
+print("NATIVE_FEATURE_EXTRACTOR_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x3a2560,0x180)),0x3a2560):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_FEATURE_EXTRACTOR_DISASM_END",file=__import__("sys").stderr)
 cases=[]
 for name,fov,decoded,index,matcher in [
     ("first_match",62.,(1600,1200),0,1600),
