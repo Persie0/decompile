@@ -1,0 +1,141 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x125998",
+  "calls": [
+    "0x125998",
+    "0x125ae4",
+    "0x3a1808",
+    "0x125afc"
+  ],
+  "native_imported_math": {
+    "0x3fbbc0": "sincosf"
+  },
+  "math_calls": [
+    [
+      "sincosf",
+      0,
+      0,
+      1065353216
+    ],
+    [
+      "sincosf",
+      1053364187,
+      1053028118,
+      1064076126
+    ],
+    [
+      "sincosf",
+      1061752795,
+      1060439283,
+      1060439283
+    ],
+    [
+      "sincosf",
+      1066847204,
+      1064076126,
+      1053028117
+    ],
+    [
+      "sincosf",
+      1070141403,
+      1065353216,
+      3007036718
+    ],
+    [
+      "sincosf",
+      1073435602,
+      1064076126,
+      3200511768
+    ],
+    [
+      "sincosf",
+      1075235812,
+      1060439283,
+      3207922931
+    ],
+    [
+      "sincosf",
+      1076882912,
+      1053028112,
+      3211559776
+    ],
+    [
+      "sincosf",
+      1078530011,
+      3015425326,
+      3212836864
+    ],
+    [
+      "sincosf",
+      1080177110,
+      3200511765,
+      3211559774
+    ],
+    [
+      "sincosf",
+      1081824210,
+      3207922933,
+      3207922929
+    ],
+    [
+      "sincosf",
+      1082800871,
+      3211559777,
+      3200511755
+    ],
+    [
+      "sincosf",
+      1083624420,
+      3212836864,
+      843898414
+    ],
+    [
+      "sincosf",
+      1084447970,
+      3211559773,
+      1053028123
+    ],
+    [
+      "sincosf",
+      1085271520,
+      3207922927,
+      1060439287
+    ],
+    [
+      "sincosf",
+      1086095069,
+      3200511765,
+      1064076127
+    ]
+  ],
+  "parent_root_vptr": 4182456,
+  "extractor_vptr": 4182504,
+  "extractor_fields": {
+    "scale_radius": 6,
+    "patch_grid_size": 8,
+    "mode": 2,
+    "initialized_byte": 1,
+    "normalization_byte": 0,
+    "scale_power_of_two": 4
+  },
+  "detector_pointer": 2014838784,
+  "orientation_patterns": {
+    "begin": 2014838816,
+    "end": 2014839200,
+    "cap": 2014839200,
+    "span": 384
+  },
+  "orientation_vectors": {
+    "begin": 2014839200,
+    "end": 2014839328,
+    "cap": 2014839328,
+    "span": 128
+  },
+  "scope": "Original compiled native processor parent constructor and OrientedPatchExtractor table initializer, not original decoded images or feature extractor.",
+  "provenance": {
+    "public_run": "https://github.com/Persie0/Playground/actions/runs/40995819998",
+    "job_id": 123868584825,
+    "probe_sha": "7b131d6c4f3d18cc6c3cf4505bd010a69b8e0217",
+    "external_math": "Python f64 sin/cos/atan2/tan rounded to f32 substituted for unresolved Bionic imports; all original GCam ARM64 instructions executed until explicit stop"
+  }
+}
