@@ -6,9 +6,11 @@ its extractor subobject is at this+0x10, and it calls native 0x3a1808
 with integer args (8,6). No constructors are stubbed. Capture native
 record sizes, initialized flag, and detector ownership.
 """
-import importlib.util,struct,json
+import importlib.util,struct,json,math
 from pathlib import Path
 from unicorn import UC_HOOK_CODE
+from unicorn.arm64_const import UC_ARM64_REG_S0,UC_ARM64_REG_X0,UC_ARM64_REG_X1
+from elftools.elf.elffile import ELFFile
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 P=ROOT/"research/photosphere/checkpoint218/native_linear_clone_probe.py"
@@ -18,6 +20,37 @@ spec.loader.exec_module(mod)
 assert mod.SHA=="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 vm=mod.VM()
 uc=vm.uc
+def plt_name(pc):
+    with vm.ns["ELF_PATH"].open("rb") as h:
+        elf=ELFFile(h)
+        sec=elf.get_section_by_name(".plt")
+        rel=elf.get_section_by_name(".rela.plt")
+        assert sec is not None and rel is not None
+        slot=pc-(sec["sh_addr"]+0x20)
+        assert slot>=0 and slot%16==0
+        entry=rel.get_relocation(slot//16)
+        return elf.get_section(rel["sh_link"]).get_symbol(entry["r_info_sym"]).name
+imported={"0x3fbbc0":plt_name(0x3fbbc0)}
+print("PINNED_CTOR_IMPORTED_SYMBOLS",imported,file=__import__("sys").stderr)
+imported_calls=[]
+def native_sincos(v):
+    name=imported["0x3fbbc0"]
+    assert name in ("sincosf","sinf","cosf"),name
+    arg_bits=v.uc.reg_read(UC_ARM64_REG_S0)
+    val=mod.value(arg_bits)
+    if name=="sincosf":
+        p_sin=v.uc.reg_read(UC_ARM64_REG_X0)
+        p_cos=v.uc.reg_read(UC_ARM64_REG_X1)
+        sin_bits,cos_bits=mod.bits(math.sin(val)),mod.bits(math.cos(val))
+        v.uc.mem_write(p_sin,struct.pack("<I",sin_bits))
+        v.uc.mem_write(p_cos,struct.pack("<I",cos_bits))
+        imported_calls.append([name,arg_bits,sin_bits,cos_bits])
+    else:
+        result=mod.bits(getattr(math,name[:-1])(val))
+        v.uc.reg_write(UC_ARM64_REG_S0,result)
+        imported_calls.append([name,arg_bits,result])
+    v.ret()
+vm.overrides[0x3fbbc0]=native_sincos
 parent=vm.alloc(0x240)
 extractor=parent+0x10
 pc_trace=[]
@@ -36,6 +69,8 @@ out={
     "elf_sha256":mod.SHA,
     "entry":"0x125998",
     "calls":pc_trace,
+    "native_imported_math":imported,
+    "math_calls":imported_calls,
     "parent_root_vptr":u64(parent),
     "extractor_vptr":u64(extractor),
     "extractor_fields":{
