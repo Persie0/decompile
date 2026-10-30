@@ -23,6 +23,25 @@ spec.loader.exec_module(mod)
 SHA = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 assert mod.SHA == SHA
 
+from elftools.elf.elffile import ELFFile
+# AArch64 .plt entries map to relocations by sequential 16-byte slots.
+# Identify the original import using the pinned ELF's own symbol metadata.
+def original_plt_symbol(address):
+    with mod.VM().ns["ELF_PATH"].open("rb") as h:
+        elf = ELFFile(h)
+        plt = elf.get_section_by_name(".plt")
+        rel = elf.get_section_by_name(".rela.plt")
+        assert plt is not None and rel is not None, "no AArch64 PLT metadata"
+        slot = address - (plt["sh_addr"] + 0x20)
+        assert slot >= 0 and slot % 0x10 == 0
+        idx = slot // 0x10
+        assert idx < rel.num_relocations()
+        symtab = elf.get_section(rel["sh_link"])
+        return symtab.get_symbol(rel.get_relocation(idx)["r_info_sym"]).name
+
+MATH_IMPORT = original_plt_symbol(0x3fbc30)
+print("ORIGINAL_0X3FBC30_IMPORT",MATH_IMPORT,file=__import__("sys").stderr)
+
 def words(v, obj):
     return list(struct.unpack("<9I", v.uc.mem_read(obj + 8, 36)))
 
@@ -39,6 +58,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
         v.ret()
     vm.overrides[tanf_stub] = tanf
 
+    # The original shared library calls this unresolved Bionic PLT entry.
+    # Resolve it from the ELF's relocations; emulate only its externally
+    # imported scalar libm behavior, not any original GCam instructions.
+    assert MATH_IMPORT in ("asinf", "acosf", "atanf", "sinf", "cosf"), MATH_IMPORT
+    imported_math_calls=[]
+    def imported_math(v):
+        arg_bits=v.uc.reg_read(UC_ARM64_REG_S0)
+        x=mod.value(arg_bits)
+        method={"asinf":math.asin,"acosf":math.acos,"atanf":math.atan,
+            "sinf":math.sin,"cosf":math.cos}[MATH_IMPORT]
+        out=mod.bits(method(x))
+        imported_math_calls.append([arg_bits,out])
+        v.uc.reg_write(UC_ARM64_REG_S0,out)
+        v.ret()
+    vm.overrides[0x3fbc30]=imported_math
+    observed_math_calls=imported_math_calls
+
     camera = vm.alloc(0x38)
     vm.uc.reg_write(UC_ARM64_REG_S0, mod.bits(fov))
     vm.call(0x331344, camera, 1600, 1200)
@@ -51,7 +87,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
     index_stub = vm.ns["RET"] + 0x580
     vm.uc.mem_write(provider, struct.pack("<Q", vtable))
     vm.uc.mem_write(vtable + 0x20, struct.pack("<Q", index_stub))
-    observed = {"index_calls": 0, "clone_seen": False, "width_mismatch_branch": False}
+    observed = {"index_calls": 0, "clone_seen": False, "width_mismatch_branch": False,
+                "original_imported_libm": MATH_IMPORT}
     first_count = {"value": index, "append": 0}
     def count(v):
         observed["index_calls"] += 1
@@ -287,6 +324,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "name": name, "source_fov_bits": mod.bits(fov), "decoded_size": list(decoded_size),
         "index": index, "matcher_width": matcher_width,
         "source_words": original, **observed, "tanf_calls": tangent,
+        "imported_math_calls": observed_math_calls,
     }
 
 vm_disasm=mod.VM()
@@ -310,4 +348,4 @@ for name,fov,decoded,index,matcher in [
         raise
     cases.append(c)
 print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x3a2560",
-    scope="Original AddImage enters wrapper 0x126188, original rosette pose getter, original extractor pose-config 0x3a1da0 and original floating-point angular update, then stops at original feature extractor 0x3a2560 before entry. Synthetic processing parent and image, provider callbacks, tanf; no actual feature extraction.",cases=cases),separators=(",",":")))
+    scope="Original AddImage enters wrapper 0x126188, original rosette pose getter, original extractor pose-config 0x3a1da0 and original floating-point angular update, then stops at original feature extractor 0x3a2560 before entry. Synthetic processing parent and image, provider callbacks, tanf and ELF-resolved imported scalar libm shim; no actual feature extraction.",cases=cases),separators=(",",":")))
