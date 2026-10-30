@@ -1,5 +1,8 @@
 # Pixel Camera Photo Sphere reverse-engineering progress
 
+**Checkpoint 230–231 (2026-10-30):** Original pinned ARM64 `AlignmentEstimator::AddImage` was executed through both post-rosette camera/feature provider count checks and its first-image registration bitset allocation (`0x11d8d8`), then (with a controlled synthetic image descriptor) up to the native feature-wrapper call `0x11d9c8 → 0x126188`. Four-case native probes passed. At the wrapper boundary `x0` is null in the synthetic estimator, identifying the missing feature processor at estimator `+0x08`. The wrapper/extractor were **not** executed in checkpoint231. [Count/bitset original evidence](../../research/photosphere/checkpoint230/post-rosette-invariants.md) and [feature call boundary](../../research/photosphere/checkpoint231/feature-entry-handoff.md). The test-only Rust bitset fixture passed **416 tests** in public Playground.
+
+
 **Checkpoint 227 (2026-10-29):** Executed the **original native `AlignmentEstimator::AddImage` entry** through the camera clone and width-normalization branch (four cases, original camera vtable calls; only Android logging formatting bypassed). 3024×4032 portrait normalizes to 1600×2133. [Native execution evidence](../../research/photosphere/checkpoint227/original-addimage-prefix.md). The explicit Rust helper matched the original-entry corpus, and the [complete public Rust suite](../../research/photosphere/checkpoint227/validation.md) passed 413 tests (0 failures, 1 ignored). Feature extraction and original full-session/device parity remain open.
 
 
