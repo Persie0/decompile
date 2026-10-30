@@ -106,7 +106,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
     # Original wrapper accesses processor+0x10 as extractor,
     # processor+0x134 as feature count, and +0x170 as feature vector.
     # A zeroed extractor's original [extractor+0xd9] guard is false.
-    assert vm.uc.mem_read(processor+0xe9,1) == b"\\x00"
+    assert vm.uc.mem_read(processor+0xe9,1) == bytes(1)
     vm.uc.mem_write(estimator+8,struct.pack("<Q",processor))
     vm.uc.mem_write(estimator + 0x78, struct.pack("<Q", provider))
     vm.uc.mem_write(estimator + 0x80, struct.pack("<Q", second_provider))
