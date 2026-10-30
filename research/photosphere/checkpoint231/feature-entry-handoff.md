@@ -30,12 +30,40 @@ wrapper call, the native feature-record pointer, original camera
 and rosette states, post-append counts, per-image registration bitset
 and consistency of the fake image descriptor width.
 
+## Observed original caller execution
+
+[Public original ARM64 run 40990155485](https://github.com/Persie0/Playground/actions/runs/40990155485)
+**passed all four geometries**, running the original `AddImage` entry
+through `0x11d9c8` (exclusive). The original code completed the
+feature-record/rosette count checks, registration bitset allocation,
+synthetic image descriptor width comparison, native per-image vector
+initialization and handed off the following registers:
+
+- `x0 = 0`: **missing feature processing parent**, because the
+  synthetic estimator `+0x08` was intentionally zero-initialized.
+  It is not safe to invoke wrapper `0x126188` with this pointer.
+- `x1`: supplied synthetic image object pointer
+- `x2`: actual native StandardRosette child pointer
+- `x3 = 0`: first-image index
+- `x4`: original native per-image vector/output record pointer
+
+All four original image width checks took the matching-width path.
+No call to `0x11f3c4` was needed for the deliberately normalized
+synthetic descriptor. The four-case values and native 48-byte
+feature-record/rosette camera state are preserved in
+`native-feature-wrapper-args.json`.
+
+This identifies a specific next dependency: reconstruct the
+estimator's `+0x08` feature-processing object and valid original
+image buffer/descriptor ownership before calling wrapper
+`0x126188`. For now no original feature keypoint or ray output
+was produced.
+
 ## Validation
 
 Run only through public
 [Playground checkpoint231](https://github.com/Persie0/Playground/actions/workflows/photosphere-addimage-feature-entry-231.yml).
-An original-code **pass must be observed before interpreting the
-captured parameters**. This test does **not call `0x126188` or
+The four-case original call-boundary run passed; the wrapper was never entered. This test does **not call `0x126188` or
 `0x3a2560`**, so it cannot establish feature keypoint, ray,
 descriptor or original-image parity.
 
