@@ -32,11 +32,37 @@ This is a **three-way consistency invariant**: two appended image
 source counts and native feature-state pointer record count must agree
 for a successful first-frame native path.
 
+The original [public Playground run 40989080674](https://github.com/Persie0/Playground/actions/runs/40989080674)
+**passed all four first-image geometries through `0x11d820`**,
+including both native image-provider/feature-record count comparisons.
+Each provider had one image and the original native 48-byte
+feature record vector had one record. The actual original
+`0x11d7d8–0x11d810` instruction sequence executed without
+bypassing the checks; only the previously documented Android
+logger and provider/`tanf` shims were used. The full native states
+are preserved in `native-post-rosette-counts.json`.
+
+The original dynamic disassembly additionally confirms:
+
+- At `0x11d814–0x11d840`, original `StandardRosette` camera counts
+  from children `+0x68` and `+0x70` are compared with that same
+  native feature record count; mismatches branch to error handlers.
+- `0x11d844–0x11d8d4` grows and modifies a per-image registration
+  bitset maintained at estimator offsets `+0x50/+0x58/+0x60`.
+  The original camera-model virtual `+0x18` returns image width.
+- `0x11d8d8–0x11d90c` reads the incoming image descriptor's width
+  from `[image+0x08]+0x08`; a mismatch invokes `0x11f3c4`
+  with the camera width. This handoff requires a valid original
+  image input rather than a null placeholder.
+- The later entry `0x11d9c8` calls `0x126188`, known from
+  prior checkpoints to reach feature extraction at `0x3a2560`.
+  This remains a **static call edge**, not a newly run feature extractor.
+
 The reproducible
 `research/photosphere/checkpoint230/native_addimage_post_rosette_probe.py`
 enters the original function at `0x11d570`, retains original camera
 allocation, camera cloning, C++ feature-record vector and both original
-rosette methods, and attempts execution through `0x11d820`.
+rosette methods, and now attempts execution through `0x11d8d8`.
 It captures original native disassembly for the following `0x350`
 bytes and records the first-image count-provider observations.
 For these controlled cases, provider counts increase from 0 to 1
@@ -48,7 +74,7 @@ The public [Playground checkpoint230 workflow](https://github.com/Persie0/Playgr
 checks the original GCam APK and ELF hashes before the Unicorn
 probe; no private GitHub Actions workflows are run. An actual
 workflow success must be observed and the native outputs retained
-before describing any newly reached address as validated.
+before describing a newly reached bitset/descriptor address as validated.
 
 Exact image extraction, first feature pixel/ray, real Android
 provider object ownership, non-null camera corrections, global
