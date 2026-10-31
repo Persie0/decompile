@@ -58,3 +58,9 @@ Pinned original `0x3a26d8..0x3a2708` establishes the ABI for the next investigat
 - Disassembly of `0x3a2714..0x3a2754` shows the detector-level feature output is a vector of **64-byte records** (`difference >> 6`). For a nonempty vector, the original code multiplies the first two f32 coordinates at record offset `+0x08` by `1 << level_index`. The current empty-result stubs intentionally skip this branch, so the coordinate scale operation is **statically grounded but not yet dynamically compared to actual original keypoint coordinates**. The host's current `scale_factor = (1 << level)` corresponds to this intended scale.
 
 The immediate follow-up is to execute the native detector `vtable+0x20` on controlled *pixel-backed* sources and inspect first returned keypoints at `0x3a2708`, then execute `0x3a2020` with the six native image slots to recover descriptor/orientation/ray bytes and compare against Rust. Do **not** claim feature, matching or full 1:1 parity from the empty-result scheduler.
+
+## Merge and final public validation
+
+Companion [app PR #83](https://github.com/Persie0/PhotosphereCleanroom/pull/83) was squash-merged into `PhotosphereCleanroom/main` at commit `6fa0501d788100e9c97087af070a6dc7a2609948`. The exact PR head `9f681bf3f6a22d0241edb043612c60f3120f39fc` passed the [complete public Playground Rust validation #41213376539](https://github.com/Persie0/Playground/actions/runs/41213376539): **425 passed, 0 failed, 1 ignored**, across eleven test result groups.
+
+Original native runs: [six-slot full pixel output #41211906636](https://github.com/Persie0/Playground/actions/runs/41211906636) (4/4), [feature-detector handoff #41212468007](https://github.com/Persie0/Playground/actions/runs/41212468007) (2/2) and [three-level native schedule #41212924667](https://github.com/Persie0/Playground/actions/runs/41212924667) (2/2). All GitHub Actions executed through public `Persie0/Playground`; no private-repository Actions were invoked.
