@@ -47,3 +47,7 @@ When using **original native winning bins and level+2 image**, the Rust oriented
 - Original converter results for *all three detector levels*, alternate extractor config values, zero-gradient tie branches and real-camera format/pixel lifetimes.
 - Camera rays, calibration/correction, RANSAC/refit, seam provenance and device-level output. Synthetic source bytes, VM-provided image allocation and emulated external libm remain limitations.
 - Full 1:1 panorama parity is **not** claimed. Public-only Playground Action validation is required before merging.
+
+## Final public Rust verification
+
+[Public Playground app validation #41217847365](https://github.com/Persie0/Playground/actions/runs/41217847365) passed on exact `PhotosphereCleanroom` source `308e8df3b267375aa22113ed5b9200a55bf80e06`: original gradient, selector/bin, orientation and complete 576 byte fixture targeted test passed; subsequent **full `cargo test --locked` passed 428 tests, zero failures, one ignored**. The original source is still `0x3a2020` pinned ARM64; full keypoint/NMS and physical-device parity remain open.
