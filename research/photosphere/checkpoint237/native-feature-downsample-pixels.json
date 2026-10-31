@@ -2333,6 +2333,291 @@
         }
       ],
       "host_shims": "checkpoint211 VM image allocator, native library imports and storage relocations"
+    },
+    {
+      "name": "checker_2x3",
+      "source_dimensions": [
+        2,
+        3
+      ],
+      "source_stride": 7,
+      "source_pixels": [
+        0,
+        255,
+        255,
+        0,
+        0,
+        255
+      ],
+      "source_padding": 238,
+      "native_output_dimensions": [
+        2,
+        2
+      ],
+      "native_output_stride": 2,
+      "native_pixels": [
+        64,
+        191,
+        64,
+        191
+      ],
+      "native_pixel_sha256": "337af730f49dac0e9502e53ae47185f21bca67c8f56454bff7775e2f61251cf6",
+      "native_allocation_args": [
+        2,
+        2,
+        1,
+        8
+      ],
+      "native_output_format_word": 8,
+      "milestones": [
+        {
+          "pc": "0x311740"
+        },
+        {
+          "pc": "0x31178c",
+          "image_allocation_args": [
+            2,
+            2,
+            1,
+            8,
+            2013855928
+          ]
+        },
+        {
+          "pc": "0x311790"
+        },
+        {
+          "pc": "0x311800"
+        },
+        {
+          "pc": "0x311864"
+        },
+        {
+          "pc": "0x3118a8"
+        },
+        {
+          "pc": "0x3118c0"
+        },
+        {
+          "pc": "0x311b68"
+        }
+      ],
+      "host_shims": "checkpoint211 VM image allocator, native library imports and storage relocations"
+    },
+    {
+      "name": "xor_3x3",
+      "source_dimensions": [
+        3,
+        3
+      ],
+      "source_stride": 8,
+      "source_pixels": [
+        90,
+        73,
+        124,
+        63,
+        44,
+        25,
+        144,
+        131,
+        182
+      ],
+      "source_padding": 238,
+      "native_output_dimensions": [
+        2,
+        2
+      ],
+      "native_output_stride": 2,
+      "native_pixels": [
+        83,
+        93,
+        118,
+        130
+      ],
+      "native_pixel_sha256": "34f989718c3e8ecf86068e571ac46dd27a09405324f98f4f0e8cbff5e51042ca",
+      "native_allocation_args": [
+        2,
+        2,
+        1,
+        8
+      ],
+      "native_output_format_word": 8,
+      "milestones": [
+        {
+          "pc": "0x311740"
+        },
+        {
+          "pc": "0x31178c",
+          "image_allocation_args": [
+            2,
+            2,
+            1,
+            8,
+            2013855928
+          ]
+        },
+        {
+          "pc": "0x311790"
+        },
+        {
+          "pc": "0x311800"
+        },
+        {
+          "pc": "0x311864"
+        },
+        {
+          "pc": "0x311924"
+        },
+        {
+          "pc": "0x311b68"
+        }
+      ],
+      "host_shims": "checkpoint211 VM image allocator, native library imports and storage relocations"
+    },
+    {
+      "name": "ramp_2x4",
+      "source_dimensions": [
+        2,
+        4
+      ],
+      "source_stride": 7,
+      "source_pixels": [
+        13,
+        50,
+        72,
+        109,
+        131,
+        168,
+        190,
+        227
+      ],
+      "source_padding": 238,
+      "native_output_dimensions": [
+        2,
+        3
+      ],
+      "native_output_stride": 2,
+      "native_pixels": [
+        35,
+        72,
+        127,
+        164,
+        186,
+        223
+      ],
+      "native_pixel_sha256": "6fa93f73aa4ff514adac0ccdb9a6f7a55dc95449238cf8d156c71958ce922924",
+      "native_allocation_args": [
+        2,
+        3,
+        1,
+        8
+      ],
+      "native_output_format_word": 8,
+      "milestones": [
+        {
+          "pc": "0x311740"
+        },
+        {
+          "pc": "0x31178c",
+          "image_allocation_args": [
+            2,
+            3,
+            1,
+            8,
+            2013855928
+          ]
+        },
+        {
+          "pc": "0x311790"
+        },
+        {
+          "pc": "0x311800"
+        },
+        {
+          "pc": "0x311864"
+        },
+        {
+          "pc": "0x3118a8"
+        },
+        {
+          "pc": "0x3118c0"
+        },
+        {
+          "pc": "0x311b68"
+        }
+      ],
+      "host_shims": "checkpoint211 VM image allocator, native library imports and storage relocations"
+    },
+    {
+      "name": "checker_4x2",
+      "source_dimensions": [
+        4,
+        2
+      ],
+      "source_stride": 9,
+      "source_pixels": [
+        0,
+        255,
+        0,
+        255,
+        255,
+        0,
+        255,
+        0
+      ],
+      "source_padding": 238,
+      "native_output_dimensions": [
+        3,
+        2
+      ],
+      "native_output_stride": 3,
+      "native_pixels": [
+        64,
+        143,
+        239,
+        191,
+        112,
+        16
+      ],
+      "native_pixel_sha256": "466796e3c5d047d5c772f95f198726ad0dae756fe9b0736af6fd95fe6a556cc7",
+      "native_allocation_args": [
+        3,
+        2,
+        1,
+        8
+      ],
+      "native_output_format_word": 8,
+      "milestones": [
+        {
+          "pc": "0x311740"
+        },
+        {
+          "pc": "0x31178c",
+          "image_allocation_args": [
+            3,
+            2,
+            1,
+            8,
+            2013855928
+          ]
+        },
+        {
+          "pc": "0x311790"
+        },
+        {
+          "pc": "0x311800"
+        },
+        {
+          "pc": "0x311864"
+        },
+        {
+          "pc": "0x311924"
+        },
+        {
+          "pc": "0x311b68"
+        }
+      ],
+      "host_shims": "checkpoint211 VM image allocator, native library imports and storage relocations"
     }
   ]
 }
