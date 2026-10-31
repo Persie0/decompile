@@ -10,7 +10,7 @@ from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
  UC_ARM64_REG_PC,UC_ARM64_REG_SP,UC_ARM64_REG_S0,
  UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
- UC_ARM64_REG_X3,UC_ARM64_REG_X8,UC_ARM64_REG_X9,UC_ARM64_REG_X19,UC_ARM64_REG_X22,UC_ARM64_REG_X23
+ UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5,UC_ARM64_REG_X8,UC_ARM64_REG_X9,UC_ARM64_REG_X19,UC_ARM64_REG_X22,UC_ARM64_REG_X23
 )
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 HERE=Path(__file__).resolve().parent
@@ -104,6 +104,7 @@ def execute(name,w,h):
             uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
     vm.uc.hook_add(UC_HOOK_CODE,record_method)
     stage["region_trials"]=[]
+    stage["tile_crops"]=[]
     stage["threshold_histogram"]={}
     stage["intermediate_samples"]=[]
     def unsigned32(uc,reg):return uc.reg_read(reg)&0xffffffff
@@ -129,6 +130,14 @@ def execute(name,w,h):
                 "radius":struct.unpack("<i",bytes(vm.uc.mem_read(detector+0x14,4)))[0],
                 "flags":list(bytes(vm.uc.mem_read(detector+0x18,2)))
             }
+        if pc==0x39f308:
+            stage["tile_crops"].append({
+                "index":len(stage["tile_crops"]),
+                "x":unsigned32(uc,UC_ARM64_REG_X2),
+                "y":unsigned32(uc,UC_ARM64_REG_X3),
+                "width":unsigned32(uc,UC_ARM64_REG_X4),
+                "height":unsigned32(uc,UC_ARM64_REG_X5)
+            })
         if pc==0x39e9dc:
             output=uc.reg_read(UC_ARM64_REG_X3)
             stage["region_trials"].append({"region_index":len(stage["region_trials"]),
