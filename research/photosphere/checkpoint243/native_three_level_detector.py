@@ -24,6 +24,12 @@ def bits(v):return struct.unpack("<I",struct.pack("<f",v))[0]
 def value(v):return struct.unpack("<f",struct.pack("<I",v))[0]
 def execute(name,w,h):
     vm=VM()
+    # The checkpoint188 host allocator only mapped 2 MiB for its small
+    # source-pyramid probes. Original FAST tile extraction generates many
+    # more temporary image allocations at 128x96 and above; extend the
+    # mock arena without intercepting any additional original instructions.
+    if w*h >= 128*96:
+        vm.uc.mem_map(vm.ns["ARENA"]+0x200000,0x1000000)
     math_calls=[]
     def sincosf(v):
         b=v.uc.reg_read(UC_ARM64_REG_S0)
@@ -174,7 +180,17 @@ if __name__=="__main__":
                 ("noise_128x96",128,96)]
     if "--large" in sys.argv:
         dimensions.append(("noise_256x192",256,192))
-    cases=[execute(*args) for args in dimensions]
+    cases=[]
+    for args in dimensions:
+        case=execute(*args)
+        cases.append(case)
+        # Retain completed native vectors in logs if a later stress case
+        # fails, rather than losing all original evidence on exception.
+        print("CHECKPOINT243_CASE_BEGIN",flush=True)
+        print(json.dumps({"name":case["name"],"source_dimensions":case["source_dimensions"],
+          "pyramid_dimensions":case["native_pyramid_dimensions"],
+          "level_outputs":case["native_outputs"]},separators=(",",":")),flush=True)
+        print("CHECKPOINT243_CASE_END",flush=True)
     print("CHECKPOINT243_NATIVE_COUNTS",[(c["name"],[l["keypoint_count"] for l in c["native_outputs"]]) for c in cases])
     print("CHECKPOINT243_NATIVE_THREE_LEVEL_BEGIN")
     print(json.dumps(dict(elf_sha256=SHA,entry="0x3a2560",stop_before="0x3a2784",
