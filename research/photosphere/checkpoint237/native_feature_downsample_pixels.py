@@ -111,6 +111,10 @@ if __name__ == "__main__":
           ("checker_32x24",32,24,"checker"),
           ("xor_6x8",6,8,"xor"),
           ("ramp_5x4",5,4,"ramp"),
+          ("checker_2x3",2,3,"checker"),
+          ("xor_3x3",3,3,"xor"),
+          ("ramp_2x4",2,4,"ramp"),
+          ("checker_4x2",4,2,"checker"),
       ]]
     }
     print("CHECKPOINT237_JSON_BEGIN")
