@@ -155,7 +155,16 @@ def execute(name,w,h):
                 uc,uc.reg_read(UC_ARM64_REG_X19),30)
         if pc==0x39f4d8:
             stage["before_optional_radius"]=read_results(
-                uc,uc.reg_read(UC_ARM64_REG_X19),25)
+                uc,uc.reg_read(UC_ARM64_REG_X19),4096)
+        if pc==0x3a5324:
+            stage["radius_call"]={
+                "radius":unsigned32(uc,UC_ARM64_REG_X0),
+                "width":unsigned32(uc,UC_ARM64_REG_X1),
+                "height":unsigned32(uc,UC_ARM64_REG_X2),
+                "before":read_results(uc,uc.reg_read(UC_ARM64_REG_X3),4096)}
+        if pc==0x39f4f4:
+            stage["after_optional_radius"]=read_results(
+                uc,uc.reg_read(UC_ARM64_REG_X19),4096)
     vm.uc.hook_add(UC_HOOK_CODE,observe_regions)
     decoder=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
     stage["detector_method_disassembly"]=[
