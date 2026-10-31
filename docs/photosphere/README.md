@@ -1,5 +1,7 @@
 # Photo Sphere mapping index
 
+
+**Checkpoint 234 (2026-10-31):** Corrects the **host registration geometry** mismatch: the GCam-compatible Rust profile previously capped the long edge at 1600; original `AddImage` clone normalizes width to 1600 (3024×4032 → 1600×2133). The opt-in change now applies binary32 original-style target height to batch and incremental registration while retaining host decoding and ray math. [Research and limits](../../research/photosphere/checkpoint234/native-matcher-width.md); [app branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/checkpoint234-native-matcher-width). No new original ARM execution or device pixel equality is claimed.
 **Checkpoint 233 (2026-10-30):** Executed the original ARM64 oriented-patch processor parent and table constructor to recover 16×64 integer pixel-offset pairs (8×8 descriptor grid, radius 6); these differ significantly from the active Rust approximation. The exact native-generated fixture and reproducible probe are [archived here](../../research/photosphere/checkpoint233/oriented-patch-grid.md). Original `sincosf` used an injected host f32 substitute, so independent Android libm bit equality is open. App replacement/regression is in [PhotosphereCleanroom PR #79](https://github.com/Persie0/PhotosphereCleanroom/pull/79); real feature extraction and device pixel equality remain open.
 
 
