@@ -168,7 +168,13 @@ def execute(name,w,h):
     return stage
 
 if __name__=="__main__":
-    cases=[execute("squares_96x72",96,72),execute("noise_96x72",96,72),execute("noise_256x192",256,192)]
+    # Start with bounded native detector oracles; the large 256x192
+    # stress case is optional because full ARM64 execution is expensive.
+    dimensions=[("squares_96x72",96,72),("noise_96x72",96,72),
+                ("noise_128x96",128,96)]
+    if "--large" in sys.argv:
+        dimensions.append(("noise_256x192",256,192))
+    cases=[execute(*args) for args in dimensions]
     print("CHECKPOINT243_NATIVE_COUNTS",[(c["name"],[l["keypoint_count"] for l in c["native_outputs"]]) for c in cases])
     print("CHECKPOINT243_NATIVE_THREE_LEVEL_BEGIN")
     print(json.dumps(dict(elf_sha256=SHA,entry="0x3a2560",stop_before="0x3a2784",
