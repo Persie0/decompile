@@ -32,7 +32,7 @@ assert mod.SHA == SHA
 def words(v, obj):
     return list(struct.unpack("<9I", v.uc.mem_read(obj + 8, 36)))
 
-def execute(name, fov, decoded_size, index, matcher_width):
+def execute(name, fov, decoded_size, index, matcher_width, pose_matrix):
     vm = mod.VM()
     tanf_stub = vm.ns["RET"] + 0x480
     vm.uc.mem_write(0x415188, struct.pack("<Q", tanf_stub))
@@ -113,9 +113,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
     vm.uc.mem_write(estimator + 0x70, struct.pack("<Q", rosettes[1]))
     vm.uc.mem_write(estimator + 0x88, struct.pack("<I", matcher_width))
     pose = vm.alloc(0x40)
-    # Original AddImage receives a 36-byte row-major camera orientation.
-    # Use nondegenerate identity to isolate actual camera-ray handoff.
-    vm.uc.mem_write(pose,struct.pack("<9f",1,0,0,0,1,0,0,0,1))
+    # Original AddImage receives nine f32 pose words. Include exact
+    # quarter-turn so identity cannot hide raw R-vs-R^T differences.
+    assert len(pose_matrix)==9
+    vm.uc.mem_write(pose,struct.pack("<9f",*pose_matrix))
 
     def native_hook(uc, pc, size, _):
         if pc == 0x11d5c8:
@@ -219,7 +220,22 @@ def execute(name, fov, decoded_size, index, matcher_width):
     # Read its original camera via the native 8-byte pointer vector.
     assert vm.u64(native_vtable+0xa0)==0x34587c
     observed["rosette_world_rays"]=[]
+    observed["supplied_pose_bits"]=[
+        struct.unpack("<I",struct.pack("<f",x))[0] for x in pose_matrix
+    ]
+    observed["rosette_stored_pose_bits"]=[]
     for child_index,child in enumerate(rosettes):
+        pose_begin,pose_end,pose_cap=struct.unpack(
+            "<3Q",bytes(vm.uc.mem_read(child+0x10,24)))
+        assert pose_begin and pose_end==pose_begin+36
+        pose_values=struct.unpack("<9f",bytes(vm.uc.mem_read(pose_begin,36)))
+        observed["rosette_stored_pose_bits"].append(
+            list(struct.unpack("<9I",bytes(vm.uc.mem_read(pose_begin,36))))
+        )
+        assert observed["rosette_stored_pose_bits"][-1]==observed["supplied_pose_bits"],(
+            "original AddImage/rosette unexpectedly transformed incoming pose",
+            name,child_index,pose_values,pose_matrix
+        )
         begin,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x28,24)))
         assert begin and end==begin+8
         camera_clone=vm.u64(begin)
@@ -240,15 +256,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
             native_cam=struct.unpack("<3f",raw_expected)
             native_world=struct.unpack("<3f",raw_actual)
             assert all(math.isfinite(v) for v in (*native_cam,*native_world))
-            max_error=max(abs(a-b) for a,b in zip(native_cam,native_world))
+            expected_world=tuple(sum(
+                pose_values[axis*3+k]*native_cam[k] for k in range(3)
+            ) for axis in range(3))
+            max_error=max(abs(a-b) for a,b in zip(expected_world,native_world))
             assert max_error<1e-6, (
-                name,child_index,(x,y),native_cam,native_world,max_error)
+                name,child_index,(x,y),native_cam,expected_world,native_world,max_error)
             observed["rosette_world_rays"].append({
                 "rosette_index":child_index,
                 "pixel_bits":list(struct.unpack("<2I",bytes(vm.uc.mem_read(pixel,8)))),
                 "unproject_camera_bits":list(struct.unpack("<3I",raw_expected)),
                 "original_rosette_world_bits":list(struct.unpack("<3I",raw_actual)),
-                "max_identity_error":max_error,
+                "original_stored_pose_expected_world":list(expected_world),
+                "max_original_raw_matrix_error":max_error,
                 "native_camera_return":valid_camera,
                 "native_rosette_return":valid_rosette
             })
@@ -267,20 +287,23 @@ for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x3450dc,0x280)),0x3450dc):
     print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
 print("NATIVE_ROSETTE_DISASM_END",file=__import__("sys").stderr)
 cases=[]
-for name,fov,decoded,index,matcher in [
-    ("first_match",62.,(1600,1200),0,1600),
-    ("first_1280_normalize",62.,(1280,960),0,1600),
-    ("first_portrait_normalize",68.25,(3024,4032),0,1600),
+for name,fov,decoded,index,matcher,matrix in [
+    ("first_match_identity",62.,(1600,1200),0,1600,
+        [1.,0.,0.,0.,1.,0.,0.,0.,1.]),
+    ("first_1280_normalize_quarter_turn",62.,(1280,960),0,1600,
+        [0.,-1.,0.,1.,0.,0.,0.,0.,1.]),
+    ("first_portrait_normalize_identity",68.25,(3024,4032),0,1600,
+        [1.,0.,0.,0.,1.,0.,0.,0.,1.]),
 ]:
     try:
-        c=execute(name,fov,decoded,index,matcher)
+        c=execute(name,fov,decoded,index,matcher,matrix)
     except Exception:
         raise
     cases.append(c)
 print("CHECKPOINT246_NATIVE_ROSETTE_WORLD_RAYS_BEGIN")
 print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",
     world_ray_method="0x34587c",
-    scope="Original AddImage first frame and original StandardRosette +0xa0 pixel->world ray, with native pose identity and synthetically stubbed image providers. No feature detector or real camera source.",
+    scope="Original AddImage first frame and StandardRosette +0xa0 native pixel->world ray, including an explicit 90-degree nonidentity original pose; image providers stubbed, real feature detector/device camera unverified.",
     cases=cases),separators=(",",":")))
 print("CHECKPOINT246_NATIVE_ROSETTE_WORLD_RAYS_END")
 print("CHECKPOINT246_NATIVE_WORLD_RAY_SUMMARY",
