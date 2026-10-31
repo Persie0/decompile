@@ -291,6 +291,21 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "x0": uc.reg_read(UC_ARM64_REG_X0),
                 "x1": uc.reg_read(UC_ARM64_REG_X1),
             }
+        elif pc == 0x311764:
+            desc = uc.reg_read(UC_ARM64_REG_X8)
+            observed["halfscale_native_load"] = {
+                "descriptor_pointer_register": desc,
+                "holder_descriptor_pointer": vm.u64(observed["first_native_halfscale_args"]["x0"] + 8),
+                "dimensions_at_register_plus8": list(struct.unpack(
+                    "<II", bytes(vm.uc.mem_read(desc + 8, 8)))),
+                "dimensions_at_holder_plus0x18": list(struct.unpack(
+                    "<II", bytes(vm.uc.mem_read(observed["first_native_halfscale_args"]["x0"] + 0x18, 8)))),
+            }
+        elif pc == 0x311784:
+            observed["halfscale_shifted_registers"] = {
+                "w9": uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W9"]).UC_ARM64_REG_W9),
+                "w8": uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W8"]).UC_ARM64_REG_W8),
+            }
         elif pc == 0xf0b28:
             observed["terminated_at"] = "0xf0b28"
             observed["first_halfscale_allocation_request"] = {
