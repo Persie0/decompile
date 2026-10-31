@@ -1,0 +1,1410 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x11d570",
+  "stop_before": "0x311740",
+  "scope": "Original constructor/AddImage/wrapper and extractor prologue including original 0x325770 8-bit descriptor copy, stopping at next image-processing helper 0x311740. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",
+  "cases": [
+    {
+      "name": "first_match",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1600,
+        1200
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "index_calls": 5,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "native_processor_parent": 2013855744,
+      "native_processor_extractor": 2013855760,
+      "processor_vptr": 4182456,
+      "extractor_vptr": 4182504,
+      "processor_detector_pointer": 2014838784,
+      "processor_constructor_sincosf_calls": [
+        [
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1053364187,
+          1053028118,
+          1064076126
+        ],
+        [
+          1061752795,
+          1060439283,
+          1060439283
+        ],
+        [
+          1066847204,
+          1064076126,
+          1053028117
+        ],
+        [
+          1070141403,
+          1065353216,
+          3007036718
+        ],
+        [
+          1073435602,
+          1064076126,
+          3200511768
+        ],
+        [
+          1075235812,
+          1060439283,
+          3207922931
+        ],
+        [
+          1076882912,
+          1053028112,
+          3211559776
+        ],
+        [
+          1078530011,
+          3015425326,
+          3212836864
+        ],
+        [
+          1080177110,
+          3200511765,
+          3211559774
+        ],
+        [
+          1081824210,
+          3207922933,
+          3207922929
+        ],
+        [
+          1082800871,
+          3211559777,
+          3200511755
+        ],
+        [
+          1083624420,
+          3212836864,
+          843898414
+        ],
+        [
+          1084447970,
+          3211559773,
+          1053028123
+        ],
+        [
+          1085271520,
+          3207922927,
+          1060439287
+        ],
+        [
+          1086095069,
+          3200511765,
+          1064076127
+        ],
+        [
+          3217625051,
+          3212836864,
+          3007036718
+        ]
+      ],
+      "wrapper_imported_symbol": "atan2f",
+      "wrapper_imported_math_calls": [
+        [
+          "atan2f",
+          0,
+          0
+        ]
+      ],
+      "clone_pointer": 2014848032,
+      "cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "clone_correction_pointer": 0,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014848096,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014848144,
+          2014848152,
+          2014848152,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014848096,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x78090580",
+        "x1": "0x1",
+        "x2": "0x4b0",
+        "x3": "0x780904a0",
+        "x4": "0x78090a60",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x780905a0",
+        "x9": "0x8",
+        "x10": "0x78182560",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x78090740",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78182594",
+        "x24": "0x78182594",
+        "x25": "0x78182568",
+        "x26": "0x78182568",
+        "x27": "0x1",
+        "x28": "0x78182420",
+        "x30": "0x345264"
+      },
+      "rosette_handoff_complete": true,
+      "first_rosette_count_call_entered": true,
+      "first_rosette_count": 1,
+      "second_rosette_count": 1,
+      "image_width_compare_reached": true,
+      "image_width_consistent": true,
+      "original_feature_wrapper_args": {
+        "x0": 2013855744,
+        "x1": 2013858544,
+        "x2": 2013857312,
+        "x3": 0,
+        "x4": 2014848432,
+        "image_descriptor_width": 1600
+      },
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "original_wrapper_entered": true,
+      "original_extractor_entered": true,
+      "original_extractor_entry_args": {
+        "x0": 2013855760,
+        "x1": 2013858544,
+        "x2": 3,
+        "x3": 2013856112,
+        "x4": 2014848432
+      },
+      "pyramid_helper_entry": {
+        "x0": 2013858544,
+        "x1": 6,
+        "x2": 1895886008
+      },
+      "original_extractor_body_executed": true,
+      "native_image_constructor_entered": true,
+      "native_image_constructor_args": {
+        "x0": 2014848512,
+        "x1": 2013858464,
+        "image_descriptor": 2013858464,
+        "source_descriptor_width": 1600,
+        "source_descriptor_words": [
+          0,
+          5153960756800,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      "native_image_holder": {
+        "ptr": 2014848512,
+        "inline_descriptor_pointer": 2014848528,
+        "inline_descriptor_words": [
+          0,
+          5153960756800,
+          0,
+          8,
+          0
+        ],
+        "format_word": 8
+      },
+      "terminated_at": "0x311740",
+      "next_image_processing_args": {
+        "x0": 2014848512,
+        "x1": 2014848576,
+        "x2": 48
+      },
+      "processor_0x134_word": 3,
+      "extractor_initialized_byte": 1,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014848224,
+          2014848232,
+          2014848232
+        ],
+        [
+          2014848352,
+          2014848360,
+          2014848360
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014848240,
+          2014848276,
+          2014848276
+        ],
+        [
+          2014848368,
+          2014848404,
+          2014848404
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "native_registration_bitset": {
+        "begin_pointer": 2014848416,
+        "count": 1,
+        "capacity_words": 1,
+        "word0": 0
+      },
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "first_1280_match",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "index": 0,
+      "matcher_width": 1280,
+      "source_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "index_calls": 5,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "native_processor_parent": 2013855744,
+      "native_processor_extractor": 2013855760,
+      "processor_vptr": 4182456,
+      "extractor_vptr": 4182504,
+      "processor_detector_pointer": 2014838784,
+      "processor_constructor_sincosf_calls": [
+        [
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1053364187,
+          1053028118,
+          1064076126
+        ],
+        [
+          1061752795,
+          1060439283,
+          1060439283
+        ],
+        [
+          1066847204,
+          1064076126,
+          1053028117
+        ],
+        [
+          1070141403,
+          1065353216,
+          3007036718
+        ],
+        [
+          1073435602,
+          1064076126,
+          3200511768
+        ],
+        [
+          1075235812,
+          1060439283,
+          3207922931
+        ],
+        [
+          1076882912,
+          1053028112,
+          3211559776
+        ],
+        [
+          1078530011,
+          3015425326,
+          3212836864
+        ],
+        [
+          1080177110,
+          3200511765,
+          3211559774
+        ],
+        [
+          1081824210,
+          3207922933,
+          3207922929
+        ],
+        [
+          1082800871,
+          3211559777,
+          3200511755
+        ],
+        [
+          1083624420,
+          3212836864,
+          843898414
+        ],
+        [
+          1084447970,
+          3211559773,
+          1053028123
+        ],
+        [
+          1085271520,
+          3207922927,
+          1060439287
+        ],
+        [
+          1086095069,
+          3200511765,
+          1064076127
+        ],
+        [
+          3217625051,
+          3212836864,
+          3007036718
+        ]
+      ],
+      "wrapper_imported_symbol": "atan2f",
+      "wrapper_imported_math_calls": [
+        [
+          "atan2f",
+          0,
+          0
+        ]
+      ],
+      "clone_pointer": 2014848032,
+      "cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "clone_correction_pointer": 0,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014848096,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014848144,
+          2014848152,
+          2014848152,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014848096,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x78090580",
+        "x1": "0x1",
+        "x2": "0x3c0",
+        "x3": "0x780904a0",
+        "x4": "0x78090a60",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x780905a0",
+        "x9": "0x8",
+        "x10": "0x78182560",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x78090740",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78182594",
+        "x24": "0x78182594",
+        "x25": "0x78182568",
+        "x26": "0x78182568",
+        "x27": "0x1",
+        "x28": "0x78182420",
+        "x30": "0x345264"
+      },
+      "rosette_handoff_complete": true,
+      "first_rosette_count_call_entered": true,
+      "first_rosette_count": 1,
+      "second_rosette_count": 1,
+      "image_width_compare_reached": true,
+      "image_width_consistent": true,
+      "original_feature_wrapper_args": {
+        "x0": 2013855744,
+        "x1": 2013858544,
+        "x2": 2013857312,
+        "x3": 0,
+        "x4": 2014848432,
+        "image_descriptor_width": 1280
+      },
+      "final_cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "original_wrapper_entered": true,
+      "original_extractor_entered": true,
+      "original_extractor_entry_args": {
+        "x0": 2013855760,
+        "x1": 2013858544,
+        "x2": 3,
+        "x3": 2013856112,
+        "x4": 2014848432
+      },
+      "pyramid_helper_entry": {
+        "x0": 2013858544,
+        "x1": 6,
+        "x2": 1895886008
+      },
+      "original_extractor_body_executed": true,
+      "native_image_constructor_entered": true,
+      "native_image_constructor_args": {
+        "x0": 2014848512,
+        "x1": 2013858464,
+        "image_descriptor": 2013858464,
+        "source_descriptor_width": 1280,
+        "source_descriptor_words": [
+          0,
+          4123168605440,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      "native_image_holder": {
+        "ptr": 2014848512,
+        "inline_descriptor_pointer": 2014848528,
+        "inline_descriptor_words": [
+          0,
+          4123168605440,
+          0,
+          8,
+          0
+        ],
+        "format_word": 8
+      },
+      "terminated_at": "0x311740",
+      "next_image_processing_args": {
+        "x0": 2014848512,
+        "x1": 2014848576,
+        "x2": 48
+      },
+      "processor_0x134_word": 3,
+      "extractor_initialized_byte": 1,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014848224,
+          2014848232,
+          2014848232
+        ],
+        [
+          2014848352,
+          2014848360,
+          2014848360
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014848240,
+          2014848276,
+          2014848276
+        ],
+        [
+          2014848368,
+          2014848404,
+          2014848404
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066041955,
+            1149576306,
+            1149576306,
+            980819149,
+            980819149,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066041955,
+            1149576306,
+            1149576306,
+            980819149,
+            980819149,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "native_registration_bitset": {
+        "begin_pointer": 2014848416,
+        "count": 1,
+        "capacity_words": 1,
+        "word0": 0
+      },
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "first_1280_normalize",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "index_calls": 5,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "native_processor_parent": 2013855744,
+      "native_processor_extractor": 2013855760,
+      "processor_vptr": 4182456,
+      "extractor_vptr": 4182504,
+      "processor_detector_pointer": 2014838784,
+      "processor_constructor_sincosf_calls": [
+        [
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1053364187,
+          1053028118,
+          1064076126
+        ],
+        [
+          1061752795,
+          1060439283,
+          1060439283
+        ],
+        [
+          1066847204,
+          1064076126,
+          1053028117
+        ],
+        [
+          1070141403,
+          1065353216,
+          3007036718
+        ],
+        [
+          1073435602,
+          1064076126,
+          3200511768
+        ],
+        [
+          1075235812,
+          1060439283,
+          3207922931
+        ],
+        [
+          1076882912,
+          1053028112,
+          3211559776
+        ],
+        [
+          1078530011,
+          3015425326,
+          3212836864
+        ],
+        [
+          1080177110,
+          3200511765,
+          3211559774
+        ],
+        [
+          1081824210,
+          3207922933,
+          3207922929
+        ],
+        [
+          1082800871,
+          3211559777,
+          3200511755
+        ],
+        [
+          1083624420,
+          3212836864,
+          843898414
+        ],
+        [
+          1084447970,
+          3211559773,
+          1053028123
+        ],
+        [
+          1085271520,
+          3207922927,
+          1060439287
+        ],
+        [
+          1086095069,
+          3200511765,
+          1064076127
+        ],
+        [
+          3217625051,
+          3212836864,
+          3007036718
+        ]
+      ],
+      "wrapper_imported_symbol": "atan2f",
+      "wrapper_imported_math_calls": [
+        [
+          "atan2f",
+          0,
+          0
+        ]
+      ],
+      "clone_pointer": 2014848032,
+      "cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014848096,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014848144,
+          2014848152,
+          2014848152,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014848096,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x78090580",
+        "x1": "0x1",
+        "x2": "0x4b0",
+        "x3": "0x780904a0",
+        "x4": "0x78090a60",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x780905a0",
+        "x9": "0x8",
+        "x10": "0x78182560",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x78090740",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78182594",
+        "x24": "0x78182594",
+        "x25": "0x78182568",
+        "x26": "0x78182568",
+        "x27": "0x1",
+        "x28": "0x78182420",
+        "x30": "0x345264"
+      },
+      "rosette_handoff_complete": true,
+      "first_rosette_count_call_entered": true,
+      "first_rosette_count": 1,
+      "second_rosette_count": 1,
+      "image_width_compare_reached": true,
+      "image_width_consistent": true,
+      "original_feature_wrapper_args": {
+        "x0": 2013855744,
+        "x1": 2013858544,
+        "x2": 2013857312,
+        "x3": 0,
+        "x4": 2014848432,
+        "image_descriptor_width": 1600
+      },
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "original_wrapper_entered": true,
+      "original_extractor_entered": true,
+      "original_extractor_entry_args": {
+        "x0": 2013855760,
+        "x1": 2013858544,
+        "x2": 3,
+        "x3": 2013856112,
+        "x4": 2014848432
+      },
+      "pyramid_helper_entry": {
+        "x0": 2013858544,
+        "x1": 6,
+        "x2": 1895886008
+      },
+      "original_extractor_body_executed": true,
+      "native_image_constructor_entered": true,
+      "native_image_constructor_args": {
+        "x0": 2014848512,
+        "x1": 2013858464,
+        "image_descriptor": 2013858464,
+        "source_descriptor_width": 1600,
+        "source_descriptor_words": [
+          0,
+          4123168605760,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      "native_image_holder": {
+        "ptr": 2014848512,
+        "inline_descriptor_pointer": 2014848528,
+        "inline_descriptor_words": [
+          0,
+          4123168605760,
+          0,
+          8,
+          0
+        ],
+        "format_word": 8
+      },
+      "terminated_at": "0x311740",
+      "next_image_processing_args": {
+        "x0": 2014848512,
+        "x1": 2014848576,
+        "x2": 48
+      },
+      "processor_0x134_word": 3,
+      "extractor_initialized_byte": 1,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014848224,
+          2014848232,
+          2014848232
+        ],
+        [
+          2014848352,
+          2014848360,
+          2014848360
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014848240,
+          2014848276,
+          2014848276
+        ],
+        [
+          2014848368,
+          2014848404,
+          2014848404
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "native_registration_bitset": {
+        "begin_pointer": 2014848416,
+        "count": 1,
+        "capacity_words": 1,
+        "word0": 0
+      },
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "first_portrait_normalize",
+      "source_fov_bits": 1116241920,
+      "decoded_size": [
+        3024,
+        4032
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "index_calls": 5,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "native_processor_parent": 2013855744,
+      "native_processor_extractor": 2013855760,
+      "processor_vptr": 4182456,
+      "extractor_vptr": 4182504,
+      "processor_detector_pointer": 2014838784,
+      "processor_constructor_sincosf_calls": [
+        [
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1053364187,
+          1053028118,
+          1064076126
+        ],
+        [
+          1061752795,
+          1060439283,
+          1060439283
+        ],
+        [
+          1066847204,
+          1064076126,
+          1053028117
+        ],
+        [
+          1070141403,
+          1065353216,
+          3007036718
+        ],
+        [
+          1073435602,
+          1064076126,
+          3200511768
+        ],
+        [
+          1075235812,
+          1060439283,
+          3207922931
+        ],
+        [
+          1076882912,
+          1053028112,
+          3211559776
+        ],
+        [
+          1078530011,
+          3015425326,
+          3212836864
+        ],
+        [
+          1080177110,
+          3200511765,
+          3211559774
+        ],
+        [
+          1081824210,
+          3207922933,
+          3207922929
+        ],
+        [
+          1082800871,
+          3211559777,
+          3200511755
+        ],
+        [
+          1083624420,
+          3212836864,
+          843898414
+        ],
+        [
+          1084447970,
+          3211559773,
+          1053028123
+        ],
+        [
+          1085271520,
+          3207922927,
+          1060439287
+        ],
+        [
+          1086095069,
+          3200511765,
+          1064076127
+        ],
+        [
+          3217625051,
+          3212836864,
+          3007036718
+        ]
+      ],
+      "wrapper_imported_symbol": "atan2f",
+      "wrapper_imported_math_calls": [
+        [
+          "atan2f",
+          0,
+          0
+        ]
+      ],
+      "clone_pointer": 2014848032,
+      "cloned_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014848096,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014848144,
+          2014848152,
+          2014848152,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014848096,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x78090580",
+        "x1": "0x1",
+        "x2": "0x855",
+        "x3": "0x780904a0",
+        "x4": "0x78090a60",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x780905a0",
+        "x9": "0x8",
+        "x10": "0x78182560",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x78090740",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78182594",
+        "x24": "0x78182594",
+        "x25": "0x78182568",
+        "x26": "0x78182568",
+        "x27": "0x1",
+        "x28": "0x78182420",
+        "x30": "0x345264"
+      },
+      "rosette_handoff_complete": true,
+      "first_rosette_count_call_entered": true,
+      "first_rosette_count": 1,
+      "second_rosette_count": 1,
+      "image_width_compare_reached": true,
+      "image_width_consistent": true,
+      "original_feature_wrapper_args": {
+        "x0": 2013855744,
+        "x1": 2013858544,
+        "x2": 2013857312,
+        "x3": 0,
+        "x4": 2014848432,
+        "image_descriptor_width": 1600
+      },
+      "final_cloned_words": [
+        1066957011,
+        1150521223,
+        1150521223,
+        979243147,
+        979243147,
+        1145561088,
+        1149584725,
+        1600,
+        2133
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "original_wrapper_entered": true,
+      "original_extractor_entered": true,
+      "original_extractor_entry_args": {
+        "x0": 2013855760,
+        "x1": 2013858544,
+        "x2": 3,
+        "x3": 2013856112,
+        "x4": 2014848432
+      },
+      "pyramid_helper_entry": {
+        "x0": 2013858544,
+        "x1": 6,
+        "x2": 1895886008
+      },
+      "original_extractor_body_executed": true,
+      "native_image_constructor_entered": true,
+      "native_image_constructor_args": {
+        "x0": 2014848512,
+        "x1": 2013858464,
+        "image_descriptor": 2013858464,
+        "source_descriptor_width": 1600,
+        "source_descriptor_words": [
+          0,
+          17317308139072,
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      "native_image_holder": {
+        "ptr": 2014848512,
+        "inline_descriptor_pointer": 2014848528,
+        "inline_descriptor_words": [
+          0,
+          17317308139072,
+          0,
+          8,
+          0
+        ],
+        "format_word": 8
+      },
+      "terminated_at": "0x311740",
+      "next_image_processing_args": {
+        "x0": 2014848512,
+        "x1": 2014848576,
+        "x2": 48
+      },
+      "processor_0x134_word": 3,
+      "extractor_initialized_byte": 1,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014848224,
+          2014848232,
+          2014848232
+        ],
+        [
+          2014848352,
+          2014848360,
+          2014848360
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014848240,
+          2014848276,
+          2014848276
+        ],
+        [
+          2014848368,
+          2014848404,
+          2014848404
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1149583360,
+            1600,
+            2133
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1149583360,
+            1600,
+            2133
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "native_registration_bitset": {
+        "begin_pointer": 2014848416,
+        "count": 1,
+        "capacity_words": 1,
+        "word0": 0
+      },
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    }
+  ]
+}
