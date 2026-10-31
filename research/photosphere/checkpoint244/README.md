@@ -26,7 +26,15 @@ Companion [PhotosphereCleanroom PR #89](https://github.com/Persie0/PhotosphereCl
 
 ## Native post-conversion coordinate scaling
 
-The original extractor's source `0x3a2730..0x3a2750` multiplies output coordinates of each 64-byte feature record by `1 << level_index` after descriptor conversion. [Public scaling probe workflow](https://github.com/Persie0/Playground/actions/workflows/photosphere-checkpoint244-scaling.yml) executes these instructions using explicitly injected keypoints and records the original scaled x/y at `0x3a2754`, to validate levels 0/1/2 dynamically. The source is [native_injected_scaling.py](native_injected_scaling.py); its result is not assumed until successful validation.
+The original extractor's source `0x3a2730..0x3a2750` multiplies output coordinates of each 64-byte feature record by `1 << level_index` after descriptor conversion. [Public original ARM64 scaling validation #41230075401](https://github.com/Persie0/Playground/actions/runs/41230075401) **passed** after executing those exact instructions with explicit detector-only keypoint injection. It captured the post-converter data at `0x3a2754`:
+
+| Level | Before native scaling | Original scaled XY |
+| --- | --- | --- |
+| 0 (×1) | (48,48), (96,80), (128,128), (200,170) | (48,48), (96,80), (128,128), (200,170) |
+| 1 (×2) | (40,40), (64,64), (90,90) | (80,80), (128,128), (180,180) |
+| 2 (×4) | (32,32), (33,33) | (128,128), (132,132) |
+
+The reproducible probe is [native_injected_scaling.py](native_injected_scaling.py); exact original outputs are retained in [native-scaled-converter-oracle.json](native-scaled-converter-oracle.json). Companion app regression compares the original scaled XY to Rust `build_registration_image` native per-level scale metadata. This is original **coordinate scaling with injected detector points**, not full device/calibration equivalence.
 
 ## Remaining 1:1 parity gaps
 
