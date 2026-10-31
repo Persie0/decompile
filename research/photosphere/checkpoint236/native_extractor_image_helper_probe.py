@@ -1,6 +1,6 @@
-"""Original AddImage -> extractor entry -> first original image-access helper.
+"""Original AddImage -> extractor entry -> first original native image descriptor constructor.
 
-Executes the real extractor prologue and stops at its 0x3a2e18 image call.
+Executes the real extractor prologue and stops at its 0x3a2e18 pyramid helper and image constructor call.
 All synthetic object ownership and imported math are explicitly documented.
 """
 import importlib.util
@@ -246,15 +246,21 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "x4": uc.reg_read(UC_ARM64_REG_X4),
             }
         elif pc == 0x3a2e18:
-            observed["terminated_at"] = "0x3a2e18"
-            observed["first_image_helper_args"] = {
+            observed["pyramid_helper_entry"] = {
                 "x0": uc.reg_read(UC_ARM64_REG_X0),
                 "x1": uc.reg_read(UC_ARM64_REG_X1),
                 "x2": uc.reg_read(UC_ARM64_REG_X2),
-                "x3": uc.reg_read(UC_ARM64_REG_X3),
-                "x4": uc.reg_read(UC_ARM64_REG_X4),
             }
             observed["original_extractor_body_executed"] = True
+        elif pc == 0x325770:
+            observed["terminated_at"] = "0x325770"
+            observed["native_image_constructor_args"] = {
+                "x0": uc.reg_read(UC_ARM64_REG_X0),
+                "x1": uc.reg_read(UC_ARM64_REG_X1),
+                "image_descriptor": image_descriptor,
+                "source_descriptor_width": normalized_width,
+                "source_descriptor_words": list(struct.unpack("<6Q", bytes(vm.uc.mem_read(image_descriptor, 48)))),
+            }
             uc.reg_write(UC_ARM64_REG_PC, vm.ns["RET"])
         elif pc == 0x11d9c8:
             observed["original_feature_wrapper_args"] = {
@@ -287,7 +293,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
         print("FAILED CASE:", name, "OBSERVED:", observed, "TRACE:", trace[-150:],
             "ORIGINAL SOURCE WORDS:", original, file=__import__("sys").stderr)
         raise
-    assert observed.get("terminated_at") == "0x3a2e18", observed
+    assert observed.get("terminated_at") == "0x325770", observed
     assert observed.get("original_extractor_body_executed"), observed
     assert observed.get("original_wrapper_entered")
     assert observed["original_feature_wrapper_args"]["x0"] == processor
@@ -372,6 +378,10 @@ print("NATIVE_IMAGE_HELPER_DISASM_START",file=__import__("sys").stderr)
 for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x3a2e18,0x260)),0x3a2e18):
     print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
 print("NATIVE_IMAGE_HELPER_DISASM_END",file=__import__("sys").stderr)
+print("NATIVE_IMAGE_CONSTRUCTOR_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x325770,0x1a0)),0x325770):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_IMAGE_CONSTRUCTOR_DISASM_END",file=__import__("sys").stderr)
 cases=[]
 for name,fov,decoded,index,matcher in [
     ("first_match",62.,(1600,1200),0,1600),
@@ -384,5 +394,5 @@ for name,fov,decoded,index,matcher in [
     except Exception:
         raise
     cases.append(c)
-print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x3a2e18",
-    scope="Original constructor/AddImage/wrapper and extractor prologue through but not including its image helper 0x3a2e18. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",cases=cases),separators=(",",":")))
+print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x325770",
+    scope="Original constructor/AddImage/wrapper and extractor prologue through but not including native image constructor 0x325770. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",cases=cases),separators=(",",":")))
