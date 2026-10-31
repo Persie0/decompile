@@ -31,3 +31,20 @@ Across **22 retained original image-slot outputs (18 filtered levels)**, each or
 ## Next investigation
 
 Execute original `0x3a2560` feature extractor *after* pyramid construction using a real small byte-backed image, capture detector calls and the original pyramid slot indices before invoking native feature-point code. Then feed larger synthetic patterns to the original feature detector, capture keypoints and descriptors, and build direct Rust comparison fixtures. Prefer recording the exact five/effective detector entries before changing the Rust level count.
+
+## Original feature extractor detector-level scheduling
+
+[Public original detector-boundary run #41212468007](https://github.com/Persie0/Playground/actions/runs/41212468007) directly executed original processor constructor `0x125998`, original extractor `0x3a2560`, its **complete six-slot** image pyramid, and the detector's original virtual getter at `+0x18`. The getter returned `3000` in both tested byte-backed cases. The probe stops just before the costly original virtual `+0x20` feature-detection call; it is not a keypoint oracle.
+
+[Public original three-level schedule run #41212834007](https://github.com/Persie0/Playground/actions/runs/41212834007) then executed the original ARM64 scheduling loop for **three detector calls** after building the six image slots. Only the expensive virtual detector body at `vtable+0x20` and the later descriptor/ray converter `0x3a2020` were replaced by explicitly empty-result callbacks; the original `vtable+0x18` getter, `vtable+0x10` limit setter, loop, image selection and output-vector progression executed natively.
+
+| Source | Six original pyramid slots | Detector input slots | Native limit arguments to `vtable+0x10` |
+| --- | --- | --- | --- |
+| 64×48 ramp | 64×48, 33×25, 17×13, 9×7, 5×4, 3×3 | indices 0,1,2 | **3000,751,188** |
+| 96×72 ramp | 96×72, 49×37, 25×19, 13×10, 7×6, 4×4 | indices 0,1,2 | **3000,751,188** |
+
+This resolves the earlier apparent mismatch: native `w2=3` chooses three detector *iterations* while the original `0x3a259c..0x3a25bc` constructs six image slots (`w2 + extractor[+0x10] + 1`, with `extractor[+0x10]=2`).
+
+The original limit update at `0x3a2760..0x3a2770` uses arithmetic shift by two and adds one: for the **positive** limits measured here, `next = floor(current/4)+1`. Consequently `3000 → 751 → 188`, **not 189**. An initial checkpoint238 test asserted the preexisting Rust value `189` and correctly failed after recording the original native third call; that expectation was fixed after examining native register values, not by modifying the original binary. The opt-in Rust matcher's `LEVEL_LIMITS[2]` must be corrected to `188`, without increasing its three detector levels to six.
+
+**Limitations:** Detector vcall `+0x20` and `0x3a2020` explicitly return empty synthetic results, so these are detector **schedule** and image-owner oracles only. No original FAST candidate locations, threshold retries, 64-byte oriented descriptors, orientations, feature rays, RANSAC matches or original mobile camera output have been compared. The image source and allocator are VM-backed, original Android/Bionic libc and device rendering are absent.
