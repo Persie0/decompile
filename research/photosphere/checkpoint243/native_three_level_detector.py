@@ -101,7 +101,7 @@ def execute(name,w,h):
             # Return from genuine native detector, before descriptor conversion.
             sp=uc.reg_read(UC_ARM64_REG_SP)
             begin,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(sp+0x10,24)))
-            assert begin and end>=begin and cap>=end and (end-begin)%12==0
+            assert (begin==end==cap==0) or (begin!=0 and end>=begin and cap>=end and (end-begin)%12==0)
             count=(end-begin)//12
             assert count<=50000,(name,count)
             records=[]
