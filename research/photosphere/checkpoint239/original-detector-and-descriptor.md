@@ -49,3 +49,9 @@ This checkpoint stops at the **first** detector level after `0x3a270c`. It does 
 Recommended next work: trace `0x39f0d8` detector ranking/score and threshold retry, trace `0x3a2020` orientation/bin/patch output, perform exact descriptor bit comparison with the Rust fixture, then integrate only source-proved changes into the GCam opt-in profile.
 
 All GitHub Actions were run exclusively in **public** `Persie0/Playground` using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. No workflow ran in either private repository.
+
+## Verified host-to-original descriptor discrepancy (Rust, not JS approximation)
+
+[Public Playground Rust run #41216007048](https://github.com/Persie0/Playground/actions/runs/41216007048) tested `PhotosphereCleanroom` PR #84 source SHA `2d55d658c190c5b679b61eb31e6d3f45ba2bdf7c`. The actual production `feature_orientation` and `oriented_patch` functions were called on the **same deterministic noise input and same nine original native feature XY points**. All descriptor bytes and direction vectors came from real original `0x3a2020` execution, not guessed host data.
+
+**Result: 572 mismatched descriptor bytes of 576** (nine 64-byte descriptors). The native-vs-Rust orientations also differ for **all 9/9** cases using a 0.999 dot threshold. The targeted diagnostic test passed because it expressly measures the mismatch, not asserts nonexistent parity. The complete Rust suite then passed **427 tests, 0 failed, 1 ignored**. This establishes concrete unported native orientation and descriptor behavior; it does *not* identify a validated replacement algorithm, which must come from the original ARM64 converter's intermediate computations.
