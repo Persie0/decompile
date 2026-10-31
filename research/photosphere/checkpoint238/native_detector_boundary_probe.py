@@ -86,6 +86,13 @@ def execute(name,w,h):
         raise
     stage["visited"]=stages
     stage["math_shim_calls"]=len(math_calls)
+    if name=="ramp_64x48":
+        decoder=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        stage["native_detector_continuation_disassembly"]=[
+            hex(ins.address)+" "+ins.mnemonic+" "+ins.op_str
+            for ins in decoder.disasm(
+                bytes(vm.uc.mem_read(0x3a26d8,0x240)),0x3a26d8)
+        ]
     assert stage.get("stop")=="0x3a26e0",stage
     assert stage["requested_pyramid_slots"]==6
     assert stage["original_pyramid_slot_count"]==6
