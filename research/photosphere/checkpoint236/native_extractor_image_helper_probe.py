@@ -404,6 +404,10 @@ print("NATIVE_IMAGE_CONSTRUCTOR_DISASM_START",file=__import__("sys").stderr)
 for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x325770,0x1a0)),0x325770):
     print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
 print("NATIVE_IMAGE_CONSTRUCTOR_DISASM_END",file=__import__("sys").stderr)
+print("NATIVE_IMAGE_PROCESSOR_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x311740,0x220)),0x311740):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_IMAGE_PROCESSOR_DISASM_END",file=__import__("sys").stderr)
 cases=[]
 for name,fov,decoded,index,matcher in [
     ("first_match",62.,(1600,1200),0,1600),
