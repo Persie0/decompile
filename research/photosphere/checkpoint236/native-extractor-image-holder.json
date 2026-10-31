@@ -1,8 +1,8 @@
 {
   "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
   "entry": "0x11d570",
-  "stop_before": "0x311740",
-  "scope": "Original constructor/AddImage/wrapper and extractor prologue including original 0x325770 8-bit descriptor copy, stopping at next image-processing helper 0x311740. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",
+  "stop_before": "0xf0b28",
+  "scope": "Original constructor/AddImage/wrapper and extractor prologue including original 0x325770 8-bit descriptor copy, executing the first half-scale allocation geometry at 0x311740; stops before allocation call 0xf0b28. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",
   "cases": [
     {
       "name": "first_match",
@@ -238,6 +238,7 @@
         "x1": 2013858464,
         "image_descriptor": 2013858464,
         "source_descriptor_width": 1600,
+        "source_descriptor_height": 1200,
         "source_descriptor_words": [
           0,
           5153960756800,
@@ -259,12 +260,42 @@
         ],
         "format_word": 8
       },
-      "terminated_at": "0x311740",
-      "next_image_processing_args": {
+      "first_native_halfscale_entered": true,
+      "first_native_halfscale_args": {
         "x0": 2014848512,
-        "x1": 2014848576,
-        "x2": 48
+        "x1": 2014848576
       },
+      "halfscale_native_load": {
+        "descriptor_pointer_register": 2014848528,
+        "holder_descriptor_pointer": 2014848528,
+        "dimensions_at_register_plus8": [
+          1600,
+          1200
+        ],
+        "dimensions_at_holder_plus0x18": [
+          1600,
+          1200
+        ]
+      },
+      "halfscale_shifted_registers": {
+        "w9": 800,
+        "w8": 600
+      },
+      "first_halfscale_allocation_request": {
+        "width": 801,
+        "height": 601,
+        "channels": 1,
+        "code": 8,
+        "destination": 2014848584,
+        "callsite": "0x31178c",
+        "target": "0xf0b28"
+      },
+      "terminated_at": "0xf0b28",
+      "expected_native_allocation_dimensions": [
+        801,
+        601
+      ],
+      "first_halfscale_allocation_matches_expected": true,
       "processor_0x134_word": 3,
       "extractor_initialized_byte": 1,
       "feature_provider_appends": [
@@ -588,6 +619,7 @@
         "x1": 2013858464,
         "image_descriptor": 2013858464,
         "source_descriptor_width": 1280,
+        "source_descriptor_height": 960,
         "source_descriptor_words": [
           0,
           4123168605440,
@@ -609,12 +641,42 @@
         ],
         "format_word": 8
       },
-      "terminated_at": "0x311740",
-      "next_image_processing_args": {
+      "first_native_halfscale_entered": true,
+      "first_native_halfscale_args": {
         "x0": 2014848512,
-        "x1": 2014848576,
-        "x2": 48
+        "x1": 2014848576
       },
+      "halfscale_native_load": {
+        "descriptor_pointer_register": 2014848528,
+        "holder_descriptor_pointer": 2014848528,
+        "dimensions_at_register_plus8": [
+          1280,
+          960
+        ],
+        "dimensions_at_holder_plus0x18": [
+          1280,
+          960
+        ]
+      },
+      "halfscale_shifted_registers": {
+        "w9": 640,
+        "w8": 480
+      },
+      "first_halfscale_allocation_request": {
+        "width": 641,
+        "height": 481,
+        "channels": 1,
+        "code": 8,
+        "destination": 2014848584,
+        "callsite": "0x31178c",
+        "target": "0xf0b28"
+      },
+      "terminated_at": "0xf0b28",
+      "expected_native_allocation_dimensions": [
+        641,
+        481
+      ],
+      "first_halfscale_allocation_matches_expected": true,
       "processor_0x134_word": 3,
       "extractor_initialized_byte": 1,
       "feature_provider_appends": [
@@ -939,9 +1001,10 @@
         "x1": 2013858464,
         "image_descriptor": 2013858464,
         "source_descriptor_width": 1600,
+        "source_descriptor_height": 1200,
         "source_descriptor_words": [
           0,
-          4123168605760,
+          5153960756800,
           0,
           8,
           0,
@@ -953,19 +1016,49 @@
         "inline_descriptor_pointer": 2014848528,
         "inline_descriptor_words": [
           0,
-          4123168605760,
+          5153960756800,
           0,
           8,
           0
         ],
         "format_word": 8
       },
-      "terminated_at": "0x311740",
-      "next_image_processing_args": {
+      "first_native_halfscale_entered": true,
+      "first_native_halfscale_args": {
         "x0": 2014848512,
-        "x1": 2014848576,
-        "x2": 48
+        "x1": 2014848576
       },
+      "halfscale_native_load": {
+        "descriptor_pointer_register": 2014848528,
+        "holder_descriptor_pointer": 2014848528,
+        "dimensions_at_register_plus8": [
+          1600,
+          1200
+        ],
+        "dimensions_at_holder_plus0x18": [
+          1600,
+          1200
+        ]
+      },
+      "halfscale_shifted_registers": {
+        "w9": 800,
+        "w8": 600
+      },
+      "first_halfscale_allocation_request": {
+        "width": 801,
+        "height": 601,
+        "channels": 1,
+        "code": 8,
+        "destination": 2014848584,
+        "callsite": "0x31178c",
+        "target": "0xf0b28"
+      },
+      "terminated_at": "0xf0b28",
+      "expected_native_allocation_dimensions": [
+        801,
+        601
+      ],
+      "first_halfscale_allocation_matches_expected": true,
       "processor_0x134_word": 3,
       "extractor_initialized_byte": 1,
       "feature_provider_appends": [
@@ -1290,9 +1383,10 @@
         "x1": 2013858464,
         "image_descriptor": 2013858464,
         "source_descriptor_width": 1600,
+        "source_descriptor_height": 2133,
         "source_descriptor_words": [
           0,
-          17317308139072,
+          9161165243968,
           0,
           8,
           0,
@@ -1304,19 +1398,49 @@
         "inline_descriptor_pointer": 2014848528,
         "inline_descriptor_words": [
           0,
-          17317308139072,
+          9161165243968,
           0,
           8,
           0
         ],
         "format_word": 8
       },
-      "terminated_at": "0x311740",
-      "next_image_processing_args": {
+      "first_native_halfscale_entered": true,
+      "first_native_halfscale_args": {
         "x0": 2014848512,
-        "x1": 2014848576,
-        "x2": 48
+        "x1": 2014848576
       },
+      "halfscale_native_load": {
+        "descriptor_pointer_register": 2014848528,
+        "holder_descriptor_pointer": 2014848528,
+        "dimensions_at_register_plus8": [
+          1600,
+          2133
+        ],
+        "dimensions_at_holder_plus0x18": [
+          1600,
+          2133
+        ]
+      },
+      "halfscale_shifted_registers": {
+        "w9": 800,
+        "w8": 1066
+      },
+      "first_halfscale_allocation_request": {
+        "width": 801,
+        "height": 1067,
+        "channels": 1,
+        "code": 8,
+        "destination": 2014848584,
+        "callsite": "0x31178c",
+        "target": "0xf0b28"
+      },
+      "terminated_at": "0xf0b28",
+      "expected_native_allocation_dimensions": [
+        801,
+        1067
+      ],
+      "first_halfscale_allocation_matches_expected": true,
       "processor_0x134_word": 3,
       "extractor_initialized_byte": 1,
       "feature_provider_appends": [
