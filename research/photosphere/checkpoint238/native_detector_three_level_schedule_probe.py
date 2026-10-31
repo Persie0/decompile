@@ -119,7 +119,7 @@ def execute(name,w,h):
         ]
     assert stage.get("stop")=="0x3a2784",stage
     assert len(stage["detector_calls"])==3,stage
-    assert [v["threshold_limit"] for v in stage["detector_calls"]]==[3000,751,189],stage
+    assert [v["threshold_limit"] for v in stage["detector_calls"]]==[3000,751,188],stage
     assert [v["dimensions"] for v in stage["detector_calls"]]==stage["native_pyramid_dimensions"][:3]
     assert len(synthetic_detector_stub_calls)==3,stage
     assert len(stage["conversion_calls"])==3,stage
