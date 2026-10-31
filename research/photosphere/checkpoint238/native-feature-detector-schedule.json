@@ -1,0 +1,364 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x3a2560",
+  "stop_before": "0x3a2784",
+  "scope": "Original three-level detector scheduler and six image slots. Native detector's costly extraction and descriptor conversion are EMPTY-result host stubs, no original keypoint or descriptor outputs.",
+  "cases": [
+    {
+      "name": "ramp_64x48",
+      "source_dimensions": [
+        64,
+        48
+      ],
+      "extractor": 2013855760,
+      "detector_pointer": 2014838784,
+      "detector_calls": [
+        {
+          "level_index": 0,
+          "image_holder": 2014848080,
+          "dimensions": [
+            64,
+            48
+          ],
+          "detector_pointer": 2014838784,
+          "threshold_limit": 3000
+        },
+        {
+          "level_index": 1,
+          "image_holder": 2014848144,
+          "dimensions": [
+            33,
+            25
+          ],
+          "detector_pointer": 2014838784,
+          "threshold_limit": 751
+        },
+        {
+          "level_index": 2,
+          "image_holder": 2014848160,
+          "dimensions": [
+            17,
+            13
+          ],
+          "detector_pointer": 2014838784,
+          "threshold_limit": 188
+        }
+      ],
+      "conversion_calls": [
+        0,
+        1,
+        2
+      ],
+      "requested_pyramid_slots": 6,
+      "original_pyramid_slot_count": 6,
+      "native_pyramid_dimensions": [
+        [
+          64,
+          48
+        ],
+        [
+          33,
+          25
+        ],
+        [
+          17,
+          13
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "detector_default_value": 3000,
+      "current_detector_limit": 188,
+      "stop": "0x3a2784",
+      "visited": [
+        "0x3a2560",
+        "0x3a25bc",
+        "0x3a25c0",
+        "0x3a266c",
+        "0x3a2684",
+        "0x3a2688",
+        "0x3a26c8",
+        "0x3a26cc",
+        "0x3a26dc",
+        "0x3a26e0",
+        "0x3a2708",
+        "0x3a2754",
+        "0x3a26c8",
+        "0x3a26cc",
+        "0x3a26dc",
+        "0x3a26e0",
+        "0x3a2708",
+        "0x3a2754",
+        "0x3a26c8",
+        "0x3a26cc",
+        "0x3a26dc",
+        "0x3a26e0",
+        "0x3a2708",
+        "0x3a2754",
+        "0x3a2784"
+      ],
+      "math_shim_calls": 16,
+      "native_detector_continuation_disassembly": [
+        "0x3a26d8 ldr x9, [x0]",
+        "0x3a26dc ldr x1, [x8, x23, lsl #3]",
+        "0x3a26e0 ldr x8, [x9, #0x20]",
+        "0x3a26e4 blr x8",
+        "0x3a26e8 ldr x8, [x19]",
+        "0x3a26ec add x9, x23, x23, lsl #1",
+        "0x3a26f0 lsl x27, x9, #3",
+        "0x3a26f4 add x2, sp, #0x28",
+        "0x3a26f8 add x3, sp, #0x10",
+        "0x3a26fc mov x0, x20",
+        "0x3a2700 add x4, x8, x27",
+        "0x3a2704 mov w1, w23",
+        "0x3a2708 bl #0x3a2020",
+        "0x3a270c ldr x8, [x19]",
+        "0x3a2710 add x8, x8, x27",
+        "0x3a2714 ldp x9, x8, [x8]",
+        "0x3a2718 cmp x9, x8",
+        "0x3a271c b.eq #0x3a2754",
+        "0x3a2720 sub x8, x8, x9",
+        "0x3a2724 lsr x10, x8, #6",
+        "0x3a2728 cmp w10, #1",
+        "0x3a272c b.lt #0x3a2754",
+        "0x3a2730 lsl w10, w26, w23",
+        "0x3a2734 ubfx x8, x8, #6, #0x20",
+        "0x3a2738 add x9, x9, #8",
+        "0x3a273c scvtf s0, w10",
+        "0x3a2740 ldr d1, [x9]",
+        "0x3a2744 subs x8, x8, #1",
+        "0x3a2748 fmul v1.2s, v1.2s, v0.s[0]",
+        "0x3a274c str d1, [x9], #0x40",
+        "0x3a2750 b.ne #0x3a2740",
+        "0x3a2754 add x23, x23, #1",
+        "0x3a2758 cmp x23, x25",
+        "0x3a275c b.eq #0x3a2784",
+        "0x3a2760 add w8, w21, #3",
+        "0x3a2764 cmp w21, #0",
+        "0x3a2768 csel w8, w8, w21, lt",
+        "0x3a276c asr w8, w8, #2",
+        "0x3a2770 add w21, w8, #1",
+        "0x3a2774 ldp x8, x9, [sp, #0x10]",
+        "0x3a2778 cmp x9, x8",
+        "0x3a277c b.ne #0x3a26b4",
+        "0x3a2780 b #0x3a26b8",
+        "0x3a2784 ldr x0, [x20, #0x68]",
+        "0x3a2788 mov w1, w22",
+        "0x3a278c ldr x8, [x0]",
+        "0x3a2790 ldr x8, [x8, #0x10]",
+        "0x3a2794 blr x8",
+        "0x3a2798 ldr x0, [sp, #0x10]",
+        "0x3a279c cbz x0, #0x3a27a8",
+        "0x3a27a0 str x0, [sp, #0x18]",
+        "0x3a27a4 bl #0x3f1a98",
+        "0x3a27a8 ldp x0, x9, [sp, #0x30]",
+        "0x3a27ac add x8, x24, #0x10",
+        "0x3a27b0 str x8, [sp, #0x28]",
+        "0x3a27b4 cmp x9, x0",
+        "0x3a27b8 b.eq #0x3a27f4",
+        "0x3a27bc mov x19, xzr",
+        "0x3a27c0 b #0x3a27d4",
+        "0x3a27c4 sub x8, x9, x0",
+        "0x3a27c8 add w19, w19, #1",
+        "0x3a27cc cmp x19, x8, asr #3",
+        "0x3a27d0 b.hs #0x3a27f8",
+        "0x3a27d4 ldr x8, [x0, x19, lsl #3]",
+        "0x3a27d8 cbz x8, #0x3a27c4",
+        "0x3a27dc ldr x9, [x8]",
+        "0x3a27e0 mov x0, x8",
+        "0x3a27e4 ldr x9, [x9, #8]",
+        "0x3a27e8 blr x9",
+        "0x3a27ec ldp x0, x9, [sp, #0x30]",
+        "0x3a27f0 b #0x3a27c4",
+        "0x3a27f4 mov x0, x9",
+        "0x3a27f8 cbz x0, #0x3a2804",
+        "0x3a27fc str x0, [sp, #0x38]",
+        "0x3a2800 bl #0x3f1a98",
+        "0x3a2804 ldp x20, x19, [sp, #0xa0]",
+        "0x3a2808 ldp x22, x21, [sp, #0x90]",
+        "0x3a280c ldp x24, x23, [sp, #0x80]",
+        "0x3a2810 ldp x26, x25, [sp, #0x70]",
+        "0x3a2814 ldp x28, x27, [sp, #0x60]",
+        "0x3a2818 ldr x30, [sp, #0x50]",
+        "0x3a281c add sp, sp, #0xb0",
+        "0x3a2820 ret ",
+        "0x3a2824 adrp x1, #0x5a000",
+        "0x3a2828 adrp x3, #0x55000",
+        "0x3a282c add x1, x1, #0xf7f",
+        "0x3a2830 add x3, x3, #0x5e7",
+        "0x3a2834 add x0, sp, #0x28",
+        "0x3a2838 mov w2, #0x140",
+        "0x3a283c mov w4, #0xc",
+        "0x3a2840 bl #0x3b7378",
+        "0x3a2844 adrp x1, #0x56000",
+        "0x3a2848 add x0, sp, #0x28",
+        "0x3a284c add x1, x1, #0xcf3",
+        "0x3a2850 bl #0xed9c8",
+        "0x3a2854 add x0, sp, #0x28",
+        "0x3a2858 bl #0x3b73e0",
+        "0x3a285c adrp x1, #0x5a000",
+        "0x3a2860 adrp x3, #0x5b000",
+        "0x3a2864 add x1, x1, #0xf7f",
+        "0x3a2868 add x3, x3, #0xa15",
+        "0x3a286c mov x0, sp",
+        "0x3a2870 mov w2, #0x14a",
+        "0x3a2874 mov w4, #0x23",
+        "0x3a2878 bl #0x3b7378",
+        "0x3a287c mov x0, sp",
+        "0x3a2880 bl #0x3b73e0",
+        "0x3a2884 stp x30, x25, [sp, #-0x40]!",
+        "0x3a2888 stp x24, x23, [sp, #0x10]",
+        "0x3a288c stp x22, x21, [sp, #0x20]",
+        "0x3a2890 stp x20, x19, [sp, #0x30]",
+        "0x3a2894 mov x19, x0",
+        "0x3a2898 ldr x0, [x0, #8]",
+        "0x3a289c mov x22, x1",
+        "0x3a28a0 ldr x20, [x19]",
+        "0x3a28a4 sub x21, x0, x20",
+        "0x3a28a8 cmp x21, x1",
+        "0x3a28ac b.hs #0x3a2948",
+        "0x3a28b0 ldr x8, [x19, #0x10]",
+        "0x3a28b4 sub x23, x22, x21",
+        "0x3a28b8 sub x9, x8, x0",
+        "0x3a28bc cmp x9, x23",
+        "0x3a28c0 b.hs #0x3a2958",
+        "0x3a28c4 tbnz x22, #0x3f, #0x3a2988",
+        "0x3a28c8 sub x8, x8, x20",
+        "0x3a28cc mov x10, #0x3fffffffffffffff",
+        "0x3a28d0 lsl x9, x8, #1",
+        "0x3a28d4 cmp x9, x22",
+        "0x3a28d8 csel x9, x22, x9, lo",
+        "0x3a28dc cmp x8, x10",
+        "0x3a28e0 mov x8, #0x7fffffffffffffff",
+        "0x3a28e4 csel x25, x9, x8, lo",
+        "0x3a28e8 mov x0, x25",
+        "0x3a28ec bl #0x3f19f4",
+        "0x3a28f0 mov x24, x0",
+        "0x3a28f4 add x0, x0, x21",
+        "0x3a28f8 mov w1, wzr",
+        "0x3a28fc mov x2, x23",
+        "0x3a2900 add x25, x24, x25",
+        "0x3a2904 add x22, x24, x22",
+        "0x3a2908 bl #0x3fbba0",
+        "0x3a290c cmp x21, #1",
+        "0x3a2910 b.lt #0x3a2924",
+        "0x3a2914 mov x0, x24"
+      ]
+    },
+    {
+      "name": "ramp_96x72",
+      "source_dimensions": [
+        96,
+        72
+      ],
+      "extractor": 2013855760,
+      "detector_pointer": 2014838784,
+      "detector_calls": [
+        {
+          "level_index": 0,
+          "image_holder": 2014848080,
+          "dimensions": [
+            96,
+            72
+          ],
+          "detector_pointer": 2014838784,
+          "threshold_limit": 3000
+        },
+        {
+          "level_index": 1,
+          "image_holder": 2014848144,
+          "dimensions": [
+            49,
+            37
+          ],
+          "detector_pointer": 2014838784,
+          "threshold_limit": 751
+        },
+        {
+          "level_index": 2,
+          "image_holder": 2014848160,
+          "dimensions": [
+            25,
+            19
+          ],
+          "detector_pointer": 2014838784,
+          "threshold_limit": 188
+        }
+      ],
+      "conversion_calls": [
+        0,
+        1,
+        2
+      ],
+      "requested_pyramid_slots": 6,
+      "original_pyramid_slot_count": 6,
+      "native_pyramid_dimensions": [
+        [
+          96,
+          72
+        ],
+        [
+          49,
+          37
+        ],
+        [
+          25,
+          19
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "detector_default_value": 3000,
+      "current_detector_limit": 188,
+      "stop": "0x3a2784",
+      "visited": [
+        "0x3a2560",
+        "0x3a25bc",
+        "0x3a25c0",
+        "0x3a266c",
+        "0x3a2684",
+        "0x3a2688",
+        "0x3a26c8",
+        "0x3a26cc",
+        "0x3a26dc",
+        "0x3a26e0",
+        "0x3a2708",
+        "0x3a2754",
+        "0x3a26c8",
+        "0x3a26cc",
+        "0x3a26dc",
+        "0x3a26e0",
+        "0x3a2708",
+        "0x3a2754",
+        "0x3a26c8",
+        "0x3a26cc",
+        "0x3a26dc",
+        "0x3a26e0",
+        "0x3a2708",
+        "0x3a2754",
+        "0x3a2784"
+      ],
+      "math_shim_calls": 16
+    }
+  ]
+}
