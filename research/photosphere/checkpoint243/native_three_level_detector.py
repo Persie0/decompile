@@ -11,7 +11,7 @@ from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
  UC_ARM64_REG_PC,UC_ARM64_REG_SP,UC_ARM64_REG_S0,
  UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
- UC_ARM64_REG_X3,UC_ARM64_REG_X8,UC_ARM64_REG_X9
+ UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5,UC_ARM64_REG_X8,UC_ARM64_REG_X9,UC_ARM64_REG_X30
 )
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 HERE=Path(__file__).resolve().parent
@@ -121,7 +121,27 @@ def execute(name,w,h):
             uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
     vm.uc.hook_add(UC_HOOK_CODE,observe)
     try:
-        vm.call(0x3a2560,extractor,image,3,parent+0x170)
+        # VM.call has a 10,000,000-instruction safety limit; original
+        # 256x192 native FAST can legitimately exceed it. Resume unchanged
+        # ARM64 state in bounded chunks rather than treating a budget stop
+        # as an original detector failure.
+        uc=vm.uc
+        uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
+        uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
+        args=(extractor,image,3,parent+0x170)
+        regs=(UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
+              UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5)
+        for reg,arg in zip(regs,args):
+            uc.reg_write(reg,arg)
+        for chunk in range(12):
+            pc=0x3a2560 if chunk==0 else uc.reg_read(UC_ARM64_REG_PC)
+            uc.emu_start(pc,vm.ns["RET"],count=10_000_000)
+            if uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]:
+                stage["native_instruction_chunks"]=chunk+1
+                break
+        else:
+            raise RuntimeError("original native detection exceeded 120M instruction budget")
+        assert not vm.state["bad"],vm.state["bad"]
     except Exception as e:
         print("FAIL",name,str(e),"last",vm.state["tail_log"][-70:],
               "bad",vm.state["bad"][-5:],"stages",stages,stage,file=sys.stderr)
