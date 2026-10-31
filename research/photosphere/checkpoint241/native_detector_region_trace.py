@@ -105,6 +105,7 @@ def execute(name,w,h):
     vm.uc.hook_add(UC_HOOK_CODE,record_method)
     stage["region_trials"]=[]
     stage["tile_crops"]=[]
+    stage["score_helper_outputs"]=[]
     stage["threshold_histogram"]={}
     stage["intermediate_samples"]=[]
     def unsigned32(uc,reg):return uc.reg_read(reg)&0xffffffff
@@ -154,6 +155,18 @@ def execute(name,w,h):
         if pc==0x39eba0:
             stage["region_trials"][-1]["thresholds"][-1]["post_fast"]=read_results(
                 uc,uc.reg_read(UC_ARM64_REG_X19),8)
+        if pc==0x39ec24:
+            record_addr=uc.reg_read(UC_ARM64_REG_X26)
+            px,py=struct.unpack("<2f",bytes(vm.uc.mem_read(record_addr+4,8)))
+            aux_ptr=uc.reg_read(UC_ARM64_REG_SP)+0x1c
+            aux=struct.unpack("<i",bytes(vm.uc.mem_read(aux_ptr,4)))[0]
+            stage["score_helper_outputs"].append({
+                "tile":len(stage["region_trials"])-1,
+                "local_xy":[px,py],
+                "score":unsigned32(uc,UC_ARM64_REG_X0),
+                "aux":aux,
+                "kept":aux<=2
+            })
         if pc==0x39ecd4:
             stage["region_trials"][-1]["after_score"]=read_results(
                 uc,uc.reg_read(UC_ARM64_REG_X19),16)
