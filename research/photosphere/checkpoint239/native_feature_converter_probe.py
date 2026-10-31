@@ -113,7 +113,14 @@ def execute(name,w,h):
                 "x4":hex(uc.reg_read(__import__('unicorn.arm64_const',fromlist=['UC_ARM64_REG_X4']).UC_ARM64_REG_X4))
             }
         if pc==0x3a270c:
-            output_vec=parent+0x170
+            # x4 passed to 0x3a2020 is the selected 24-byte
+            # feature-vector slot in a parent vector-of-3 owners.
+            # The parent+0x170 header itself contains a 72-byte
+            # vector of THREE 24-byte output slot descriptors, NOT a
+            # feature vector. Earlier probe read that wrong header.
+            output_vec=int(stage["converter_args"]["x4"],16)
+            stage["feature_parent_vector_owner"]=list(struct.unpack(
+                "<3Q",bytes(vm.uc.mem_read(parent+0x170,24))))
             begin,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(output_vec,24)))
             stage["feature_output"]={
                 "vector_begin":hex(begin),"vector_end":hex(end),"vector_cap":hex(cap),
