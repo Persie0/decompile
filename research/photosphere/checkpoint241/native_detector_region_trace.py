@@ -258,6 +258,7 @@ if __name__=="__main__":
     cases=[execute(*args) for args in [
         ("squares_96x72",96,72),
         ("noise_96x72",96,72),
+        ("noise_103x79",103,79),
     ]]
     print("CHECKPOINT241_NATIVE_REGIONS_BEGIN")
     print(json.dumps(dict(elf_sha256=SHA,entry="0x3a2560",stop_after="0x3a26e8",
