@@ -54,6 +54,39 @@ def execute(name, fov, decoded_size, index, matcher_width):
         constructor_math.append([argument, s, c])
         v.ret()
     vm.overrides[0x3fbbc0] = sincosf
+    # The actual wrapper at 0x126200 calls a second external libm
+    # routine via PLT. Resolve its ELF symbol instead of assuming its name.
+    from elftools.elf.elffile import ELFFile
+    with vm.ns["ELF_PATH"].open("rb") as handle:
+        elf = ELFFile(handle)
+        plt = elf.get_section_by_name(".plt")
+        rela = elf.get_section_by_name(".rela.plt")
+        assert plt is not None and rela is not None
+        slot = 0x3fbc30 - (plt["sh_addr"] + 0x20)
+        assert slot >= 0 and slot % 16 == 0
+        reloc = rela.get_relocation(slot // 16)
+        imported_name = elf.get_section(rela["sh_link"]).get_symbol(reloc["r_info_sym"]).name
+    wrapper_math_calls = []
+    def wrapper_math(v):
+        arg = v.uc.reg_read(UC_ARM64_REG_S0)
+        value = mod.value(arg)
+        if imported_name == "atan2f":
+            other = v.uc.reg_read(__import__("unicorn.arm64_const", fromlist=["UC_ARM64_REG_S1"]).UC_ARM64_REG_S1)
+            result = math.atan2(value, mod.value(other))
+        else:
+            functions = {"asinf": math.asin, "acosf": math.acos,
+                "atanf": math.atan, "sinf": math.sin, "cosf": math.cos,
+                "sqrtf": math.sqrt}
+            assert imported_name in functions, ("unexpected original PLT symbol", imported_name)
+            try:
+                result = functions[imported_name](value)
+            except ValueError:
+                result = float("nan")
+        result_bits = mod.bits(result)
+        wrapper_math_calls.append([imported_name, arg, result_bits])
+        v.uc.reg_write(UC_ARM64_REG_S0, result_bits)
+        v.ret()
+    vm.overrides[0x3fbc30] = wrapper_math
     processor = vm.alloc(0x240)
     vm.call(0x125998, processor)
     assert vm.u64(processor + 0x78) != 0, "original processor detector not created"
@@ -76,7 +109,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "processor_vptr": vm.u64(processor),
         "extractor_vptr": vm.u64(processor + 0x10),
         "processor_detector_pointer": vm.u64(processor + 0x78),
-        "processor_constructor_sincosf_calls": constructor_math}
+        "processor_constructor_sincosf_calls": constructor_math,
+        "wrapper_imported_symbol": imported_name,
+        "wrapper_imported_math_calls": wrapper_math_calls}
     first_count = {"value": index, "append": 0}
     def count(v):
         observed["index_calls"] += 1
