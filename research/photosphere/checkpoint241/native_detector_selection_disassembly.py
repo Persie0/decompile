@@ -11,7 +11,8 @@ def main():
  funcs={"detector_wrapper":(0x39f0d8,0x468),
         "fast_threshold_pipeline":(0x39e9dc,0x3cc),
         "fast_selector":(0x3a5cb0,0x4c0),
-        "gradient_orient":(0x39ed48,0x290)}
+        "corner_score_helper":(0x39ed48,0x290),
+        "radius_nms":(0x3a5324,0x650)}
  out={name:[{"pc":hex(i.address),"op":i.mnemonic+" "+i.op_str}
             for i in cs.disasm(bytes(vm.uc.mem_read(addr,size)),addr)]
       for name,(addr,size) in funcs.items()}
