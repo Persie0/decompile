@@ -23,3 +23,7 @@ Four prior original AddImage fixture sizes (identity, 1280 match, 1280 upscale, 
 Native image buffer ownership and the feature-processing parent at estimator `+0x08` are still missing, as demonstrated by [checkpoint 231](../checkpoint231/feature-entry-handoff.md). Actual decoder scaling, interpolation and returned feature rays have not been compared. The host uses a separate grayscale image resampler and pinhole/FOV projection. No full AddImage/estimator, camera correction, seam and device image parity is claimed. A paired original/host feature-image corpus and calibrated physical source sessions remain required.
 
 **Final post-regression validation:** [public Playground run 41155482479](https://github.com/Persie0/Playground/actions/runs/41155482479) passed **420 Rust tests, 0 failed, 1 ignored** on exact code commit `89f6d149d3ea3d736cfac1f8dc98135025eb0a9d` (Rust 1.99.1). This includes direct registration-image construction and legacy balanced-profile regression. No private Actions used. This is not a paired native-image or Android instrumentation verification.
+
+## Merge status
+
+The matching production change was [PhotosphereCleanroom PR #80](https://github.com/Persie0/PhotosphereCleanroom/pull/80), squash-merged as `5dccadc827eaa815c111cca8cd6494af45ab5c78`. Its tested code revision `89f6d149d3ea3d736cfac1f8dc98135025eb0a9d` differs from the eventual merge commit only through documentation; the production code paths were unchanged.
