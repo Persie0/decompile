@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Execute all three ORIGINAL 0x39f0d8 FAST detector levels and retain scored XY vectors.
+
+Native matcher-owned detector, original six-slot pyramid/filter/scheduling/limits
+execute; only descriptor/ray converter 0x3a2020 is stubbed to isolate detection.
+No device camera/JPEG inputs or descriptor/ray/full-stitch parity is asserted.
+"""
+import json,struct,math,sys
+from pathlib import Path
+from unicorn import UC_HOOK_CODE
+from unicorn.arm64_const import (
+ UC_ARM64_REG_PC,UC_ARM64_REG_SP,UC_ARM64_REG_S0,
+ UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
+ UC_ARM64_REG_X3,UC_ARM64_REG_X8,UC_ARM64_REG_X9
+)
+from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[2]
+sys.path.insert(0,str(ROOT/'research/photosphere/checkpoint211'))
+from native_worker_probe import VM
+SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+
+def bits(v):return struct.unpack("<I",struct.pack("<f",v))[0]
+def value(v):return struct.unpack("<f",struct.pack("<I",v))[0]
+def execute(name,w,h):
+    vm=VM()
+    math_calls=[]
+    def sincosf(v):
+        b=v.uc.reg_read(UC_ARM64_REG_S0)
+        angle=value(b)
+        sb,cb=bits(math.sin(angle)),bits(math.cos(angle))
+        v.uc.mem_write(v.uc.reg_read(UC_ARM64_REG_X0),struct.pack("<I",sb))
+        v.uc.mem_write(v.uc.reg_read(UC_ARM64_REG_X1),struct.pack("<I",cb))
+        math_calls.append([b,sb,cb]);v.ret()
+    vm.overrides[0x3fbbc0]=sincosf
+    parent=vm.alloc(0x240)
+    vm.call(0x125998,parent)
+    assert vm.u64(parent+0x78)
+    extractor=parent+0x10
+    assert vm.uc.mem_read(extractor+0xd9,1)[0]==1
+    src_stride=w+5
+    def source_pixel(x,y):
+        if "squares" in name:
+            return 255 if (8<=x<w-8 and 8<=y<h-8) or (20<=x<w-20 and 20<=y<h-20) else 0
+        if "noise" in name:
+            n=(x*0x9e3779b1 ^ y*0x85ebca6b ^ (x*y+1)*0xc2b2ae35)&0xffffffff
+            n^=n>>16;n=(n*0x7feb352d)&0xffffffff;n^=n>>15
+            return n&255
+        return (37*x+59*y+13)&255
+    pixels=[source_pixel(x,y) for y in range(h) for x in range(w)]
+    buf=vm.alloc(src_stride*h);source=bytearray([0xee]*(src_stride*h))
+    for y in range(h):source[y*src_stride:y*src_stride+w]=bytes(pixels[y*w:(y+1)*w])
+    vm.uc.mem_write(buf,bytes(source))
+    desc=vm.alloc(0x50)
+    vm.uc.mem_write(desc,vm.ns["desc"](buf,w,h,src_stride,1))
+    vm.uc.mem_write(desc+0x10,struct.pack("<I",1))
+    vm.uc.mem_write(desc+0x18,struct.pack("<I",8))
+    image=vm.alloc(0x20);vm.uc.mem_write(image+8,struct.pack("<Q",desc))
+    stage={"name":name,"source_dimensions":[w,h],
+           "extractor":extractor,"detector_pointer":vm.u64(parent+0x78),
+           "detector_calls":[],"conversion_calls":[]}
+    # Real original detector vtable+0x20 remains installed. Stub only
+    # original descriptor/ray converter. Its output vector is pre-zeroed
+    # by original extractor setup and thus contains no mock feature records.
+    vm.overrides[0x3a2020]=lambda v:v.ret()
+    stage["native_outputs"]=[]
+    stages=[]
+    def observe(uc,pc,_size,_):
+        if pc in (0x3a2560,0x3a25bc,0x3a25c0,0x3a266c,
+                  0x3a2684,0x3a2688,0x3a26c8,0x3a26cc,0x3a26dc,0x3a26e0,
+                  0x3a2708,0x3a2754,0x3a2784):
+            stages.append(hex(pc))
+        if pc==0x3a25bc:
+            stage["requested_pyramid_slots"]=uc.reg_read(UC_ARM64_REG_X1)&0xffffffff
+        if pc==0x3a266c:
+            sp=uc.reg_read(UC_ARM64_REG_SP)
+            base,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(sp+0x30,24)))
+            stage["original_pyramid_slot_count"]=(end-base)//8
+            stage["native_pyramid_dimensions"]=[]
+            for idx in range((end-base)//8):
+                obj=vm.u64(base+idx*8)
+                dp=vm.u64(obj+8)
+                shape=struct.unpack("<II",bytes(vm.uc.mem_read(dp+8,8)))
+                stage["native_pyramid_dimensions"].append(list(shape))
+        if pc==0x3a2688:
+            stage["detector_default_value"]=uc.reg_read(UC_ARM64_REG_X0)&0xffffffff
+        if pc==0x3a26e0:
+            holder=uc.reg_read(UC_ARM64_REG_X1)
+            descriptor=vm.u64(holder+8)
+            width,height=struct.unpack("<II",bytes(vm.uc.mem_read(descriptor+8,8)))
+            stage["detector_calls"].append({
+                "level_index":len(stage["detector_calls"]),
+                "image_holder":holder,
+                "dimensions":[width,height],
+                "detector_pointer":uc.reg_read(UC_ARM64_REG_X0),
+                "threshold_limit":stage.get("current_detector_limit")
+            })
+        if pc==0x3a26c8:
+            stage["current_detector_limit"]=uc.reg_read(UC_ARM64_REG_X1)&0xffffffff
+        if pc==0x3a26e8:
+            # Return from genuine native detector, before descriptor conversion.
+            sp=uc.reg_read(UC_ARM64_REG_SP)
+            begin,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(sp+0x10,24)))
+            assert begin and end>=begin and cap>=end and (end-begin)%12==0
+            count=(end-begin)//12
+            assert count<=50000,(name,count)
+            records=[]
+            for i in range(count):
+                score,x,y=struct.unpack("<Iff",bytes(vm.uc.mem_read(begin+12*i,12)))
+                assert x.is_integer() and y.is_integer() and 0<=x<w and 0<=y<h,(name,score,x,y)
+                records.append([score,int(x),int(y)])
+            stage["native_outputs"].append({
+                "level_index":len(stage["native_outputs"]),
+                "score_xy":records,
+                "keypoint_count":count,
+            })
+        if pc==0x3a2708:
+            stage["conversion_calls"].append(len(stage["conversion_calls"]))
+        if pc==0x3a2784:
+            stage["stop"]="0x3a2784"
+            uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+    vm.uc.hook_add(UC_HOOK_CODE,observe)
+    try:
+        vm.call(0x3a2560,extractor,image,3,parent+0x170)
+    except Exception as e:
+        print("FAIL",name,str(e),"last",vm.state["tail_log"][-70:],
+              "bad",vm.state["bad"][-5:],"stages",stages,stage,file=sys.stderr)
+        raise
+    stage["visited"]=stages
+    stage["math_shim_calls"]=len(math_calls)
+    if name=="ramp_64x48":
+        decoder=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        stage["native_detector_continuation_disassembly"]=[
+            hex(ins.address)+" "+ins.mnemonic+" "+ins.op_str
+            for ins in decoder.disasm(
+                bytes(vm.uc.mem_read(0x3a26d8,0x240)),0x3a26d8)
+        ]
+    assert stage.get("stop")=="0x3a2784",stage
+    assert len(stage["detector_calls"])==3,stage
+    assert [v["threshold_limit"] for v in stage["detector_calls"]]==[3000,751,188],stage
+    assert [v["dimensions"] for v in stage["detector_calls"]]==stage["native_pyramid_dimensions"][:3]
+    assert len(stage["native_outputs"])==3,stage
+    assert len(stage["conversion_calls"])==3,stage
+    assert stage["requested_pyramid_slots"]==6
+    assert stage["original_pyramid_slot_count"]==6
+    assert stage["native_pyramid_dimensions"][0]==[w,h]
+    assert all(v["detector_pointer"]==vm.u64(parent+0x78) for v in stage["detector_calls"])
+    return stage
+
+if __name__=="__main__":
+    cases=[execute("squares_96x72",96,72),execute("noise_96x72",96,72),execute("noise_256x192",256,192)]
+    print("CHECKPOINT243_NATIVE_COUNTS",[(c["name"],[l["keypoint_count"] for l in c["native_outputs"]]) for c in cases])
+    print("CHECKPOINT243_NATIVE_THREE_LEVEL_BEGIN")
+    print(json.dumps(dict(elf_sha256=SHA,entry="0x3a2560",stop_before="0x3a2784",
+                          scope="Original native FAST detector with native six-image pyramid and real score/XY output across all three levels; ONLY feature converter stubbed. Synthetic grayscale input, no real camera or original descriptors.",cases=cases),separators=(",",":")))
+    print("CHECKPOINT243_NATIVE_THREE_LEVEL_END")
+    print("PASS original native 3-level detector score/XY oracles",len(cases))
