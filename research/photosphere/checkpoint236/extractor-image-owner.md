@@ -6,7 +6,7 @@ Pinned Google Camera 8.8.225.510547499.09, APK SHA-256 `9ca2264cbf5680c8b5b740e5
 
 [Reproducible original ARM64 probe](native_extractor_image_helper_probe.py) · [Four retained original-call states](native-extractor-image-holder.json) · [public original binary validation #41159803699](https://github.com/Persie0/Playground/actions/runs/41159803699).
 
-Unlike checkpoint 235, the original extractor `0x3a2560` is **entered and its prologue executes**. It sees extractor initialized byte `+0xd9 = 1`, and its original call at `0x3a25bc` enters native image-pyramid helper `0x3a2e18`. The probe then executes that helper far enough to construct the first image holder and stops **before** next helper `0x311740`. This is still not a feature-point, image-resampling or pixel-equivalence oracle.
+Unlike checkpoint 235, the original extractor `0x3a2560` is **entered and its prologue executes**. It sees extractor initialized byte `+0xd9 = 1`, and its original call at `0x3a25bc` enters native image-pyramid helper `0x3a2e18`. The probe then executes the first native image holder and the leading downscale geometry of helper `0x311740`, stopping before allocation helper `0xf0b28` performs its synthetic-host image allocation. This is still not a feature-point, image-resampling or pixel-equivalence oracle.
 
 ## Original call path
 
@@ -35,3 +35,22 @@ This corpus proves a native call boundary and bounded 40-byte descriptor/56-byte
 4. Keep camera-correction, random sampler, seam provenance, device-level large-canvas and source-image calibration parity listed as separate unresolved goals.
 
 The original image-pyramid requests six slots; the Rust alignment currently constructs three registration levels. These numbers refer to distinct internal operations and must not be called a demonstrated level-count mismatch until original `0x3a2e18` outputs and role of those slots are decoded.
+
+## Original first pyramid level: native size formula
+
+[Final successful original ARM64 public run 41160426066](https://github.com/Persie0/Playground/actions/runs/41160426066) entered native downsample helper `0x311740`, captured the actual argument registers at its original `0x31178c` branch-to-image-allocation call, and then stopped at the **harness-intercepted** `0xf0b28` allocator. The source image descriptor was made self-consistent with original camera width normalization (the prior handoff probe's portrait descriptor had an uncorrected height; it was not a pixel oracle).
+
+Verified allocation requests:
+
+| Synthetic input descriptor (W×H) | Original requested child image (W×H) | Channels | Code |
+| --- | --- | --- | --- |
+| 1600×1200 | 801×601 | 1 | 8 |
+| 1280×960 | 641×481 | 1 | 8 |
+| 1600×1200 (1280-normalized) | 801×601 | 1 | 8 |
+| 1600×2133 (portrait-normalized) | 801×1067 | 1 | 8 |
+
+The original `0x311764–0x31178c` arithmetic loads binary integer width/height from the original constructed holder, divides positive dimensions by two with an arithmetic shift, and adds one. The observable requested allocation shape is therefore `(floor(width/2)+1, floor(height/2)+1)` for these positive inputs. The original filter and produced pixels are **not** executed. This is first-child allocation geometry, not proof that the output image itself was populated with the correct pixel data.
+
+**Important instrumentation correction.** A preceding public experiment initially recorded width `1` at the `0xf0b28` destination. This was a measurement artifact: the preinstalled checkpoint188 image-allocator hook overwrites `x0` with its synthetic success return before a later observer at the target address sees it. The corrected probe captures `w0/w1/w2/w3/x4` **at the native `BL` instruction `0x31178c`**, before the host override, and asserts the 801/601, 641/481, 801/1067 requests. It is incorrect to describe the temporary width-1 readings as native behavior.
+
+In the current Rust app, `binomial_downsample_gray` previously used `div_ceil(2)`, e.g. 1600→800, rather than the original requested 1600→801. The proposed opt-in app correction selects native **dimensions only** in the GCam matcher-width compatibility profile; host binomial filter coefficients, pixels, and camera rays are not asserted equal to the original. [App checkpoint236 branch](https://github.com/Persie0/PhotosphereCleanroom/tree/parity/checkpoint236-native-pyramid-dimensions). Balanced profile dimensions remain unchanged. Public-only app regression and any merge status must be verified separately.
