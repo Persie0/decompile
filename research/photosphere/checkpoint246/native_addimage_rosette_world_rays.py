@@ -230,8 +230,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
             observed_ray=vm.alloc(12)
             vm.uc.mem_write(pixel,struct.pack("<2f",x,y))
             valid_camera=vm.call(0x331c38,camera_clone,pixel,expected)
-            # Native ABI: x0 = rosette, w1 = image index, x2 = xy, x3 = ray.
-            valid_rosette=vm.call(0x34587c,child,0,pixel,observed_ray)
+            # Original 0x345888..0x3458bc: x0=rosette, x1=pixel,
+            # w2=source-image index, x3=world-ray output. Index must NOT
+            # be passed in w1: native 0x34588c reads w2, then 0x3458bc
+            # dispatches selected camera +0x88 with x1 unchanged.
+            valid_rosette=vm.call(0x34587c,child,pixel,0,observed_ray)
             raw_expected=bytes(vm.uc.mem_read(expected,12))
             raw_actual=bytes(vm.uc.mem_read(observed_ray,12))
             native_cam=struct.unpack("<3f",raw_expected)
