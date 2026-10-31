@@ -46,6 +46,28 @@ public Playground run completes successfully.**
 No CI runs in either private repository. Public Playground workflows use the
 token fallback `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
 
+## Original rosette ABI cross-check (checkpoint186 ELF disassembly)
+
+Before executing the new probe, the original ARM64 instruction stream in
+`research/photosphere/checkpoint186/render-mapper-live-join.json` was audited
+at `0x34587c..0x345938`. Original `0x345888` reads the rosette camera
+vector from `[x0,#0x28]`; `0x34588c` sign-extends `w2` as the **image index**.
+It reads the selected camera pointer using that index, sets
+`x2=sp+0x10` for the temporary camera-ray buffer, and preserves
+`x1` as the source-pixel pointer for the native camera virtual `+0x88`
+unprojection. The returned 3-vector is transformed using the 36-byte
+rosette orientation matrix and written through `x3`.
+
+Thus the verified method ABI is **`x0=rosette, x1=source_xy,
+w2=image_index, x3=world_ray_out`**, not `w1=image_index, x2=xy`.
+The initial unrun draft used the latter and was corrected *before*
+retaining any original numerical results. Current research source revision
+`58ec231a06c9ce8a8e5182d8dda58d7d35b994b3` and corrected public
+Playground runner [#41241757442](https://github.com/Persie0/Playground/actions/runs/41241757442)
+include this real native ABI. The still-queued older workflow
+[#41241478057](https://github.com/Persie0/Playground/actions/runs/41241478057)
+has the obsolete argument order and must **not** be used as a parity verdict.
+
 ## Strict limitations
 
 The input image provider is synthetic; no original detector is run inside
