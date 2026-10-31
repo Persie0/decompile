@@ -306,25 +306,21 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "w9": uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W9"]).UC_ARM64_REG_W9),
                 "w8": uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W8"]).UC_ARM64_REG_W8),
             }
-        elif pc == 0xf0b28:
-            # checkpoint188 VM installed its allocator hook before this probe.
-            # That hook captures ORIGINAL args into call_log and writes x0=1
-            # as a synthetic success return. Reading x0 here gives 1, NOT
-            # the native requested width. Use the pre-hook captured record.
-            calls = [v for v in vm.state["call_log"]
-                if v["kind"] == "image_constructor_alloc_only"]
-            assert calls, "original image constructor call not observed"
-            allocation = calls[-1]
-            observed["terminated_at"] = "0xf0b28"
+        elif pc == 0x31178c:
+            # Capture CPU arguments immediately BEFORE original BL 0xf0b28.
+            # The preinstalled checkpoint188 VM hook at the destination
+            # intentionally rewrites x0 to a stubbed success return.
             observed["first_halfscale_allocation_request"] = {
-                "width": allocation["w"],
-                "height": allocation["h"],
-                "channels": allocation["channels"],
-                "code": allocation["bits"],
-                "destination": int(allocation["target"], 16),
-                "return_address": uc.reg_read(UC_ARM64_REG_X30),
-                "host_shim_success_return_x0": uc.reg_read(UC_ARM64_REG_X0),
+                "width": uc.reg_read(UC_ARM64_REG_X0) & 0xffffffff,
+                "height": uc.reg_read(UC_ARM64_REG_X1) & 0xffffffff,
+                "channels": uc.reg_read(UC_ARM64_REG_X2) & 0xffffffff,
+                "code": uc.reg_read(UC_ARM64_REG_X3) & 0xffffffff,
+                "destination": uc.reg_read(UC_ARM64_REG_X4),
+                "callsite": "0x31178c",
+                "target": "0xf0b28",
             }
+        elif pc == 0xf0b28:
+            observed["terminated_at"] = "0xf0b28"
             uc.reg_write(UC_ARM64_REG_PC, vm.ns["RET"])
         elif pc == 0x11d9c8:
             observed["original_feature_wrapper_args"] = {
@@ -370,8 +366,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert observed["first_halfscale_allocation_matches_expected"], observed
     assert observed["first_halfscale_allocation_request"]["channels"] == 1
     assert observed["first_halfscale_allocation_request"]["code"] == 8
-    assert observed["first_halfscale_allocation_request"]["return_address"] == 0x311790
-    assert observed["first_halfscale_allocation_request"]["host_shim_success_return_x0"] == 1
+    assert observed["first_halfscale_allocation_request"]["callsite"] == "0x31178c"
     assert observed.get("original_wrapper_entered")
     assert observed["original_feature_wrapper_args"]["x0"] == processor
     assert observed["original_extractor_entry_args"]["x0"] == processor + 0x10
