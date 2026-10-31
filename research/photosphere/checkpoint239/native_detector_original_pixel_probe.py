@@ -98,7 +98,7 @@ def execute(name,w,h):
                         "raw_hex":bytes(vm.uc.mem_read(begin+i*12,12)).hex(),
                         "as_u32":list(struct.unpack("<3I",bytes(vm.uc.mem_read(begin+i*12,12)))),
                         "as_f32":[value(v) for v in struct.unpack("<3I",bytes(vm.uc.mem_read(begin+i*12,12)))]
-                    } for i in range(min(size,25))
+                    } for i in range(min(size,400))
                 ]
             stage["stop"]="0x3a26e8"
             uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
@@ -108,7 +108,7 @@ def execute(name,w,h):
         hex(ins.address)+" "+ins.mnemonic+" "+ins.op_str for ins in decoder.disasm(
             bytes(vm.uc.mem_read(detector_method,0x180)),detector_method
         )
-    ][:95]
+    ][:220]
     def observe(uc,pc,_size,_):
         if pc in (0x3a2560,0x3a25bc,0x3a25c0,0x3a266c,
                   0x3a2684,0x3a2688,0x3a26c8,0x3a26cc,0x3a26dc,0x3a26e0,
