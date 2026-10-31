@@ -23,8 +23,8 @@ behavior but not a rosette or AddImage-owned **world** ray.
 
 `native_addimage_rosette_world_rays.py` begins with checkpoint229's
 already proven native AddImage and real StandardRosette camera insertions,
-but fills the supplied 36-byte pose matrix with an **explicit identity**
-so camera->world-ray equivalence can be observed without confounding pose.
+and supplies both **identity and a 90-degree quarter-turn** 36-byte pose
+matrix. The quarter-turn ensures the matrix order cannot pass on identity alone.
 For three synthetic first-frame geometries, each native rosette receives
 its own original cloned camera, checked by original count callbacks.
 
@@ -32,9 +32,12 @@ After the original AddImage reaches the established `0x11d7d8` boundary,
 the probe obtains each inserted camera directly from its native pointer
 vector, invokes **original** `0x331c38` on synthetic pixel coordinates,
 then calls original `StandardRosette::+0xa0 = 0x34587c` on exactly the same
-points. For identity matrix it asserts finite 3D output and numerical equality
-within `1e-6`; the goal is a complete executable original-code proof of the
-same-camera owner relation and selected native world-ray transformation.
+points. It reads the original 36-byte rosette pose vector and asserts its
+native-stored f32 bits equal the supplied controlled matrix. It compares
+world rays against the **row dot products from that actual stored matrix**
+with error below `1e-6`, and requires quarter-turn rays to differ from raw
+camera rays. This tests original AddImage camera ownership and the native
+non-identity rosette transform rather than identity-only arithmetic.
 
 **This probe is experimental and must not be treated as validated until its
 public Playground run completes successfully.**
@@ -61,10 +64,9 @@ rosette orientation matrix and written through `x3`.
 Thus the verified method ABI is **`x0=rosette, x1=source_xy,
 w2=image_index, x3=world_ray_out`**, not `w1=image_index, x2=xy`.
 The initial unrun draft used the latter and was corrected *before*
-retaining any original numerical results. Current research source revision
-`58ec231a06c9ce8a8e5182d8dda58d7d35b994b3` and corrected public
-Playground runner [#41241757442](https://github.com/Persie0/Playground/actions/runs/41241757442)
-include this real native ABI. The still-queued older workflow
+retaining any original numerical results. The corrected ABI is preserved in research, and the **nonidentity source revision**
+`0f6e0a87cc9372a4fa2066709b689e620363d887` is pinned by the
+[public rosette-quarter-turn run #41242297227](https://github.com/Persie0/Playground/actions/runs/41242297227). Earlier queued runs used identity only or the obsolete argument order and do not replace this test. The still-queued older workflow
 [#41241478057](https://github.com/Persie0/Playground/actions/runs/41241478057)
 has the obsolete argument order and must **not** be used as a parity verdict.
 
