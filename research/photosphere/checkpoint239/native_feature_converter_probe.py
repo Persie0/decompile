@@ -132,6 +132,22 @@ def execute(name,w,h):
                     bytes(vm.uc.mem_read(begin+j*64,64)).hex()
                     for j in range(min((end-begin)//64,30))
                 ]
+                stage["feature_output"]["decoded_features"]=[]
+                for j in range(min((end-begin)//64,30)):
+                    record=bytes(vm.uc.mem_read(begin+j*64,64))
+                    descriptor_begin,descriptor_end,descriptor_cap=struct.unpack(
+                        "<3Q",record[40:64])
+                    descriptor_size=(descriptor_end-descriptor_begin
+                        if descriptor_begin and descriptor_end>=descriptor_begin else -1)
+                    assert descriptor_size==64,(name,j,hex(descriptor_begin),descriptor_size)
+                    stage["feature_output"]["decoded_features"].append({
+                        "x":struct.unpack("<f",record[8:12])[0],
+                        "y":struct.unpack("<f",record[12:16])[0],
+                        "direction":list(struct.unpack("<2f",record[16:24])),
+                        "header_words":list(struct.unpack("<2I",record[:8])),
+                        "descriptor_bytes":list(bytes(vm.uc.mem_read(descriptor_begin,64))),
+                        "descriptor_size":descriptor_size
+                    })
             stage["stop"]="0x3a270c"
             uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
     vm.uc.hook_add(UC_HOOK_CODE,converter_observer)
