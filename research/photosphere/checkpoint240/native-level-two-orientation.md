@@ -51,3 +51,7 @@ When using **original native winning bins and level+2 image**, the Rust oriented
 ## Final public Rust verification
 
 [Public Playground app validation #41217847365](https://github.com/Persie0/Playground/actions/runs/41217847365) passed on exact `PhotosphereCleanroom` source `308e8df3b267375aa22113ed5b9200a55bf80e06`: original gradient, selector/bin, orientation and complete 576 byte fixture targeted test passed; subsequent **full `cargo test --locked` passed 428 tests, zero failures, one ignored**. The original source is still `0x3a2020` pinned ARM64; full keypoint/NMS and physical-device parity remain open.
+
+## Merge record
+
+Companion [PhotosphereCleanroom PR #85](https://github.com/Persie0/PhotosphereCleanroom/pull/85) was squash-merged into app `main` as `85f3d6cd222845633fc3a061b70c963cb5895989` following public original-code oracle #41217095345 and final full Rust #41217847365 (428 passing, 0 failing, 1 ignored; targeted native oracle separately passed). The opt-in native-mode orientation/descriptor source is now production code, while native detector score/rank/NMS and device output fidelity remain unresolved.
