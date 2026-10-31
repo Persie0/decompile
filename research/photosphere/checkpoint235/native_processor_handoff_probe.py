@@ -283,6 +283,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert observed.get("original_wrapper_entered")
     assert observed["original_feature_wrapper_args"]["x0"] == processor
     assert observed["original_extractor_entry_args"]["x0"] == processor + 0x10
+    assert observed["original_extractor_entry_args"]["x1"] == image
+    assert observed["original_extractor_entry_args"]["x2"] == struct.unpack(
+        "<I", vm.uc.mem_read(processor + 0x134, 4))[0]
+    assert observed["original_extractor_entry_args"]["x3"] == processor + 0x170
+    observed["processor_0x134_word"] = struct.unpack(
+        "<I", vm.uc.mem_read(processor + 0x134, 4))[0]
+    observed["extractor_initialized_byte"] = vm.uc.mem_read(processor + 0x10 + 0xd9, 1)[0]
 
     assert observed["index_calls"] >= 2
     observed["feature_provider_appends"] = [first_count["append"], second_count["append"]]
