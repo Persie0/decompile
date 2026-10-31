@@ -1,0 +1,31 @@
+# Checkpoint 243 — original three-level FAST keypoint oracles and 128×96 counterexample
+
+Pinned Google Camera 8.8.225.510547499.09 ARM64 `liblightcycle.so` SHA-256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
+
+## Executed source-backed oracles
+
+The original extractor `0x3a2560` builds six native binomial images and calls the **unmodified native `0x39f0d8` FAST detector** on three levels. The original descriptor/ray converter `0x3a2020` is stubbed to isolate the three detector passes, not replaced in the app. Synthetic grayscale input and VM-provided memory imports are not genuine JPEG or device sources.
+
+[Public Playground original ARM64 #41224493924](https://github.com/Persie0/Playground/actions/runs/41224493924) and [independent arena-extended repeat #41224626659](https://github.com/Persie0/Playground/actions/runs/41224626659) both succeeded; **their complete score/XY outputs match byte-for-byte**. JSON vectors retained in [native-three-level-oracle.json](native-three-level-oracle.json).
+
+| Original synthetic input | Native L0 | Native L1 | Native L2 |
+| --- | ---: | ---: | ---: |
+| 96×72 squares | 4 | 4 | 4 |
+| 96×72 deterministic noise | 138 | 31 | 3 |
+| 128×96 deterministic noise | 233 | 55 | 6 |
+
+These are detector candidates **before** the native descriptor converter, not final feature records or camera rays.
+
+## Newly exposed 128×96 non-parity
+
+Rust original-oracle regression in [PhotosphereCleanroom PR #88](https://github.com/Persie0/PhotosphereCleanroom/pull/88) failed in public [Playground #41224745405](https://github.com/Persie0/Playground/actions/runs/41224745405): Rust returned 234 scored L0 keypoints where native returned 233, with **23 excess and 22 missing** scored/coordinate records. The existing two 96×72 fixtures passed through this point.
+
+An independent original `0x39f0d8` region-trace [Playground #41224928558](https://github.com/Persie0/Playground/actions/runs/41224928558) captured **1,563 native scored candidates before the final radius-5 pass and 233 after**, with **40 of 64 original tiles reduced locally**. It preserves each original tile crop and attempted thresholds, and has the complete pre-/post-NMS vectors in the CI artifact. A second [diagnostic #41225080114](https://github.com/Persie0/Playground/actions/runs/41225080114) emits candidate vectors into the public job log for extracting precise fixture comparisons.
+
+The cause is under investigation. Do **not** assert first-level 128×96 native parity, assume source ordering is equivalent on ties, or replace the original reducer with a guessed heuristic. Level 1/2 original outputs are independently captured but not yet validated by Rust for this larger input because the regression stops at L0. No production code has been adjusted without evidence.
+
+## VM boundaries
+
+The 256×192 stress case originally exceeded the checkpoint188 host VM's 10 million instruction per-call limit. A resumable instruction loop fixed that budget limit, revealing a **mock allocator scratch arena** memory mapping limit on the larger case. The research probe now uses a bounded 128×96 case by default; an optional `--large` case remains for future expanded-memory testing. These failures are limitations of the testing harness, **not proven GCam camera/stitcher defects**.
+
+All GitHub Actions execution used public `Persie0/Playground`, with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Neither private app nor private research repository ran Actions. Full physical-device and final-panorama 1:1 parity remain unverified.
