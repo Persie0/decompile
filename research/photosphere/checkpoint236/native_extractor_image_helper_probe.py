@@ -174,9 +174,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
     # image with exactly the already-normalized camera width so that
     # original resize bridge 0x11f3c4 is not triggered.
     normalized_width = matcher_width or decoded_size[0]
+    # Keep the synthetic image descriptor internally consistent with the
+    # original AddImage normalized camera. Previous checkpoint231 handoff
+    # inputs kept original source height and must not be used as pixel oracles.
+    def f32(value):
+        return struct.unpack("<f", struct.pack("<f", value))[0]
+    if normalized_width == decoded_size[0]:
+        normalized_height = decoded_size[1]
+    else:
+        ratio = f32(f32(float(normalized_width)) / f32(float(decoded_size[0])))
+        normalized_height = int(f32(f32(f32(float(decoded_size[1])) * ratio) + 0.5))
     image_descriptor = vm.alloc(0x50)
     vm.uc.mem_write(image_descriptor+8, struct.pack("<II",
-        normalized_width, decoded_size[1]))
+        normalized_width, normalized_height))
     # Original 0x325770 only accepts native format/depth field == 8
     # (located at source descriptor +0x18). This synthetic descriptor
     # intentionally has no pixel backing; stop before pixel processing.
@@ -263,6 +273,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "x1": uc.reg_read(UC_ARM64_REG_X1),
                 "image_descriptor": image_descriptor,
                 "source_descriptor_width": normalized_width,
+                "source_descriptor_height": normalized_height,
                 "source_descriptor_words": list(struct.unpack("<6Q", bytes(vm.uc.mem_read(image_descriptor, 48)))),
             }
         elif pc == 0x3a2ea0:
@@ -275,11 +286,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "format_word": struct.unpack("<I",bytes(vm.uc.mem_read(holder+0x28,4)))[0],
             }
         elif pc == 0x311740:
-            observed["terminated_at"] = "0x311740"
-            observed["next_image_processing_args"] = {
+            observed["first_native_halfscale_entered"] = True
+            observed["first_native_halfscale_args"] = {
                 "x0": uc.reg_read(UC_ARM64_REG_X0),
                 "x1": uc.reg_read(UC_ARM64_REG_X1),
-                "x2": uc.reg_read(UC_ARM64_REG_X2),
+            }
+        elif pc == 0xf0b28:
+            observed["terminated_at"] = "0xf0b28"
+            observed["first_halfscale_allocation_request"] = {
+                "width": uc.reg_read(UC_ARM64_REG_X0) & 0xffffffff,
+                "height": uc.reg_read(UC_ARM64_REG_X1) & 0xffffffff,
+                "channels": uc.reg_read(UC_ARM64_REG_X2) & 0xffffffff,
+                "code": uc.reg_read(UC_ARM64_REG_X3) & 0xffffffff,
+                "destination": uc.reg_read(UC_ARM64_REG_X4),
             }
             uc.reg_write(UC_ARM64_REG_PC, vm.ns["RET"])
         elif pc == 0x11d9c8:
@@ -313,10 +332,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
         print("FAILED CASE:", name, "OBSERVED:", observed, "TRACE:", trace[-150:],
             "ORIGINAL SOURCE WORDS:", original, file=__import__("sys").stderr)
         raise
-    assert observed.get("terminated_at") == "0x311740", observed
+    assert observed.get("terminated_at") == "0xf0b28", observed
     assert observed.get("original_extractor_body_executed"), observed
     assert observed["native_image_holder"]["inline_descriptor_pointer"] == observed["native_image_holder"]["ptr"] + 0x10
     assert observed["native_image_holder"]["format_word"] == 8
+    assert observed["first_native_halfscale_entered"]
+    assert observed["first_halfscale_allocation_request"]["width"] == normalized_width // 2 + 1
+    assert observed["first_halfscale_allocation_request"]["height"] == normalized_height // 2 + 1
+    assert observed["first_halfscale_allocation_request"]["channels"] == 1
+    assert observed["first_halfscale_allocation_request"]["code"] == 8
     assert observed.get("original_wrapper_entered")
     assert observed["original_feature_wrapper_args"]["x0"] == processor
     assert observed["original_extractor_entry_args"]["x0"] == processor + 0x10
@@ -420,5 +444,5 @@ for name,fov,decoded,index,matcher in [
     except Exception:
         raise
     cases.append(c)
-print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x311740",
-    scope="Original constructor/AddImage/wrapper and extractor prologue including original 0x325770 8-bit descriptor copy, stopping at next image-processing helper 0x311740. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",cases=cases),separators=(",",":")))
+print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0xf0b28",
+    scope="Original constructor/AddImage/wrapper and extractor prologue including original 0x325770 8-bit descriptor copy, executing the first half-scale allocation geometry at 0x311740; stops before allocation call 0xf0b28. Synthetic descriptors/providers and imported math shims. No decoded pixels/feature outputs.",cases=cases),separators=(",",":")))
