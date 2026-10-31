@@ -1,5 +1,7 @@
 # Google Camera Photo Sphere checkpoint 19: matcher pyramid, detector limits, and patch-distance cutoff
 
+> **Correction — checkpoint 241 (2026-10-31):** While the standalone `0x39e9ac` FastCornerDetector constructor initially sets radius `-1`, the **actual `0x125998` matcher-created detector** was executed and its runtime fields are **score ratio gate +0x10 = 2, radius +0x14 = 5, flags +0x18/+0x19 = 1/1**, with point cap 3000. Its original `0x39f4f0` **does call** `0x3a5324` radius-5 suppression. The prior inference that this matcher skipped suppression is superseded; detector level limits were also corrected to [3000,751,188] in checkpoint238. [Dynamic original ARM64 and full 3-case evidence](../../research/photosphere/checkpoint241/native-fast-tile-score-selection.md).
+
 > **Correction, checkpoint 220:** matcher `+0x128 = 30` controls latitude-bin boundaries, not a per-level accepted-match cap. The separate higher-level point-row cap is 35. Descriptor matching uses the previous record minimum rather than conventional second-nearest distance. The constructor literal also contains `[30, 3000]`, correcting the earlier `[20, 5]` labels. See the [full correction and instruction evidence](../../research/photosphere/checkpoint220/native-patch-selection.md).
 
 ## Scope
