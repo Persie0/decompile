@@ -38,7 +38,19 @@ def execute(name,w,h):
     extractor=parent+0x10
     assert vm.uc.mem_read(extractor+0xd9,1)[0]==1
     src_stride=w+5
-    pixels=[(37*x+59*y+13)&255 for y in range(h) for x in range(w)]
+    def source_pixel(x,y):
+        if "checker8" in name:
+            return 255 if ((x//8+y//8)&1) else 0
+        if "checker4" in name:
+            return 255 if ((x//4+y//4)&1) else 0
+        if "squares" in name:
+            return 255 if (8<=x<w-8 and 8<=y<h-8) or (20<=x<w-20 and 20<=y<h-20) else 0
+        if "noise" in name:
+            n=(x*0x9e3779b1 ^ y*0x85ebca6b ^ (x*y+1)*0xc2b2ae35)&0xffffffff
+            n^=n>>16;n=(n*0x7feb352d)&0xffffffff;n^=n>>15
+            return n&255
+        return (37*x+59*y+13)&255
+    pixels=[source_pixel(x,y) for y in range(h) for x in range(w)]
     buf=vm.alloc(src_stride*h);source=bytearray([0xee]*(src_stride*h))
     for y in range(h):source[y*src_stride:y*src_stride+w]=bytes(pixels[y*w:(y+1)*w])
     vm.uc.mem_write(buf,bytes(source))
@@ -78,6 +90,16 @@ def execute(name,w,h):
             }
             if begin and end>begin and end-begin<8192:
                 stage["detector_return"]["raw_prefix"]=bytes(vm.uc.mem_read(begin,min(end-begin,192))).hex()
+            if begin and 0 < end-begin <= 16384 and (end-begin)%12==0:
+                size=(end-begin)//12
+                stage["detector_return"]["keypoint_count"]=size
+                stage["detector_return"]["first_records"]=[
+                    {
+                        "raw_hex":bytes(vm.uc.mem_read(begin+i*12,12)).hex(),
+                        "as_u32":list(struct.unpack("<3I",bytes(vm.uc.mem_read(begin+i*12,12)))),
+                        "as_f32":[value(v) for v in struct.unpack("<3I",bytes(vm.uc.mem_read(begin+i*12,12)))]
+                    } for i in range(min(size,25))
+                ]
             stage["stop"]="0x3a26e8"
             uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
     vm.uc.hook_add(UC_HOOK_CODE,record_method)
@@ -148,7 +170,13 @@ def execute(name,w,h):
     return stage
 
 if __name__=="__main__":
-    cases=[execute("ramp_64x48",64,48),execute("ramp_96x72",96,72)]
+    cases=[execute(*args) for args in [
+        ("ramp_64x48",64,48),
+        ("checker8_96x72",96,72),
+        ("checker4_96x72",96,72),
+        ("squares_96x72",96,72),
+        ("noise_96x72",96,72),
+    ]]
     print("CHECKPOINT239_NATIVE_DETECTOR_JSON_BEGIN")
     print(json.dumps(dict(elf_sha256=SHA,entry="0x3a2560",stop_after="0x3a26e8",
                           scope="Original GCam native detector vtable+0x20 executed on synthetic grayscale source, original first pyramid; source image allocator/imported PLT routines host shimmed. Descriptor/ray converter not entered.",cases=cases),separators=(",",":")))
