@@ -70,6 +70,22 @@ retaining any original numerical results. The corrected ABI is preserved in rese
 [#41241478057](https://github.com/Persie0/Playground/actions/runs/41241478057)
 has the obsolete argument order and must **not** be used as a parity verdict.
 
+## Original native quarter-turn run: completed
+
+[Public Playground run #41242297227](https://github.com/Persie0/Playground/actions/runs/41242297227) completed **successfully** against exact original-source probe revision `0f6e0a87cc9372a4fa2066709b689e620363d887`, after correcting the original ABI and strengthening the pose case.
+
+The retained `native-addimage-rosette-world-rays.json` records **three original first-frame AddImage executions**, each with **two original StandardRosette camera insertions** and **three test pixels per rosette**, giving **18 original native world rays**. The cases are:
+
+- `first_match_identity`: 1600×1200 camera, 62° synthetic FOV, identity pose, six world rays identical to native camera unprojections.
+- `first_1280_normalize_quarter_turn`: 1280×960 camera, 62° synthetic FOV, native width normalization to 1600, original stored row-major pose `[0,-1,0,1,0,0,0,0,1]`; all six world rays **change** from their native camera ray and match row multiplication by that **actually stored** matrix, not its transpose.
+- `first_portrait_normalize_identity`: 3024×4032 camera, 68.25° synthetic FOV, native normalization and separate rosette clones, six identity world rays.
+
+In all 18 records, original native camera `0x331c38` and original rosette `0x34587c` returned success. The native world-ray f32 bits agree with expected raw matrix arithmetic with **maximum numerical error 0** in these controlled examples. The two rosette instances in each case store the **exact original-supplied pose words**, and all original camera correction pointers remain null. The original code's multiply/add order is separately retained in checkpoint186 disassembly.
+
+This strengthens checkpoint245's *independent* camera/converter cross-join to an **original AddImage-owned camera-to-rosette** ray calculation. It does not execute original feature extraction within the same AddImage process, and it does not prove the captured lens model, actual tracking state, arbitrary pose precision, or device pixels.
+
+[Companion app PR #91](https://github.com/Persie0/PhotosphereCleanroom/pull/91) fixes the raw matrix multiplication order in the public cleanroom projection helpers and retains the 18 native records as an independently reviewed regression. The integration regression is validated exclusively in public Playground.
+
 ## Strict limitations
 
 The input image provider is synthetic; no original detector is run inside
