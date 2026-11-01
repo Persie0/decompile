@@ -57,3 +57,32 @@ Run `native_second_index_rosette_matcher.py` and
 Do not trigger Actions in private repositories.
 
 Do not merge until the original ARM64 two-index test actually passes.
+
+
+## Verified original native execution
+
+[Public Playground original ARM64 run #41355373189](https://github.com/Persie0/Playground/actions/runs/41355373189)
+**PASSED** exact original APK/ELF checks, a second original
+`StandardRosette::+0x60` camera/pose insertion at image index1,
+original `+0xa0` world-ray execution for **both indices**,
+and native original multi-level descriptor matching on independently
+extracted grayscale images at actual index pairs **0→1/1→0**.
+
+The 96×72 source pair had 9 native features each and retained
+5 forward + 5 reverse nonzero-SSD matches; the 128×96 source
+pair had 47 each and 25 forward + 25 reverse matches. All
+**60 original native match records** (five 32-bit words each)
+were bitwise equal to checkpoint254's index0→0 control.
+Two distinct original native camera pointers, two full native
+36-byte pose records, and **eight** original sampled world rays
+were verified. The second camera selection was exercised
+dynamically, not simulated by manually modifying native index
+storage.
+
+Original indexed camera/pose/ray bitwords and exact match
+fingerprints are archived as
+`native-second-index-rosette-compact.json`.
+The original full execution archive is retained in public
+Playground artifact `photosphere-checkpoint255-original-index1`.
+This does **not** imply a completed second
+`AlignmentEstimator::AddImage` or original RANSAC/refit.
