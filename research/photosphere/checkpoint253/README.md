@@ -60,3 +60,35 @@ fixture replay. For actual two-frame parity, independently construct
 two original native outputs and correct rosette/camera image-index
 state; do not substitute fabricated descriptor records. After that,
 run native RANSAC/random sampler/refit and verify seam/calibration.
+
+
+## Native execution result — confirmed
+
+[Public Playground run #41351193514](https://github.com/Persie0/Playground/actions/runs/41351193514)
+**PASSED** pinned original APK/ELF checks, original first-frame
+detector/converter/rosette/sorter, and actual original native
+`0x1263f0` identical-input descriptor matching on both cases.
+
+- 96×72 synthetic grayscale: **9 native matches from 9 native features**.
+- 128×96 synthetic grayscale: **47 native matches from 47 native features**.
+- All **56 original 20-byte match records** contain the exact
+  original sorted source f32 XY coordinates repeated as destination
+  coordinates, and the fifth f32 SSD bitword is zero.
+- Original native matcher's `x0` return observed as **0** for both
+  calls; this is not assigned any success/failure status semantics.
+- No errors or missing/extra records were found by the independently
+  executing validator.
+
+Original full JSON SHA-256:
+`5551eb7cc6d4e5bcb4788d6f0014188bd4f7519290646611057c27fe5f4e4118`;
+compact archived native record fixture:
+`native-original-self-match-compact.json`.
+The original output equality was checked against every *original
+native* 64-byte sorted feature record, not against synthetic replacement
+descriptors or inferred nearest-neighbor records.
+
+**Important limitation:** identical source/target input bypasses
+genuinely distinct image camera-pose differences, ambiguous competing
+descriptors, and rejection decisions. Only the original matcher's
+identical-input accepted output is demonstrated, not multi-frame
+registration/RANSAC/refit or device-level panorama parity.
