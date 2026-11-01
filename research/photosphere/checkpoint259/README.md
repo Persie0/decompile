@@ -52,3 +52,55 @@ SHA256. Original ELF:
 Run only public `Persie0/Playground` GitHub Actions,
 using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
 Never run private Actions.
+
+
+## Original ARM64 public result — PASSED
+
+[Public original native run #41360978763](https://github.com/Persie0/Playground/actions/runs/41360978763)
+**PASSED** the full native pinned-source chain
+`AddImage(1)` → original overlap gate → original configured
+higher-level matcher `0x120600` → native descriptor matcher
+`0x1263f0` → native original match-count branch
+`0x120704..0x120708`.
+
+| Original grayscale case | Original raw matches | Native config minimum | Original branch observed |
+| --- | ---: | ---: | --- |
+| 96×72, x and x+1 | 5 | 7 | `0x12070c`, below threshold |
+| 128×96, x and x+1 | 25 | 7 | `0x1208a0`, qualifies |
+
+The original robust-match configuration was constructed by
+native `0x11d0f0`, not written by the probe. Its
+`config+0x0c` native minimum is seven; the original
+20-byte raw match vectors were bit-for-bit compared to
+independently executed original checkpoint254 native
+descriptor outputs before the branch.
+
+Original ELF disassembly captured in this run shows
+the qualifying native path at `0x1208a0` sets up
+the match vector/rosette/image indices and invokes
+`0x127bac` preprocessing at `0x1208cc`, followed
+by the native robust rotation estimator `0x30f860`
+at `0x120914`. Neither function was executed in
+this bounded checkpoint259 branch probe.
+
+The below-threshold path starts at `0x12070c`,
+constructs alternate fallback/insufficient-match
+state and later invokes `0x316d94` and
+`0x317060`. Do **not** infer that it always
+rejects the pair without executing and verifying
+the actual original return/registration output.
+
+`native-robust-threshold-compact.json` records original
+source, threshold and branch addresses. The full native
+JSON, original disassembly stderr and validator are in
+public Playground artifact `checkpoint259-original-robust-threshold`.
+
+**Potential cleanroom divergence:** current Rust
+`build_pair_edge` has `matches.len() < 2` as its
+early guard, whereas native threshold control enters
+a separate branch below seven. This does *not*
+yet license simply changing that guard to seven:
+the original below-seven branch has different work
+and may still produce a registration decision.
+Compare original full native fallback outcomes before
+making a behavioral production change.
