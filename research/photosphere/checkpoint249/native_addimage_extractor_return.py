@@ -91,6 +91,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
         v.uc.reg_write(UC_ARM64_REG_S0, result_bits)
         v.ret()
     vm.overrides[0x3fbc30] = wrapper_math
+    # Original 0x125bf4..0x125c3c calls Bionic's hypotf via PLT
+    # 0x3fbc60 after obtaining the source-feature world ray through
+    # original StandardRosette +0xa0. This is a *declared host import*,
+    # not a replacement for original native feature/rosette code.
+    original_hypotf_calls=[]
+    def hypotf_import(v):
+        import unicorn.arm64_const as arm
+        x=v.uc.reg_read(UC_ARM64_REG_S0)
+        y=v.uc.reg_read(arm.UC_ARM64_REG_S1)
+        out=mod.bits(math.hypot(mod.value(x),mod.value(y)))
+        original_hypotf_calls.append([x,y,out])
+        v.uc.reg_write(UC_ARM64_REG_S0,out)
+        v.ret()
+    vm.overrides[0x3fbc60]=hypotf_import
     processor = vm.alloc(0x240)
     vm.call(0x125998, processor)
     assert vm.u64(processor + 0x78) != 0, "original processor detector not created"
@@ -205,6 +219,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
     }
     observed["native_detector_level_counts"]=[]
     observed["native_converter_features"]=[]
+    observed["original_imported_hypotf_calls"]=original_hypotf_calls
     observed["native_original_stages"]=[]
     converter_target={"ptr":None}
 
