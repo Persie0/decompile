@@ -251,6 +251,29 @@ def execute(name, fov, decoded_size, index, matcher_width):
         v.uc.reg_write(UC_ARM64_REG_S0,out)
         v.ret()
     vm.overrides[0x3fbc60]=hypotf_import
+    # The original StandardRosette overlap gate 0x316a40 invokes
+    # Bionic acosf at PLT 0x3fbbd0; checkpoint215 already resolved
+    # its exact pinned-ELF import. This declared HOST libm shim
+    # prevents a call through an unresolved ELF PLT/GOT address 0,
+    # without changing the native gate instructions themselves.
+    gate_libm_calls=[]
+    def native_gate_host_math(symbol, fn):
+        def callback(v):
+            arg=v.uc.reg_read(UC_ARM64_REG_S0)
+            try:
+                result=fn(mod.value(arg))
+            except ValueError:
+                result=float("nan")
+            bits=mod.bits(result)
+            gate_libm_calls.append([symbol,arg,bits])
+            v.uc.reg_write(UC_ARM64_REG_S0,bits)
+            v.ret()
+        return callback
+    vm.overrides[0x3fbbd0]=native_gate_host_math("acosf",math.acos)
+    vm.overrides[0x3fbbe0]=native_gate_host_math("sinf",math.sin)
+    vm.overrides[0x3fbc20]=native_gate_host_math("asinf",math.asin)
+    vm.overrides[0x3fbc50]=native_gate_host_math("cosf",math.cos)
+
     processor = vm.alloc(0x240)
     vm.call(0x125998, processor)
     assert vm.u64(processor + 0x78) != 0, "original processor detector not created"
@@ -1009,6 +1032,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert second_addimage["post_extractor_registration_boundary"]["pc"] in (
         "0x11db88","0x11dccc","0x11dd00"
     ),(name,"unexpected post-extractor stop")
+    second_addimage["original_registration_gate_host_libm_calls"]=gate_libm_calls
     assert second_addimage["original_feature_provider_appends"]==[2,2]
     assert second_addimage["original_provider_counts"]==[2,2]
     assert len(second_addimage["original_owner_ptrs"])==2
