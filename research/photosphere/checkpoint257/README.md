@@ -62,3 +62,46 @@ and ARM64 liblightcycle.so SHA256
 Run **only in public Persie0/Playground**, single-use workflow
 with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
 No private repository Actions.
+
+
+## Actual pinned ARM64 result — PASSED
+
+[Public Playground original native run #41359587603](https://github.com/Persie0/Playground/actions/runs/41359587603)
+passed both synthetic two-image cases:
+
+| Original camera input | Native converter features per image | Original gate `0x316a40` return | Native matcher callsite |
+| --- | ---: | ---: | --- |
+| 96×72 | 9 | 1 (accepted) | `0x11db88` |
+| 128×96 | 47 | 1 (accepted) | `0x11db88` |
+
+Original native `0x316a40` called the imported `acosf`
+with float bits `1065353216` (1.0f); the declared
+HOST-libm substitute returned bits 0. Both real original
+gate calls accepted the synthetic identity-pose pair.
+Original `AddImage` assembled native matcher arguments
+`x2=0` (candidate image index), `x4=1` (current image
+index), `x1=StandardRosette`, nonnull `x3/x5` source
+and comparison feature records, `x6` native processor
+and `x7` nonnull registration context pointer.
+
+**Crucially, `x0=[estimator+0x28]=0`.** This is a
+missing native robust-matcher configuration in the controlled
+synthetic estimator; we stop before the actual
+`bl 0x120600`. The native matcher/RANSAC/refit was
+not executed and is not claimed to pass. The first
+AddImage's own registration tree insertion was also
+skipped by the earlier bounded first-image probe, so
+the observed synthetic graph state is incomplete.
+
+`native-registration-gate-compact.json` archives
+both original gate outputs and the exact ABI/callsite
+arguments, with original execution logs/JSON in public
+Playground artifact `checkpoint257-original-registration-gate`.
+
+An initial [public run #41359414043](https://github.com/Persie0/Playground/actions/runs/41359414043)
+entered original overlap routine but faulted on unresolved
+Bionic `acosf` PLT (PC 0). Earlier verified checkpoint215
+identified the original import at `0x3fbbd0`; the
+subsequent successful run uses an explicit host math
+shim and leaves original native overlap instructions
+intact. This does **not** prove Bionic/libm bit parity.
