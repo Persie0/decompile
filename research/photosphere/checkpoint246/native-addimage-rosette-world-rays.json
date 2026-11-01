@@ -1,0 +1,1115 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "entry": "0x11d570",
+  "world_ray_method": "0x34587c",
+  "scope": "Original AddImage first frame and StandardRosette +0xa0 native pixel->world ray, including an explicit 90-degree nonidentity original pose; image providers stubbed, real feature detector/device camera unverified.",
+  "cases": [
+    {
+      "name": "first_match_identity",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1600,
+        1200
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "index_calls": 3,
+      "clone_seen": true,
+      "width_mismatch_branch": false,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "clone_correction_pointer": 0,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014838848,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014838896,
+          2014838904,
+          2014838904,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014838848,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x780900e0",
+        "x1": "0x1",
+        "x2": "0x4b0",
+        "x3": "0x78090000",
+        "x4": "0x780904f0",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x78090100",
+        "x9": "0x8",
+        "x10": "0x78180140",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x780902a0",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78180174",
+        "x24": "0x78180174",
+        "x25": "0x78180148",
+        "x26": "0x78180148",
+        "x27": "0x1",
+        "x28": "0x78180000",
+        "x30": "0x345264"
+      },
+      "terminated_at": "0x11d7d8",
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014838976,
+          2014838984,
+          2014838984
+        ],
+        [
+          2014839104,
+          2014839112,
+          2014839112
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014838992,
+          2014839028,
+          2014839028
+        ],
+        [
+          2014839120,
+          2014839156,
+          2014839156
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "rosette_world_rays": [
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1101004800,
+            1106247680
+          ],
+          "unproject_camera_bits": [
+            3205882097,
+            1054539887,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3205882097,
+            1054539887,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.5854635834693909,
+            0.42773768305778503,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1145561088,
+            1142284288
+          ],
+          "unproject_camera_bits": [
+            0,
+            2147483648,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            0,
+            0,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            0,
+            0,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1124073472,
+            1124073472
+          ],
+          "unproject_camera_bits": [
+            3204521193,
+            1052070098,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3204521193,
+            1052070098,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.5043473839759827,
+            0.3541322350502014,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1101004800,
+            1106247680
+          ],
+          "unproject_camera_bits": [
+            3205882097,
+            1054539887,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3205882097,
+            1054539887,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.5854635834693909,
+            0.42773768305778503,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1145561088,
+            1142284288
+          ],
+          "unproject_camera_bits": [
+            0,
+            2147483648,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            0,
+            0,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            0,
+            0,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1124073472,
+            1124073472
+          ],
+          "unproject_camera_bits": [
+            3204521193,
+            1052070098,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3204521193,
+            1052070098,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.5043473839759827,
+            0.3541322350502014,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        }
+      ],
+      "supplied_pose_bits": [
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "rosette_stored_pose_bits": [
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ]
+      ],
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "first_1280_normalize_quarter_turn",
+      "source_fov_bits": 1115160576,
+      "decoded_size": [
+        1280,
+        960
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "index_calls": 3,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066041955,
+        1149576306,
+        1149576306,
+        980819149,
+        980819149,
+        1142939648,
+        1139785728,
+        1280,
+        960
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014838848,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014838896,
+          2014838904,
+          2014838904,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014838848,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x780900e0",
+        "x1": "0x1",
+        "x2": "0x4b0",
+        "x3": "0x78090000",
+        "x4": "0x780904f0",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x78090100",
+        "x9": "0x8",
+        "x10": "0x78180140",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x780902a0",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78180174",
+        "x24": "0x78180174",
+        "x25": "0x78180148",
+        "x26": "0x78180148",
+        "x27": "0x1",
+        "x28": "0x78180000",
+        "x30": "0x345264"
+      },
+      "terminated_at": "0x11d7d8",
+      "final_cloned_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014838976,
+          2014838984,
+          2014838984
+        ],
+        [
+          2014839104,
+          2014839112,
+          2014839112
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014838992,
+          2014839028,
+          2014839028
+        ],
+        [
+          2014839120,
+          2014839156,
+          2014839156
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "rosette_world_rays": [
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1101004800,
+            1106247680
+          ],
+          "unproject_camera_bits": [
+            3205882097,
+            1054539887,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3202023535,
+            3205882097,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.42773768305778503,
+            -0.5854635834693909,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1145561088,
+            1142284288
+          ],
+          "unproject_camera_bits": [
+            0,
+            2147483648,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            0,
+            0,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            0,
+            0,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1124073472,
+            1124073472
+          ],
+          "unproject_camera_bits": [
+            3204521193,
+            1052070098,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3199553746,
+            3204521193,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.3541322350502014,
+            -0.5043473839759827,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1101004800,
+            1106247680
+          ],
+          "unproject_camera_bits": [
+            3205882097,
+            1054539887,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3202023535,
+            3205882097,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.42773768305778503,
+            -0.5854635834693909,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1145561088,
+            1142284288
+          ],
+          "unproject_camera_bits": [
+            0,
+            2147483648,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            0,
+            0,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            0,
+            0,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1124073472,
+            1124073472
+          ],
+          "unproject_camera_bits": [
+            3204521193,
+            1052070098,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3199553746,
+            3204521193,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.3541322350502014,
+            -0.5043473839759827,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        }
+      ],
+      "supplied_pose_bits": [
+        0,
+        3212836864,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "rosette_stored_pose_bits": [
+        [
+          0,
+          3212836864,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          0,
+          1065353216
+        ],
+        [
+          0,
+          3212836864,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          0,
+          1065353216
+        ]
+      ],
+      "tanf_calls": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "first_portrait_normalize_identity",
+      "source_fov_bits": 1116241920,
+      "decoded_size": [
+        3024,
+        4032
+      ],
+      "index": 0,
+      "matcher_width": 1600,
+      "source_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "index_calls": 3,
+      "clone_seen": true,
+      "width_mismatch_branch": true,
+      "clone_pointer": 2014838784,
+      "cloned_words": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "clone_correction_pointer": 0,
+      "native_logging_skipped": true,
+      "entered_native_feature_setup": true,
+      "feature_malloc_ptr": 2014838848,
+      "after_native_feature_insert": {
+        "record_words64": [
+          4185472,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "estimator_0x90_0xc0_words64": [
+          0,
+          2014838896,
+          2014838904,
+          2014838904,
+          0,
+          0
+        ],
+        "native_vector_first_record_ptr": 2014838848,
+        "owns_allocated_record": true
+      },
+      "allocated_feature_record": true,
+      "estimator_offset_0x90_word": 0,
+      "feature_prelude_reached": true,
+      "fault_registers": {
+        "x0": "0x780900e0",
+        "x1": "0x1",
+        "x2": "0x855",
+        "x3": "0x78090000",
+        "x4": "0x780904f0",
+        "x5": "0x0",
+        "x6": "0x0",
+        "x7": "0x0",
+        "x8": "0x78090100",
+        "x9": "0x8",
+        "x10": "0x78180140",
+        "x11": "0x8e38e38e38e38e39",
+        "x19": "0x780902a0",
+        "x20": "0x1",
+        "x21": "0x0",
+        "x22": "0x0",
+        "x23": "0x78180174",
+        "x24": "0x78180174",
+        "x25": "0x78180148",
+        "x26": "0x78180148",
+        "x27": "0x1",
+        "x28": "0x78180000",
+        "x30": "0x345264"
+      },
+      "terminated_at": "0x11d7d8",
+      "final_cloned_words": [
+        1066957011,
+        1150521223,
+        1150521223,
+        979243147,
+        979243147,
+        1145561088,
+        1149584725,
+        1600,
+        2133
+      ],
+      "final_camera_correction_pointer": 0,
+      "source_unchanged": true,
+      "feature_provider_appends": [
+        1,
+        1
+      ],
+      "rosette_vector_words": [
+        [
+          2014838976,
+          2014838984,
+          2014838984
+        ],
+        [
+          2014839104,
+          2014839112,
+          2014839112
+        ]
+      ],
+      "rosette_pose_vector_words": [
+        [
+          2014838992,
+          2014839028,
+          2014839028
+        ],
+        [
+          2014839120,
+          2014839156,
+          2014839156
+        ]
+      ],
+      "rosette_native_clones": [
+        {
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1149583360,
+            1600,
+            2133
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        },
+        {
+          "camera_words": [
+            1066957011,
+            1150521222,
+            1150521222,
+            979243148,
+            979243148,
+            1145561088,
+            1149583360,
+            1600,
+            2133
+          ],
+          "camera_vptr": 4248896,
+          "correction_pointer": 0,
+          "distinct_from_addimage_clone": true
+        }
+      ],
+      "rosette_world_rays": [
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1101004800,
+            1106247680
+          ],
+          "unproject_camera_bits": [
+            3207138009,
+            1063299774,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3207138009,
+            1063299774,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.6603217720985413,
+            0.8776053190231323,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1145561088,
+            1142284288
+          ],
+          "unproject_camera_bits": [
+            0,
+            1053447316,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            0,
+            1053447316,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            0,
+            0.3951765298843384,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 0,
+          "pixel_bits": [
+            1124073472,
+            1124073472
+          ],
+          "unproject_camera_bits": [
+            3205603098,
+            1061906984,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3205603098,
+            1061906984,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.5688339471817017,
+            0.794588565826416,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1101004800,
+            1106247680
+          ],
+          "unproject_camera_bits": [
+            3207138009,
+            1063299774,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3207138009,
+            1063299774,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.6603217720985413,
+            0.8776053190231323,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1145561088,
+            1142284288
+          ],
+          "unproject_camera_bits": [
+            0,
+            1053447316,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            0,
+            1053447316,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            0,
+            0.3951765298843384,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        },
+        {
+          "rosette_index": 1,
+          "pixel_bits": [
+            1124073472,
+            1124073472
+          ],
+          "unproject_camera_bits": [
+            3205603098,
+            1061906984,
+            3212836864
+          ],
+          "original_rosette_world_bits": [
+            3205603098,
+            1061906984,
+            3212836864
+          ],
+          "original_stored_pose_expected_world": [
+            -0.5688339471817017,
+            0.794588565826416,
+            -1
+          ],
+          "max_original_raw_matrix_error": 0,
+          "native_camera_return": 1,
+          "native_rosette_return": 1
+        }
+      ],
+      "supplied_pose_bits": [
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "rosette_stored_pose_bits": [
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ]
+      ],
+      "tanf_calls": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    }
+  ],
+  "public_run": "https://github.com/Persie0/Playground/actions/runs/41242297227"
+}
