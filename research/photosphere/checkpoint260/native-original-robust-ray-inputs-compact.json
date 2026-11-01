@@ -1,0 +1,37 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41361798390",
+  "scope": "Original configured AddImage second source (25 original native raw matches) executed native 0x127bac preprocessor, stopped at original 0x120914 before BL 0x30f860; 5-match case native shortfall 0x12070c. Synthetic identities and host libm, no RANSAC executed.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "raw_match_count": 5,
+      "branch": "0x12070c",
+      "native_preprocess_called": false,
+      "native_estimator_called": false
+    },
+    {
+      "name": "noise_128x96_first",
+      "raw_match_count": 25,
+      "branch": "0x1208a0",
+      "native_preprocess_called": true,
+      "original_preprocessor": "0x127bac",
+      "stop_before_original_estimator": "0x120914",
+      "original_estimator_entry": "0x30f860",
+      "source_native_world_rays_bytes": 300,
+      "target_native_world_rays_bytes": 300,
+      "source_native_world_rays_sha256": "ce66adbcdef882f06347910e8e8076f674cdebb68a724978b710210986a7ddf4",
+      "target_native_world_rays_sha256": "056d5ce2295a43df7316a7edd4c89e00580e9e54c220ac4840ab66b985ae75eb",
+      "original_native_ransac_args": {
+        "x0": 1895886112,
+        "x1": 1895886088,
+        "x2": 2013858532,
+        "w3": 1,
+        "x4": 1895886064,
+        "x5": 1895886016,
+        "x6": 1895885884
+      },
+      "native_estimator_called": false
+    }
+  ]
+}
