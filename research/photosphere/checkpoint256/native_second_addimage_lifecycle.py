@@ -900,6 +900,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
     before_owner=struct.unpack("<3Q",bytes(vm.uc.mem_read(estimator+0x98,24)))
     assert before_owner[1]-before_owner[0]==8
     second_addimage["initial_original_owner_vector"]=list(before_owner)
+    # The old checkpoint251 output validator still expects the *first*
+    # AddImage snapshot at the top level. Keep original first observations
+    # immutable while the second original native call collects its own
+    # callback lists in native_second_actual_addimage.
+    import copy
+    first_observations={
+        key:copy.deepcopy(observed[key])
+        for key in (
+            "native_detector_level_counts","native_converter_features",
+            "original_feature_wrapper_args","original_extractor_entry_args",
+            "after_native_feature_insert","native_pyramid_dimensions"
+        )
+    }
     second_addimage["active"]=True
     uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
     uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
@@ -942,6 +955,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
     ],(name,"original owner slot provenance",second_addimage)
     assert not vm.state["bad"],(name,"invalid VM after second native AddImage",vm.state["bad"])
     observed["native_second_actual_addimage"]=second_addimage
+    for key, value in first_observations.items():
+        observed[key]=value
     print("CHECKPOINT256_ORIGINAL_SECOND_ADDIMAGE",name,
           "feature_levels",[x["count"] for x in
           second_addimage["original_converter_features"]],
