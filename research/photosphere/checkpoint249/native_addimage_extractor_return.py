@@ -186,6 +186,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
     vm.uc.mem_write(estimator + 0x70, struct.pack("<Q", rosettes[1]))
     vm.uc.mem_write(estimator + 0x88, struct.pack("<I", matcher_width))
     pose = vm.alloc(0x40)
+    # Checkpoint246 established the original +0x60 ABI expects nine
+    # contiguous row-major f32 pose words. A zeroed alloc is NOT identity:
+    # it collapses all downstream world rays to (0, 0, 0).
+    identity_pose = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+    vm.uc.mem_write(pose, struct.pack("<9f", *identity_pose))
+    observed["supplied_pose_bits"] = list(struct.unpack("<9I", vm.uc.mem_read(pose, 36)))
     # The original image pointer x1 is dereferenced only after bitset
     # setup, at 0x11d8d8: [image+8] -> image descriptor;
     # descriptor+8 contains its width. Supply a synthetic registration
@@ -431,6 +437,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
         for p in rosettes
     ]
     observed["rosette_native_clones"] = []
+    observed["rosette_stored_pose_bits"] = []
     for child in rosettes:
         begin,end,cap=struct.unpack("<3Q", bytes(vm.uc.mem_read(child+0x28,24)))
         assert begin != 0 and end == begin + 8 and cap >= end
@@ -446,7 +453,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
         })
         pbegin,pend,pcap=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x10,24)))
         assert pbegin != 0 and pend == pbegin + 0x24 and pcap >= pend
+        pose_bits = list(struct.unpack("<9I", bytes(vm.uc.mem_read(pbegin,36))))
+        observed["rosette_stored_pose_bits"].append(pose_bits)
+        assert pose_bits == observed["supplied_pose_bits"], (name, "rosette pose copy differs", pose_bits)
     assert observed["feature_provider_appends"] == [1,1]
+    # The original feature mapper calls imported hypotf once per converted
+    # feature. Nonzero finite rays are required for meaningful spherical keys.
+    expected_features = sum(v["count"] for v in observed["native_converter_features"])
+    assert len(original_hypotf_calls) == expected_features, (
+        name, "feature-to-ray call count", len(original_hypotf_calls), expected_features)
+    assert all(math.isfinite(mod.value(v[2])) and mod.value(v[2]) > 0.0
+               for v in original_hypotf_calls), (
+        name, "invalid or zero-length original world ray", original_hypotf_calls[:10])
     assert observed["first_rosette_count"] == index + 1
     assert observed["second_rosette_count"] == index + 1
     bitset_addr = vm.u64(estimator+0x50)
