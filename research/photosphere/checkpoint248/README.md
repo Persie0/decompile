@@ -44,18 +44,38 @@ The intended bound is checkpoint244 independent oracle:
 - 96×72: native detector per-level scores 138/31/3; converter 9/0/0.
 - 128×96: native detector per-level scores 233/55/6; converter 47/0/0.
 
-These are **expected values**, not new validated checkpoint248 results until
-the original live integrated run completes. A mismatch is useful as a
-real source/calling-convention difference and **must not be silently
-patched into the expected output** without reasoning.
+Both native feature counts are now **confirmed** by [successful original
+AddImage ARM64 run #41334505929](https://github.com/Persie0/Playground/actions/runs/41334505929).
+The single original `0x11d570` invocation reached `0x3a2784` after
+the actual three-level detector and original descriptor converter for
+**both** synthetic grayscale images, through the actual native processor
+constructor, original wrapper, camera inserts and registration checks.
+
+- **96×72:** original detector `138 / 31 / 3`, original converter `9 / 0 / 0`;
+  original six-image pyramid `[96×72,49×37,25×19,13×10,7×6,4×4]`.
+- **128×96:** original detector `233 / 55 / 6`, original converter `47 / 0 / 0`;
+  original six-image pyramid `[128×96,65×49,33×25,17×13,9×7,5×4]`.
+
+Both cases finished in one bounded emulation chunk. All **56 converted
+features** were independently compared against checkpoint244's actual
+native `native-full-converter-oracle.json`. Each `xy` (binary32 bit
+patterns), direction pair (binary32 bit patterns) and all **64 descriptor
+bytes** agree **exactly**. No native pixel/detector/converter output was
+substituted. The complete original AddImage-owned output is preserved in
+`native-addimage-full-feature-oracle.json` (source script revision
+`f7ecf1acc15a6a4356ee4d0e5ca525489fb5cad9`).
+
+The separately committed `validate_original_oracle.py` checks the
+independent original ELF SHA, counts, six-image pyramid dimensions and
+all 56 converter records against the original checkpoint244 fixture.
+It is not a host `Rust` comparison and does not itself prove parity for
+physical camera images.
 
 ## Validation
 
-[Public Playground original ARM64 workflow #41334280528](https://github.com/Persie0/Playground/actions/runs/41334280528) runs the exact original APK/ELF SHA verification and
-the native AddImage feature detector/converter in that single emulated
-call, preserving complete f32 feature and descriptor output if successful.
+The initial [run #41334280528](https://github.com/Persie0/Playground/actions/runs/41334280528) executed the original native probe successfully but the **post-processing CI validator** incorrectly asserted there were three source image cases instead of two. The corrected [public Playground native run #41334505929](https://github.com/Persie0/Playground/actions/runs/41334505929) **passed** the original APK and ELF checksum verification, all native feature count and lifecycle assertions and full 56-feature fixture capture.
 
-Run remains **unverified** until the workflow finishes. Only the
+The subsequent public run using `validate_original_oracle.py` also guards **independent native-output equality** at all 56 feature records; check its conclusion before merging. Only the
 **public `Persie0/Playground`** repository runs GitHub Actions, with
 `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
 
