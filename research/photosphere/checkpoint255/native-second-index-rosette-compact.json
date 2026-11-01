@@ -1,0 +1,221 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41355373189",
+  "scope": "Original ARM64 StandardRosette +0x60 appends second index camera/pose; original +0xa0 samples rays at indices 0 and 1; original 0x1263f0 two-source descriptor matches at indices (0,1) and (1,0). Same synthetic identity camera and pose, host libm; not second AddImage or RANSAC.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "width": 96,
+      "height": 72,
+      "original_camera_words_u32": [
+        [
+          1066041955,
+          1117766998,
+          1117766998,
+          1011685375,
+          1011685375,
+          1111359488,
+          1108213760,
+          96,
+          72
+        ],
+        [
+          1066041955,
+          1117766998,
+          1117766998,
+          1011685375,
+          1011685375,
+          1111359488,
+          1108213760,
+          96,
+          72
+        ]
+      ],
+      "original_pose_words_u32": [
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ]
+      ],
+      "original_sampled_rosette_rays": [
+        {
+          "source_xy": [
+            48,
+            36
+          ],
+          "ray0_bits": [
+            1003296767,
+            3150780415,
+            3212836864
+          ],
+          "ray1_bits": [
+            1003296767,
+            3150780415,
+            3212836864
+          ]
+        },
+        {
+          "source_xy": [
+            24,
+            24
+          ],
+          "ray0_bits": [
+            3197541791,
+            1041459519,
+            3212836864
+          ],
+          "ray1_bits": [
+            3197541791,
+            1041459519,
+            3212836864
+          ]
+        }
+      ],
+      "original_provider_count": 2,
+      "original_camera_pointers_distinct": true,
+      "native_index_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "native_indexed_match_counts": [
+        5,
+        5
+      ],
+      "native_indexed_match_sha256": [
+        "175fd28d7fc78acf3a0a5bad11792976c30412ce101008fb3b9e9a107955dc29",
+        "232671c6b6633b10083eb9a828dcd93aa6024afa84925b1bd3af998fc9516e12"
+      ]
+    },
+    {
+      "name": "noise_128x96_first",
+      "width": 128,
+      "height": 96,
+      "original_camera_words_u32": [
+        [
+          1066041955,
+          1121257245,
+          1121257245,
+          1008325120,
+          1008325120,
+          1115553792,
+          1111359488,
+          128,
+          96
+        ],
+        [
+          1066041955,
+          1121257245,
+          1121257245,
+          1008325120,
+          1008325120,
+          1115553792,
+          1111359488,
+          128,
+          96
+        ]
+      ],
+      "original_pose_words_u32": [
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ],
+        [
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216,
+          0,
+          0,
+          0,
+          1065353216
+        ]
+      ],
+      "original_sampled_rosette_rays": [
+        {
+          "source_xy": [
+            64,
+            48
+          ],
+          "ray0_bits": [
+            999936512,
+            3147420160,
+            3212836864
+          ],
+          "ray1_bits": [
+            999936512,
+            3147420160,
+            3212836864
+          ]
+        },
+        {
+          "source_xy": [
+            32,
+            32
+          ],
+          "ray0_bits": [
+            3197594296,
+            1041564528,
+            3212836864
+          ],
+          "ray1_bits": [
+            3197594296,
+            1041564528,
+            3212836864
+          ]
+        }
+      ],
+      "original_provider_count": 2,
+      "original_camera_pointers_distinct": true,
+      "native_index_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "native_indexed_match_counts": [
+        25,
+        25
+      ],
+      "native_indexed_match_sha256": [
+        "6c4a5cdf1f6a2c8c5c92f3cc21f4ede5fc19e3e6378e0de1af4be28c4c630c9e",
+        "2ea684a17dd081ccb4f8eff3f344e058e812102728f215e5f93b861448b9b43f"
+      ]
+    }
+  ]
+}
