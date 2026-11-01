@@ -58,11 +58,58 @@ use `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`
 A manual-only `workflow_dispatch` should be used to avoid unexpected
 fan-out.
 
+
+## Original ARM64 execution — passed
+
+[Public Playground run #41341862284](https://github.com/Persie0/Playground/actions/runs/41341862284)
+**PASSED** the pinned APK/ELF checksum verification, original native
+execution, retained-memory structural/ownership validator and exact
+checkpoint249 converter/descriptor/pose/ray replay. It archived the
+native JSON, original disassembly trace and validation text as an
+artifact for 14 days. Exact research source commit
+`eac31572a6ec57cc082caee379c85a2966bb7805`.
+
+For both source images (96×72: 9 converted records; 128×96: 47),
+the outer vector at `processor+0x170` retained **one 72-byte record**,
+but **all nine u64 words in that record were zero** at return.
+All three 24-byte candidate subrecords are therefore empty. The
+estimator's first-image owner vector still points to the original
+allocated record. These facts are **observed** rather than guessed;
+the original feature conversion remains nonempty and matches
+checkpoint249 exactly.
+
+### Why the temporary extractor record is empty
+
+The original wrapper disassembly printed in this same run reveals an
+explicit native move/swap, not loss of all features:
+
+- `0x126238–0x126240` resizes the caller-provided `x19` vector using
+  original `processor+0x134 == 3` levels. The original resize helper
+  `0x126308` uses **48-byte output records**.
+- `0x126260` loads the extractor's `processor+0x170` vector base.
+  `0x126278–0x1262b0` swaps three 64-bit words between each
+  **24-byte extractor level record** and the first 24 bytes of
+  the caller's corresponding **48-byte output record**.
+- `0x1262b4` builds per-feature spherical latitude keys,
+  `0x1262c0` sorts the moved feature records using these keys,
+  and `0x1262d0` constructs inclusive latitude-bin boundaries
+  in the output record's second 24-byte field.
+- The wrapper increments extractor offsets by **24 bytes** and output
+  offsets by **48 bytes** for each of the three levels.
+
+The native caller's `x4` pointer was observed as
+`2014848432` in both deterministic cases (VM allocation addresses
+are not transferable across real devices). **The actual contents of
+the three destination feature/boundary records were not yet captured.**
+The next original code experiment must follow this caller-owned vector
+rather than assuming `processor+0x170` is persistent feature storage.
+
+No native matching, 1:1 calibration, seam, final image or Bionic-libm
+output parity is inferred from this result.
+
 ## What remains pending
 
-This checkpoint adds an experiment; **the new probe has not yet been
-executed against the original ELF and no new runtime parity result is
-claimed here**. Do not merge or port opaque nested-vector layouts as
+This checkpoint adds an experiment; **the new probe was executed and its retained-memory assertions passed**. Do not merge or port opaque nested-vector layouts as
 production behavior until their element sizes and original identities
 are verified. The next step is to execute this probe, confirm which
 nested vector contains sorted features and 30 latitude-bin boundaries,
