@@ -1,0 +1,329 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41357882432",
+  "scope": "Original ARM64 AlignmentEstimator::AddImage 0x11d570 called twice in SAME estimator, both full native 0x126188 feature wrappers through 0x11d9cc. Synthetic shifted pixels/identity pose/provider callbacks/host libm; no higher-level registration/RANSAC/refit.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "dimensions": [
+        96,
+        72
+      ],
+      "first_detector_counts": [
+        138,
+        31,
+        3
+      ],
+      "second_addimage_detector_counts": [
+        141,
+        32,
+        4
+      ],
+      "first_original_converted_features": [
+        9,
+        0,
+        0
+      ],
+      "second_addimage_converted_features": [
+        9,
+        0,
+        0
+      ],
+      "native_feature_owner_count": 2,
+      "original_feature_owners_distinct": true,
+      "native_original_provider_appends": [
+        2,
+        2
+      ],
+      "native_original_provider_counts": [
+        2,
+        2
+      ],
+      "native_rosette_camera_counts": [
+        2,
+        2
+      ],
+      "native_rosette_pose_counts": [
+        2,
+        2
+      ],
+      "native_original_rosette_camera_words": [
+        [
+          [
+            1066041955,
+            1117766998,
+            1117766998,
+            1011685375,
+            1011685375,
+            1111359488,
+            1108213760,
+            96,
+            72
+          ],
+          [
+            1066041955,
+            1117766998,
+            1117766998,
+            1011685375,
+            1011685375,
+            1111359488,
+            1108213760,
+            96,
+            72
+          ]
+        ],
+        [
+          [
+            1066041955,
+            1117766998,
+            1117766998,
+            1011685375,
+            1011685375,
+            1111359488,
+            1108213760,
+            96,
+            72
+          ],
+          [
+            1066041955,
+            1117766998,
+            1117766998,
+            1011685375,
+            1011685375,
+            1111359488,
+            1108213760,
+            96,
+            72
+          ]
+        ]
+      ],
+      "native_first_original_feature_fnv64": "2500f6fe4fc22660",
+      "native_second_addimage_feature_fnv64": "7018234b6d39d3fb",
+      "native_second_addimage_sorted_converter_indices": [
+        3,
+        6,
+        0,
+        2,
+        7,
+        4,
+        5,
+        8,
+        1
+      ],
+      "native_second_addimage_boundaries_i32": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "native_second_addimage_output_levels": 3,
+      "original_second_addimage_return_callsite": "0x11d9cc"
+    },
+    {
+      "name": "noise_128x96_first",
+      "dimensions": [
+        128,
+        96
+      ],
+      "first_detector_counts": [
+        233,
+        55,
+        6
+      ],
+      "second_addimage_detector_counts": [
+        232,
+        55,
+        7
+      ],
+      "first_original_converted_features": [
+        47,
+        0,
+        0
+      ],
+      "second_addimage_converted_features": [
+        47,
+        0,
+        0
+      ],
+      "native_feature_owner_count": 2,
+      "original_feature_owners_distinct": true,
+      "native_original_provider_appends": [
+        2,
+        2
+      ],
+      "native_original_provider_counts": [
+        2,
+        2
+      ],
+      "native_rosette_camera_counts": [
+        2,
+        2
+      ],
+      "native_rosette_pose_counts": [
+        2,
+        2
+      ],
+      "native_original_rosette_camera_words": [
+        [
+          [
+            1066041955,
+            1121257245,
+            1121257245,
+            1008325120,
+            1008325120,
+            1115553792,
+            1111359488,
+            128,
+            96
+          ],
+          [
+            1066041955,
+            1121257245,
+            1121257245,
+            1008325120,
+            1008325120,
+            1115553792,
+            1111359488,
+            128,
+            96
+          ]
+        ],
+        [
+          [
+            1066041955,
+            1121257245,
+            1121257245,
+            1008325120,
+            1008325120,
+            1115553792,
+            1111359488,
+            128,
+            96
+          ],
+          [
+            1066041955,
+            1121257245,
+            1121257245,
+            1008325120,
+            1008325120,
+            1115553792,
+            1111359488,
+            128,
+            96
+          ]
+        ]
+      ],
+      "native_first_original_feature_fnv64": "8b61131bae5a0169",
+      "native_second_addimage_feature_fnv64": "ad9cffce637efda7",
+      "native_second_addimage_sorted_converter_indices": [
+        20,
+        14,
+        40,
+        8,
+        1,
+        30,
+        9,
+        34,
+        37,
+        38,
+        22,
+        36,
+        21,
+        31,
+        19,
+        16,
+        33,
+        4,
+        42,
+        6,
+        10,
+        2,
+        12,
+        35,
+        28,
+        15,
+        0,
+        27,
+        23,
+        25,
+        44,
+        32,
+        39,
+        24,
+        29,
+        45,
+        11,
+        18,
+        3,
+        5,
+        26,
+        7,
+        46,
+        41,
+        17,
+        13,
+        43
+      ],
+      "native_second_addimage_boundaries_i32": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        8,
+        21,
+        37,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "native_second_addimage_output_levels": 3,
+      "original_second_addimage_return_callsite": "0x11d9cc"
+    }
+  ]
+}
