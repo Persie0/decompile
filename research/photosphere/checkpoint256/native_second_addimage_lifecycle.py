@@ -401,7 +401,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
             q = observed["feature_malloc_ptr"]
             descriptor = list(struct.unpack("<6Q", bytes(vm.uc.mem_read(estimator + 0x90, 0x30))))
             record_ref = vm.u64(descriptor[1]) if descriptor[1] else None
-            assert record_ref == q, ("feature record not retained by native vector", descriptor, q, record_ref)
+            if second_addimage["active"]:
+                assert descriptor[2]-descriptor[1]==16, (
+                    name,"native second AddImage did not grow record owner vector",descriptor)
+                newest_ref=vm.u64(descriptor[2]-8)
+                assert newest_ref==q and record_ref!=q, (
+                    name,"original second AddImage last appended feature owner",
+                    descriptor,q,record_ref,newest_ref)
+                second_addimage["original_second_feature_record"]=q
+                second_addimage["original_first_feature_record"]=record_ref
+            else:
+                assert record_ref == q, ("feature record not retained by native vector", descriptor, q, record_ref)
             observed["after_native_feature_insert"] = {
                 "record_words64": list(struct.unpack("<6Q", bytes(vm.uc.mem_read(q, 0x30)))),
                 "estimator_0x90_0xc0_words64": descriptor,
@@ -926,8 +936,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert second_addimage["original_feature_provider_appends"]==[2,2]
     assert second_addimage["original_provider_counts"]==[2,2]
     assert len(second_addimage["original_owner_ptrs"])==2
-    assert second_addimage["original_owner_ptrs"][0]==observed[
-        "after_native_feature_insert"]["native_vector_first_record_ptr"]
+    assert second_addimage["original_owner_ptrs"]==[
+        second_addimage["original_first_feature_record"],
+        second_addimage["original_second_feature_record"]
+    ],(name,"original owner slot provenance",second_addimage)
     assert not vm.state["bad"],(name,"invalid VM after second native AddImage",vm.state["bad"])
     observed["native_second_actual_addimage"]=second_addimage
     print("CHECKPOINT256_ORIGINAL_SECOND_ADDIMAGE",name,
