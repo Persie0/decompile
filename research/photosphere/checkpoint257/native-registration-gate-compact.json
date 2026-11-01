@@ -1,0 +1,57 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "native_run": "https://github.com/Persie0/Playground/actions/runs/41359587603",
+  "scope": "Original second AddImage resumed beyond 0x11d9cc into actual post-extractor tree and native overlap gate 0x316a40; stop BEFORE 0x120600 because robust matcher config +0x28 is null in synthetic estimator. First frame's post-extraction registration tree is still skipped. Native Bionic acosf replaced by declared host math, acosf(1)=0.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "original_two_frame_feature_count_each": 9,
+      "original_overlap_gate": "0x316a40",
+      "original_overlap_gate_w0": 1,
+      "original_host_acosf_input_bits": 1065353216,
+      "original_host_acosf_result_bits": 0,
+      "current_image_index": 1,
+      "comparison_image_index": 0,
+      "original_matcher_callsite": "0x11db88",
+      "original_matcher_target": "0x120600",
+      "original_matcher_invoked": false,
+      "original_matcher_config_pointer": 0,
+      "original_native_source_record_ptr": 2015159392,
+      "original_native_target_record_ptr": 2015159416,
+      "original_processor_ptr": 2013855744,
+      "original_rosette_ptr": 2013857312,
+      "original_registration_context_ptr": 2013858136,
+      "original_owner_record_ptrs": [
+        2014848096,
+        2015158928
+      ],
+      "first_post_extractor_tree_inserted": false,
+      "registration_tree_root_before_insert": 0
+    },
+    {
+      "name": "noise_128x96_first",
+      "original_two_frame_feature_count_each": 47,
+      "original_overlap_gate": "0x316a40",
+      "original_overlap_gate_w0": 1,
+      "original_host_acosf_input_bits": 1065353216,
+      "original_host_acosf_result_bits": 0,
+      "current_image_index": 1,
+      "comparison_image_index": 0,
+      "original_matcher_callsite": "0x11db88",
+      "original_matcher_target": "0x120600",
+      "original_matcher_invoked": false,
+      "original_matcher_config_pointer": 0,
+      "original_native_source_record_ptr": 2015327536,
+      "original_native_target_record_ptr": 2015327560,
+      "original_processor_ptr": 2013855744,
+      "original_rosette_ptr": 2013857312,
+      "original_registration_context_ptr": 2013858136,
+      "original_owner_record_ptrs": [
+        2014848096,
+        2015327072
+      ],
+      "first_post_extractor_tree_inserted": false,
+      "registration_tree_root_before_insert": 0
+    }
+  ]
+}
