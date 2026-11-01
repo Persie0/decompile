@@ -497,8 +497,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "x0":uc.reg_read(UC_ARM64_REG_X0),
                     "x1":uc.reg_read(UC_ARM64_REG_X1),
                     "x2":uc.reg_read(UC_ARM64_REG_X2),
-                    "w3":uc.reg_read(UC_ARM64_REG_W0+3) if False else
-                         uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W3"]).UC_ARM64_REG_W3),
+                    "w3":uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W3"]).UC_ARM64_REG_W3),
                     "x4":uc.reg_read(UC_ARM64_REG_X4),
                     "x5":uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_X5"]).UC_ARM64_REG_X5),
                     "x6":uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_X6"]).UC_ARM64_REG_X6)
