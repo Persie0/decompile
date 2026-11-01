@@ -1,0 +1,44 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41360978763",
+  "original_config_constructor": "0x11d0f0",
+  "original_robust_entry": "0x120600",
+  "native_minimum_raw_match_offset": 12,
+  "native_minimum_raw_matches": 7,
+  "original_robust_comparison": "0x120704",
+  "original_conditional_jump": "0x120708 b.hs 0x1208a0",
+  "original_qualified_preprocessor": "0x127bac",
+  "original_qualified_robust_estimator": "0x30f860",
+  "original_sampler_or_refit_executed": false,
+  "scope": "Native actual RANSAC eligibility threshold branch after original high-level wrapper matching. The 96x72 case 5/7 takes 0x12070c, 128x96 case 25/7 takes 0x1208a0. Stop at branch, no RANSAC model outcome, host libm and incomplete first-frame registration tree.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "width": 96,
+      "height": 72,
+      "raw_original_match_count": 5,
+      "original_native_minimum_required": 7,
+      "native_branch_target": "0x12070c",
+      "original_branch": "below_minimum_native_matches",
+      "original_native_match_vector_stride": 20,
+      "original_source_target_image_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "noise_128x96_first",
+      "width": 128,
+      "height": 96,
+      "raw_original_match_count": 25,
+      "original_native_minimum_required": 7,
+      "native_branch_target": "0x1208a0",
+      "original_branch": "at_or_above_minimum_native_matches",
+      "original_native_match_vector_stride": 20,
+      "original_source_target_image_indices": [
+        0,
+        1
+      ]
+    }
+  ]
+}
