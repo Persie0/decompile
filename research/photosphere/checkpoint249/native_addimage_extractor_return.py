@@ -483,6 +483,6 @@ for name,fov,decoded,index,matcher in [
 print("CHECKPOINT249_NATIVE_ADDIMAGE_FEATURE_BEGIN")
 print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x11d9cc",
     scope="Original native AddImage->three-level detector and converter->extractor completion->wrapper return to AddImage, but before later matcher and feature-to-camera association. Synthetic grayscale/provider/pose/libm.",cases=cases),separators=(",",":")))
-print("CHECKPOINT248_NATIVE_ADDIMAGE_FEATURE_END")
-print("CHECKPOINT248_COUNTS",[(x["name"],x["native_detector_level_counts"],
+print("CHECKPOINT249_NATIVE_ADDIMAGE_FEATURE_END")
+print("CHECKPOINT249_COUNTS",[(x["name"],x["native_detector_level_counts"],
     [v["count"] for v in x["native_converter_features"]]) for x in cases])
