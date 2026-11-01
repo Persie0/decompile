@@ -81,8 +81,8 @@ XY/direction bit patterns, native sorted feature permutation
 and all 30 original bin boundaries were captured and compared
 to a separately executed checkpoint254 shifted-source oracle.
 The compact archive `native-second-addimage-compact.json`
-contains deterministic FNV64 fingerprints of the 16 original
-binary32 feature words + 64 descriptor bytes **per feature**,
+contains deterministic FNV64 fingerprints of the four original
+binary32 XY/direction words + 64 descriptor bytes **per feature**,
 original sorted permutations, bin boundaries and camera words.
 The full original JSON (~800 KiB), stderr, and validator output
 are archived in the public Playground artifact
