@@ -22,7 +22,11 @@ It dispatches the original camera vtable `+0x80` after multiplying the original 
 
 Three controlled original AddImage source sizes and the exact 90° native pose are retained. Expected output after success is **18** native forward camera and rosette pixel pairs, with binary32 bits, validity returns and per-case maximum roundtrip errors.
 
-The [public Playground native execution](https://github.com/Persie0/Playground/actions/workflows/photosphere-checkpoint247-rosette-forward.yml) is the only Actions validation surface, using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. **Do not claim successful output or numeric parity until that run completes.**
+The [public Playground original ARM64 run #41321329385](https://github.com/Persie0/Playground/actions/runs/41321329385) completed **successfully** on source revision `38cbece03ee5628a47eac91147bd333d2983fc1c`. All **18** original rosette `+0xa0` (unproject) → `+0x98` (forward project) chains, six per synthetic source geometry, returned success. The original forward pixel bit patterns were **exactly equal** to direct original camera `+0x80` projected pixel bits in all 18 cases (maximum direct-source discrepancy **0 px**), including the native 90° nonidentity pose. The source-image pixel → world ray → source-image pixel roundtrip's maximum measured absolute error was **0.00006103515625 px**, within the original stated `0.003 px` tolerance.
+
+The full original output, including 18 input/camera/world/output pixel IEEE754 f32 bit sequences, is retained in `native-addimage-rosette-forward.json`. Compared to checkpoint246, this additionally dynamically executes the original **forward rosette `+0x98`** on cameras and pose matrices actually inserted by the original AddImage first-frame code. This establishes both rosette projection directions and their selected-camera relationship on controlled synthetic sources; it does not establish physical capture/source image ownership.
+
+All GitHub Actions were executed only in public `Persie0/Playground`, using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN` and a hash-pinned original GCam APK/ELF. Source changes after the tested revision consist of this research note and the retained exact JSON oracle; the executed native probe is unchanged.
 
 ## Still open
 
