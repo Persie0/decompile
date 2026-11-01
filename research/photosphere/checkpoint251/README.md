@@ -57,10 +57,52 @@ private `PhotosphereCleanroom` or `decompile` repositories.
 
 ## Status and next work
 
-Probe and validator are implemented; **the checkpoint251 ARM64 probe
-has not yet been executed**. Once native output fixtures are verified,
-compare actual sorted feature permutations and all 30 bin boundaries
-with Rust's `native_latitude_sort` and `latitude_bin_ranges`, keeping
-Bionic libm results and device-specific camera correction as separate
-parity boundaries. Final matching/RANSAC/refit, seams and rendered
-panorama output remain open.
+Original ARM64 execution and both controlled cases passed. The next
+step is to add a Rust fixture regression for exactly the recorded
+9-/47-feature permutations and all 30 bin boundaries, while
+separately tracking Bionic libm and actual camera calibration.
+Matching/RANSAC/refit, seams and rendered panorama output remain open.
+
+
+## Original ARM64 result — validated
+
+[Public Playground native run #41342678849](https://github.com/Persie0/Playground/actions/runs/41342678849)
+**PASSED** exact original APK/ELF checks, the original native feature
+extractor/converter, the new caller-owned native matcher output
+inspection, the independent vector/hash/ownership validator, and
+checkpoint249 descriptor/world-ray/pose replay.
+The first run #41342482170 also passed the original parser and emitted
+the same exact native permutations/boundaries, but failed a **CI-only**
+marker parser that still looked for `CHECKPOINT250`; that script was
+fixed for the successful run. Source commit
+`4df5f68a0385906cb39ad498d83e723849e31da9`.
+
+Both native output vectors contain **three caller-owned 48-byte level
+records**. For 96×72 source, native level 0 retains 9 × 64-byte
+records (576 bytes); for 128×96, 47 × 64 bytes (3008 bytes).
+Level 1/2 feature vectors are empty. Every level has exactly
+**30 signed int32 inclusive bin-boundary entries**, with all -1 for
+empty levels. Every retained level-0 descriptor and f32 coordinate
+reorders an existing original converter record with full exact match;
+no records are added, lost, or substituted.
+
+The 9-feature conversion-index permutation is:
+`[3,6,0,2,7,4,5,8,1]`.
+The 47-feature permutation and all 30 boundaries are archived in
+`native-matcher-output-compact.json`. They also match an independent
+reconstruction using the original imported `atan2f` output f32 words,
+statically recovered double-precision latitude key expression, and
+the original strict ascending threshold-bin arithmetic. Since the
+imported libm is an explicit host shim, this does not prove native
+**Bionic** rounding parity.
+
+The unabridged native JSON SHA256 is
+`26a3c606a95ba19f44a56fa74c2f4e1f9d6a199fd7bed01b94e13282710c9f12`,
+saved in the public run artifact
+`checkpoint251-native-retained-vectors` (14-day retention).
+The compact fixture preserves original observed permutations and
+boundaries separately from *reconstructed* key bits.
+
+This checkpoint establishes original feature output ordering and bins
+on the controlled source images, not multi-frame matching, refit,
+correction, seams or device-level output.
