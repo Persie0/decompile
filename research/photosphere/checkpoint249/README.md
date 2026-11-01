@@ -31,12 +31,21 @@ address 0. Original checkpoint220 research independently traced
 `atan2f(world_y,horizontal)`, then the native vertical spherical key
 used to sort features.
 
-The probe now explicitly supplies the original **imported hypotf**
+The probe explicitly supplies the original **imported hypotf**
 `0x3fbc60` using host `math.hypot` rounded to f32, recording all
 input/output bit patterns; this is a **host-libm shim**, not verified
 Android/Bionic float-bit parity. The prior imported `atan2f` remains
 an explicit host shim. Original feature detector, converter, selected
 rosette camera and world-vector calculations are **not stubbed**.
+
+**Important correction:** The first successful test had only a
+zero-allocated nine-word input pose, despite claiming an identity pose.
+This collapsed **all 56 native feature world rays to zero**, making the
+result invalid as a world-ray parity oracle. The corrected probe writes
+all nine original ABI pose words as an actual 3x3 identity matrix,
+verifies both original rosette children copied those bits, requires one
+`hypotf` call per converted feature, and rejects zero or nonfinite
+world-ray magnitudes. The detector and descriptors were unaffected.
 
 ## Controlled inputs and validation
 
@@ -51,7 +60,17 @@ successfully returning to original `AddImage`.
 [Public Playground native workflow](https://github.com/Persie0/Playground/actions/workflows/photosphere-checkpoint249-addimage-extractor-return.yml)
 executes the exact original APK/ELF through a pinned research revision
 and checks these counts and the saved checkpoint 248 oracle. Native
-run success is **not claimed until this workflow passes**.
+**corrected** public run [#41337005602](https://github.com/Persie0/Playground/actions/runs/41337005602)
+**PASSED** the pinned ELF/APK checks, all native extractor/converter
+checks, all 56 checkpoint248 descriptor matches and the nonzero identity
+pose checks. The run archived the exact corrected
+`native-addimage-wrapper-return-oracle.json` fixture in this branch.
+For the 9-feature case, imported `hypotf` inputs were nonzero with
+result magnitudes from approximately 1.00049 to 1.01865; the
+47-feature case ranged from approximately 1.00001 to 1.04829.
+Both rosettes retained the specified 3x3 identity pose. The stored
+`original_wrapper_return_w0` is 2048 and is **not** interpreted here
+as a success status.
 
 GitHub Actions are restricted to **public `Persie0/Playground`** with
 `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`,
