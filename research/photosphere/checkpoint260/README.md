@@ -57,3 +57,40 @@ liblightcycle.so SHA256
 Validate exclusively in public `Persie0/Playground` with
 `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`
 and single-use path-filtered workflow. Never use private Actions.
+
+
+## Verified original execution
+
+[Public pinned original ARM64 Playground #41361798390](https://github.com/Persie0/Playground/actions/runs/41361798390)
+**PASSED** actual two-source AddImage and configured
+`0x120600` original high-level matcher, with 5/7 original
+matches taking the `0x12070c` shortfall branch and 25/7
+taking the qualifying `0x1208a0` branch.
+
+The qualifying case executed real native `0x127bac`
+preprocessing, producing two different 300-byte
+(25 × 12-byte XYZ) original native ray vectors before
+the true `0x30f860` callsite `0x120914`.
+Their actual original SHA256 fingerprints are:
+
+- Source native vector:
+  `ce66adbcdef882f06347910e8e8076f674cdebb68a724978b710210986a7ddf4`
+- Target native vector:
+  `056d5ce2295a43df7316a7edd4c89e00580e9e54c220ac4840ab66b985ae75eb`
+
+The first original rays are
+`[0.13613248,0.15490937,-1]` versus
+`[0.12674403,0.15490937,-1]` in target, consistent
+with the one-pixel shifted synthetic input. The native
+estimator ABI uses two 3-pointer vector owners, native
+options `x2=config+4`, `w3=1`, and output pointers
+`x4..x6`. The complete original vector contents
+and exact binary32 words are preserved in original
+Playground run artifact
+`checkpoint260-original-robust-ray-inputs`.
+The compact native ownership/digests and ABI are
+archived as `native-original-robust-ray-inputs-compact.json`.
+
+**The actual robust estimator `0x30f860` was NOT
+entered.** Sampling, model selection/refit, inlier
+mask and registration acceptance remain unverified.
