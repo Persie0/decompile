@@ -41,7 +41,7 @@ def run(path):
         totals=[]
         for index, level in enumerate(second["original_matcher_output"]["levels"]):
             conv=second["original_converter_features"][index]
-            assert conv["level"]==index
+            # The shared hook labels converter callbacks globally: first\n            # extraction levels 0..2, second extraction callbacks 3..5.\n            # The native second output vector itself is indexed 0..2.\n            assert conv["level"]==index+3
             assert level["native_converter_count"]==conv["count"]
             assert level["output_bin_boundary_vector"]["byte_count"]==120
             bins=level["candidate_boundaries_i32"]
