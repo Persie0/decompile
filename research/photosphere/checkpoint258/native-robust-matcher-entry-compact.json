@@ -1,0 +1,55 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "native_run": "https://github.com/Persie0/Playground/actions/runs/41360217265",
+  "original_robust_config_constructor": "0x11d0f0",
+  "original_factory_entry": "0x11c8f0",
+  "original_factory_allocation_bytes": 200,
+  "original_config_words_u32_first8": [
+    35,
+    550,
+    5000,
+    7,
+    150,
+    1016940142,
+    1851879948,
+    6513011
+  ],
+  "original_point_row_cap": 35,
+  "scope": "Original robust config constructed by 0x11d0f0; actual second AddImage entered real higher-level matcher 0x120600 and original 0x1263f0. Raw original match vectors captured at 0x1206e4 BEFORE subsequent original RANSAC/refit. Synthetic first-frame graph incomplete, host Bionic libm.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "width": 96,
+      "height": 72,
+      "matcher_image_index_current": 1,
+      "matcher_image_index_other": 0,
+      "original_overlap_gate_0x316a40_result": 1,
+      "original_robust_matcher_called": true,
+      "original_robust_matcher_entry": "0x120600",
+      "original_low_level_matcher_entry": "0x1263f0",
+      "original_robust_matcher_capture": "0x1206e4",
+      "original_native_raw_match_count": 5,
+      "original_native_raw_match_stride": 20,
+      "original_raw_match_bytes_sha256": "175fd28d7fc78acf3a0a5bad11792976c30412ce101008fb3b9e9a107955dc29",
+      "exactly_same_raw_records_as_original_checkpoint254": true,
+      "original_ransac_refit_executed": false
+    },
+    {
+      "name": "noise_128x96_first",
+      "width": 128,
+      "height": 96,
+      "matcher_image_index_current": 1,
+      "matcher_image_index_other": 0,
+      "original_overlap_gate_0x316a40_result": 1,
+      "original_robust_matcher_called": true,
+      "original_robust_matcher_entry": "0x120600",
+      "original_low_level_matcher_entry": "0x1263f0",
+      "original_robust_matcher_capture": "0x1206e4",
+      "original_native_raw_match_count": 25,
+      "original_native_raw_match_stride": 20,
+      "original_raw_match_bytes_sha256": "6c4a5cdf1f6a2c8c5c92f3cc21f4ede5fc19e3e6378e0de1af4be28c4c630c9e",
+      "exactly_same_raw_records_as_original_checkpoint254": true,
+      "original_ransac_refit_executed": false
+    }
+  ]
+}
