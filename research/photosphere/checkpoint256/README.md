@@ -54,3 +54,53 @@ Only run GitHub Actions via the public `Persie0/Playground`
 repository, with token
 `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`;
 never on private repositories.
+
+
+## Verified original ARM64 execution — completed
+
+[Public native Playground run #41357882432](https://github.com/Persie0/Playground/actions/runs/41357882432)
+**PASSED** exact original APK/ELF checks and two real original
+`AlignmentEstimator::AddImage` calls on the *same retained estimator*.
+Both calls entered `0x11d570` and reached original native 3-level
+feature-wrapper return `0x11d9cc`. The second image used independent
+`pixel_at(x+1,y)` pixels.
+
+| Native state | 96×72 | 128×96 |
+| --- | ---: | ---: |
+| First native FAST detector counts per level | 138/31/3 | 233/55/6 |
+| Second native FAST detector counts per level | 141/32/4 | 232/55/7 |
+| First original 64-byte descriptors | 9 | 47 |
+| Second original 64-byte descriptors | 9 | 47 |
+| Original estimator-owned feature records | 2 | 2 |
+| Original image-provider counts/appends (both) | 2/2 | 2/2 |
+| Native cameras in *each* StandardRosette | 2 | 2 |
+| Native 9-f32 pose records in *each* StandardRosette | 2 | 2 |
+
+The original second-image native converter descriptor bytes,
+XY/direction bit patterns, native sorted feature permutation
+and all 30 original bin boundaries were captured and compared
+to a separately executed checkpoint254 shifted-source oracle.
+The compact archive `native-second-addimage-compact.json`
+contains deterministic FNV64 fingerprints of the 16 original
+binary32 feature words + 64 descriptor bytes **per feature**,
+original sorted permutations, bin boundaries and camera words.
+The full original JSON (~800 KiB), stderr, and validator output
+are archived in the public Playground artifact
+`checkpoint256-original-second-addimage`.
+
+The early experiments failed *probe assertions*, not native code:
+[run 41357058458](https://github.com/Persie0/Playground/actions/runs/41357058458)
+incorrectly assumed the new native owner is the first slot;
+[run 41357219318](https://github.com/Persie0/Playground/actions/runs/41357219318)
+read callbacks at offsets 6..8 after the probe reset its baseline
+lists to the initial three callbacks; and
+[run 41357442385](https://github.com/Persie0/Playground/actions/runs/41357442385)
+failed a checkpoint251 first-frame validator after recording *both*
+feature lists in the same top-level observation. All were corrected,
+and native original execution/validation passed in run 41357882432.
+
+**Strict boundary:** the second actual AddImage is stopped
+immediately after feature wrapper return at `0x11d9cc`.
+Original estimator higher-level matcher `0x120600`,
+RANSAC random sampling, model acceptance/refit and original
+camera correction/seam/device output remain unexecuted.
