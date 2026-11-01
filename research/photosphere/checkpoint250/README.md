@@ -109,11 +109,13 @@ output parity is inferred from this result.
 
 ## What remains pending
 
-This checkpoint adds an experiment; **the new probe was executed and its retained-memory assertions passed**. Do not merge or port opaque nested-vector layouts as
-production behavior until their element sizes and original identities
-are verified. The next step is to execute this probe, confirm which
-nested vector contains sorted features and 30 latitude-bin boundaries,
-and compare full native matcher inputs/selection order against Rust.
+The original ARM64 probe and structural validator **passed** on public
+Playground CI. The extractor's three temporary vectors are empty after
+the wrapper swaps them into its caller-provided output. Do not port
+the opaque level record layout as production behavior yet. The next
+experiment must snapshot `x4`'s three 48-byte destination records,
+determine their concrete feature and 30-bin vector element sizes, and
+compare original sorted matcher inputs against the Rust implementation.
 Camera calibration/correction, actual multi-image matching/refit, seam
 provenance, real device pixels and output encoder still require separate
 verification.
