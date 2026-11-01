@@ -505,9 +505,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 second_addimage["native_wrapper_args"] = dict(
                     observed["original_feature_wrapper_args"])
                 second_addimage["original_detector_level_counts"] = observed[
-                    "native_detector_level_counts"][6:]
+                    "native_detector_level_counts"][3:]
                 second_addimage["original_converter_features"] = observed[
-                    "native_converter_features"][6:]
+                    "native_converter_features"][3:]
                 assert len(second_addimage["original_converter_features"])==3
                 second_addimage["original_sorted_output"]=capture_original_caller_output(
                     vm, observed["original_feature_wrapper_args"]["x4"],
