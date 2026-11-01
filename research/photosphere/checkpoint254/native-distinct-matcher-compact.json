@@ -1,0 +1,1941 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_original_native_run": "https://github.com/Persie0/Playground/actions/runs/41353083787",
+  "scope": "Two independently byte-backed original ARM64 0x126188 extractor outputs on x and x+1 synthetic noise. Identical 62-degree rosette/index0; native 0x1263f0 matcher both directions. Imported libm shims; not two-camera AddImage or RANSAC.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "dimensions": [
+        96,
+        72
+      ],
+      "first_original_features": [
+        {
+          "xy_bits": [
+            1107296256,
+            1107558400
+          ],
+          "direction_bits": [
+            3206455554,
+            1061744147
+          ],
+          "descriptor_hex": "3e6a874580ba9d216a30803ec1cf713087548062a49d7154b287c1623045ffc89dde6a6ab2ff8eba78c130215bec30955b87286a54f4800095f471c88ed7ab71"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1109917696
+          ],
+          "direction_bits": [
+            3210603923,
+            1056913308
+          ],
+          "descriptor_hex": "6a31553f55a35c809c9c8e146355dd2a71c0632a462a9caa80c06a95956a78558e958095958055b2552238d5ddaaffeb7878ebff228787e48e144dcec7005cc7"
+        },
+        {
+          "xy_bits": [
+            1110704128,
+            1108082688
+          ],
+          "direction_bits": [
+            1042265255,
+            3212631561
+          ],
+          "descriptor_hex": "a9793ab0b01772c5e82c6bdadaa9da48564848fdfdffe825419b648d8d25798d419b648d8d25798d109ba9b0b05679b76b5da28080337279b0004fb7b7802579"
+        },
+        {
+          "xy_bits": [
+            1108869120,
+            1106247680
+          ],
+          "direction_bits": [
+            1062144339,
+            3205927531
+          ],
+          "descriptor_hex": "0080f4546a28875b9530ec5b2130c178ba8effb26a6ade9dc8ff453062c187b254719da4628054873071cfc13e80306a219dba8045876a3e5b626aabbabad7e5"
+        },
+        {
+          "xy_bits": [
+            1115422720,
+            1108869120
+          ],
+          "direction_bits": [
+            3207922930,
+            1060439282
+          ],
+          "descriptor_hex": "2cc54841865d00a9115d80a26b41269bb0726b6456ff729486bea22c33b772d9c5d3793a79fc7933a9a2795d41b0be483a4fffcc728d4f64b7ff94be6b8dd9a2"
+        },
+        {
+          "xy_bits": [
+            1107820544,
+            1108869120
+          ],
+          "direction_bits": [
+            1057832589,
+            1062568519
+          ],
+          "descriptor_hex": "537180804c9687809dbba5c28078353dd11f96625a359687691f18acac26b3cac28753acac3d8769b387d9e7ffe0692ed1d178d162e7c24c96c209008e87622e"
+        },
+        {
+          "xy_bits": [
+            1112276992,
+            1107558400
+          ],
+          "direction_bits": [
+            3206579120,
+            3209129295
+          ],
+          "descriptor_hex": "38efa7e8a08080e85f4b2a6c38655fff9358243152baad8d725f936c6cfc86315265adc19345ffdb0aa079b49a31a7586cad453e5f5f6524fcad807979b46531"
+        },
+        {
+          "xy_bits": [
+            1113849856,
+            1108344832
+          ],
+          "direction_bits": [
+            3210770120,
+            3203805106
+          ],
+          "descriptor_hex": "61009e7878424a698f70ff70ccffcc9e429e593380ff967087242c3b3b42699661bdad3b3b619e708778878080b5ff78698fe3cc9e529e3bcc529eb53b8fffff"
+        },
+        {
+          "xy_bits": [
+            1109131264,
+            1109393408
+          ],
+          "direction_bits": [
+            3207922931,
+            1060439283
+          ],
+          "descriptor_hex": "802d80bd6b9b00568d348da96b2d48e74f79348080946b4fb7797972d2d9803b9b8d26e7a95db0fb111f26cbc41886d9c44f8080a20b5dc479d28da9bdb772ee"
+        }
+      ],
+      "second_original_features": [
+        {
+          "xy_bits": [
+            1106771968,
+            1107558400
+          ],
+          "direction_bits": [
+            1056835052,
+            3210626350
+          ],
+          "descriptor_hex": "1800b0cb86e0d28db02df5e0726b5d9b8d9bff72262d64a9fceeb764644f1f4864a234646472a27279945d4fb7c572ee72cb9b3a646b9beebe799b79346b4134"
+        },
+        {
+          "xy_bits": [
+            1111752704,
+            1109917696
+          ],
+          "direction_bits": [
+            3211101717,
+            1055048232
+          ],
+          "descriptor_hex": "554e395578b85caaaa95a3166363cd0771bf802b5c5cc6aa95b17180804e785595a38e80808047b1472b4ee9e2aaf0f08078ffff24aac6f8951d6adbaa0f63cd"
+        },
+        {
+          "xy_bits": [
+            1110441984,
+            1108082688
+          ],
+          "direction_bits": [
+            3193107561,
+            3212476989
+          ],
+          "descriptor_hex": "b9e4ff5c46abc70d78635c4de4ab225c5414295cf9eb95ab5c8e808e8e4dff6a3895b28e8e29781b54b9c0c7a3545c9500ab6a95316ab2805487dd71715c71d6"
+        },
+        {
+          "xy_bits": [
+            1108606976,
+            1106247680
+          ],
+          "direction_bits": [
+            1064124104,
+            3200277611
+          ],
+          "descriptor_hex": "b1aa712a1cdc71d563e37123718771f22a9cb98087b9789c8eff635c5c716a6aebffa35c5c387838556395c79c4eaa71633171b97871e3dc001caa9cc0958eff"
+        },
+        {
+          "xy_bits": [
+            1115160576,
+            1108869120
+          ],
+          "direction_bits": [
+            1030784641,
+            1065324265
+          ],
+          "descriptor_hex": "3291af80803e80bb9dc1bb50509744d3a9b57a7a7a91685c626e44020285fd26626e44020285fd26a3b562f7f79d6ea3918b6ec7c762afd3c7eb7a5c5c4a32bb"
+        },
+        {
+          "xy_bits": [
+            1107558400,
+            1108869120
+          ],
+          "direction_bits": [
+            1049296084,
+            1064723226
+          ],
+          "descriptor_hex": "3a689e706187a670a6dc80c5686842689714975942519797511b14b5b523c5b5bd6868b5b54a8f80bda6e4ebfff35923c5cd59ae87ebb559aeb50004ae805959"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1107558400
+          ],
+          "direction_bits": [
+            3206125977,
+            3209481420
+          ],
+          "descriptor_hex": "36ffbce4c98072f15e4a436b656551ff9465222957b5aeae7243a88665f8a12f794abcb59457fee407ae79c9a836b5725e94725172516529e4c2797972b57251"
+        },
+        {
+          "xy_bits": [
+            1113587712,
+            1108344832
+          ],
+          "direction_bits": [
+            3212155130,
+            3197138971
+          ],
+          "descriptor_hex": "5c006a78711b464db26aff8eaae4c0953f9c6a4d78ff8e6a804d2a313171718087aab9313163955c6a5580957195f99c5c87d5d5a363b238a380aab93f71fff9"
+        },
+        {
+          "xy_bits": [
+            1108869120,
+            1109393408
+          ],
+          "direction_bits": [
+            3208562723,
+            1059762962
+          ],
+          "descriptor_hex": "9a148db56586005e802f8db56b2857f15765519486794a57b5797257ddd77951798d3dff8d80a1e414222fd0a122bcdd8d5e659aa1005ec280d086aebca85ef8"
+        }
+      ],
+      "first_native_sorted_converter_indices": [
+        3,
+        6,
+        0,
+        2,
+        7,
+        4,
+        5,
+        8,
+        1
+      ],
+      "second_native_sorted_converter_indices": [
+        3,
+        6,
+        0,
+        2,
+        7,
+        4,
+        5,
+        8,
+        1
+      ],
+      "first_native_boundaries_i32": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "second_native_boundaries_i32": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        3,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "original_bidirectional_matches_u32": [
+        [
+          [
+            1112276992,
+            1107558400,
+            1112014848,
+            1107558400,
+            1184882688
+          ],
+          [
+            1113849856,
+            1108344832,
+            1113587712,
+            1108344832,
+            1189312512
+          ],
+          [
+            1107820544,
+            1108869120,
+            1107558400,
+            1108869120,
+            1188777984
+          ],
+          [
+            1109131264,
+            1109393408,
+            1108869120,
+            1109393408,
+            1186112512
+          ],
+          [
+            1112014848,
+            1109917696,
+            1111752704,
+            1109917696,
+            1188550656
+          ]
+        ],
+        [
+          [
+            1112014848,
+            1107558400,
+            1112276992,
+            1107558400,
+            1184882688
+          ],
+          [
+            1113587712,
+            1108344832,
+            1113849856,
+            1108344832,
+            1189312512
+          ],
+          [
+            1107558400,
+            1108869120,
+            1107820544,
+            1108869120,
+            1188777984
+          ],
+          [
+            1108869120,
+            1109393408,
+            1109131264,
+            1109393408,
+            1186112512
+          ],
+          [
+            1111752704,
+            1109917696,
+            1112014848,
+            1109917696,
+            1188550656
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "noise_128x96_first",
+      "dimensions": [
+        128,
+        96
+      ],
+      "first_original_features": [
+        {
+          "xy_bits": [
+            1107296256,
+            1107558400
+          ],
+          "direction_bits": [
+            3206455554,
+            1061744147
+          ],
+          "descriptor_hex": "3e6a874580ba9d216a30803ec1cf713087548062a49d7154b287c1623045ffc89dde6a6ab2ff8eba78c130215bec30955b87286a54f4800095f471c88ed7ab71"
+        },
+        {
+          "xy_bits": [
+            1109917696,
+            1110704128
+          ],
+          "direction_bits": [
+            1051497672,
+            3211855039
+          ],
+          "descriptor_hex": "9be1be8d5db7be8da2e17280029bbe86a9f6a9801ebe41797233a27979d3c5569464b07979ff1e10e1258df6336b72724f1e2564798d4fa9171094b7a9862c6b"
+        },
+        {
+          "xy_bits": [
+            1118830592,
+            1114636288
+          ],
+          "direction_bits": [
+            3196275560,
+            3212275860
+          ],
+          "descriptor_hex": "78b278b2d6c1ab632921544dfa8780781a46461aec87716a3e5b007878309c545b0cc87878953771cfcfabecb2cf804d87deabe5cfb23063cfecc19c959578c1"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1109917696
+          ],
+          "direction_bits": [
+            3210603923,
+            1056913308
+          ],
+          "descriptor_hex": "6a31553f55a35c809c9c8e146355dd2a71c0632a462a9caa80c06a95956a78558e958095958055b2552238d5ddaaffeb7878ebff228787e48e144dcec7005cc7"
+        },
+        {
+          "xy_bits": [
+            1117913088,
+            1114636288
+          ],
+          "direction_bits": [
+            1057120987,
+            3210497729
+          ],
+          "descriptor_hex": "c79f6068cf788fffcf7870609f5878e770f7785828385087708f18878770383858086887875028b74800ffa778a787b7308f9fdfc78760af4870c79f8f9787ff"
+        },
+        {
+          "xy_bits": [
+            1115422720,
+            1110704128
+          ],
+          "direction_bits": [
+            1063738205,
+            1054551587
+          ],
+          "descriptor_hex": "2e3b8cd78cc4c4ab92b8ddbe7373796dff676d795a3b8667b88660eaea002e28d74e79eaea67548c988cb1ddb1abf041804e47356d548c09674e79a5be8c9215"
+        },
+        {
+          "xy_bits": [
+            1110179840,
+            1114898432
+          ],
+          "direction_bits": [
+            1064526601,
+            1050589958
+          ],
+          "descriptor_hex": "8db6afafafb63b8d200b79a28dafc45da9565d5000046bbd50af8064647249e627f4c46464ff6ba2729bd2cbd2e6273bb656349b9baf64863b8642f4796b3b94"
+        },
+        {
+          "xy_bits": [
+            1119748096,
+            1107558400
+          ],
+          "direction_bits": [
+            1055837487,
+            1063416607
+          ],
+          "descriptor_hex": "871da5cb69cbd3967869c38f708007cb341d87872c610070f1000061615a788f52878f6161a580c3b478a5d3b44b787069dabcc3b478adb496e98f80616978ff"
+        },
+        {
+          "xy_bits": [
+            1110704128,
+            1108082688
+          ],
+          "direction_bits": [
+            1042265255,
+            3212631561
+          ],
+          "descriptor_hex": "a9793ab0b01772c5e82c6bdadaa9da48564848fdfdffe825419b648d8d25798d419b648d8d25798d109ba9b0b05679b76b5da28080337279b0004fb7b7802579"
+        },
+        {
+          "xy_bits": [
+            1113587712,
+            1110704128
+          ],
+          "direction_bits": [
+            1064792212,
+            1048791912
+          ],
+          "descriptor_hex": "79cbafff42afb679008d86df8672c4a98db686bd503494a2edff6434342da25daf5d8034346b4956d9cb72a2ed5d5d4994565634af64f43479644226cb499419"
+        },
+        {
+          "xy_bits": [
+            1108344832,
+            1113849856
+          ],
+          "direction_bits": [
+            1064254103,
+            1052132613
+          ],
+          "descriptor_hex": "b385b98b7a2f245d963bb3ad7ab952742413a8916eb3f86eb3696307072f9c4063db8b070780c4e140cab374ffa27a6980e7d0b9e1745d35c4694c9cb3576991"
+        },
+        {
+          "xy_bits": [
+            1119223808,
+            1111490560
+          ],
+          "direction_bits": [
+            1046888850,
+            1064923572
+          ],
+          "descriptor_hex": "5e5ef00093934472e9ae651c9a5ec2f06c868686aed5bbae37c8bbcfcfc879861c5893cfcfbb72793786a1e99a8d658d8d65306c005e3d9a65fdd58d3d3d1630"
+        },
+        {
+          "xy_bits": [
+            1120010240,
+            1115815936
+          ],
+          "direction_bits": [
+            1051472968,
+            1064375807
+          ],
+          "descriptor_hex": "1ab687ece5e5879780d5b6f49fd570873a70781a7068599f9f2a324141593a3270ff9f4141493a7880877049511a2260aec5c5b687b6f46878b69fc5c5702249"
+        },
+        {
+          "xy_bits": [
+            1117519872,
+            1106771968
+          ],
+          "direction_bits": [
+            1040057836,
+            3212707308
+          ],
+          "descriptor_hex": "bed6e6cece60e64878af875858a75041be97008080501119608f8f686880488f608f8f686880488f48a797afaf50685850c6d6ffff29b768de879fafaf704800"
+        },
+        {
+          "xy_bits": [
+            1116733440,
+            1111490560
+          ],
+          "direction_bits": [
+            1061720910,
+            3206484921
+          ],
+          "descriptor_hex": "d0de809dd78762ba544c6a5b45876ac86237783ebaab3754288e5b2871fb712f71ab80d76ab32821c1e6ed8e6aff4c5b95d0a4951937629d78d7e6a400548037"
+        },
+        {
+          "xy_bits": [
+            1116995584,
+            1109655552
+          ],
+          "direction_bits": [
+            3206070659,
+            3209522732
+          ],
+          "descriptor_hex": "80d4cde2aa8e394ec6e2a3e9805c786a78a3958ed42b405c9c001d6a6a71b847c65539feb1f7aa879c80634e2b71396aff399c5c243255c65c4078639c7171ff"
+        },
+        {
+          "xy_bits": [
+            1115422720,
+            1115684864
+          ],
+          "direction_bits": [
+            3211613973,
+            1052763230
+          ],
+          "descriptor_hex": "a15e8051805e72f857652f143c2f4a6be49a51515e5794572f6b3c8d8d72b5945e3cc38d8d86946baef8aea8ffaebc8d86ffddc94a579aff005ec3d7ff86519a"
+        },
+        {
+          "xy_bits": [
+            1116602368,
+            1113849856
+          ],
+          "direction_bits": [
+            3212807913,
+            1030784641
+          ],
+          "descriptor_hex": "9a9ad0ebeb2fd7791b86bcbcbc655e72864ac95757368d5e5eaf6b3c3c655ebc5eaf6b3c3c655ebc00eba1434394949a2f36575e5ed7ff5e6bbc86ffffd0a872"
+        },
+        {
+          "xy_bits": [
+            1117913088,
+            1109393408
+          ],
+          "direction_bits": [
+            1027789741,
+            1065334227
+          ],
+          "descriptor_hex": "3b61349e9eb5870e878f6152529e4aff1d4a4a00006178bc70b5bc9e9ebcea8070b5bc9e9ebcea80ad708fcbcbe2d3787834248080eaa5008f43788f8f701552"
+        },
+        {
+          "xy_bits": [
+            1108869120,
+            1106247680
+          ],
+          "direction_bits": [
+            1062144339,
+            3205927531
+          ],
+          "descriptor_hex": "0080f4546a28875b9530ec5b2130c178ba8effb26a6ade9dc8ff453062c187b254719da4628054873071cfc13e80306a219dba8045876a3e5b626aabbabad7e5"
+        },
+        {
+          "xy_bits": [
+            1118961664,
+            1109131264
+          ],
+          "direction_bits": [
+            1062488782,
+            1057952005
+          ],
+          "descriptor_hex": "00478731b1c6558e5c5c4771ce9cc6d5b1b187009580805c874795005c47710ea3bf87b1dcc6f887bf95d5ce805c8e8e71f19cbfbf8787802a1563006378c6bf"
+        },
+        {
+          "xy_bits": [
+            1115422720,
+            1108869120
+          ],
+          "direction_bits": [
+            3207922930,
+            1060439282
+          ],
+          "descriptor_hex": "2cc54841865d00a9115d80a26b41269bb0726b6456ff729486bea22c33b772d9c5d3793a79fc7933a9a2795d41b0be483a4fffcc728d4f64b7ff94be6b8dd9a2"
+        },
+        {
+          "xy_bits": [
+            1108082688,
+            1112539136
+          ],
+          "direction_bits": [
+            3209287112,
+            3206379977
+          ],
+          "descriptor_hex": "6551a8c3ddff36224a36f1d0bcebbc656579a880576b65b58dd0571407ae001479c9a1bc9ab5bcc3796bddc379a1c3862f722222798665b57272861b4ac9b594"
+        },
+        {
+          "xy_bits": [
+            1117388800,
+            1113325568
+          ],
+          "direction_bits": [
+            1061090758,
+            3207233539
+          ],
+          "descriptor_hex": "72cbd8809bd186647957506b5d49866bff643b7942b6a83bdf2e8d5d2e72f4721972a880d16baf2e00bddfe68d6bfa506494cba294203b645779d1dfa2005780"
+        },
+        {
+          "xy_bits": [
+            1118568448,
+            1112539136
+          ],
+          "direction_bits": [
+            1064318785,
+            3199270987
+          ],
+          "descriptor_hex": "669f534c60b3a6ec799340793340b366ff808cbfa6cc6cace633799999bf6c8c9320ec99998c93066600b99fd29f13004c591393ccd9d9992040596cbfbfc653"
+        },
+        {
+          "xy_bits": [
+            1112276992,
+            1114636288
+          ],
+          "direction_bits": [
+            3211683309,
+            3199898253
+          ],
+          "descriptor_hex": "190c33536686ace05999467380a04cb9c65f4cb399a05f7926466cd3d3933fc63f734cd3d3ccf3a086a6a0ff6cb3e0b373735313535986b333ff99668ca60019"
+        },
+        {
+          "xy_bits": [
+            1114898432,
+            1112276992
+          ],
+          "direction_bits": [
+            1063821067,
+            3201680021
+          ],
+          "descriptor_hex": "72a9d2ff8d64b0ffb7b0b7ff86b0ff4194945d8064729b86798641a2a234346b6441b0a2a26b00942d18346bee5d1f808656cb86b05d4818a294be8664485d94"
+        },
+        {
+          "xy_bits": [
+            1117519872,
+            1111490560
+          ],
+          "direction_bits": [
+            1063849415,
+            1054072314
+          ],
+          "descriptor_hex": "86495e3c72505e9bd149a8e56464503c8d5e3c726bb63c796b492ed1d16b8d5750355ed1d18d0d00943cc380e58db6de6b2e79f2d7cadec3ffde35bc94c3c380"
+        },
+        {
+          "xy_bits": [
+            1115684864,
+            1113587712
+          ],
+          "direction_bits": [
+            3207922931,
+            3207922931
+          ],
+          "descriptor_hex": "b56b285e50c39a72d7a186354ad065c3de79577265798d5e86ca283c5794ff7265656baf43caafa8f2a8eba18080ebe54a286b35655eff8057212f50bcaf8d00"
+        },
+        {
+          "xy_bits": [
+            1116340224,
+            1108082688
+          ],
+          "direction_bits": [
+            1065275202,
+            1036338590
+          ],
+          "descriptor_hex": "68d7af8080de87c78f3858b7b7b7700180ff78212168407038c7bf5050a7684838c7bf5050a76848b75070383887c7d78797a70000e6a778f6afc768688fbf87"
+        },
+        {
+          "xy_bits": [
+            1113587712,
+            1112539136
+          ],
+          "direction_bits": [
+            1063142702,
+            3204318700
+          ],
+          "descriptor_hex": "6bffe479001bc3d757a1c9d7ae8680ffaeffae795780d7d086d0c379795e946572b53c79792f4a653c3c51a89ae4289a2f6b222fa857227980b59ac35e574351"
+        },
+        {
+          "xy_bits": [
+            1106771968,
+            1109655552
+          ],
+          "direction_bits": [
+            1062646062,
+            1057714288
+          ],
+          "descriptor_hex": "c59e78eb78788fa697a6614a049ed459688f80590c8fb54accae424a4a5978708fa6eb4a4aa62b51bd9ecce3ff7080ae70000c59dcff8fc5977887aebd972361"
+        },
+        {
+          "xy_bits": [
+            1118175232,
+            1115947008
+          ],
+          "direction_bits": [
+            1060439284,
+            1060439284
+          ],
+          "descriptor_hex": "b9d646b9716a6a1bff9c5c3f29d68e9595806a785c80eba36add4d388eabe4cfa3cf54632971c0955c7178ffe41400636a5c78806a78633f6371c7cfab381b38"
+        },
+        {
+          "xy_bits": [
+            1117257728,
+            1108344832
+          ],
+          "direction_bits": [
+            3210126397,
+            1057719387
+          ],
+          "descriptor_hex": "54c7ab46c7c078c06a9cc0959cddcfc0ffb24d00008e9cc73f7871878795e4955c9546878746cfc05c54465cb263a354a3800022f36a3071716a294df3b2543f"
+        },
+        {
+          "xy_bits": [
+            1112276992,
+            1111490560
+          ],
+          "direction_bits": [
+            3209510712,
+            3206086805
+          ],
+          "descriptor_hex": "b821344d86f866665a609f3ab89f99f199d8927373d8d2cb21602d5a53ff738c1a2747ac9f800060866060eb79276d929fb2863affcbd2b86da58c27994d4779"
+        },
+        {
+          "xy_bits": [
+            1113849856,
+            1109131264
+          ],
+          "direction_bits": [
+            3210770120,
+            3203805106
+          ],
+          "descriptor_hex": "61009e7878424a698f70ff70ccffcc9e429e593380ff967087242c3b3b42699661bdad3b3b619e708778878080b5ff78698fe3cc9e529e3bcc529eb53b8fffff"
+        },
+        {
+          "xy_bits": [
+            1112276992,
+            1108344832
+          ],
+          "direction_bits": [
+            3211480342,
+            1053405130
+          ],
+          "descriptor_hex": "0a56415d4f64b76b5d6ba986002cf572948079723356f5e748cccc7272565d86419b9b7272c58d8686418d48ffe764ffbe64b080b76b94e76b9b335de7250386"
+        },
+        {
+          "xy_bits": [
+            1119617024,
+            1109655552
+          ],
+          "direction_bits": [
+            3207922931,
+            3207922931
+          ],
+          "descriptor_hex": "b4ac71ca354b358ec3ca786200620f26808787c3c39df7718e8e5a80d2d996c387fecae1b487c3a50871445a009644875a8080960087b4b4d9ca9dd271445a5a"
+        },
+        {
+          "xy_bits": [
+            1108606976,
+            1108606976
+          ],
+          "direction_bits": [
+            3198086395,
+            1064524512
+          ],
+          "descriptor_hex": "7138873f95c0b28e7163466ac7d680298ec76a4695a33f38b2718e878795785c2229388787ebcf80303063ffc095c06a78955cfa3829c7ffeba395b91b058ef3"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1112801280
+          ],
+          "direction_bits": [
+            3208963146,
+            1059298625
+          ],
+          "descriptor_hex": "ae5e8d004a9a728d9a5e223dd6c922077272865e435e432f65c2c9722f4a72a8d69a51a1eaa1c280bcb50e79c9bca1a172940151b5d63d4a9aaea865e4f8d079"
+        },
+        {
+          "xy_bits": [
+            1114898432,
+            1107558400
+          ],
+          "direction_bits": [
+            3203370747,
+            3210887149
+          ],
+          "descriptor_hex": "b0a85f88d89077a00e80d8d8ffc8807700477737886790a8675f5f2f2f3fc0ff98476f2f2f88905757772777b890b8a86f4f674fd0f1e14f986f800ec8a84f77"
+        },
+        {
+          "xy_bits": [
+            1108082688,
+            1115422720
+          ],
+          "direction_bits": [
+            3207656439,
+            1060699918
+          ],
+          "descriptor_hex": "6b65c3ca722f4a721ad79a50a1eba1c31abcb50d79cabca17272940050b5d73c809aafa865e5f9d05ebcb5005eb52f79af80bc0daf5e1a808065796bbceb5780"
+        },
+        {
+          "xy_bits": [
+            1116209152,
+            1115947008
+          ],
+          "direction_bits": [
+            3212572978,
+            1043654508
+          ],
+          "descriptor_hex": "9cdcf12a2aea78c08778c0636363715547a35531314e5c2ab131386363d5c047b131386363d5c047f1713f95958e9c9531805cdcdcb85cffc05cffd5d54e7155"
+        },
+        {
+          "xy_bits": [
+            1119879168,
+            1114636288
+          ],
+          "direction_bits": [
+            1052349070,
+            3211696092
+          ],
+          "descriptor_hex": "d7bcbcd086725e578686ae51f2866b51a8795780223c943c794a6b000079806565224a0000c3a18679004a6b9aa8dd94c3a8d072c9d7a89aff9480c3868de4a8"
+        },
+        {
+          "xy_bits": [
+            1118175232,
+            1107558400
+          ],
+          "direction_bits": [
+            3207922931,
+            3207922931
+          ],
+          "descriptor_hex": "874c78d0c9dfa487dfb3c2df9de678535b69719d8e87d020533d9600116262698eacc24c2ffcacf578d896785b452069a469ff2f9653192787b35336715b9669"
+        },
+        {
+          "xy_bits": [
+            1110179840,
+            1112539136
+          ],
+          "direction_bits": [
+            1064953700,
+            1046356740
+          ],
+          "descriptor_hex": "e2c1a079442458523186bb9ac1db9a3103ad096c24a037798d6c00808079c886d5bb728080a08d5ffcceceff52796544d59ac1a737722a5f6565a7bb3765cedb"
+        },
+        {
+          "xy_bits": [
+            1113587712,
+            1115160576
+          ],
+          "direction_bits": [
+            3202457578,
+            1063636363
+          ],
+          "descriptor_hex": "5e29435edd79bc6bf1ae294ad0291baed0793672364a652280a872bcbc4a362900d0ddbcbc86513d5772c2a1fe866bae6bd0dd43a851578d8dd6fe6594a18665"
+        }
+      ],
+      "second_original_features": [
+        {
+          "xy_bits": [
+            1120141312,
+            1111752704
+          ],
+          "direction_bits": [
+            3206540291,
+            3209160452
+          ],
+          "descriptor_hex": "aaffa300311c3fb8c0a38e3f31557855ff958e8063061cdc80b8aa7171a363318e7878c0c7dcb88ec79cc0d5b1e387876a9587c795a3c05c3f55800e0e6a6355"
+        },
+        {
+          "xy_bits": [
+            1106771968,
+            1107558400
+          ],
+          "direction_bits": [
+            1056835052,
+            3210626350
+          ],
+          "descriptor_hex": "1800b0cb86e0d28db02df5e0726b5d9b8d9bff72262d64a9fceeb764644f1f4864a234646472a27279945d4fb7c572ee72cb9b3a646b9beebe799b79346b4134"
+        },
+        {
+          "xy_bits": [
+            1109655552,
+            1110704128
+          ],
+          "direction_bits": [
+            1056835053,
+            3210626352
+          ],
+          "descriptor_hex": "78e9bfaa47b8b187b8e28eb8009cb880a3e29c9c169c5c5c6a479c8e8ed4cd40b840a38e8ef0320ff04e71e9404e6a71550f1d638e9539a32b0880a3b887245c"
+        },
+        {
+          "xy_bits": [
+            1118699520,
+            1114636288
+          ],
+          "direction_bits": [
+            3187141468,
+            3212713483
+          ],
+          "descriptor_hex": "bbacc9787869c296873d53ffff44878e1878809d9d9d53782e020078783d623d2e020078783d623d8071a4b3b39d5bb380b3c9e7e7c2b3d89d78d8969669a469"
+        },
+        {
+          "xy_bits": [
+            1111752704,
+            1109917696
+          ],
+          "direction_bits": [
+            3211101717,
+            1055048232
+          ],
+          "descriptor_hex": "554e395578b85caaaa95a3166363cd0771bf802b5c5cc6aa95b17180804e785595a38e80808047b1472b4ee9e2aaf0f08078ffff24aac6f8951d6adbaa0f63cd"
+        },
+        {
+          "xy_bits": [
+            1117782016,
+            1114636288
+          ],
+          "direction_bits": [
+            1050798235,
+            3211975913
+          ],
+          "descriptor_hex": "d8a8675fb08888ffc8807790804f6fd06fd898473f272f806f771f888857573f47005788888000b04f00ffb88098b0981f67a0e8e0a057c07767b0b090a04fff"
+        },
+        {
+          "xy_bits": [
+            1115160576,
+            1110704128
+          ],
+          "direction_bits": [
+            1061793211,
+            1058909456
+          ],
+          "descriptor_hex": "ddf8518daeb54372299af15e80a13d6ba8a8ae51221b5e8dff4a5e5e653d4357ea6b79c2ddb5fe2fc2bc4aa8515e650ef1a13d3657b59a8d86725e5e8080d6a8"
+        },
+        {
+          "xy_bits": [
+            1109917696,
+            1114898432
+          ],
+          "direction_bits": [
+            1065094219,
+            1043545073
+          ],
+          "descriptor_hex": "ff38008e8e9c633131a36395958ed54d14c08e38383f8eff9cffc080808e6ace9cffc080808e6ace71236ad5d52a63638e71ce9595383f31b96a6a63636aaa46"
+        },
+        {
+          "xy_bits": [
+            1119617024,
+            1107558400
+          ],
+          "direction_bits": [
+            1056835052,
+            1063142702
+          ],
+          "descriptor_hex": "803bb5d387c4bc9e788fcc9670700dcc33159e693b610d96ff00007070808087528fb570708780b5cc70b5c4ad24786970d3b5d3c487a6d3a6ea8f59596180ff"
+        },
+        {
+          "xy_bits": [
+            1110441984,
+            1108082688
+          ],
+          "direction_bits": [
+            3193107561,
+            3212476989
+          ],
+          "descriptor_hex": "b9e4ff5c46abc70d78635c4de4ab225c5414295cf9eb95ab5c8e808e8e4dff6a3895b28e8e29781b54b9c0c7a3545c9500ab6a95316ab2805487dd71715c71d6"
+        },
+        {
+          "xy_bits": [
+            1113325568,
+            1110704128
+          ],
+          "direction_bits": [
+            3212721950,
+            1039092343
+          ],
+          "descriptor_hex": "374ff361615b253d435b43d4d4a455a4432500eded864f9eb0803755555b6dbcb0803755555b6dbcbc8c8cd4d4a4ffe79298559898a4bcc26d79aad4d4610667"
+        },
+        {
+          "xy_bits": [
+            1108082688,
+            1113849856
+          ],
+          "direction_bits": [
+            3212707308,
+            1040057836
+          ],
+          "descriptor_hex": "304c586363adc95280c496ffffd5d5ad4c8b7aadadb3bec99cc49603035d966e9cc49603035d966e256391adad2536cf2a6374a7a71f19c985be9c7a7ab880a2"
+        },
+        {
+          "xy_bits": [
+            1119092736,
+            1111490560
+          ],
+          "direction_bits": [
+            1050798235,
+            1064492265
+          ],
+          "descriptor_hex": "6679f900a6795373d9996613b966c6f253a69980b9c6b29313b2ccd2d2d273932080a6d2d2a66c734d86ace5996c798693532d600d6033868cffcc7953331333"
+        },
+        {
+          "xy_bits": [
+            1119879168,
+            1115815936
+          ],
+          "direction_bits": [
+            1053239127,
+            1064032002
+          ],
+          "descriptor_hex": "1da58ff1f1cb80a569cbc3e978bc8780525a690070698796a5342c5a5a6143349eff875a5a4334a5808f5a433c1d2c70b4dab4c38fbcff7080cb9edac35a254b"
+        },
+        {
+          "xy_bits": [
+            1117388800,
+            1106771968
+          ],
+          "direction_bits": [
+            1034028986,
+            3212784274
+          ],
+          "descriptor_hex": "ade2e2bcbc4bd35a70c38f6161bc615abcc30e52527834168f78ad7878875aa58f78ad7878875aa5349ea5c3c343693c43bce2ffff1d9e52cb8fa5b4b4785a00"
+        },
+        {
+          "xy_bits": [
+            1116602368,
+            1111490560
+          ],
+          "direction_bits": [
+            3206825967,
+            3208926713
+          ],
+          "descriptor_hex": "b0a2f579569b86e0e0e0b0be413a5d8dc586da9b1f64b08d1fa24fb0115686cc005da29bd38d5db7804f806bff645df5338d5d00645686b04f4172943386e78d"
+        },
+        {
+          "xy_bits": [
+            1116864512,
+            1109655552
+          ],
+          "direction_bits": [
+            3207068500,
+            3208719828
+          ],
+          "descriptor_hex": "78c0c7ddb98e4d54c0d6b2e48787636387c795a3c05c383f800d0d6a6354b24dc04d31ffc0ebce8095a35c463f6a6363ff5495631b2254b98729713fab8763ff"
+        },
+        {
+          "xy_bits": [
+            1115160576,
+            1115684864
+          ],
+          "direction_bits": [
+            3211683309,
+            1052414605
+          ],
+          "descriptor_hex": "a8519a72794386f85743000e283d366bebb5432f514a725151793d949465c9ae514aae9494798d519adda1b5e4a1c2869affe4a8364a9add0757bcc9c28051c9"
+        },
+        {
+          "xy_bits": [
+            1116471296,
+            1113849856
+          ],
+          "direction_bits": [
+            3211683309,
+            1052414605
+          ],
+          "descriptor_hex": "2e0b9bd8d1ed0019496449d1b6af2ed179b6a857803b50943b945034345d944264faa834345d57a8505d86493ba8d8d8af5d6b57c486868da8a8ededc4af6bd1"
+        },
+        {
+          "xy_bits": [
+            1117782016,
+            1109393408
+          ],
+          "direction_bits": [
+            1044959916,
+            1065027414
+          ],
+          "descriptor_hex": "544d549595a38729718e5c4d4d8046ff1b464d00006a879c6ac0a3a3a3c7d6786ac0a3a3a3c7d678ce54b2dddde4c7718e0d5c8787dda3058763638e8e63005c"
+        },
+        {
+          "xy_bits": [
+            1108606976,
+            1106247680
+          ],
+          "direction_bits": [
+            1064124104,
+            3200277611
+          ],
+          "descriptor_hex": "b1aa712a1cdc71d563e37123718771f22a9cb98087b9789c8eff635c5c716a6aebffa35c5c387838556395c79c4eaa71633171b97871e3dc001caa9cc0958eff"
+        },
+        {
+          "xy_bits": [
+            1118830592,
+            1109131264
+          ],
+          "direction_bits": [
+            1062204532,
+            1058360587
+          ],
+          "descriptor_hex": "0057862ebcb6578d64794979d1a1b6ca949b5700a8648049a8499b1a6443722894d180bccacaf98db6a8d7d7723c8d9472ec9ba8ca947979280064067972d7d7"
+        },
+        {
+          "xy_bits": [
+            1115160576,
+            1108869120
+          ],
+          "direction_bits": [
+            1030784641,
+            1065324265
+          ],
+          "descriptor_hex": "3291af80803e80bb9dc1bb50509744d3a9b57a7a7a91685c626e44020285fd26626e44020285fd26a3b562f7f79d6ea3918b6ec7c762afd3c7eb7a5c5c4a32bb"
+        },
+        {
+          "xy_bits": [
+            1107820544,
+            1112539136
+          ],
+          "direction_bits": [
+            3208948262,
+            3206800159
+          ],
+          "descriptor_hex": "794ca0a6e1ff322b524cdad4baf4c745457399b3595973c773cd791e00a0180b80d4869999b399a68c52ffc793a6d4a04c6c382b5f8073ad5f73861e59c7a0ad"
+        },
+        {
+          "xy_bits": [
+            1117257728,
+            1113325568
+          ],
+          "direction_bits": [
+            1060439283,
+            3207922931
+          ],
+          "descriptor_hex": "6ab1e378aac7714e804655633f4e8063ff554e6338b1ce63dc318e875c55eb6a1c63b987c063c03f06a3dce3a36aff466371c7b1950d315c8071c0d5c70d4ea3"
+        },
+        {
+          "xy_bits": [
+            1118437376,
+            1112539136
+          ],
+          "direction_bits": [
+            1064185662,
+            3199969562
+          ],
+          "descriptor_hex": "6586586558adc8fc809a52655f169a6cff9a8dbb9abb65bbce3779adadd56c5f8024efadad8693005810a0a0dbad2416445f1072bbcece8016448080cebbce4b"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1114636288
+          ],
+          "direction_bits": [
+            3212353862,
+            3195269208
+          ],
+          "descriptor_hex": "460c4c4c5f86b9b93f932c6c739959e7b37346a6adcd59794c4c59d3d37332b33f6c39d3d3daffcd6c9993ff86b3edc079867318524693a63fe0804c73991225"
+        },
+        {
+          "xy_bits": [
+            1114636288,
+            1112276992
+          ],
+          "direction_bits": [
+            1062609489,
+            3205254003
+          ],
+          "descriptor_hex": "8e87b8ffaa8795ffb1c6b1f180aaf84e87a355785c4e808e718047c6c65c2b805c5caac6c66300a33915074ee363156a8780b8aa9c784039b1aad49c6347558e"
+        },
+        {
+          "xy_bits": [
+            1117388800,
+            1111490560
+          ],
+          "direction_bits": [
+            1062773430,
+            1057515123
+          ],
+          "descriptor_hex": "715b6262695b6296c94cd1d86980442e8753095362a42e8062625bc2c2695b4c533d87c2c2a418099d4cc287e787c9d8962e78fde7c9d8c2ffdf27a471b3d878"
+        },
+        {
+          "xy_bits": [
+            1115422720,
+            1113587712
+          ],
+          "direction_bits": [
+            3210626350,
+            3204318700
+          ],
+          "descriptor_hex": "d1a1af804279a1b694af79132e50d18642a1052e35a18094af8da142429b806435f3bd4242b6df86005e577264a8afec86494979e5ffecd1795779a1a1bd5eaf"
+        },
+        {
+          "xy_bits": [
+            1116209152,
+            1108082688
+          ],
+          "direction_bits": [
+            1062535488,
+            1057882325
+          ],
+          "descriptor_hex": "acd1d1ca62a569879d8078a55aac35ac8e359d78445380c25a6900629635d1ca69ff71875387e8b496e0a5ac6200bb715a10bb53ac1f714b691fa5e88ed1e0e0"
+        },
+        {
+          "xy_bits": [
+            1119879168,
+            1109131264
+          ],
+          "direction_bits": [
+            3211718588,
+            3199716379
+          ],
+          "descriptor_hex": "8fffdbff87c42c1c0dbc70706970704a598f876969cc6159ad878fb5b5b5a696156987b5b5ccdbd33b2c3378bcbc78d3cc9659a6060096b58fdb9e3b1c4a9652"
+        },
+        {
+          "xy_bits": [
+            1113325568,
+            1112539136
+          ],
+          "direction_bits": [
+            3205533472,
+            1062422358
+          ],
+          "descriptor_hex": "af9b1335af57af79a8791a5ed849507986574957bda12e5749eca85772423557f394a14264b69b6bd820a1ffe5bdec80e5570c94ec808664bd8050afd1ca64a1"
+        },
+        {
+          "xy_bits": [
+            1106247680,
+            1109655552
+          ],
+          "direction_bits": [
+            1062986739,
+            1057167017
+          ],
+          "descriptor_hex": "e0a880ff4f98779077b047570077d83f77885f3f0790b04fc0b85f5f5f4f775fa8a8f85f5fb0475fb080a8e8ff4f98c057000f80f0ff88b0b898c8a8b0771777"
+        },
+        {
+          "xy_bits": [
+            1117126656,
+            1108344832
+          ],
+          "direction_bits": [
+            3202920534,
+            1063520504
+          ],
+          "descriptor_hex": "9e3d79ff926d5b9279735b3dcfaa80c95b498c613d00bcc9a4734ff9f91e2ac9860049f9f96d86aa3d306db66755cfaa8667f3c9aa6186b0b06767aa432a498c"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1111490560
+          ],
+          "direction_bits": [
+            3209980075,
+            3205424299
+          ],
+          "descriptor_hex": "a84a292f94e4805e51439a3daeb579c2a8d0b56b5edde4c92f5751513dff8da80e1543a19a9a074a947251e48d1b5179a8a18043ead0ddb565b59422a15e5e72"
+        },
+        {
+          "xy_bits": [
+            1113587712,
+            1109131264
+          ],
+          "direction_bits": [
+            3212155130,
+            3197138971
+          ],
+          "descriptor_hex": "5c006a78711b464db26aff8eaae4c0953f9c6a4d78ff8e6a804d2a313171718087aab9313163955c6a5580957195f99c5c87d5d5a363b238a380aab93f71fff9"
+        },
+        {
+          "xy_bits": [
+            1112014848,
+            1108344832
+          ],
+          "direction_bits": [
+            3212437348,
+            1046356740
+          ],
+          "descriptor_hex": "02805b694c87ac69534ca4780045f55b9680788e2769ffdf78d0c269695b698753a49d6969c28e787862ac5bfff553ffc253c269a496bafd78a44c78f52f19ac"
+        },
+        {
+          "xy_bits": [
+            1108344832,
+            1108606976
+          ],
+          "direction_bits": [
+            3197872935,
+            1064558968
+          ],
+          "descriptor_hex": "7941862ca9cca98064724880dac5802c86c55d6bb0a2413394808d7272a272722c33567272fdc564333a80ffa9b0be5d6b8080ff3a3abeffefa294be0925b0fd"
+        },
+        {
+          "xy_bits": [
+            1111752704,
+            1112801280
+          ],
+          "direction_bits": [
+            3208867144,
+            1059413112
+          ],
+          "descriptor_hex": "ac60800059869986ac662753e5b907148c8073465379465353d2cc734d4d7399fe867999d89fb279c59920b2d2a6d29f93990059b9df3a4da6b29f59f2ffb280"
+        },
+        {
+          "xy_bits": [
+            1114636288,
+            1107558400
+          ],
+          "direction_bits": [
+            3198578907,
+            3211925636
+          ],
+          "descriptor_hex": "aebe6068cda670872a80beb6ffec7860004197518078689f6060592a2a329fffbe41782a2a9f8f688f605151c587aebe9f3a8f68dde5ec709778b60bcdb66087"
+        },
+        {
+          "xy_bits": [
+            1107820544,
+            1115422720
+          ],
+          "direction_bits": [
+            3204318700,
+            1063142702
+          ],
+          "descriptor_hex": "0f30fde2866c4b653e58c89372933744588d934b02aed59a80a072444486cfae7293934444a0dc729ae90f7293f0ffae797902c1c165cfb4aea74bd53e238db4"
+        },
+        {
+          "xy_bits": [
+            1120010240,
+            1110441984
+          ],
+          "direction_bits": [
+            3211369014,
+            1053913031
+          ],
+          "descriptor_hex": "af949479ffb5e4ff28bc8d79728d869a728d3c72a179c32f50c9b5b5b56b2f2f7965c9b5b56b6550001bbca8bc9a07502f0d9a80a8eb5e79ff9a4ab580722fd0"
+        },
+        {
+          "xy_bits": [
+            1116078080,
+            1115947008
+          ],
+          "direction_bits": [
+            3211065646,
+            1055193390
+          ],
+          "descriptor_hex": "8f32aeae6013cdc6ae9f417032398060ddc61a491a392a68fc9f399f9f419fae4968709f9f7849393259b6be787880499fecaebe8059a649be8ff4f42a9fffec"
+        },
+        {
+          "xy_bits": [
+            1109917696,
+            1112539136
+          ],
+          "direction_bits": [
+            1064361472,
+            1051552932
+          ],
+          "descriptor_hex": "ecd3a6735f39533f1399b399c6ffa04c19a000531f86468c99590c99998cd380c6b98c9999997353ffc6d3ff3f734653b379a6a04c6c53595f80d3ac3f79b9cc"
+        },
+        {
+          "xy_bits": [
+            1119485952,
+            1113849856
+          ],
+          "direction_bits": [
+            3207084546,
+            3208705855
+          ],
+          "descriptor_hex": "bea2334f8d86b0b7da3a1748414880d380d33a645d86da80808610720933a29ba2dab7a9fd805da24880e8e8b7c54841dadacc8de1a2256b4f7225a956b7175d"
+        },
+        {
+          "xy_bits": [
+            1113325568,
+            1115160576
+          ],
+          "direction_bits": [
+            3207922931,
+            1060439283
+          ],
+          "descriptor_hex": "721056d3414872794f414fb79b254f3ae8a24f6b3a2c4f418d9b3a5db09464cc179bffe1b7e8794f4f028de879805dc57948a9ccc55d9bc59b799bccdabe4fcc"
+        }
+      ],
+      "first_native_sorted_converter_indices": [
+        19,
+        13,
+        40,
+        44,
+        0,
+        7,
+        29,
+        8,
+        33,
+        36,
+        38,
+        21,
+        35,
+        20,
+        18,
+        15,
+        37,
+        31,
+        3,
+        5,
+        9,
+        1,
+        11,
+        27,
+        34,
+        14,
+        26,
+        22,
+        24,
+        45,
+        30,
+        39,
+        23,
+        28,
+        10,
+        17,
+        43,
+        2,
+        4,
+        25,
+        6,
+        46,
+        41,
+        16,
+        12,
+        32,
+        42
+      ],
+      "second_native_sorted_converter_indices": [
+        20,
+        14,
+        40,
+        8,
+        1,
+        30,
+        9,
+        34,
+        37,
+        38,
+        22,
+        36,
+        21,
+        31,
+        19,
+        16,
+        33,
+        4,
+        42,
+        6,
+        10,
+        2,
+        12,
+        35,
+        28,
+        15,
+        0,
+        27,
+        23,
+        25,
+        44,
+        32,
+        39,
+        24,
+        29,
+        45,
+        11,
+        18,
+        3,
+        5,
+        26,
+        7,
+        46,
+        41,
+        17,
+        13,
+        43
+      ],
+      "first_native_boundaries_i32": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        9,
+        21,
+        35,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "second_native_boundaries_i32": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        -1,
+        8,
+        21,
+        37,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "original_bidirectional_matches_u32": [
+        [
+          [
+            1117519872,
+            1106771968,
+            1117388800,
+            1106771968,
+            1188986880
+          ],
+          [
+            1114898432,
+            1107558400,
+            1114636288,
+            1107558400,
+            1191206912
+          ],
+          [
+            1119748096,
+            1107558400,
+            1119617024,
+            1107558400,
+            1184586752
+          ],
+          [
+            1112276992,
+            1108344832,
+            1112014848,
+            1108344832,
+            1186511872
+          ],
+          [
+            1108606976,
+            1108606976,
+            1108344832,
+            1108606976,
+            1183853568
+          ],
+          [
+            1113849856,
+            1109131264,
+            1113587712,
+            1109131264,
+            1189312512
+          ],
+          [
+            1118961664,
+            1109131264,
+            1118830592,
+            1109131264,
+            1181957120
+          ],
+          [
+            1117913088,
+            1109393408,
+            1117782016,
+            1109393408,
+            1184928768
+          ],
+          [
+            1116995584,
+            1109655552,
+            1116864512,
+            1109655552,
+            1186351616
+          ],
+          [
+            1106771968,
+            1109655552,
+            1106247680,
+            1109655552,
+            1190843904
+          ],
+          [
+            1112014848,
+            1109917696,
+            1111752704,
+            1109917696,
+            1188550656
+          ],
+          [
+            1109917696,
+            1110704128,
+            1109655552,
+            1110704128,
+            1187075072
+          ],
+          [
+            1119223808,
+            1111490560,
+            1119092736,
+            1111490560,
+            1183629824
+          ],
+          [
+            1117519872,
+            1111490560,
+            1117388800,
+            1111490560,
+            1186948096
+          ],
+          [
+            1112276992,
+            1111490560,
+            1112014848,
+            1111490560,
+            1185692672
+          ],
+          [
+            1114898432,
+            1112276992,
+            1114636288,
+            1112276992,
+            1189217792
+          ],
+          [
+            1108082688,
+            1112539136,
+            1107820544,
+            1112539136,
+            1186407424
+          ],
+          [
+            1118568448,
+            1112539136,
+            1118437376,
+            1112539136,
+            1185371136
+          ],
+          [
+            1110179840,
+            1112539136,
+            1109917696,
+            1112539136,
+            1186951680
+          ],
+          [
+            1112014848,
+            1112801280,
+            1111752704,
+            1112801280,
+            1187230720
+          ],
+          [
+            1117388800,
+            1113325568,
+            1117257728,
+            1113325568,
+            1185958400
+          ],
+          [
+            1117913088,
+            1114636288,
+            1117782016,
+            1114636288,
+            1189847552
+          ],
+          [
+            1112276992,
+            1114636288,
+            1112014848,
+            1114636288,
+            1187623424
+          ],
+          [
+            1115422720,
+            1115684864,
+            1115160576,
+            1115684864,
+            1188604928
+          ],
+          [
+            1120010240,
+            1115815936,
+            1119879168,
+            1115815936,
+            1185117184
+          ]
+        ],
+        [
+          [
+            1117388800,
+            1106771968,
+            1117519872,
+            1106771968,
+            1188986880
+          ],
+          [
+            1114636288,
+            1107558400,
+            1114898432,
+            1107558400,
+            1191206912
+          ],
+          [
+            1119617024,
+            1107558400,
+            1119748096,
+            1107558400,
+            1184586752
+          ],
+          [
+            1112014848,
+            1108344832,
+            1112276992,
+            1108344832,
+            1186511872
+          ],
+          [
+            1108344832,
+            1108606976,
+            1108606976,
+            1108606976,
+            1183853568
+          ],
+          [
+            1113587712,
+            1109131264,
+            1113849856,
+            1109131264,
+            1189312512
+          ],
+          [
+            1118830592,
+            1109131264,
+            1118961664,
+            1109131264,
+            1181957120
+          ],
+          [
+            1117782016,
+            1109393408,
+            1117913088,
+            1109393408,
+            1184928768
+          ],
+          [
+            1116864512,
+            1109655552,
+            1116995584,
+            1109655552,
+            1186351616
+          ],
+          [
+            1106247680,
+            1109655552,
+            1106771968,
+            1109655552,
+            1190843904
+          ],
+          [
+            1111752704,
+            1109917696,
+            1112014848,
+            1109917696,
+            1188550656
+          ],
+          [
+            1109655552,
+            1110704128,
+            1109917696,
+            1110704128,
+            1187075072
+          ],
+          [
+            1119092736,
+            1111490560,
+            1119223808,
+            1111490560,
+            1183629824
+          ],
+          [
+            1112014848,
+            1111490560,
+            1112276992,
+            1111490560,
+            1185692672
+          ],
+          [
+            1117388800,
+            1111490560,
+            1117519872,
+            1111490560,
+            1186948096
+          ],
+          [
+            1114636288,
+            1112276992,
+            1114898432,
+            1112276992,
+            1189217792
+          ],
+          [
+            1107820544,
+            1112539136,
+            1108082688,
+            1112539136,
+            1186407424
+          ],
+          [
+            1118437376,
+            1112539136,
+            1118568448,
+            1112539136,
+            1185371136
+          ],
+          [
+            1109917696,
+            1112539136,
+            1110179840,
+            1112539136,
+            1186951680
+          ],
+          [
+            1111752704,
+            1112801280,
+            1112014848,
+            1112801280,
+            1187230720
+          ],
+          [
+            1117257728,
+            1113325568,
+            1117388800,
+            1113325568,
+            1185958400
+          ],
+          [
+            1117782016,
+            1114636288,
+            1117913088,
+            1114636288,
+            1189847552
+          ],
+          [
+            1112014848,
+            1114636288,
+            1112276992,
+            1114636288,
+            1187623424
+          ],
+          [
+            1115160576,
+            1115684864,
+            1115422720,
+            1115684864,
+            1188604928
+          ],
+          [
+            1119879168,
+            1115815936,
+            1120010240,
+            1115815936,
+            1185117184
+          ]
+        ]
+      ]
+    }
+  ]
+}
