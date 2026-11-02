@@ -386,6 +386,25 @@ def run(path):
                         assert not directed["native_addimage_later_graph_processing_executed"]
                         for owner in ("first_owner_128_after_hex","second_owner_128_after_hex"):
                             assert len(bytes.fromhex(directed[owner]))==128
+                        for side, prior in (
+                            ("first",a["owner_a_128_before_hex"]),
+                            ("second",a["owner_b_128_before_hex"])
+                        ):
+                            before=bytes.fromhex(prior)
+                            after=bytes.fromhex(directed[f"{side}_owner_128_after_hex"])
+                            assert len(before)==len(after)==128
+                            # Original C++ owner +0x10 is a native vector
+                            # descriptor (begin/end/capacity). Do not
+                            # assume the 8-byte payload type until it is
+                            # read by a future checkpoint.
+                            begin_before=struct.unpack_from("<3Q",before,0x10)
+                            begin_after=struct.unpack_from("<3Q",after,0x10)
+                            assert begin_before==(0,0,0),(name,side,begin_before)
+                            assert begin_after[0] and begin_after[1]==begin_after[0]+8
+                            assert begin_after[2]==begin_after[1]
+                            assert directed[f"{side}_owner_128_changed"]
+                            print("CHECKPOINT273_ORIGINAL_SINGLE_NEIGHBOR_VECTOR",
+                                  name,side,[hex(v) for v in begin_after],flush=True)
                         print("CHECKPOINT273_ORIGINAL_BIDIRECTIONAL_PAIR_CALLS",name,
                               "success",directed["native_pair_success_flag_w28"],
                               "a_changed",directed["first_owner_128_changed"],
