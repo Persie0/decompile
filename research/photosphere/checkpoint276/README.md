@@ -33,4 +33,12 @@ python3 research/photosphere/checkpoint276/validate_original_ctor_tree_sentinel_
 
 **Not established:** authentic Android Bionic RNG, complete original estimator constructor state, full AddImage/graph component processing, device camera correction, seams or physical-device pixels.
 
-_Status: original native verification pending._
+## First native execution and revised diagnostic
+
+The first original source-backed replay [public Playground run #41460504776](https://github.com/Persie0/Playground/actions/runs/41460504776) **failed at a probe assertion at `0x11dc84`**: `[x20+e0]` no longer equaled `estimator+e8`. The original pair-matching and 550-trial path ran before that assertion. It would be incorrect to claim tree completion or to silently patch the field again.
+
+The revised probe records all native Unicorn **writes** to the original estimator tree descriptor at `+0xd8..+0xf7`, recording each writing instruction PC and previous values. At `0x11dc84` it either (a) verifies the source-proven inline root and continues to the genuine candidate-loop exit or (b) safely stops and captures the actual observed and expected pointers, prior pair-link boundary head and original writing PCs. **Case (b) is diagnostic evidence, not a successful native graph path.**
+
+The goal is to determine whether the original native code intentionally updates this field or the synthetic fixture overlaps another object. The original full constructor remains unexecuted in this fixture; only its exact relevant stores were replayed. All AddImage edge, Bionic RNG and device limits above still apply.
+
+_Status: revised original-field-write trace pending._
