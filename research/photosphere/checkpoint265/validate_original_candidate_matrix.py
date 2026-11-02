@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Validate actual original ARM64 detector/converter/shifted-image matcher outputs.
+
+Distinct native image byte buffers, full original 0x126188 extraction for
+both, and original 0x1263f0 SSD matching in both directions. Both share
+identity-pose rosette index zero: not full AddImage two-camera registration.
+"""
+import json
+import math
+import struct
+import sys
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/"checkpoint251"))
+from validate_original_matcher_output import validate as validate_first_original
+
+START="CHECKPOINT265_NATIVE_ADDIMAGE_FEATURE_BEGIN"
+END="CHECKPOINT265_NATIVE_ADDIMAGE_FEATURE_END"
+
+def run(path):
+    src=Path(path).read_text()
+    assert START in src and END in src,"native result markers missing"
+    value=json.loads(src.split(START,1)[1].split(END,1)[0].strip())
+    first_validated=validate_first_original(value)
+    assert len(value["cases"])==len(first_validated)==2
+    results=[]
+    for first, validated in zip(value["cases"],first_validated):
+        name=first["name"]
+        assert validated["name"]==name
+        pixels_a=first["synthetic_pixels"]
+        pixels_b=first["second_synthetic_pixels"]
+        assert pixels_b["distinct_from_first"]
+        assert pixels_a["shape"]==pixels_b["shape"]
+        assert pixels_a["checksum_u64"]!=pixels_b["checksum_u64"]
+        second=first["native_second_frame"]
+        assert second["original_wrapper"]=="0x126188"
+        assert second["original_matcher_output"]["outer"]["byte_count"]==3*48
+        assert len(second["original_converter_features"])==3
+        assert len(second["original_detector_level_counts"])==3
+        totals=[]
+        for index, level in enumerate(second["original_matcher_output"]["levels"]):
+            conv=second["original_converter_features"][index]
+            # The shared hook labels converter callbacks globally: first\n            # extraction levels 0..2, second extraction callbacks 3..5.\n            # The native second output vector itself is indexed 0..2.\n            assert conv["level"]==index+3
+            assert level["native_converter_count"]==conv["count"]
+            assert level["output_bin_boundary_vector"]["byte_count"]==120
+            bins=level["candidate_boundaries_i32"]
+            assert len(bins)==30
+            assert bins==sorted(bins)
+            f=level["output_feature_vector"]
+            if conv["count"]:
+                assert f["classification"]=="bounded"
+                assert f["byte_count"]==conv["count"]*64
+                permutation=level["original_converter_permutation"]
+                assert sorted(permutation)==list(range(conv["count"]))
+            else:
+                assert f["byte_count"]==0
+                assert bins==[-1]*30
+            totals.append(conv["count"])
+        assert totals[0]>0, (name,"second original detector extracted zero features")
+        matches=first["native_distinct_frame_matches"]
+        assert len(matches)==2
+        forward,reverse=matches
+        assert [forward["source"],forward["target"]]==["original","shifted_x_plus_1"]
+        assert [reverse["source"],reverse["target"]]==["shifted_x_plus_1","original"]
+        for record_set in matches:
+            assert record_set["original_native_matcher"]=="0x1263f0"
+            assert record_set["record_stride_bytes"]==20
+            assert record_set["coordinates_verified_against_original_native_vectors"]
+            assert record_set["count"]==len(record_set["records_u32"])
+            assert 0<=record_set["count"]<=record_set["source_native_feature_count"]
+            assert record_set["source_native_feature_count"]>0
+            assert record_set["target_native_feature_count"]>0
+            for row in record_set["records_u32"]:
+                assert len(row)==5
+                ssd=struct.unpack("<f",struct.pack("<I",row[4]))[0]
+                assert math.isfinite(ssd) and ssd>=0
+        native=first["native_second_actual_addimage"]
+        assert native["reached_second_wrapper_return"]
+        assert native["original_return_callsite"]=="0x11d9cc"
+        assert native["original_feature_provider_appends"]==[2,2]
+        assert native["original_provider_counts"]==[2,2]
+        assert len(native["original_owner_ptrs"])==2
+        assert len(set(native["original_owner_ptrs"]))==2
+        assert len(native["original_converter_features"])==3
+        assert len(native["original_detector_level_counts"])==3
+        assert native["original_converter_features"][0]["count"]>0
+        assert native["original_sorted_output"]["outer"]["byte_count"]==144
+        assert [x["count"] for x in native["original_converter_features"]]==totals
+        for a,b in zip(native["original_rosette_camera_vectors"],
+                       native["original_rosette_pose_vectors"]):
+            assert a[1]-a[0]==16
+            assert b[1]-b[0]==72
+        for rosette in native["index0_1_rosette_camera_words"]:
+            assert len(rosette)==2 and rosette[0]==rosette[1]
+        boundary=native["post_extractor_registration_boundary"]
+        assert boundary["pc"] in ("0x11db88","0x11dccc","0x11dd00")
+        assert boundary["status"]=="original_high_level_matcher_entered_raw_matches_retained"
+        if boundary["pc"]=="0x11db88":
+            args=boundary["original_arguments_x0_to_x7"]
+            assert len(args)==8
+            assert boundary["bl_target"]=="0x120600"
+            assert args["x3"]!=0 and args["x5"]!=0
+            assert args["x6"]!=0 and args["x7"]!=0
+            assert args["x1"]!=0 and args["x3"]!=args["x5"]
+            assert boundary["original_estimator_matcher_configuration"]==args["x0"]
+            assert boundary["original_first_owner_ptr"]==native["original_owner_ptrs"][0]
+            assert boundary["original_second_owner_ptr"]==native["original_owner_ptrs"][1]
+            assert len(native["native_gate_entries"])>=1
+            assert len(native["native_gate_returns"])>=1
+        ctor=first["original_robust_config_factory_lineage"]
+        assert ctor["original_constructor"]=="0x11d0f0"
+        assert ctor["original_factory"]=="0x11c8f0"
+        assert ctor["factory_allocated_bytes"]==0xc8
+        assert ctor["point_row_cap"]==35
+        assert ctor["first_config_words_u32"][0]==35
+        assert boundary["original_estimator_matcher_configuration"]==ctor["original_config_ptr"]
+        raw=native["original_high_level_matcher_raw_records"]
+        assert raw["original_function"]=="0x120600"
+        assert raw["original_low_level_matcher"]=="0x1263f0"
+        assert raw["post_native_multilevel_match_pc"]=="0x1206e4"
+        assert raw["native_robust_config_ptr"]==ctor["original_config_ptr"]
+        assert raw["native_point_row_cap"]==35
+        assert raw["native_ransac_not_executed"]
+        records=raw["original_raw_match_records_u32"]
+        assert len(records)==matches[0]["count"]
+        assert records==matches[0]["records_u32"]
+        assert raw["native_vector_byte_count"]==len(records)*20
+        decision=native["original_native_robust_threshold_branch"]
+        assert decision["original_match_count"]==len(records)
+        assert decision["original_minimum_raw_matches"]==7
+        assert decision["original_robust_config_pointer"]==ctor["original_config_ptr"]
+        assert not decision["sampler_called"] and not decision["refit_called"]
+        if len(records)<7:
+            assert decision["native_instruction_pc"]=="0x12070c"
+            assert decision["branch"]=="below_minimum_native_matches"
+        else:
+            assert decision["native_instruction_pc"]=="0x1208a0"
+            assert decision["branch"]=="at_or_above_minimum_native_matches"
+        if decision["native_instruction_pc"]=="0x1208a0":
+            data=native["original_robust_estimator_input_boundary"]
+            assert data["pc"]=="0x120914"
+            assert data["original_native_robust_entry"]=="0x30f860"
+            assert data["original_preprocessor"]=="0x127bac"
+            assert data["preprocessor_executed"]
+            assert not data["robust_estimator_called"]
+            params=data["original_robust_estimator_args"]
+            assert params["w3"]==1
+            assert params["x2"]==ctor["original_config_ptr"]+4
+            for field in ("first_original_ray_vector","second_original_ray_vector"):
+                vec=data[field]
+                assert vec["byte_count"]>0 and vec["byte_count"]<=131072
+                assert len(bytes.fromhex(vec["raw_hex"]))==vec["byte_count"]
+                import hashlib
+                assert hashlib.sha256(bytes.fromhex(vec["raw_hex"])).hexdigest()==vec["sha256"]
+        else:
+            assert "original_robust_estimator_input_boundary" not in native
+        if len(records)>=7:
+            entry=native["native_robust_estimator_original_entry"]
+            assert entry["pc"]=="0x30f860"
+            assert entry["original_caller"]=="0x120914"
+            assert entry["first_ray_vector_length_bytes"]==300
+            assert entry["second_ray_vector_length_bytes"]==300
+            original_args=native["original_robust_estimator_input_boundary"][
+                "original_robust_estimator_args"]
+            for k in ("x0","x1","x2","w3","x4","x5","x6"):
+                assert entry[k]==original_args[k],(name,k,entry,original_args)
+            sampling=native["native_original_first_sampling_instruction"]
+            assert sampling["original_robust_estimator_entry_seen"]
+            assert sampling["original_native_estimator"]=="0x30f860"
+            assert sampling["original_rand_plt"]=="0x3fbf30"
+            assert sampling["pc"] in ("0x30fd54","0x3fbf30")
+            assert sampling["rand_consumed"]
+            selected=native["native_original_controlled_pair"]
+            assert selected["pc"]=="0x30fde8"
+            assert selected["original_estimator"]=="0x30f860"
+            assert selected["original_sample_loop_entry"]=="0x30fd54"
+            assert selected["selected_first_index_w23"]==0
+            assert selected["selected_second_index_w8"]==24
+            assert len(selected["controlled_draws"])==2
+            assert [x["returned_w0"] for x in selected["controlled_draws"]]==[0,24]
+            assert selected["controlled_source_values"]==[0,24]
+            assert selected["actual_android_rand_values_unknown"]
+            svd=native["native_original_two_pair_svd_entry"]
+            assert svd["pc"]=="0x31082c"
+            assert svd["original_svd"]=="0x31082c"
+            assert svd["input_from_original_two_pair_sampler"]
+            assert svd["selected_pair"]==[0,24]
+            assert svd["native_svd_executed"]
+            returned=svd["native_original_svd_return"]
+            assert returned["pc"]==returned["expected_return_pc"]
+            assert returned["pc"]==hex(svd["registers"]["x30"])
+            assert returned["x0_output_48_bytes_hex"] is not None
+            assert len(bytes.fromhex(returned["x0_output_48_bytes_hex"]))==48
+            # Original 0x31082c writes 9 U + 9 V + 3 singular values,
+            # followed by a u32 status in 88 bytes (see native standalone
+            # probes). Validate the complete original output, not just U.
+            full=bytes.fromhex(returned["x0_full_svd_88_bytes_hex"])
+            assert len(full)==88,(name,len(full))
+            svd_values=struct.unpack("<21f",full[:84])
+            svd_status=struct.unpack("<I",full[84:88])[0]
+            assert svd_status==0,(name,"native SVD did not return success",svd_status)
+            assert all(math.isfinite(v) for v in svd_values),name
+            singular=svd_values[18:21]
+            assert singular[0]>=singular[1]>=singular[2]>=0,(name,singular)
+            for factor_offset in (0,9):
+                matrix=svd_values[factor_offset:factor_offset+9]
+                for i in range(3):
+                    for j in range(3):
+                        dot=sum(matrix[k*3+i]*matrix[k*3+j] for k in range(3))
+                        assert abs(dot-(1.0 if i==j else 0.0))<1.0e-3,(
+                            name,"native SVD orthogonality",factor_offset,i,j,dot)
+            fixture=json.loads((HERE.parent/"checkpoint263"/
+                "native-original-svd-input-compact.json").read_text())
+            assert svd["x1_96_bytes_hex"][:72]==fixture["native_svd_input_covariance_hex"]
+            assert returned["x1_after_96_bytes_hex"] is not None
+            assert len(bytes.fromhex(returned["x1_after_96_bytes_hex"]))==96
+            assert not returned["native_ransac_score_executed"]
+            assert not returned["native_refit_executed"]
+            assert not svd["native_ransac_score_executed"]
+            assert not svd["native_refit_executed"]
+            registers=svd["registers"]
+            assert registers["x0"] and registers["x1"] and registers["x30"]
+            assert svd["x0_48_bytes_hex"] and len(bytes.fromhex(svd["x0_48_bytes_hex"]))==48
+            assert svd["x1_96_bytes_hex"] and len(bytes.fromhex(svd["x1_96_bytes_hex"]))==96
+            assert svd["sp_512_bytes_hex"] and len(bytes.fromhex(svd["sp_512_bytes_hex"]))==512
+            covariance=struct.unpack("<9f",bytes.fromhex(svd["x1_96_bytes_hex"])[:72//2])
+            assert all(math.isfinite(x) for x in covariance),(name,covariance)
+            assert any(x!=0 for x in covariance),(name,"native covariance all zero")
+            svd["input_covariance_f32"]=list(covariance)
+            print("CHECKPOINT265_ORIGINAL_COVARIANCE",name,list(covariance))
+            print("CHECKPOINT265_ORIGINAL_SVD_RETURN",name,returned["pc"],
+                  returned["x0_full_svd_88_bytes_hex"],flush=True)
+            model=native["native_original_candidate_boundary"]
+            assert model["pc"] in ("0x3100c4","0x3103dc")
+            assert model["native_svd_return_pc"]==returned["pc"]
+            assert model["selected_pair"]==[0,24]
+            assert not model["native_support_scoring_executed"]
+            assert not model["native_refit_executed"]
+            if model["candidate_determinant_gate_accepted"]:
+                assert model["pc"]=="0x3100c4"
+                assert model["candidate_matrix_register_order"]==[1,2,16,7,4,3,5,6,0]
+                words=model["candidate_matrix_f32_u32"]
+                assert len(words)==9
+                assert all(0<=v<=0xffffffff for v in words)
+                actual=struct.unpack("<9f",struct.pack("<9I",*words))
+                assert all(math.isfinite(x) for x in actual)
+                assert list(actual)==model["candidate_matrix_f32"]
+                determinant=(actual[0]*(actual[4]*actual[8]-actual[5]*actual[7])
+                           - actual[1]*(actual[3]*actual[8]-actual[5]*actual[6])
+                           + actual[2]*(actual[3]*actual[7]-actual[4]*actual[6]))
+                assert abs(determinant-1.0)<=1.0e-3,(name,"native candidate determinant",determinant)
+                print("CHECKPOINT265_ORIGINAL_CANDIDATE_BITS",name,words,flush=True)
+            else:
+                assert model["pc"]=="0x3103dc"
+                assert model["candidate_matrix_f32_u32"] is None
+                print("CHECKPOINT265_ORIGINAL_CANDIDATE_REJECTED",name,flush=True)
+        else:
+            assert "native_robust_estimator_original_entry" not in native
+            assert "native_original_first_sampling_instruction" not in native
+        results.append({
+            "name":name,
+            "first_original_features":[c["count"] for c in first["native_converter_features"]],
+            "second_original_features":totals,
+            "forward_original_matches":forward["count"],
+            "reverse_original_matches":reverse["count"],
+            "forward_nonzero_ssd":sum(v[4]!=0 for v in forward["records_u32"]),
+            "reverse_nonzero_ssd":sum(v[4]!=0 for v in reverse["records_u32"]),
+            "second_original_addimage_reached_wrapper_return":True,
+            "native_two_owner_records":len(native["original_owner_ptrs"]),
+            "both_native_rosette_camera_counts":[2,2],
+            "post_extractor_stop":boundary["pc"],
+            "post_extractor_status":boundary["status"],
+            "overlap_gate_calls":len(native.get("native_gate_returns",[])),
+            "native_original_high_level_matcher":"0x120600",
+            "native_high_level_raw_match_count":len(records),
+            "original_constructor_point_row_cap":35,
+            "native_robust_branch":decision["native_instruction_pc"],
+            "original_minimum_raw_matches":7,
+            "native_estimator_preprocessing_executed":decision["native_instruction_pc"]=="0x1208a0"
+        })
+    print("CHECKPOINT265_DISTINCT_NATIVE_MATCHER_VALIDATED",json.dumps(results))
+    return results
+
+if __name__=="__main__":
+    if len(sys.argv)!=2:
+        raise SystemExit("usage: validate_original_candidate_matrix.py checkpoint265-original.log")
+    run(sys.argv[1])
