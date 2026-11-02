@@ -1,0 +1,45 @@
+{
+  "original_binary": "GCam 8.8.225 liblightcycle.so ARM64",
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_native_pinned_run": "https://github.com/Persie0/Playground/actions/runs/41458810028",
+  "research_source_commit": "9aca74107a3a52e3692dd077b8f63d56b61da6b2",
+  "original_second_addimage_match_count": 25,
+  "original_native_ransac_trials": 550,
+  "controlled_test_random_pair": [
+    0,
+    24
+  ],
+  "controlled_random_pair_repetitions": 550,
+  "original_successful_highlevel_return_w0": 1,
+  "original_bidirectional_adjacent_node_owners": [
+    "0x781f7360",
+    "0x78182460"
+  ],
+  "original_first_owner_image_id": 1,
+  "original_second_owner_image_id": 0,
+  "original_first_owner_neighbor_pointer": "0x78182460",
+  "original_second_owner_neighbor_pointer": "0x781f7360",
+  "original_postlink_visited_pcs": [
+    "0x11dc18",
+    "0x11dc6c",
+    "0x11dc84"
+  ],
+  "original_postlink_stop_pc": "0x11dc84",
+  "original_elf_instruction_at_stop": "ldr x8, [x20, #0xe0]",
+  "original_following_instruction": "ldr x8, [x8]",
+  "native_estimator_tree_counter_plus_f0": 1,
+  "native_estimator_tree_head_plus_e0": "0x10102464c457f",
+  "native_estimator_tree_head_is_mapped": false,
+  "native_component_cache_plus_b0_u64": [
+    0,
+    0,
+    0
+  ],
+  "original_tree_dereference_0x11dc88_executed": false,
+  "original_full_addimage_return_executed": false,
+  "first_unbounded_attempt_failed_at_0x11dc88": "UC_ERR_READ_UNMAPPED in synthetic estimator fixture; original code path not demonstrated to fail on device",
+  "incomplete_synthetic_constructor_caveat": true,
+  "actual_android_bionic_rng_reproduced": false,
+  "native_component_selection_executed": false,
+  "panorama_pixels_compared": false
+}
