@@ -17,4 +17,21 @@ python3 research/photosphere/checkpoint274/validate_original_neighbor_element_pa
 
 The original loop beyond `0x11dbb8`, graph optimization, camera calibration/correction, real Android RNG, seam provenance and physical-device pixels remain outside this experiment.
 
-_Status: pending pinned native validation._
+## Verified original ARM64 result
+
+[Public Playground original pinned ELF run #41455932202](https://github.com/Persie0/Playground/actions/runs/41455932202) **passed**. It executed both 128×96/96×72 actual AddImage input paths, the 25-match native robust model, all 550 controlled test-RNG native trials, genuine full-inlier SVD/refit, original high-level return and both original reciprocal `0x122dbc` calls.
+
+At actual native boundary `0x11dbb8`, the **two real original 8-byte neighbor payloads are opposite owner pointers**:
+
+| Native node | Original owner address | Raw neighbor 8 bytes | Decoded u64 target |
+| --- | --- | --- | --- |
+| A | `0x781f7360` | `6024187800000000` | `0x78182460` (B) |
+| B | `0x78182460` | `60731f7800000000` | `0x781f7360` (A) |
+
+Each original C++ node has one neighbor element in its vector at offset `+0x10`, and the original accepted pair flag is **W28=1**. The source and validator preserve/verify exact binary payloads; additional **reciprocal pointer identity assertions** were independently applied to the archived original CI result and passed without synthesizing or modifying the emulated native memory.
+
+**Interpretation:** original C++ graph adjacency elements are image-node owner **pointers**, not integer image IDs, on this actual two-image path. These concrete emulated addresses are not portable and must not be hardcoded in production. The compact `native-original-reciprocal-adjacency-compact.json` stores both exact pointer identities and source provenance.
+
+Prior decompile notes that original graph nodes also store an image ID at `+8` and maintain their adjacency at `+0x10`; this actual executed result now verifies the *payload* pointer relationship, which was not covered by checkpoint273.
+
+The original AddImage processing **after `0x11dbb8`** (component cache/optimization), Bionic actual random sequence, calibrated camera output, seam provenance and physical-device pixels remain unverified.
