@@ -36,4 +36,33 @@ python3 research/photosphere/checkpoint268/validate_original_full_trial_refit_en
 
 This is a **synthetic deterministic controlled RNG path through the real original ARM64 binary**, not naturally sampled Android camera behavior. Full refit computation, actual Bionic RNG state, image-specific camera calibration, photo seam provenance, registration graph integration and physical-device pixel parity remain unverified.
 
-_Status: experimental, CI validation pending._
+## Verified original result
+
+[Public Playground original ARM64 execution #41383309142](https://github.com/Persie0/Playground/actions/runs/41383309142) **passed**:
+
+- Actual original 128×96 AddImage pair: **25 original native matches**, 25/25 inliers in the initial controlled candidate
+- Actual **550 native RANSAC iterations**, indexed from 0 through 549
+- Exactly **1,100 test-injected random returns** ([0,24] repeated), with best original support **25** throughout
+- Actual original loop exit at `0x310418` with original `w21=550`, `w28=25`
+- Actual original full-inlier SVD refit entry **`0x31082c`**, `x2=20` and row-major `x1` covariance captured **before SVD execution**
+- Five-native-match 96×72 negative-control pair stays below native minimum 7
+
+The actual native 3×3 refit covariance had **nine exact float32 words**:
+
+```text
+[1062878515, 3168064593, 3193458512,
+ 3169129314, 1045452482, 3193458512,
+ 1019233920, 3193458512, 1103626240]
+```
+
+Equivalent float32 matrix (display rounded):
+
+```text
+[ 0.852496326, -0.025980147, -0.211240053 ]
+[-0.027963344,  0.203455955, -0.211240053 ]
+[ 0.023471117, -0.211240053, 25.000000000 ]
+```
+
+These nine words match an independently recomputed scalar binary32 accumulation from the previous checkpoint's **actual 25 original ray pairs**. The compact fixture `native-original-550-trial-refit-input-compact.json` records the original boundary, source identity, counts and all exact covariance bits. The public CI artifact retains the full 550-row trace.
+
+**Not established:** the actual refit SVD return, calibrated device captures, real Bionic `rand()` sequence or final panorama pixels. The original `0x31082c` was intentionally **not executed** after reaching the refit entry; previous standalone refit checks do not replace this real AddImage-path validation.
