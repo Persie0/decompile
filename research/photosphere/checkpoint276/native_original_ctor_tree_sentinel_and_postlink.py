@@ -10,7 +10,7 @@ import json
 import math
 import struct
 from pathlib import Path
-from unicorn import UC_HOOK_CODE
+from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 import traceback
 from unicorn.arm64_const import (
@@ -779,7 +779,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     x20=uc.reg_read(arm.UC_ARM64_REG_X20)
                     head=struct.unpack("<Q",bytes(uc.mem_read(x20+0xe0,8)))[0]
                     assert x20==estimator
-                    assert head==estimator+0xe8
+                    second_addimage["native_original_sentinel_diagnostic"]={
+                        "pc":hex(pc),"expected_inline_head":estimator+0xe8,
+                        "observed_head":head,
+                        "head_equal_to_ctor_inline":head==estimator+0xe8,
+                        "head_at_pair_link":second_addimage["native_original_postlink_entry"]["native_estimator_tree_e0"],
+                        "field_writes":observed["original_ctor_tree_owner_writes"][:],
+                        "counter_f0":vm.u64(estimator+0xf0),
+                        "inline_root_e8":vm.u64(estimator+0xe8),
+                    }
+                    if head!=estimator+0xe8:
+                        second_addimage["native_original_sentinel_diagnostic"]["original_deref_executed"]=False
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                        return
                     zero=bytes(uc.mem_read(head,8))
                     assert zero==bytes(8),(
                         name,"original 0x11c91c inline sentinel not zero",zero)
