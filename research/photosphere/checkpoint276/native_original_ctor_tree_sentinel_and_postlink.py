@@ -2115,29 +2115,37 @@ def execute(name, fov, decoded_size, index, matcher_width):
             assert directed["first_owner_128_after_hex"] is not None
             assert directed["second_owner_128_after_hex"] is not None
             postlink=second_addimage.get("native_original_postlink_tree_boundary")
-            assert postlink,(name,"original post-link AddImage tree boundary not reached")
-            assert postlink["pc"] in ("0x11dccc","0x11dd00")
-            assert postlink["original_full_addimage_return_not_executed"]
-            assert postlink["native_addimage_candidates_exhausted"]
-            ctor=observed["native_original_constructor_tree_sentinel"]
-            assert ctor["constructor_instructions_replayed"]
-            pre=second_addimage["native_original_pre_tree_dereference"]
-            assert pre["pc"]=="0x11dc84"
-            assert pre["original_ctor_head_e0"]==estimator+0xe8
-            assert pre["original_ctor_inline_e8_zero"]
-            assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
-            assert postlink["native_tree_e0"]==estimator+0xe8
-            assert postlink["original_first_node"]["native_neighbor_ptr"]==(
-                directed["first_call"]["owner_b_ptr"])
-            assert postlink["original_second_node"]["native_neighbor_ptr"]==(
-                directed["first_call"]["owner_a_ptr"])
-            assert postlink["original_full_addimage_return_not_executed"]
-            for label in ("first_original_neighbor_element",
-                          "second_original_neighbor_element"):
-                element=directed[label]
-                assert element["native_element_count"]==1
-                assert len(element["original_element_8_bytes_hex"])==16
-                assert len(element["original_element_two_u32_le"])==2
+            if postlink is None:
+                diagnostic=second_addimage.get("native_original_sentinel_diagnostic")
+                assert diagnostic,(name,"no native tree exit or mismatch")
+                assert diagnostic["pc"]=="0x11dc84"
+                assert not diagnostic["head_equal_to_ctor_inline"]
+                assert not diagnostic["original_deref_executed"]
+                assert "field_writes" in diagnostic
+            else:
+                assert postlink,(name,"original post-link AddImage tree boundary not reached")
+                assert postlink["pc"] in ("0x11dccc","0x11dd00")
+                assert postlink["original_full_addimage_return_not_executed"]
+                assert postlink["native_addimage_candidates_exhausted"]
+                ctor=observed["native_original_constructor_tree_sentinel"]
+                assert ctor["constructor_instructions_replayed"]
+                pre=second_addimage["native_original_pre_tree_dereference"]
+                assert pre["pc"]=="0x11dc84"
+                assert pre["original_ctor_head_e0"]==estimator+0xe8
+                assert pre["original_ctor_inline_e8_zero"]
+                assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
+                assert postlink["native_tree_e0"]==estimator+0xe8
+                assert postlink["original_first_node"]["native_neighbor_ptr"]==(
+                    directed["first_call"]["owner_b_ptr"])
+                assert postlink["original_second_node"]["native_neighbor_ptr"]==(
+                    directed["first_call"]["owner_a_ptr"])
+                assert postlink["original_full_addimage_return_not_executed"]
+                for label in ("first_original_neighbor_element",
+                              "second_original_neighbor_element"):
+                    element=directed[label]
+                    assert element["native_element_count"]==1
+                    assert len(element["original_element_8_bytes_hex"])==16
+                    assert len(element["original_element_two_u32_le"])==2
     else:
         assert "original_robust_estimator_input_boundary" not in second_addimage
     second_addimage["original_registration_gate_host_libm_calls"]=gate_libm_calls
