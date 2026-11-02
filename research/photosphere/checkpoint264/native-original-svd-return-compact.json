@@ -1,0 +1,55 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41371734458",
+  "source_research_commit": "d759c3ceff2c4056642add84b0a0b09f97168fde",
+  "provenance": "Original second AddImage 25 native matches, 25 world-ray pairs, original RANSAC selected 0 and 24 via controlled test-only rand returns, original SVD 0x31082c executed and returned 0x30fee4. No candidate model or scoring executed.",
+  "candidate_pair": [
+    0,
+    24
+  ],
+  "original_svd_entry": "0x31082c",
+  "original_svd_return": "0x30fee4",
+  "original_svd_covariance_u32": [
+    1038606253,
+    3170537127,
+    3202792192,
+    3170489805,
+    1028709276,
+    1008325120,
+    3202162144,
+    1008325120,
+    1073741824
+  ],
+  "native_svd_output_u32": [
+    3194143077,
+    1055806765,
+    3210436067,
+    1006291046,
+    3210787692,
+    3203738805,
+    1064936198,
+    1038522628,
+    3192088916,
+    3193560938,
+    1055862630,
+    1062974074,
+    1006556779,
+    3210781067,
+    1056279356,
+    1064968553,
+    1038001278,
+    1044083856,
+    1074153954,
+    1032273181,
+    827619662
+  ],
+  "native_svd_status_u32": 0,
+  "native_svd_output_hex": "65c162be2d55ee3ee35d5bbf66c8fa3b6cbb60bfb52cf5be06a3793f0499e63d546943be6adf59be662fef3e7ab25b3f6bd6fe3b8ba160bf3c8bf53e69217a3f7ea4de3d90743b3ee24906401d3d873d4e79543100000000",
+  "output_layout": "9 row-major U f32, 9 row-major V f32, 3 descending singular f32, 1 status u32",
+  "source_limitations": [
+    "controlled rand stream not Bionic process seed",
+    "synthetic grayscale",
+    "host libm/mutex",
+    "before candidate rotation"
+  ]
+}
