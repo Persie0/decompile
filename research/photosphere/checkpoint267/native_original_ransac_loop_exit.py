@@ -779,11 +779,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 import unicorn.arm64_const as arm
                 assert "native_original_first_trial_complete" in second_addimage
                 p=uc.reg_read(arm.UC_ARM64_REG_X23)
-                words=list(struct.unpack("<4I",bytes(uc.mem_read(p,16))))
+                config_words=list(struct.unpack("<4I",bytes(uc.mem_read(p,16))))
                 second_addimage["native_original_loop_header"]={
                     "pc":hex(pc),
                     "config_pointer":p,
-                    "config_four_words_u32":words,
+                    "config_four_words_u32":config_words,
                     "completed_trial_count_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
                     "best_support_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
                     "source_match_count_w22":uc.reg_read(arm.UC_ARM64_REG_W22),
