@@ -1,0 +1,39 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_original_run": "https://github.com/Persie0/Playground/actions/runs/41369787853",
+  "original_provenance": "Real second AddImage->0x120600->0x127bac->0x30f860 original two-index controlled rand [0,24]->native 3x3 covariance->0x31082c entry",
+  "native_svd_entry": "0x31082c",
+  "original_sampler_pair": [
+    0,
+    24
+  ],
+  "original_native_svd_option_x2": 20,
+  "covariance_layout": "9 float32 row-major from native x1 at function entry",
+  "native_svd_input_covariance_u32": [
+    1038606253,
+    3170537127,
+    3202792192,
+    3170489805,
+    1028709276,
+    1008325120,
+    3202162144,
+    1008325120,
+    1073741824
+  ],
+  "native_svd_input_covariance_f32_rounded": [
+    0.11321959644556046,
+    -0.030585600063204765,
+    -0.45064544677734375,
+    -0.030497455969452858,
+    0.05099068582057953,
+    0.009388446807861328,
+    -0.4318685531616211,
+    0.009388446807861328,
+    2
+  ],
+  "native_svd_input_covariance_hex": "addfe73da78efabc00bbe6becdd5f9bc9cdb503d00d2193ce01dddbe00d2193c00000040",
+  "other_control_matches": 5,
+  "qualified_matches": 25,
+  "original_svd_executed": false,
+  "actual_android_bionic_rand_executed": false
+}
