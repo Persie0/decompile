@@ -819,12 +819,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     assert second_addimage[
                         "native_original_postlink_tree_boundary"][
                         "original_second_node"]["native_neighbor_ptr"]==owner_a
-                    second_addimage["post_extractor_registration_boundary"]={
-                        "pc":hex(pc),
-                        "status":"native_postlink_tree_owner_dependency_uninitialized",
-                        "original_overlap_gate_returns":
-                            second_addimage.get("native_gate_returns",[])
-                    }
+                    # Preserve the historical 0x11db88 native matcher
+                    # callsite evidence checked by all earlier validators;
+                    # the post-link boundary is a separate observation.
+                    second_addimage["post_extractor_registration_boundary"][
+                        "original_postlink_stop_pc"]=hex(pc)
                     uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                 return
             elif pc in (0x11dbc0,0x11dc18,0x11dc6c,
