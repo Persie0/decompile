@@ -1,0 +1,36 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_arm64_run": "https://github.com/Persie0/Playground/actions/runs/41453997958",
+  "source_research_commit": "33908d77e17b8b2e51c1ad8ad1cef8e91756321d",
+  "original_highlevel_entry_pc": "0x120600",
+  "original_robust_return_pc": "0x120918",
+  "original_robust_return_w0": 1,
+  "original_highlevel_return_pc": "0x11db8c",
+  "original_highlevel_return_w0": 1,
+  "original_highlevel_entry_stack_equals_return_stack": true,
+  "original_match_count": 25,
+  "original_native_ransac_trials": 550,
+  "controlled_test_rand_pair": [
+    0,
+    24
+  ],
+  "controlled_test_rand_repetitions": 550,
+  "original_highlevel_entry_x4_scalar_flag": 1,
+  "original_highlevel_entry_x5_window_64_hex": "90b622780000000020b722780000000020b722780000000090751f7800000000d0751f7800000000e0751f7800000000f0751f780000000000761f7800000000",
+  "original_highlevel_entry_x6_window_64_hex": "b8d13f00000000000000187800000000e8d13f0000000000060000000800000002000000020000002ebd3b33000000002000187800000000a001187800000000",
+  "original_native_full_refit_9_u32": [
+    1065352526,
+    3095659008,
+    1007991760,
+    948164096,
+    1065353217,
+    925615104,
+    3155475410,
+    3072467968,
+    1065352527
+  ],
+  "original_addimage_pair_calls_executed": false,
+  "original_registration_graph_insertion_executed": false,
+  "actual_bionic_rng_used": false,
+  "device_parity_proven": false
+}
