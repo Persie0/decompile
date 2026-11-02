@@ -1,0 +1,22 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_native_run": "https://github.com/Persie0/Playground/actions/runs/41382014891",
+  "original_research_commit": "249df8e6330d779ededa9338ba9b091ba9848b55",
+  "source": "Original GCam 8.8.225 ARM64 two AddImage frames, original 25 descriptor matches, controlled first native rand pair [0,24], native 25/25 support, native RANSAC loop 0x3103dc to second trial 0x30fd54",
+  "original_ransac_loop_header": "0x3103dc",
+  "original_ransac_config_four_words_u32": [
+    550,
+    5000,
+    7,
+    150
+  ],
+  "original_completed_trials": 1,
+  "original_best_support": 25,
+  "original_source_match_count": 25,
+  "native_original_second_sample_branch": "0x30fd54",
+  "native_second_trial_requested": true,
+  "native_rand_calls_before_second_trial": 2,
+  "original_full_ransac_completed": false,
+  "original_refit_executed": false,
+  "real_android_bionic_rng_reproduced": false
+}
