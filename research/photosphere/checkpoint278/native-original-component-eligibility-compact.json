@@ -1,0 +1,116 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_original_arm64_run": "https://github.com/Persie0/Playground/actions/runs/41464811630",
+  "original_executed_native_functions": [
+    "0x122dbc",
+    "0x11ef24",
+    "0x1252d4",
+    "0x125514"
+  ],
+  "fixtures_are_declared_synthetic_graph_nodes": true,
+  "native_query_cache_reused_across_all_indices": true,
+  "original_get_largest_component_ties_included": true,
+  "cases": [
+    {
+      "name": "two_linked",
+      "node_count": 2,
+      "accepted_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "native_reciprocal_adjacency": [
+        [
+          1
+        ],
+        [
+          0
+        ]
+      ],
+      "component_count": 1,
+      "original_native_eligibility": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "three_one_link",
+      "node_count": 3,
+      "accepted_edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "native_reciprocal_adjacency": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        []
+      ],
+      "component_count": 2,
+      "original_native_eligibility": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "four_tied_two_links",
+      "node_count": 4,
+      "accepted_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "native_reciprocal_adjacency": [
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "component_count": 2,
+      "original_native_eligibility": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "three_isolated",
+      "node_count": 3,
+      "accepted_edges": [],
+      "native_reciprocal_adjacency": [
+        [],
+        [],
+        []
+      ],
+      "component_count": 3,
+      "original_native_eligibility": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "original_real_addimage_not_executed_in_these_graph_fixtures": true,
+  "full_1_to_1_parity_unproven": true
+}
