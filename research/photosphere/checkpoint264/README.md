@@ -64,4 +64,21 @@ device calibration, SVD-to-Rust bit-exactness, winning RANSAC model,
 support mask, refit or panorama parity. Those require independently
 compared output values from a successful original run.
 
-**Status: probe implemented; native execution and results not yet verified.**
+## Original ARM64 result
+
+[Public Playground run #41371734458](https://github.com/Persie0/Playground/actions/runs/41371734458) **passed**
+the original APK and ELF SHA checks, complete native two-image extraction,
+25-match RANSAC sample with controlled [0,24] indices, original SVD execution
+and return, and full 88-byte output validation.
+
+The original native solver entered at `0x31082c` and returned to its caller
+at `0x30fee4`. Status is **0**; all 9 U, 9 V and 3 singular floats are finite,
+the singular values are descending, and both factor matrices satisfy the
+orthonormality checks. The original SVD input matches the checkpoint263
+covariance **bit for bit**. The 5-match control did not call the solver.
+
+The exact 22 native u32 output words are preserved in
+`native-original-svd-return-compact.json`, with source run and compiler
+provenance. This proves the **original SVD call returned**, not that
+production Rust factors or later model selection are equal.
+
