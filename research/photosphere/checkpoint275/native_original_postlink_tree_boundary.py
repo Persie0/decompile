@@ -751,7 +751,83 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     second_addimage["native_original_postlink_entry"]=saved_state(hex(pc))
                     second_addimage["native_original_postlink_trace"]=[]
                 return
-            elif pc in (0x11dbc0,0x11dc18,0x11dc6c,0x11dc84,
+            elif pc == 0x11dc84:
+                # Original instruction at 0x11dc84 is
+                # ldr x8,[x20,#0xe0], followed by ldr x8,[x8] at
+                # 0x11dc88. This fixture has an incomplete synthetic
+                # estimator's tree/cache dependency. Capture exactly
+                # the ABI BEFORE dereferencing a potentially invalid
+                # pointer. Do not create a fictitious native tree.
+                if "native_original_postlink_entry" in second_addimage:
+                    import unicorn.arm64_const as arm
+                    first=second_addimage["native_first_directed_pair_link_call"]
+                    owner_a=first["owner_a_ptr"]
+                    owner_b=first["owner_b_ptr"]
+                    x20=uc.reg_read(arm.UC_ARM64_REG_X20)
+                    head=struct.unpack("<Q",
+                        bytes(uc.mem_read(x20+0xe0,8)))[0]
+                    def mapped_word(ptr):
+                        if not ptr: return None
+                        try: return bytes(uc.mem_read(ptr,8)).hex()
+                        except Exception: return None
+                    def owner_snapshot(ptr):
+                        raw=bytes(uc.mem_read(ptr,48))
+                        begin,end,capacity=struct.unpack("<3Q",raw[0x10:0x28])
+                        assert begin and end==begin+8 and capacity==end
+                        neighbor=struct.unpack("<Q",bytes(uc.mem_read(begin,8)))[0]
+                        return {
+                            "native_owner_ptr":ptr,
+                            "native_node_id_u32_at_plus8":
+                                struct.unpack("<I",raw[8:12])[0],
+                            "native_visited_byte_plus28":raw[0x28],
+                            "native_neighbor_ptr":neighbor,
+                            "native_neighbor_count":1,
+                            "node_48_bytes_hex":raw.hex()
+                        }
+                    prior=second_addimage["native_original_postlink_trace"]
+                    prior.append({
+                        "pc":hex(pc),
+                        "native_tree_head_ptr_x20_plus_e0":head,
+                        "original_tree_head_target_8_bytes":mapped_word(head)
+                    })
+                    second_addimage["native_original_postlink_tree_boundary"]={
+                        "pc":hex(pc),
+                        "next_original_instruction_pc":"0x11dc88",
+                        "original_instruction":"ldr x8, [x20, #0xe0]",
+                        "following_instruction":"ldr x8, [x8]",
+                        "native_x20_estimator_ptr":x20,
+                        "emulator_estimator_fixture_ptr":estimator,
+                        "native_tree_head_ptr_from_x20_e0":head,
+                        "native_tree_head_target_8_bytes":mapped_word(head),
+                        "native_tree_head_is_mapped":mapped_word(head) is not None,
+                        "native_tree_root_e8":vm.u64(estimator+0xe8),
+                        "native_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "native_component_cache_b0":list(struct.unpack("<3Q",
+                            bytes(uc.mem_read(estimator+0xb0,24)))),
+                        "native_event_trace":prior,
+                        "original_first_node":owner_snapshot(owner_a),
+                        "original_second_node":owner_snapshot(owner_b),
+                        "original_full_addimage_return_not_executed":True,
+                        "synthetic_estimator_tree_not_initialized":True,
+                        "postlink_tree_dereference_not_executed":True
+                    }
+                    assert x20==estimator,(name,
+                        "native estimator identity mismatch",x20,estimator)
+                    assert second_addimage[
+                        "native_original_postlink_tree_boundary"][
+                        "original_first_node"]["native_neighbor_ptr"]==owner_b
+                    assert second_addimage[
+                        "native_original_postlink_tree_boundary"][
+                        "original_second_node"]["native_neighbor_ptr"]==owner_a
+                    second_addimage["post_extractor_registration_boundary"]={
+                        "pc":hex(pc),
+                        "status":"native_postlink_tree_owner_dependency_uninitialized",
+                        "original_overlap_gate_returns":
+                            second_addimage.get("native_gate_returns",[])
+                    }
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                return
+            elif pc in (0x11dbc0,0x11dc18,0x11dc6c,
                          0x11dcb8,0x11dcc4,0x11dcc8):
                 if "native_original_postlink_entry" in second_addimage:
                     import unicorn.arm64_const as arm
@@ -2041,12 +2117,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
             assert directed["second_owner_128_after_hex"] is not None
             postlink=second_addimage.get("native_original_postlink_tree_boundary")
             assert postlink,(name,"original post-link AddImage tree boundary not reached")
-            assert postlink["pc"] in ("0x11dccc","0x11dd00")
+            assert postlink["pc"]=="0x11dc84"
+            assert postlink["next_original_instruction_pc"]=="0x11dc88"
+            assert postlink["native_x20_estimator_ptr"]==(
+                postlink["emulator_estimator_fixture_ptr"])
+            assert postlink["original_full_addimage_return_not_executed"]
+            assert postlink["synthetic_estimator_tree_not_initialized"]
+            assert postlink["postlink_tree_dereference_not_executed"]
             assert postlink["original_first_node"]["native_neighbor_ptr"]==(
                 directed["first_call"]["owner_b_ptr"])
             assert postlink["original_second_node"]["native_neighbor_ptr"]==(
                 directed["first_call"]["owner_a_ptr"])
-            assert not postlink["postlink_graph_cache_finalized"]
             assert postlink["original_full_addimage_return_not_executed"]
             for label in ("first_original_neighbor_element",
                           "second_original_neighbor_element"):
