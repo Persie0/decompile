@@ -422,6 +422,27 @@ def run(path):
                                   "u64",element["original_element_u64_le"],
                                   "two_u32",element["original_element_two_u32_le"],
                                   flush=True)
+                        # The two original payloads are not merely
+                        # integer IDs. Their unchanged native pointer
+                        # bytes resolve exactly to the other owner's
+                        # original address captured BEFORE both calls.
+                        element_a=directed["first_original_neighbor_element"]
+                        element_b=directed["second_original_neighbor_element"]
+                        assert element_a["original_owner_ptr"]==a["owner_a_ptr"]
+                        assert element_b["original_owner_ptr"]==a["owner_b_ptr"]
+                        assert element_a["original_element_u64_le"]==a["owner_b_ptr"],(
+                            name,"first adjacency did not retain second owner pointer")
+                        assert element_b["original_element_u64_le"]==a["owner_a_ptr"],(
+                            name,"second adjacency did not retain first owner pointer")
+                        assert bytes.fromhex(element_a["original_element_8_bytes_hex"])==(
+                            struct.pack("<Q",a["owner_b_ptr"]))
+                        assert bytes.fromhex(element_b["original_element_8_bytes_hex"])==(
+                            struct.pack("<Q",a["owner_a_ptr"]))
+                        print("CHECKPOINT274_ORIGINAL_RECIPROCAL_POINTER_PARITY",name,
+                              hex(a["owner_a_ptr"]),"->",
+                              hex(element_a["original_element_u64_le"]),
+                              hex(a["owner_b_ptr"]),"->",
+                              hex(element_b["original_element_u64_le"]),flush=True)
                         print("CHECKPOINT274_ORIGINAL_BIDIRECTIONAL_PAIR_CALLS",name,
                               "success",directed["native_pair_success_flag_w28"],
                               "a_changed",directed["first_owner_128_changed"],
