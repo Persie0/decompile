@@ -1,0 +1,31 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_arm64_run": "https://github.com/Persie0/Playground/actions/runs/41455932202",
+  "research_source_commit": "cb086f27a1ea9586d56bf468556feed7c074a496",
+  "original_AddImage_pair_success_pc": "0x11dbb8",
+  "native_matcher_return_w0": 1,
+  "native_pair_success_flag_w28": 1,
+  "original_both_directed_link_function": "0x122dbc",
+  "native_owner_first_address": "0x781f7360",
+  "native_owner_second_address": "0x78182460",
+  "original_first_neighbor_vector_one_element_hex": "6024187800000000",
+  "original_second_neighbor_vector_one_element_hex": "60731f7800000000",
+  "original_first_neighbor_u64": 2014848096,
+  "original_second_neighbor_u64": 2015327072,
+  "original_first_neighbor_is_second_owner_pointer": true,
+  "original_second_neighbor_is_first_owner_pointer": true,
+  "original_each_vector_element_bytes": 8,
+  "original_each_owner_adjacency_count": 1,
+  "reciprocal_native_adjacency_confirmed": true,
+  "original_match_count": 25,
+  "original_ransac_trials": 550,
+  "controlled_test_random_pair": [
+    0,
+    24
+  ],
+  "controlled_pair_repetitions": 550,
+  "original_full_AddImage_later_graph_processing_executed": false,
+  "actual_Bionic_random_sequence_proven": false,
+  "original_camera_calibration_and_seams_proven": false,
+  "physical_device_pixels_compared": false
+}
