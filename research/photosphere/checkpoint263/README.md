@@ -49,3 +49,28 @@ Then execute the original SVD and save native factors/candidate
 matrix, followed by native sampled-pair gate, support mask, selection,
 and final refit. Each step should retain exact original evidence;
 do not infer them from the successful callsite alone.
+
+## Validated result
+
+[Public Playground original ARM64 run #41369787853](https://github.com/Persie0/Playground/actions/runs/41369787853)
+**PASSED** the pinned ELF/APK SHA checks, both original AddImage scenarios,
+original qualified RANSAC sampling, and the verifier's original SVD callsite assertions.
+The qualified 128×96 pair selected indices **0 and 24** and reached
+actual native SVD entry **`0x31082c`** with `x2=20`.
+
+Original 3×3 SVD input (row-major f32 from actual native `x1`):
+```text
+ 0.11321959644556046  -0.030585600063204765 -0.45064544677734375
+-0.030497455969452858  0.05099068582057953   0.009388446807861328
+-0.4318685531616211    0.009388446807861328  2.0
+```
+
+Original unmodified binary32 bytes are preserved in
+`native-original-svd-input-compact.json` (nine little-endian u32 words),
+linked to the exact original native execution. The independent host
+float32 reconstruction using matched 25-record original rows and camera
+intrinsics reproduces **all nine u32 words exactly**. The 96×72 five-match
+control remains below native minimum seven, no solver entry.
+
+This establishes **original covariance creation at the SVD boundary**,
+NOT original SVD execution, native winning model or Android output parity.
