@@ -1,0 +1,53 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_public_original_run": "https://github.com/Persie0/Playground/actions/runs/41383309142",
+  "original_native_path": "Original GCam 8.8.225 ARM64 second AddImage -> 25 descriptor matches -> original 25 source and target rays -> 550 real 0x30f860 RANSAC iterations using deliberately controlled rand [0,24]*550 -> native exit 0x310418 -> native full-inlier refit SVD entry 0x31082c",
+  "native_ransac_config_u32": [
+    550,
+    5000,
+    7,
+    150
+  ],
+  "controlled_test_rand_pair": [
+    0,
+    24
+  ],
+  "controlled_test_pair_repetitions": 550,
+  "total_injected_rand_calls": 1100,
+  "original_completed_trials": 550,
+  "original_final_best_support": 25,
+  "original_support_mask_25_bytes_hex": "01010101010101010101010101010101010101010101010101",
+  "original_first_trial_candidate_matrix_u32": [
+    1065352552,
+    3125522432,
+    1007792864,
+    977995776,
+    1065353214,
+    966703872,
+    3155276768,
+    3113950464,
+    1065352554
+  ],
+  "original_post_loop_pc": "0x310418",
+  "original_full_inlier_refit_svd_entry_pc": "0x31082c",
+  "original_refit_svd_option_x2": 20,
+  "original_refit_covariance_layout": "native original SVD x1 buffer: row-major first * second^T float32 accumulated over all 25 native selected inliers",
+  "original_refit_covariance_f32_le_hex": "333d5a3f51d4d4bc504f58be6213e5bcc256503e504f58be8046c03c504f58be0000c841",
+  "original_refit_covariance_u32": [
+    1062878515,
+    3168064593,
+    3193458512,
+    3169129314,
+    1045452482,
+    3193458512,
+    1019233920,
+    3193458512,
+    1103626240
+  ],
+  "source_ray_sha256": "ce66adbcdef882f06347910e8e8076f674cdebb68a724978b710210986a7ddf4",
+  "target_ray_sha256": "056d5ce2295a43df7316a7edd4c89e00580e9e54c220ac4840ab66b985ae75eb",
+  "below_minimum_control_matches": 5,
+  "actual_android_bionic_rng_executed": false,
+  "original_full_refit_svd_executed": false,
+  "actual_device_pixels_compared": false
+}
