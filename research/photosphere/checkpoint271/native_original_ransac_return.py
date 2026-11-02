@@ -532,7 +532,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 # ABI return status and all live output-owner bytes, then
                 # stop before downstream original graph integration.
                 import unicorn.arm64_const as arm
-                original=second_addimage["native_robust_estimator_original_entry"]
+                original_entry=second_addimage["native_robust_estimator_original_entry"]
                 refit=second_addimage["native_original_full_refit_result"]
                 assert refit["native_return_w0"]==1
                 def read_if_mapped(pointer,size):
@@ -544,22 +544,22 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 sp=uc.reg_read(arm.UC_ARM64_REG_SP)
                 result={
                     "pc":hex(pc),
-                    "expected_native_robust_return_pc":original["original_return_pc"],
+                    "expected_native_robust_return_pc":original_entry["original_return_pc"],
                     "native_robust_return_w0":uc.reg_read(arm.UC_ARM64_REG_W0),
                     "native_robust_return_x0":uc.reg_read(arm.UC_ARM64_REG_X0),
-                    "native_robust_entry_sp":original["initial_sp"],
+                    "native_robust_entry_sp":original_entry["initial_sp"],
                     "native_robust_return_sp":sp,
                     "native_refit_return":"0x3106ac",
                     "native_refit_output_9_u32":refit["rotation_output_9_u32"],
-                    "native_robust_out_x4_ptr":original["x4"],
+                    "native_robust_out_x4_ptr":original_entry["x4"],
                     "native_robust_out_x4_48_bytes_hex":
-                        read_if_mapped(original["x4"],48),
-                    "native_robust_out_x5_ptr":original["x5"],
+                        read_if_mapped(original_entry["x4"],48),
+                    "native_robust_out_x5_ptr":original_entry["x5"],
                     "native_robust_out_x5_48_bytes_hex":
-                        read_if_mapped(original["x5"],48),
-                    "native_robust_out_x6_ptr":original["x6"],
+                        read_if_mapped(original_entry["x5"],48),
+                    "native_robust_out_x6_ptr":original_entry["x6"],
                     "native_robust_out_x6_48_bytes_hex":
-                        read_if_mapped(original["x6"],48),
+                        read_if_mapped(original_entry["x6"],48),
                     "native_robust_return_reg_x1":uc.reg_read(arm.UC_ARM64_REG_X1),
                     "native_robust_return_reg_x2":uc.reg_read(arm.UC_ARM64_REG_X2),
                     "native_robust_return_reg_x3":uc.reg_read(arm.UC_ARM64_REG_X3),
