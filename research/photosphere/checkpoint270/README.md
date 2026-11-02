@@ -22,4 +22,28 @@ Compare the final native nine f32 output words with production Rust `native_rota
 
 **Not covered:** outer estimator graph insertion and registration acceptance, Bionic RNG, camera calibration and distortion correction, seam provenance or physical-device output pixels.
 
-_Status: original execution pending._
+## Validated original result
+
+[Public Playground pinned original ARM64 run #41389129343](https://github.com/Persie0/Playground/actions/runs/41389129343) **passed** all original source, two-frame matcher, 550 controlled RANSAC iterations, SVD 88-byte output and final refit-matrix return assertions.
+
+Native full-inlier refit function: **entry `0x30f588`, return `0x3106ac`, success W0=1**. Native refit SVD: **`0x31082c` → `0x30f690`, status 0**.
+
+The nine actual original ARM64 full-refit matrix float32 bits (row-major `x2` output):
+
+```text
+[1065352526, 3095659008, 1007991760,
+  948164096, 1065353217,  925615104,
+ 3155475410, 3072467968, 1065352527]
+```
+
+Approximate values:
+
+```text
+[ 0.999958873, -0.0000629462,  0.0090779811 ]
+[ 0.0000628643,  1.0000001192,  0.0000102380 ]
+[-0.0090779830, -0.0000096643,  0.9999589324 ]
+```
+
+Determinant: approximately **1.00000034**. The fixture `native-original-addimage-full-refit-rotation-compact.json` retains original covariance, full SVD factors, nine exact output words, the output 36-byte buffer, source fingerprint and stated limits.
+
+The actual original native refit rotation now **is** executed. Original full RANSAC is tested under controlled repeated random pairs rather than Android's real RNG sequence. The outer estimator/registration graph, calibration, seams and device output remain unverified. Production Rust matrix equality must be established separately.
