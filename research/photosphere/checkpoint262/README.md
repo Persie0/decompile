@@ -46,3 +46,39 @@ original liblightcycle.so SHA256
 Single-shot CI only through public `Persie0/Playground`,
 token fallback `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
 No private repository Actions.
+
+
+## Verified original pinned ARM64 execution — PASSED
+
+[Public Playground run #41366151062](https://github.com/Persie0/Playground/actions/runs/41366151062)
+**PASSED** original GCam APK/ELF pins, real two-source
+AddImage, original overlap acceptance, original configured
+high-level matcher `0x120600`, original native ray
+preprocessing `0x127bac`, and actual native robust
+estimator `0x30f860`.
+
+For the **25-raw-match** 128×96 source/shifted pair,
+the exact test-only original libc `rand` PLT stream
+was `[0,24]`. The original ARM64 sampler consumed
+**exactly two draws**, performed the genuine binary32
+cross-source pair gate, and reached `0x30fde8` with
+`W23=0` and `W8=24`. This is original native
+sampling/acceptance, not an invented selected pair.
+The 96×72 five-match input followed original
+minimum-seven shortfall and never reached RANSAC.
+
+The compact original fixture
+`native-controlled-first-pair-compact.json` archives
+the draw stream, original sampler entry and output PC,
+both selected indices, match counts, and explicit
+RNG/model limitations. Complete original native JSON
+and validation logs are archived in public artifact
+`checkpoint262-original-controlled-pair`.
+
+The source pairs' ~20° cross-source separation is a
+deterministic controlled gate exercise, but the actual
+uncontrolled Android/Bionic `rand/srand` state, global
+concurrent draws, mutex behavior and camera captures
+are **not** reproduced. This probe STOPS at
+`0x30fde8` before native 3×3 covariance/SVD,
+support scan or refit.
