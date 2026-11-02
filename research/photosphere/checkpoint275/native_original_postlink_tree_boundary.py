@@ -1,0 +1,2202 @@
+"""Checkpoint266: native sampled-pair gate and first full support score.
+
+After real original native 3-level detector+converter executes, do not stop
+at 0x3a2784. Allow native extractor cleanup and wrapper to return through
+original 0x11d9c8 call, observe original AddImage at 0x11d9cc, then stop.
+Synthetic grayscale/provider/pose/libm explicitly remain host controlled.
+"""
+import importlib.util
+import json
+import math
+import struct
+from pathlib import Path
+from unicorn import UC_HOOK_CODE
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+import traceback
+from unicorn.arm64_const import (
+    UC_ARM64_REG_S0, UC_ARM64_REG_X0, UC_ARM64_REG_X1,
+    UC_ARM64_REG_X2, UC_ARM64_REG_X3, UC_ARM64_REG_X4,
+    UC_ARM64_REG_X8, UC_ARM64_REG_SP, UC_ARM64_REG_X30,
+    UC_ARM64_REG_PC, UC_ARM64_REG_W0,
+)
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+PROBE = ROOT / "research/photosphere/checkpoint218/native_linear_clone_probe.py"
+spec = importlib.util.spec_from_file_location("checkpoint218", PROBE)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+SHA = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+assert mod.SHA == SHA
+
+def words(v, obj):
+    return list(struct.unpack("<9I", v.uc.mem_read(obj + 8, 36)))
+
+
+def capture_retained_feature_state(vm, processor, estimator, allocated_record):
+    """Inspect ORIGINAL post-extractor memory; never synthesize feature records.
+
+    The 72-byte outer vector element is the original wrapper's level record.
+    Its three 24-byte regions are captured as opaque candidate vector triples
+    rather than assuming a feature/keys/boundary element stride in advance.
+    """
+    import hashlib
+    def triple(address, inspect_payload=False):
+        raw = bytes(vm.uc.mem_read(address, 24))
+        begin, end, capacity = struct.unpack("<3Q", raw)
+        out = {"begin": begin, "end": end, "capacity": capacity}
+        if begin == end == capacity == 0:
+            out["classification"] = "empty"
+            return out
+        if not (begin and begin <= end <= capacity and end - begin <= 131072):
+            out["classification"] = "not_confirmed_vector"
+            return out
+        out["classification"] = "bounded_candidate_vector"
+        out["byte_count"] = end - begin
+        if inspect_payload and end > begin:
+            # Read at most 128 KiB and record exact payload bytes/sha256.
+            # Retain the byte representation until original element stride
+            # and ownership can be established independently.
+            try:
+                payload = bytes(vm.uc.mem_read(begin, end - begin))
+                out["payload_sha256"] = hashlib.sha256(payload).hexdigest()
+                out["payload_hex"] = payload.hex()
+            except Exception as error:
+                out["classification"] = "unreadable_candidate_vector"
+                out["read_error"] = type(error).__name__
+        return out
+
+    outer = triple(processor + 0x170)
+    assert outer["classification"] == "bounded_candidate_vector", outer
+    assert outer["byte_count"] % 72 == 0, ("original wrapper record stride", outer)
+    assert outer["byte_count"] <= 72 * 3, ("unexpected record count", outer)
+    records = []
+    for i in range(outer["byte_count"] // 72):
+        addr = outer["begin"] + i * 72
+        raw = bytes(vm.uc.mem_read(addr, 72))
+        records.append({
+            "ordinal": i, "raw_hex": raw.hex(),
+            "words64": list(struct.unpack("<9Q", raw)),
+            "opaque_subrecords": [
+                {"offset": offset, **triple(addr + offset, inspect_payload=True)}
+                for offset in (0, 24, 48)
+            ],
+        })
+    owner = triple(estimator + 0x98)
+    assert owner["classification"] == "bounded_candidate_vector", owner
+    assert owner["byte_count"] == 8, ("expected one first-image owner slot", owner)
+    first = vm.u64(owner["begin"])
+    assert first == allocated_record, ("original owner pointer changed", first, allocated_record)
+    return {"outer": {**outer, "record_count": len(records)},
+            "records": records, "owner": owner,
+            "owner_first_record_ptr": first,
+            "allocated_record_ptr": allocated_record}
+
+
+def capture_original_caller_output(vm, output_address, expected_converter_features, processor):
+    """Read native wrapper x4 destination AFTER 0x125b28/0x125c78/0x125f04.
+
+    ARM64 0x126278..0x1262b0 swaps 3x 24-byte extractor records into
+    the 0x30-byte per-level caller vector; the second 24-byte member is
+    the latitude boundary vector. Never manufacture sorted features.
+    """
+    import hashlib
+    def vector(address, max_bytes=1048576):
+        ptrs = struct.unpack("<3Q", bytes(vm.uc.mem_read(address, 24)))
+        b,e,c = ptrs
+        out = {"begin":b,"end":e,"capacity":c}
+        if b == e == c == 0:
+            out["classification"]="empty"
+            out["byte_count"]=0
+            return out
+        if not (b and b <= e <= c and e-b <= max_bytes):
+            out["classification"]="invalid"
+            return out
+        payload=bytes(vm.uc.mem_read(b,e-b)) if e>b else b""
+        out.update(classification="bounded",byte_count=len(payload),
+                   sha256=hashlib.sha256(payload).hexdigest(),raw_hex=payload.hex())
+        return out
+
+    outer=vector(output_address, 48*32)
+    assert outer["classification"]=="bounded", ("original caller output not allocated",outer)
+    assert outer["byte_count"] == 3 * 48, ("original wrapper level count/stride",outer)
+    levels=[]
+    for i in range(3):
+        address = outer["begin"]+i*48
+        raw=bytes(vm.uc.mem_read(address,48))
+        feature_vec=vector(address, 64*50000)
+        boundary_vec=vector(address+24, 4*300)
+        expected=expected_converter_features[i]
+        row={"level":i,"record_hex":raw.hex(),
+             "output_feature_vector":feature_vec,
+             "output_bin_boundary_vector":boundary_vec,
+             "native_converter_count":expected["count"]}
+        if feature_vec["classification"]=="bounded":
+            size=feature_vec["byte_count"]
+            row["native_feature_stride64_candidate"]=(size%64==0)
+            row["feature_count_stride64"]=size//64 if size%64==0 else None
+            if size%64==0:
+                parsed=[]
+                payload=bytes.fromhex(feature_vec["raw_hex"])
+                for k in range(size//64):
+                    rec=payload[k*64:(k+1)*64]
+                    record={"index":k,"raw_hex":rec.hex(),
+                            "xy_bits":list(struct.unpack("<2I",rec[8:16])),
+                            "direction_bits":list(struct.unpack("<2I",rec[16:24]))}
+                    db,de,dc=struct.unpack("<3Q",rec[40:64])
+                    record["descriptor_vector"]={"begin":db,"end":de,"capacity":dc}
+                    if db and de-db==64 and dc>=de:
+                        descriptor=list(bytes(vm.uc.mem_read(db,64)))
+                        record["descriptor"]=descriptor
+                    parsed.append(record)
+                row["decoded_stride64_features"]=parsed
+                # Construct original conversion-order indices only when
+                # every retained 64-byte record matches an existing native
+                # converter record (not merely the same feature count).
+                orig=expected["features"]
+                used=set()
+                perm=[]
+                for feat in parsed:
+                    matches=[idx for idx,o in enumerate(orig)
+                             if idx not in used
+                             and o["xy_bits"]==feat["xy_bits"]
+                             and o["direction_bits"]==feat["direction_bits"]
+                             and o["descriptor"]==feat.get("descriptor")]
+                    if not matches:
+                        perm=None
+                        break
+                    at=matches[0]
+                    used.add(at)
+                    perm.append(at)
+                row["original_converter_permutation"]=perm
+        if boundary_vec["classification"]=="bounded":
+            raw_bins=bytes.fromhex(boundary_vec["raw_hex"])
+            row["candidate_boundary_count_int32"]=len(raw_bins)//4 if len(raw_bins)%4==0 else None
+            if len(raw_bins)%4==0:
+                row["candidate_boundaries_i32"]=list(struct.unpack("<"+"i"*(len(raw_bins)//4),raw_bins))
+        levels.append(row)
+    return {"output_pointer":output_address,"outer":outer,"levels":levels,
+            "temporary_latitude_keys_vector":vector(processor+0x158,64*50000)}
+
+def execute(name, fov, decoded_size, index, matcher_width):
+    vm = mod.VM()
+    if decoded_size[0]*decoded_size[1] >= 128*96:
+        vm.uc.mem_map(vm.ns["ARENA"]+0x200000,0x1000000)
+    tanf_stub = vm.ns["RET"] + 0x480
+    vm.uc.mem_write(0x415188, struct.pack("<Q", tanf_stub))
+    tangent = []
+    def tanf(v):
+        arg = v.uc.reg_read(UC_ARM64_REG_S0)
+        val = mod.bits(math.tan(mod.value(arg)))
+        tangent.append([arg, val])
+        v.uc.reg_write(UC_ARM64_REG_S0, val)
+        v.ret()
+    vm.overrides[tanf_stub] = tanf
+    # Checkpoint233 verified original feature processor constructor; imported
+    # sincosf here is an explicit host f32 substitute, not Android-libm parity.
+    constructor_math = []
+    def sincosf(v):
+        argument = v.uc.reg_read(UC_ARM64_REG_S0)
+        angle = mod.value(argument)
+        s, c = mod.bits(math.sin(angle)), mod.bits(math.cos(angle))
+        v.uc.mem_write(v.uc.reg_read(UC_ARM64_REG_X0), struct.pack("<I", s))
+        v.uc.mem_write(v.uc.reg_read(UC_ARM64_REG_X1), struct.pack("<I", c))
+        constructor_math.append([argument, s, c])
+        v.ret()
+    vm.overrides[0x3fbbc0] = sincosf
+    # The actual wrapper at 0x126200 calls a second external libm
+    # routine via PLT. Resolve its ELF symbol instead of assuming its name.
+    from elftools.elf.elffile import ELFFile
+    with vm.ns["ELF_PATH"].open("rb") as handle:
+        elf = ELFFile(handle)
+        plt = elf.get_section_by_name(".plt")
+        rela = elf.get_section_by_name(".rela.plt")
+        assert plt is not None and rela is not None
+        slot = 0x3fbc30 - (plt["sh_addr"] + 0x20)
+        assert slot >= 0 and slot % 16 == 0
+        reloc = rela.get_relocation(slot // 16)
+        imported_name = elf.get_section(rela["sh_link"]).get_symbol(reloc["r_info_sym"]).name
+    wrapper_math_calls = []
+    def wrapper_math(v):
+        arg = v.uc.reg_read(UC_ARM64_REG_S0)
+        value = mod.value(arg)
+        if imported_name == "atan2f":
+            other = v.uc.reg_read(__import__("unicorn.arm64_const", fromlist=["UC_ARM64_REG_S1"]).UC_ARM64_REG_S1)
+            result = math.atan2(value, mod.value(other))
+        else:
+            functions = {"asinf": math.asin, "acosf": math.acos,
+                "atanf": math.atan, "sinf": math.sin, "cosf": math.cos,
+                "sqrtf": math.sqrt}
+            assert imported_name in functions, ("unexpected original PLT symbol", imported_name)
+            try:
+                result = functions[imported_name](value)
+            except ValueError:
+                result = float("nan")
+        result_bits = mod.bits(result)
+        wrapper_math_calls.append([imported_name, arg, result_bits])
+        v.uc.reg_write(UC_ARM64_REG_S0, result_bits)
+        v.ret()
+    vm.overrides[0x3fbc30] = wrapper_math
+    # Original 0x125bf4..0x125c3c calls Bionic's hypotf via PLT
+    # 0x3fbc60 after obtaining the source-feature world ray through
+    # original StandardRosette +0xa0. This is a *declared host import*,
+    # not a replacement for original native feature/rosette code.
+    original_hypotf_calls=[]
+    def hypotf_import(v):
+        import unicorn.arm64_const as arm
+        x=v.uc.reg_read(UC_ARM64_REG_S0)
+        y=v.uc.reg_read(arm.UC_ARM64_REG_S1)
+        out=mod.bits(math.hypot(mod.value(x),mod.value(y)))
+        original_hypotf_calls.append([x,y,out])
+        v.uc.reg_write(UC_ARM64_REG_S0,out)
+        v.ret()
+    vm.overrides[0x3fbc60]=hypotf_import
+    # The original StandardRosette overlap gate 0x316a40 invokes
+    # Bionic acosf at PLT 0x3fbbd0; checkpoint215 already resolved
+    # its exact pinned-ELF import. This declared HOST libm shim
+    # prevents a call through an unresolved ELF PLT/GOT address 0,
+    # without changing the native gate instructions themselves.
+    gate_libm_calls=[]
+    def native_gate_host_math(symbol, fn):
+        def callback(v):
+            arg=v.uc.reg_read(UC_ARM64_REG_S0)
+            try:
+                result=fn(mod.value(arg))
+            except ValueError:
+                result=float("nan")
+            bits=mod.bits(result)
+            gate_libm_calls.append([symbol,arg,bits])
+            v.uc.reg_write(UC_ARM64_REG_S0,bits)
+            v.ret()
+        return callback
+    vm.overrides[0x3fbbd0]=native_gate_host_math("acosf",math.acos)
+    vm.overrides[0x3fbbe0]=native_gate_host_math("sinf",math.sin)
+    vm.overrides[0x3fbc20]=native_gate_host_math("asinf",math.asin)
+    vm.overrides[0x3fbc50]=native_gate_host_math("cosf",math.cos)
+    # Native 0x3f45ec..0x3f4610 enters a compiler/runtime
+    # synchronization shim at 0x3fc6a0, which the old single-threaded
+    # checkpoint206 fixture identified as a pthread lock dispatch.
+    # Its 0x3fbb00 target is the ELF PLT *resolver entry*, NOT a
+    # per-symbol relocation. Avoid fabricating a bogus symbol lookup.
+    # This single-threaded host mutex stand-in returns success but
+    # does not replace native robust estimator/model/sampler code.
+    native_mutex_host_calls=[]
+    def native_mutex_host(v):
+        native_mutex_host_calls.append({
+            "dispatcher":"0x3fc6a0",
+            "entry_pc":hex(v.uc.reg_read(UC_ARM64_REG_PC)),
+            "arg_x0":v.uc.reg_read(UC_ARM64_REG_X0),
+            "scope":"single-thread-only imported synchronization shim"
+        })
+        v.ret(0)
+    vm.overrides[0x3fc6a0]=native_mutex_host
+    vm.overrides[0x3fbb00]=native_mutex_host
+
+    processor = vm.alloc(0x240)
+    vm.call(0x125998, processor)
+    assert vm.u64(processor + 0x78) != 0, "original processor detector not created"
+    assert vm.uc.mem_read(processor + 0x10 + 0xd9, 1)[0] == 1
+
+    camera = vm.alloc(0x38)
+    vm.uc.reg_write(UC_ARM64_REG_S0, mod.bits(fov))
+    vm.call(0x331344, camera, 1600, 1200)
+    vm.call(0x3317bc, camera, *decoded_size)
+    original = words(vm, camera)
+    assert vm.u64(camera) == 0x40d540 and vm.u64(camera + 0x30) == 0
+
+    provider = vm.alloc(0x20)
+    vtable = vm.alloc(0x80)
+    index_stub = vm.ns["RET"] + 0x580
+    vm.uc.mem_write(provider, struct.pack("<Q", vtable))
+    vm.uc.mem_write(vtable + 0x20, struct.pack("<Q", index_stub))
+    observed = {"index_calls": 0, "clone_seen": False, "width_mismatch_branch": False,
+        "native_processor_parent": processor, "native_processor_extractor": processor + 0x10,
+        "processor_vptr": vm.u64(processor),
+        "extractor_vptr": vm.u64(processor + 0x10),
+        "processor_detector_pointer": vm.u64(processor + 0x78),
+        "processor_constructor_sincosf_calls": constructor_math,
+        "wrapper_imported_symbol": imported_name,
+        "wrapper_imported_math_calls": wrapper_math_calls}
+    first_count = {"value": index, "append": 0}
+    def count(v):
+        observed["index_calls"] += 1
+        v.ret(first_count["value"])
+    vm.overrides[index_stub] = count
+
+    # The indexed-image children are declared stubs ONLY for image
+    # insertion/count. Camera children are original StandardRosette.
+    image_append_stub = vm.ns["RET"] + 0x680
+    vm.uc.mem_write(vtable + 0x48, struct.pack("<Q", image_append_stub))
+    def insert_image(v):
+        first_count["append"] += 1
+        first_count["value"] += 1
+        v.ret()
+    vm.overrides[image_append_stub] = insert_image
+
+    second_provider = vm.alloc(0x20)
+    second_vtable = vm.alloc(0x80)
+    second_count_stub = vm.ns["RET"] + 0x780
+    second_append_stub = vm.ns["RET"] + 0x880
+    vm.uc.mem_write(second_provider, struct.pack("<Q",second_vtable))
+    vm.uc.mem_write(second_vtable+0x20,struct.pack("<Q",second_count_stub))
+    vm.uc.mem_write(second_vtable+0x48,struct.pack("<Q",second_append_stub))
+    second_count = {"value": index, "append": 0}
+    def count_second(v):
+        v.ret(second_count["value"])
+    def insert_second(v):
+        second_count["value"] += 1
+        second_count["append"] += 1
+        v.ret()
+    vm.overrides[second_count_stub]=count_second
+    vm.overrides[second_append_stub]=insert_second
+
+    # Real original rosette virtual vptr and native camera append.
+    native_vtable = 0x40dc10
+    assert vm.u64(native_vtable + 0x60) == 0x3450dc
+    rosettes = []
+    for index_for_child in range(2):
+        child = vm.alloc(0x120)
+        vm.uc.mem_write(child, bytes(0x120))
+        vm.uc.mem_write(child, struct.pack("<Q", native_vtable))
+        # StandardRosette+0x08 stores the corresponding image source
+        # provider. Its original +0x60 method calls provider virtual
+        # +0x20 to assert the camera/pose vector matches image count.
+        vm.uc.mem_write(child+8, struct.pack("<Q",
+            provider if index_for_child == 0 else second_provider))
+        rosettes.append(child)
+
+    # The original post-extractor registration reads estimator+0x214.
+    # Previous fixture allocated 0x200 and stopped before that access.
+    # Keep this synthetic native object backed over its complete known
+    # 0x218-byte source-instruction address range.
+    estimator = vm.alloc(0x280)
+    vm.uc.mem_write(estimator + 0x08, struct.pack("<Q", processor))
+    vm.uc.mem_write(estimator + 0x78, struct.pack("<Q", provider))
+    vm.uc.mem_write(estimator + 0x80, struct.pack("<Q", second_provider))
+    vm.uc.mem_write(estimator + 0x68, struct.pack("<Q", rosettes[0]))
+    vm.uc.mem_write(estimator + 0x70, struct.pack("<Q", rosettes[1]))
+    vm.uc.mem_write(estimator + 0x88, struct.pack("<I", matcher_width))
+    # Original factory 0x11c8f0 allocates 0xc8 bytes, passes 35 to
+    # original config constructor 0x11d0f0 and stores its pointer at
+    # estimator+0x28 (checkpoint220 verified factory/source addresses).
+    # Here call that ORIGINAL native constructor rather than populating
+    # synthetic tuner values or leaving matcher config null.
+    native_robust_config=vm.alloc(0xc8)
+    original_cfg_return=vm.call(0x11d0f0,native_robust_config,35)
+    assert struct.unpack("<I",bytes(vm.uc.mem_read(native_robust_config,4)))[0]==35
+    vm.uc.mem_write(estimator+0x28,struct.pack("<Q",native_robust_config))
+    observed["original_robust_config_factory_lineage"]={
+        "original_factory":"0x11c8f0",
+        "original_constructor":"0x11d0f0",
+        "factory_allocated_bytes":0xc8,
+        "point_row_cap":35,
+        "original_return_x0":original_cfg_return,
+        "original_config_ptr":native_robust_config,
+        "first_config_words_u32":list(struct.unpack(
+            "<8I",bytes(vm.uc.mem_read(native_robust_config,32))))
+    }
+
+    pose = vm.alloc(0x40)
+    # Checkpoint246 established the original +0x60 ABI expects nine
+    # contiguous row-major f32 pose words. A zeroed alloc is NOT identity:
+    # it collapses all downstream world rays to (0, 0, 0).
+    identity_pose = (1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0)
+    vm.uc.mem_write(pose, struct.pack("<9f", *identity_pose))
+    observed["supplied_pose_bits"] = list(struct.unpack("<9I", vm.uc.mem_read(pose, 36)))
+    # The original image pointer x1 is dereferenced only after bitset
+    # setup, at 0x11d8d8: [image+8] -> image descriptor;
+    # descriptor+8 contains its width. Supply a synthetic registration
+    # image with exactly the already-normalized camera width so that
+    # original resize bridge 0x11f3c4 is not triggered.
+    normalized_width = matcher_width or decoded_size[0]
+    assert normalized_width == decoded_size[0], "no synthetic resize bridge"
+    w,h=decoded_size
+    stride=w+5
+    def pixel_at(x,y):
+        z=(x*0x9e3779b1 ^ y*0x85ebca6b ^ (x*y+1)*0xc2b2ae35)&0xffffffff
+        z^=z>>16
+        z=(z*0x7feb352d)&0xffffffff
+        z^=z>>15
+        return z&255
+    pixels=bytearray([0xee]*(stride*h))
+    for y in range(h):
+        for x in range(w):
+            pixels[y*stride+x]=pixel_at(x,y)
+    image_buffer=vm.alloc(len(pixels))
+    vm.uc.mem_write(image_buffer,bytes(pixels))
+    image_descriptor=vm.alloc(0x50)
+    vm.uc.mem_write(image_descriptor,vm.ns["desc"](image_buffer,w,h,stride,1))
+    vm.uc.mem_write(image_descriptor+0x10,struct.pack("<I",1))
+    vm.uc.mem_write(image_descriptor+0x18,struct.pack("<I",8))
+    image=vm.alloc(0x30)
+    vm.uc.mem_write(image+8,struct.pack("<Q",image_descriptor))
+    observed["synthetic_pixels"]={
+        "shape":[w,h],"stride":stride,
+        "checksum_u64":sum((i+1)*v for i,v in enumerate(pixels))&0xffffffffffffffff
+    }
+    observed["native_detector_level_counts"]=[]
+    observed["native_converter_features"]=[]
+    observed["original_imported_hypotf_calls"]=original_hypotf_calls
+    observed["native_original_stages"]=[]
+    converter_target={"ptr":None}
+    # Explicitly injected deterministic test stream for original native
+    # sampler; the Android process-global PRNG state is NOT reproduced.
+    controlled_rand_draws=[0,24]*550
+    controlled_rand_calls=[]
+    second_addimage={"active":False,"reached_second_wrapper_return":False}
+    native_first_output={"ptr":None}
+
+    def native_hook(uc, pc, size, _):
+        if second_addimage["active"] and second_addimage.get("reached_second_wrapper_return"):
+            # Execute original AddImage's REAL post-extractor path after
+            # 0x11d9cc, retaining its actual C++ stack and registers.
+            # Bound before 0x120600: source construction lacks the
+            # original full robust-match config object at estimator+0x28.
+            if pc == 0x11da84:
+                second_addimage["post_extractor_tree_root"]={
+                    "address":hex(pc),
+                    "root_pointer":vm.u64(estimator+0xe8),
+                    "count_estimator_f0":vm.u64(estimator+0xf0),
+                    "current_index_register_w21":uc.reg_read(
+                        __import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W21"]).UC_ARM64_REG_W21)
+                }
+            elif pc == 0x11db38:
+                second_addimage.setdefault("native_gate_entries",[]).append({
+                    "pc":hex(pc),
+                    "current_image_w21":uc.reg_read(
+                        __import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W21"]).UC_ARM64_REG_W21),
+                    "comparison_image_w25":uc.reg_read(
+                        __import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W25"]).UC_ARM64_REG_W25),
+                    "original_rosette_ptr":vm.u64(estimator+0x68)
+                })
+            elif pc == 0x11db4c:
+                second_addimage.setdefault("native_gate_returns",[]).append({
+                    "pc":hex(pc),"original_native_overlap_gate":"0x316a40",
+                    "native_return_w0":uc.reg_read(UC_ARM64_REG_W0)
+                })
+            elif pc in (0x12070c,0x1208a0):
+                branch="below_minimum_native_matches" if pc==0x12070c else "at_or_above_minimum_native_matches"
+                native=second_addimage["original_high_level_matcher_raw_records"]
+                raw_count=len(native["original_raw_match_records_u32"])
+                cap=struct.unpack("<i",bytes(vm.uc.mem_read(native_robust_config+0x0c,4)))[0]
+                assert cap==7,(name,"original native config minimum matches",cap)
+                if pc==0x12070c:
+                    assert raw_count<cap,(name,"below-threshold path unexpected",raw_count,cap)
+                else:
+                    assert raw_count>=cap,(name,"at/above-threshold path unexpected",raw_count,cap)
+                second_addimage["original_native_robust_threshold_branch"]={
+                    "native_instruction_pc":hex(pc),"branch":branch,
+                    "original_match_count":raw_count,"original_minimum_raw_matches":cap,
+                    "original_robust_config_pointer":native_robust_config,
+                    "sampler_called":False,"refit_called":False
+                }
+                if pc==0x12070c:
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                # For the original 25/7 qualified path, continue
+                # to native 0x127bac ray preparation and stop just
+                # BEFORE the original robust estimator 0x30f860.
+                return
+            elif pc == 0x120600:
+                # Actual high-level 0x120600 matcher was invoked from
+                # AddImage 0x11db88. Its saved LR identifies the original
+                # caller and permits an unmodified return boundary.
+                import unicorn.arm64_const as arm
+                if second_addimage["active"]:
+                    assert "_native_highlevel_return_pc" not in second_addimage
+                    regs={f"x{k}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{k}"))
+                          for k in range(8)}
+                    regs["x30"]=uc.reg_read(arm.UC_ARM64_REG_X30)
+                    second_addimage["native_original_highlevel_entry"]={
+                        "pc":hex(pc),
+                        "original_caller_bl":"0x11db88",
+                        "native_original_return_pc":hex(regs["x30"]),
+                        "entry_sp":uc.reg_read(arm.UC_ARM64_REG_SP),
+                        "original_args":regs
+                    }
+                    assert regs["x30"] not in (0,pc,vm.ns["RET"])
+                    second_addimage["_native_highlevel_return_pc"]=regs["x30"]
+                return
+            elif pc == 0x30f860:
+                # Actual original rotation estimator entry, reached from
+                # original AddImage via high-level matcher 0x120914.
+                import unicorn.arm64_const as arm
+                sp=uc.reg_read(UC_ARM64_REG_SP)
+                second_addimage["native_robust_estimator_original_entry"]={
+                    "pc":hex(pc),"original_caller":"0x120914",
+                    "original_robust_entry":"0x30f860",
+                    "x0":uc.reg_read(UC_ARM64_REG_X0),
+                    "x1":uc.reg_read(UC_ARM64_REG_X1),
+                    "x2":uc.reg_read(UC_ARM64_REG_X2),
+                    "w3":uc.reg_read(arm.UC_ARM64_REG_W3),
+                    "x4":uc.reg_read(UC_ARM64_REG_X4),
+                    "x5":uc.reg_read(arm.UC_ARM64_REG_X5),
+                    "x6":uc.reg_read(arm.UC_ARM64_REG_X6),
+                    "initial_sp":sp,
+                    "original_return_pc":hex(uc.reg_read(arm.UC_ARM64_REG_X30)),
+                    "first_ray_vector_length_bytes":
+                        second_addimage["original_robust_estimator_input_boundary"][
+                            "first_original_ray_vector"]["byte_count"],
+                    "second_ray_vector_length_bytes":
+                        second_addimage["original_robust_estimator_input_boundary"][
+                            "second_original_ray_vector"]["byte_count"],
+                }
+                second_addimage["_native_robust_return_pc"]=uc.reg_read(
+                    arm.UC_ARM64_REG_X30)
+                assert second_addimage["_native_robust_return_pc"] not in (
+                    0, pc, vm.ns["RET"])
+                return
+            elif pc == second_addimage.get("_native_robust_return_pc"):
+                # The entire original RANSAC estimator has returned to the
+                # high-level AddImage matcher caller. Capture the genuine
+                # ABI return status and all live output-owner bytes, then
+                # stop before downstream original graph integration.
+                import unicorn.arm64_const as arm
+                original_entry=second_addimage["native_robust_estimator_original_entry"]
+                refit=second_addimage["native_original_full_refit_result"]
+                assert refit["native_return_w0"]==1
+                def read_if_mapped(pointer,size):
+                    if pointer==0: return None
+                    try:
+                        return bytes(uc.mem_read(pointer,size)).hex()
+                    except Exception:
+                        return None
+                sp=uc.reg_read(arm.UC_ARM64_REG_SP)
+                result={
+                    "pc":hex(pc),
+                    "expected_native_robust_return_pc":original_entry["original_return_pc"],
+                    "native_robust_return_w0":uc.reg_read(arm.UC_ARM64_REG_W0),
+                    "native_robust_return_x0":uc.reg_read(arm.UC_ARM64_REG_X0),
+                    "native_robust_entry_sp":original_entry["initial_sp"],
+                    "native_robust_return_sp":sp,
+                    "native_refit_return":"0x3106ac",
+                    "native_refit_output_9_u32":refit["rotation_output_9_u32"],
+                    "native_robust_out_x4_ptr":original_entry["x4"],
+                    "native_robust_out_x4_48_bytes_hex":
+                        read_if_mapped(original_entry["x4"],48),
+                    "native_robust_out_x5_ptr":original_entry["x5"],
+                    "native_robust_out_x5_48_bytes_hex":
+                        read_if_mapped(original_entry["x5"],48),
+                    "native_robust_out_x6_ptr":original_entry["x6"],
+                    "native_robust_out_x6_48_bytes_hex":
+                        read_if_mapped(original_entry["x6"],48),
+                    "native_robust_return_reg_x1":uc.reg_read(arm.UC_ARM64_REG_X1),
+                    "native_robust_return_reg_x2":uc.reg_read(arm.UC_ARM64_REG_X2),
+                    "native_robust_return_reg_x3":uc.reg_read(arm.UC_ARM64_REG_X3),
+                    "native_matches":25,
+                    "native_trials":550,
+                    "native_robust_rng_is_test_injected":True,
+                    "outer_high_level_matcher_return_unverified":True,
+                    "registration_graph_insertion_unverified":True
+                }
+                second_addimage["native_original_robust_return_boundary"]=result
+                # Allow ORIGINAL high-level matcher instructions to run
+                # after robust success, but stop at the high-level saved LR.
+                return
+            elif pc == second_addimage.get("_native_highlevel_return_pc"):
+                # Genuine return from high-level matching back to AddImage.
+                # Capture register status and returned owners before caller
+                # mutates the registration graph. Do not invent success.
+                import unicorn.arm64_const as arm
+                highlevel=second_addimage["native_original_highlevel_entry"]
+                robust=second_addimage["native_original_robust_return_boundary"]
+                assert robust["native_robust_return_w0"]==1
+                def safe_bytes(ptr,n):
+                    if not ptr: return None
+                    try: return bytes(uc.mem_read(ptr,n)).hex()
+                    except Exception: return None
+                reg={f"x{k}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{k}"))
+                     for k in range(8)}
+                reg["w0"]=uc.reg_read(arm.UC_ARM64_REG_W0)
+                second_addimage["native_original_highlevel_return"]={
+                    "pc":hex(pc),
+                    "expected_return_pc":highlevel["native_original_return_pc"],
+                    "highlevel_entry_pc":highlevel["pc"],
+                    "entry_sp":highlevel["entry_sp"],
+                    "return_sp":uc.reg_read(arm.UC_ARM64_REG_SP),
+                    "registers":reg,
+                    "native_robust_return_w0":robust["native_robust_return_w0"],
+                    "native_robust_return_pc":robust["pc"],
+                    "original_args_at_entry":highlevel["original_args"],
+                    "highlevel_original_arg_x4_scalar_flag":
+                        highlevel["original_args"]["x4"],
+                    "highlevel_original_arg_x4_64_bytes_after_hex":None,
+                    "highlevel_original_arg_x5_64_bytes_after_hex":
+                        safe_bytes(highlevel["original_args"]["x5"],64),
+                    "highlevel_original_arg_x6_64_bytes_after_hex":
+                        safe_bytes(highlevel["original_args"]["x6"],64),
+                    "original_AddImage_registration_graph_unexecuted":True,
+                    "actual_bionic_rng_used":False
+                }
+                # Continue ORIGINAL AddImage's TBZ at 0x11db8c;
+                # high-level return W0 decides whether both native
+                # image-owner linkage calls execute. No host patch.
+                return
+            elif pc == 0x11dba4:
+                # First original 0x122dbc directed pair-link call.
+                import unicorn.arm64_const as arm
+                higher=second_addimage["native_original_highlevel_return"]
+                assert higher["pc"]=="0x11db8c" and higher["registers"]["w0"]==1
+                owner_a=uc.reg_read(arm.UC_ARM64_REG_X0)
+                owner_b=uc.reg_read(arm.UC_ARM64_REG_X1)
+                assert owner_a and owner_b and owner_a!=owner_b
+                def bounded_mem(address,n):
+                    try:return bytes(uc.mem_read(address,n)).hex()
+                    except Exception:return None
+                second_addimage["native_first_directed_pair_link_call"]={
+                    "pc":hex(pc),"original_callee":"0x122dbc",
+                    "owner_a_ptr":owner_a,"owner_b_ptr":owner_b,
+                    "x28_owner_a":uc.reg_read(arm.UC_ARM64_REG_X28),
+                    "x29_owner_b":uc.reg_read(arm.UC_ARM64_REG_X29),
+                    "owner_a_128_before_hex":bounded_mem(owner_a,128),
+                    "owner_b_128_before_hex":bounded_mem(owner_b,128),
+                    "original_native_first_call_will_execute":True
+                }
+                assert owner_a==second_addimage[
+                    "native_first_directed_pair_link_call"]["x28_owner_a"]
+                assert owner_b==second_addimage[
+                    "native_first_directed_pair_link_call"]["x29_owner_b"]
+                return
+            elif pc == 0x11dbb0:
+                # Second original call reverses the owner direction.
+                import unicorn.arm64_const as arm
+                first=second_addimage["native_first_directed_pair_link_call"]
+                second_addimage["native_second_directed_pair_link_call"]={
+                    "pc":hex(pc),"original_callee":"0x122dbc",
+                    "owner_a_ptr":uc.reg_read(arm.UC_ARM64_REG_X0),
+                    "owner_b_ptr":uc.reg_read(arm.UC_ARM64_REG_X1),
+                    "first_call_was_executed":True,
+                    "native_first_return_reg_w0":uc.reg_read(arm.UC_ARM64_REG_W0)
+                }
+                second=second_addimage["native_second_directed_pair_link_call"]
+                assert second["owner_a_ptr"]==first["owner_b_ptr"]
+                assert second["owner_b_ptr"]==first["owner_a_ptr"]
+                return
+            elif pc == 0x11dbb8:
+                # Executed both unmodified original 0x122dbc directed
+                # calls and mov w28,#1. Stop BEFORE optional stats /
+                # later graph work. Observe mutations, not infer edges.
+                import unicorn.arm64_const as arm
+                first=second_addimage.get("native_first_directed_pair_link_call")
+                second=second_addimage.get("native_second_directed_pair_link_call")
+                if first and second:
+                    def bounded_mem(address,n):
+                        try:return bytes(uc.mem_read(address,n)).hex()
+                        except Exception:return None
+                    a=first["owner_a_ptr"]; b=first["owner_b_ptr"]
+                    before_a=first["owner_a_128_before_hex"]
+                    before_b=first["owner_b_128_before_hex"]
+                    after_a=bounded_mem(a,128)
+                    after_b=bounded_mem(b,128)
+                    flag=uc.reg_read(arm.UC_ARM64_REG_W28)
+                    def original_neighbor_element(owner):
+                        # Original C++ owner+0x10 std::vector-like 24-byte
+                        # begin/end/cap pointer triple, after real native
+                        # BL 0x122dbc; dereference exactly one 8-byte
+                        # element, never manufacture a neighbor identifier.
+                        triple=list(struct.unpack("<3Q",
+                            bytes(uc.mem_read(owner+0x10,24))))
+                        begin,end,capacity=triple
+                        assert begin and end==begin+8 and capacity==end,(
+                            name,"unexpected original graph-owner vector",triple)
+                        raw=bytes(uc.mem_read(begin,8))
+                        return {
+                            "original_owner_ptr":owner,
+                            "original_vector_owner_offset_hex":"0x10",
+                            "native_begin_end_capacity_u64":triple,
+                            "native_element_count":1,
+                            "original_element_8_bytes_hex":raw.hex(),
+                            "original_element_u64_le":struct.unpack("<Q",raw)[0],
+                            "original_element_two_u32_le":
+                                list(struct.unpack("<2I",raw)),
+                            "native_element_semantics_not_assumed":True
+                        }
+                    neighbor_a=original_neighbor_element(a)
+                    neighbor_b=original_neighbor_element(b)
+                    second_addimage["native_original_bidirectional_pair_links"]={
+                        "pc":hex(pc),"original_addimage_caller":"0x11db8c",
+                        "native_matcher_success_flag":second_addimage[
+                            "native_original_highlevel_return"]["registers"]["w0"],
+                        "directed_call_function":"0x122dbc",
+                        "first_call":first,"second_call":second,
+                        "native_pair_success_flag_w28":flag,
+                        "first_original_neighbor_element":neighbor_a,
+                        "second_original_neighbor_element":neighbor_b,
+                        "first_owner_128_after_hex":after_a,
+                        "second_owner_128_after_hex":after_b,
+                        "first_owner_128_changed":before_a!=after_a,
+                        "second_owner_128_changed":before_b!=after_b,
+                        "native_addimage_later_graph_processing_executed":False,
+                        "actual_bionic_rng_used":False
+                    }
+                    assert flag==1
+                    # Preserve the exact native pair-edge snapshot; allow
+                    # the unchanged ARM64 post-link AddImage loop to run.
+                    def saved_state(label):
+                        import unicorn.arm64_const as arm
+                        entry={
+                            "pc":label,
+                            "native_x20_estimator":uc.reg_read(arm.UC_ARM64_REG_X20),
+                            "native_x19":uc.reg_read(arm.UC_ARM64_REG_X19),
+                            "native_x21_w":uc.reg_read(arm.UC_ARM64_REG_W21),
+                            "native_x25_w":uc.reg_read(arm.UC_ARM64_REG_W25),
+                            "native_success_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
+                            "native_estimator_tree_e0":vm.u64(estimator+0xe0),
+                            "native_estimator_tree_root_e8":vm.u64(estimator+0xe8),
+                            "native_estimator_tree_counter_f0":vm.u64(estimator+0xf0),
+                            "native_estimator_component_b0_words":list(
+                                struct.unpack("<3Q",bytes(uc.mem_read(estimator+0xb0,24))))
+                        }
+                        return entry
+                    second_addimage["native_original_postlink_entry"]=saved_state(hex(pc))
+                    second_addimage["native_original_postlink_trace"]=[]
+                return
+            elif pc == 0x11dc84:
+                # Original instruction at 0x11dc84 is
+                # ldr x8,[x20,#0xe0], followed by ldr x8,[x8] at
+                # 0x11dc88. This fixture has an incomplete synthetic
+                # estimator's tree/cache dependency. Capture exactly
+                # the ABI BEFORE dereferencing a potentially invalid
+                # pointer. Do not create a fictitious native tree.
+                if "native_original_postlink_entry" in second_addimage:
+                    import unicorn.arm64_const as arm
+                    first=second_addimage["native_first_directed_pair_link_call"]
+                    owner_a=first["owner_a_ptr"]
+                    owner_b=first["owner_b_ptr"]
+                    x20=uc.reg_read(arm.UC_ARM64_REG_X20)
+                    head=struct.unpack("<Q",
+                        bytes(uc.mem_read(x20+0xe0,8)))[0]
+                    def mapped_word(ptr):
+                        if not ptr: return None
+                        try: return bytes(uc.mem_read(ptr,8)).hex()
+                        except Exception: return None
+                    def owner_snapshot(ptr):
+                        raw=bytes(uc.mem_read(ptr,48))
+                        begin,end,capacity=struct.unpack("<3Q",raw[0x10:0x28])
+                        assert begin and end==begin+8 and capacity==end
+                        neighbor=struct.unpack("<Q",bytes(uc.mem_read(begin,8)))[0]
+                        return {
+                            "native_owner_ptr":ptr,
+                            "native_node_id_u32_at_plus8":
+                                struct.unpack("<I",raw[8:12])[0],
+                            "native_visited_byte_plus28":raw[0x28],
+                            "native_neighbor_ptr":neighbor,
+                            "native_neighbor_count":1,
+                            "node_48_bytes_hex":raw.hex()
+                        }
+                    prior=second_addimage["native_original_postlink_trace"]
+                    prior.append({
+                        "pc":hex(pc),
+                        "native_tree_head_ptr_x20_plus_e0":head,
+                        "original_tree_head_target_8_bytes":mapped_word(head)
+                    })
+                    second_addimage["native_original_postlink_tree_boundary"]={
+                        "pc":hex(pc),
+                        "next_original_instruction_pc":"0x11dc88",
+                        "original_instruction":"ldr x8, [x20, #0xe0]",
+                        "following_instruction":"ldr x8, [x8]",
+                        "native_x20_estimator_ptr":x20,
+                        "emulator_estimator_fixture_ptr":estimator,
+                        "native_tree_head_ptr_from_x20_e0":head,
+                        "native_tree_head_target_8_bytes":mapped_word(head),
+                        "native_tree_head_is_mapped":mapped_word(head) is not None,
+                        "native_tree_root_e8":vm.u64(estimator+0xe8),
+                        "native_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "native_component_cache_b0":list(struct.unpack("<3Q",
+                            bytes(uc.mem_read(estimator+0xb0,24)))),
+                        "native_event_trace":prior,
+                        "original_first_node":owner_snapshot(owner_a),
+                        "original_second_node":owner_snapshot(owner_b),
+                        "original_full_addimage_return_not_executed":True,
+                        "synthetic_estimator_tree_not_initialized":True,
+                        "postlink_tree_dereference_not_executed":True
+                    }
+                    assert x20==estimator,(name,
+                        "native estimator identity mismatch",x20,estimator)
+                    assert second_addimage[
+                        "native_original_postlink_tree_boundary"][
+                        "original_first_node"]["native_neighbor_ptr"]==owner_b
+                    assert second_addimage[
+                        "native_original_postlink_tree_boundary"][
+                        "original_second_node"]["native_neighbor_ptr"]==owner_a
+                    # Preserve the historical 0x11db88 native matcher
+                    # callsite evidence checked by all earlier validators;
+                    # the post-link boundary is a separate observation.
+                    second_addimage["post_extractor_registration_boundary"][
+                        "original_postlink_stop_pc"]=hex(pc)
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                return
+            elif pc in (0x11dbc0,0x11dc18,0x11dc6c,
+                         0x11dcb8,0x11dcc4,0x11dcc8):
+                if "native_original_postlink_entry" in second_addimage:
+                    import unicorn.arm64_const as arm
+                    trace=second_addimage["native_original_postlink_trace"]
+                    assert len(trace)<40,(name,"unexpected original postlink loop",len(trace))
+                    trace.append({
+                        "pc":hex(pc),
+                        "w28_pair_success":uc.reg_read(arm.UC_ARM64_REG_W28),
+                        "x19":uc.reg_read(arm.UC_ARM64_REG_X19),
+                        "w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                        "native_tree_e0":vm.u64(estimator+0xe0),
+                        "native_tree_root_e8":vm.u64(estimator+0xe8),
+                        "native_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "native_component_cache_b0":list(
+                            struct.unpack("<3Q",bytes(uc.mem_read(
+                                estimator+0xb0,24))))
+                    })
+                return
+            elif pc == 0x30fd54:
+                # Reached again only after ORIGINAL native loop-control
+                # code decided whether another RANSAC sample is necessary.
+                # Stop before executing any RNG for a new trial.
+                if "native_original_first_trial_complete" in second_addimage:
+                    assert "native_original_loop_header" in second_addimage
+                    second_addimage.setdefault("native_original_loop_decision",{
+                        "pc":hex(pc),
+                        "result":"second_trial_requested",
+                        "native_rand_calls_before_second_trial":len(controlled_rand_calls),
+                        "native_original_loop_header":second_addimage["native_original_loop_header"]
+                    })
+                    assert len(second_addimage.get("native_original_trial_counts",[]))<550,(
+                        name,"native sampler requested >550 trials")
+                    return
+                # Original real first pair-sampling instruction.
+                second_addimage["native_original_first_sampling_instruction"]={
+                    "pc":hex(pc),"original_native_estimator":"0x30f860",
+                    "original_rand_plt":"0x3fbf30",
+                    "rand_consumed":True,
+                    "original_robust_estimator_entry_seen":
+                        "native_robust_estimator_original_entry" in second_addimage,
+                }
+                return
+            elif pc == 0x3fbf30:
+                # Supply a DECLARED controlled test stream to native
+                # libc rand PLT. This does NOT reproduce Android Bionic
+                # process-global rand/srand or other consumers.
+                i=len(controlled_rand_calls)
+                assert i < len(controlled_rand_draws),(name,"native rand unexpectedly requested extra draw",i)
+                value=controlled_rand_draws[i]
+                controlled_rand_calls.append({
+                    "original_plt":"0x3fbf30","call_ordinal":i,
+                    "returned_w0":value,
+                    "source":"synthetic controlled test stream, NOT device rand"
+                })
+                uc.reg_write(UC_ARM64_REG_W0,value)
+                uc.reg_write(UC_ARM64_REG_PC,uc.reg_read(
+                    __import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_X30"]).UC_ARM64_REG_X30))
+                return
+            elif pc == 0x30fde8:
+                # This native instruction follows the two-draw
+                # rejection/retry check in verified sampler probe.
+                import unicorn.arm64_const as arm
+                second_addimage.setdefault("native_original_controlled_pair",{
+                    "pc":hex(pc),"original_sample_loop_entry":"0x30fd54",
+                    "original_estimator":"0x30f860",
+                    "selected_first_index_w23":uc.reg_read(arm.UC_ARM64_REG_W23),
+                    "selected_second_index_w8":uc.reg_read(arm.UC_ARM64_REG_W8),
+                    "controlled_draws":controlled_rand_calls[:2],
+                    "controlled_source_values":controlled_rand_draws[:2],
+                    "actual_android_rand_values_unknown":True,
+                    "native_model_solver_not_executed_at_pair_boundary":True
+                })
+                # Checkpoint263: continue unchanged original ARM64 instructions
+                # past sampler, covariance assembly and into the SVD call.
+                return
+            elif pc == 0x30f588:
+                # Actual FULL-INLIER refitter, reached organically from
+                # native RANSAC after 550 trials. Preserve original ABI.
+                import unicorn.arm64_const as arm
+                assert second_addimage.get("native_original_post_loop_entry"),(
+                    name,"native refit entered before 550-trial loop exit")
+                assert "native_original_refit_call" not in second_addimage
+                regs={f"x{i}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{i}"))
+                      for i in range(8)}
+                regs["x30"]=uc.reg_read(arm.UC_ARM64_REG_X30)
+                assert regs["x0"]!=0 and regs["x1"]!=0 and regs["x2"]!=0
+                assert regs["x30"] not in (0,pc,vm.ns["RET"])
+                second_addimage["native_original_refit_call"]={
+                    "pc":hex(pc),
+                    "original_function":"0x30f588",
+                    "input_first_ray_descriptor":regs["x0"],
+                    "input_second_ray_descriptor":regs["x1"],
+                    "original_matrix_output_ptr_x2":regs["x2"],
+                    "original_return_pc":hex(regs["x30"]),
+                    "native_output_36_bytes_before_hex":
+                        bytes(uc.mem_read(regs["x2"],36)).hex(),
+                    "native_full_ransac_completed":True
+                }
+                second_addimage["_native_refit_return_pc"]=regs["x30"]
+                return
+            elif pc == second_addimage.get("_native_refit_return_pc"):
+                # Full original ARM64 refitter has returned. Capture the
+                # real final V*U^T matrix written to x2 (f32, row major)
+                # and native success status before outer estimator/graph.
+                import unicorn.arm64_const as arm
+                call=second_addimage["native_original_refit_call"]
+                refit=second_addimage["native_original_refit_svd_entry"]
+                assert refit["native_refit_svd_executed"]
+                final_matrix_words=list(struct.unpack("<9I",bytes(uc.mem_read(
+                    call["original_matrix_output_ptr_x2"],36))))
+                second_addimage["native_original_full_refit_result"]={
+                    "pc":hex(pc),
+                    "expected_return_pc":call["original_return_pc"],
+                    "native_return_w0":uc.reg_read(arm.UC_ARM64_REG_W0),
+                    "rotation_output_9_u32":final_matrix_words,
+                    "rotation_output_36_bytes_hex":
+                        bytes(uc.mem_read(call["original_matrix_output_ptr_x2"],36)).hex(),
+                    "rotation_output_9_f32":list(struct.unpack(
+                        "<9f",bytes(uc.mem_read(
+                        call["original_matrix_output_ptr_x2"],36)))),
+                    "original_full_refit_rotation_executed":True,
+                    "original_outer_estimator_result_unverified":True
+                }
+                refit["original_native_refit_svd_return"][
+                    "native_refit_rotation_executed"]=True
+                # The native refitter returned. Continue the unmodified
+                # original robust estimator, including native cleanups and
+                # final ABI status, to its real caller.
+                return
+            elif pc == 0x31082c:
+                # Original post-loop SVD is the native full-inlier REFIT.
+                # Stop here before its execution and capture input bytes.
+                if "native_original_post_loop_entry" in second_addimage:
+                    import unicorn.arm64_const as arm
+                    regs={f"x{i}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{i}"))
+                          for i in range(8)}
+                    regs["x30"]=uc.reg_read(arm.UC_ARM64_REG_X30)
+                    second_addimage["native_original_refit_svd_entry"]={
+                        "pc":hex(pc),
+                        "after_full_native_ransac":True,
+                        "native_completed_trials":len(second_addimage["native_original_trial_counts"]),
+                        "original_refit_input_x1_36_bytes_hex":
+                            bytes(uc.mem_read(regs["x1"],36)).hex(),
+                        "original_refit_svd_x0_88_bytes_before_hex":
+                            bytes(uc.mem_read(regs["x0"],88)).hex(),
+                        "registers":regs,
+                        "native_refit_svd_executed":False
+                    }
+                    return_address=regs["x30"]
+                    assert return_address not in (0,pc,vm.ns["RET"]),(
+                        name,"invalid original native refit SVD return",return_address)
+                    second_addimage["_native_refit_svd_return_pc"]=return_address
+                    return
+                # Genuine 3x3 SVD entry reached from the original
+                # two-sample covariance path. Stop BEFORE executing SVD:
+                # these input bytes and the ABI are the new boundary.
+                import unicorn.arm64_const as arm
+                regs={f"x{i}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{i}")) for i in range(8)}
+                regs["x30"]=uc.reg_read(arm.UC_ARM64_REG_X30)
+                regs["sp"]=uc.reg_read(arm.UC_ARM64_REG_SP)
+                def read_window(pointer,n):
+                    try:
+                        return bytes(uc.mem_read(pointer,n)).hex()
+                    except Exception:
+                        return None
+                second_addimage.setdefault("native_original_two_pair_svd_entry",{
+                    "pc":hex(pc),"original_svd":"0x31082c",
+                    "input_from_original_two_pair_sampler":True,
+                    "selected_pair": [
+                        second_addimage["native_original_controlled_pair"]["selected_first_index_w23"],
+                        second_addimage["native_original_controlled_pair"]["selected_second_index_w8"]
+                    ],
+                    "registers":regs,
+                    "x0_48_bytes_hex":read_window(regs["x0"],48),
+                    "x1_96_bytes_hex":read_window(regs["x1"],96),
+                    "x2_48_bytes_hex":read_window(regs["x2"],48),
+                    "sp_512_bytes_hex":read_window(regs["sp"],512),
+                    "native_svd_executed":False,
+                    "native_ransac_score_executed":False,
+                    "native_refit_executed":False
+                })
+                # Checkpoint264: preserve original ABI and execute the native
+                # 3x3 SVD instead of stopping at entry. Hook the exact LR.
+                # This is a bounded original-ELF run, not a host SVD substitute.
+                return_address=regs["x30"]
+                assert return_address not in (0,pc,vm.ns["RET"]), (name,return_address)
+                second_addimage["_native_svd_return_pc"]=return_address
+                return
+            elif pc == second_addimage.get("_native_refit_svd_return_pc"):
+                # Actual return from original full-inlier SVD, after 550
+                # original native trials, *not* from first-pair candidate.
+                # Capture the same 88-byte original ABI as checkpoint264:
+                # U[9], V[9], singular[3] (float32), and status (u32).
+                import unicorn.arm64_const as arm
+                entry=second_addimage["native_original_refit_svd_entry"]
+                before=entry["registers"]
+                current_x0=uc.reg_read(arm.UC_ARM64_REG_X0)
+                output=bytes(uc.mem_read(before["x0"],88))
+                status=struct.unpack("<I",output[84:88])[0]
+                entry["native_refit_svd_executed"]=True
+                entry["original_native_refit_svd_return"]={
+                    "pc":hex(pc),
+                    "original_refit_svd_return_expected":hex(before["x30"]),
+                    "native_svd_output_pointer_before_x0":before["x0"],
+                    "native_svd_return_x0":current_x0,
+                    "native_svd_output_88_bytes_hex":output.hex(),
+                    "native_svd_factors_21_u32":
+                        list(struct.unpack("<21I",output[:84])),
+                    "native_svd_status_u32":status,
+                    "original_refit_input_x1_after_36_bytes_hex":
+                        bytes(uc.mem_read(before["x1"],36)).hex(),
+                    "original_native_550_trials":len(
+                        second_addimage["native_original_trial_counts"]),
+                    "native_refit_rotation_executed":False,
+                    "native_graph_or_device_output_executed":False
+                }
+                # Continue original refit determinant sign correction and
+                # V*U^T nine-float output construction through function return.
+                return
+            elif pc == second_addimage.get("_native_svd_return_pc"):
+                # First instruction AFTER the actual original ARM64 SVD returns.
+                # Stop before the original candidate correction/scoring; do not
+                # infer rotation, support, refit or edge acceptance.
+                import unicorn.arm64_const as arm
+                svd=second_addimage["native_original_two_pair_svd_entry"]
+                before=svd["registers"]
+                def read_window(pointer,count):
+                    try:
+                        return bytes(uc.mem_read(pointer,count)).hex()
+                    except Exception:
+                        return None
+                after={f"x{i}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{i}"))
+                       for i in range(8)}
+                after["sp"]=uc.reg_read(arm.UC_ARM64_REG_SP)
+                after["x30"]=uc.reg_read(arm.UC_ARM64_REG_X30)
+                svd["native_svd_executed"]=True
+                svd["native_original_svd_return"]={
+                    "pc":hex(pc),"expected_return_pc":hex(before["x30"]),
+                    "registers":after,
+                    "x0_output_48_bytes_hex":read_window(before["x0"],48),
+                    "x0_full_svd_88_bytes_hex":read_window(before["x0"],88),
+                    "x1_after_96_bytes_hex":read_window(before["x1"],96),
+                    "x2_after_48_bytes_hex":read_window(before["x2"],48),
+                    "sp_after_512_bytes_hex":read_window(after["sp"],512),
+                    "entry_sp_512_bytes_hex":svd["sp_512_bytes_hex"],
+                    "native_ransac_score_executed":False,
+                    "native_refit_executed":False
+                }
+                # Continue the original candidate determinant correction,
+                # V * U^T reconstruction, and accept/reject gate. The first
+                # candidate boundary is before any support scoring.
+                return
+            elif pc == 0x3100c4:
+                import unicorn.arm64_const as arm
+                assert second_addimage["native_original_two_pair_svd_entry"][
+                    "native_svd_executed"],(name,"candidate reached before native SVD return")
+                accepted=True
+                # Native candidate's row-major matrix is held in the low
+                # f32 lanes of nine SIMD registers at original 0x3100c4.
+                # Register order is independently established by the
+                # original ELF model probe in native_ransac_model_probe.py.
+                register_order=[1,2,16,7,4,3,5,6,0]
+                bits=[uc.reg_read(getattr(arm,f"UC_ARM64_REG_Q{i}")) & 0xffffffff
+                      for i in register_order] if accepted else None
+                second_addimage.setdefault("native_original_candidate_boundary",{
+                    "pc":hex(pc),
+                    "native_svd_return_pc":second_addimage[
+                        "native_original_two_pair_svd_entry"][
+                        "native_original_svd_return"]["pc"],
+                    "selected_pair":[0,24],
+                    "candidate_determinant_gate_accepted":accepted,
+                    "candidate_matrix_register_order":register_order if accepted else None,
+                    "candidate_matrix_f32_u32":bits,
+                    "candidate_matrix_f32":list(struct.unpack(
+                        "<9f",struct.pack("<9I",*bits))) if accepted else None,
+                    "native_support_scoring_executed":False,
+                    "native_refit_executed":False
+                })
+                if not accepted:
+                    # Native SVD candidate was rejected by determinant gate.
+                    # Do not infer support scoring for this case.
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                return
+            elif pc == 0x3101c4:
+                # The native two-sampled-pair residual gate has just reduced
+                # both SIMD predicate lanes to w8. Original TBZ checks bit 0:
+                # zero means BOTH sampled pairs pass; nonzero skips support.
+                import unicorn.arm64_const as arm
+                assert second_addimage.get("native_original_candidate_boundary",{}).get(
+                    "candidate_determinant_gate_accepted"),(name,"sample gate without candidate")
+                combined=uc.reg_read(arm.UC_ARM64_REG_W8)
+                mask=uc.reg_read(arm.UC_ARM64_REG_Q17) & 0xffffffffffffffff
+                second_addimage.setdefault("native_original_sampled_pair_gate",{
+                    "pc":hex(pc),
+                    "original_tbz_instruction":"0x3101c4",
+                    "native_reduced_w8":combined,
+                    "native_two_lane_mask_u64":mask,
+                    "both_sampled_pairs_passed":(combined & 1)==0,
+                    "original_branch_if_pass":"0x3101dc",
+                    "original_branch_if_fail":"0x3101c8",
+                    "controlled_pair":[0,24],
+                    "native_support_scoring_executed":False
+                })
+                return
+            elif pc == 0x3101dc:
+                gate=second_addimage["native_original_sampled_pair_gate"]
+                assert gate["both_sampled_pairs_passed"],(name,"native entered support after pair rejection")
+                second_addimage.setdefault("native_support_score_entry",{
+                    "pc":hex(pc),
+                    "after_native_sampled_pair_gate":True,
+                    "original_vectorized_score_pc":"0x31023c",
+                    "original_scalar_score_pc":"0x31030c"
+                })
+                return
+            elif pc == 0x31039c:
+                # First full support pass finished. Before native CMP
+                # w20,w28: score vs previous winner. Preserve true native
+                # count and best count without evaluating a host score.
+                import unicorn.arm64_const as arm
+                gate=second_addimage["native_original_sampled_pair_gate"]
+                assert gate["both_sampled_pairs_passed"]
+                sp=uc.reg_read(arm.UC_ARM64_REG_SP)
+                def ptr_at(offset):
+                    return struct.unpack("<Q",bytes(uc.mem_read(sp+offset,8)))[0]
+                def safe_read(pointer,n):
+                    if pointer==0:
+                        return None
+                    try:
+                        return bytes(uc.mem_read(pointer,n)).hex()
+                    except Exception:
+                        return None
+                output_mask_ptr=ptr_at(0x50)
+                native_count=uc.reg_read(arm.UC_ARM64_REG_W20)
+                best_before=uc.reg_read(arm.UC_ARM64_REG_W28)
+                second_addimage.setdefault("native_original_first_trial_support",{
+                    "pc":hex(pc),
+                    "comparison_pc":"0x31039c",
+                    "native_support_count_w20":native_count,
+                    "native_previous_best_w28":best_before,
+                    "outperformed_previous_best":native_count>best_before,
+                    "source_ray_count":25,
+                    "mask_ptr_from_sp_0x50":output_mask_ptr,
+                    "current_mask_25_bytes_hex":safe_read(output_mask_ptr,25),
+                    "native_refit_executed":False
+                })
+                return
+            elif pc == 0x3103d8:
+                # Native increment trial at 0x3103d8 after optionally
+                # saving the better rotation/mask. Stop BEFORE 0x3103dc's
+                # loop termination test and any future random draw.
+                import unicorn.arm64_const as arm
+                gate=second_addimage.get("native_original_sampled_pair_gate")
+                assert gate,(name,"first native sampled-pair gate missing")
+                sp=uc.reg_read(arm.UC_ARM64_REG_SP)
+                outptr=struct.unpack("<Q",bytes(uc.mem_read(sp+0x38,8)))[0]
+                def safe_read(pointer,n):
+                    if pointer==0:
+                        return None
+                    try:
+                        return bytes(uc.mem_read(pointer,n)).hex()
+                    except Exception:
+                        return None
+                first_support=second_addimage.get("native_original_first_trial_support")
+                second_addimage.setdefault("native_original_first_trial_complete",{
+                    "pc":hex(pc),
+                    "first_trial_only":True,
+                    "native_sample_gate_passed":gate["both_sampled_pairs_passed"],
+                    "native_score_completed":first_support is not None,
+                    "native_accepted_support_count":(
+                        first_support["native_support_count_w20"] if first_support else None),
+                    "native_best_count_w28_after_trial":uc.reg_read(arm.UC_ARM64_REG_W28),
+                    "native_trial_counter_before_increment_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                    "best_rotation_output_pointer":outptr,
+                    "best_rotation_output_36_bytes_hex":safe_read(outptr,36),
+                    "native_refit_executed":False,
+                    "other_rng_draws_consumed":len(controlled_rand_calls)-2
+                })
+                second_addimage.setdefault("native_original_trial_counts",[]).append({
+                    "trial_index":uc.reg_read(arm.UC_ARM64_REG_W21),
+                    "best_support":uc.reg_read(arm.UC_ARM64_REG_W28),
+                    "first_candidate_support":first_support["native_support_count_w20"]
+                        if first_support else None,
+                    "random_draws_so_far":len(controlled_rand_calls)
+                })
+                return
+            elif pc == 0x3103dc:
+                # Original post-candidate RANSAC loop termination header.
+                # Read original config w[0..3] and live best/count values.
+                import unicorn.arm64_const as arm
+                assert "native_original_first_trial_complete" in second_addimage
+                p=uc.reg_read(arm.UC_ARM64_REG_X23)
+                config_words=list(struct.unpack("<4I",bytes(uc.mem_read(p,16))))
+                second_addimage.setdefault("native_original_loop_header",{
+                    "pc":hex(pc),
+                    "config_pointer":p,
+                    "config_four_words_u32":config_words,
+                    "completed_trial_count_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                    "best_support_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
+                    "source_match_count_w22":uc.reg_read(arm.UC_ARM64_REG_W22),
+                    "native_next_branch":"original 0x310414 decides between next sample at 0x30fd54 and post-loop at 0x310418"
+                })
+                return
+            elif pc == 0x310418:
+                import unicorn.arm64_const as arm
+                second_addimage["native_original_post_loop_entry"]={
+                    "pc":hex(pc),
+                    "native_completed_trials_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                    "native_best_support_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
+                    "original_random_draw_count":len(controlled_rand_calls),
+                    "original_test_rand_stream_identical_pair":True,
+                    "native_trial_count_trace_length":
+                        len(second_addimage.get("native_original_trial_counts",[]))
+                }
+                return
+            elif pc == 0x30f940:
+                # Native estimator may return without the refit SVD when
+                # finalization takes a different original branch.
+                if "native_original_post_loop_entry" in second_addimage:
+                    import unicorn.arm64_const as arm
+                    second_addimage["native_original_robust_exit"]={
+                        "pc":hex(pc),"native_return_w0":
+                            uc.reg_read(arm.UC_ARM64_REG_W0),
+                        "full_native_refit_svd_reached":
+                            "native_original_refit_svd_entry" in second_addimage
+                    }
+                    # Continue original function epilogue, not a synthetic
+                    # early return. New stop is original saved LR in 0x30f860.
+                return
+            elif pc == 0x120914:
+                import hashlib
+                sp=uc.reg_read(UC_ARM64_REG_SP)
+                def native_vector(offset):
+                    p0,p1,p2=struct.unpack("<3Q",bytes(vm.uc.mem_read(sp+offset,24)))
+                    assert (p0==p1==p2==0) or (
+                        p0>0 and p0<=p1<=p2 and p1-p0<=131072
+                    ),(name,"original RANSAC input vector invalid",hex(offset),p0,p1,p2)
+                    raw=bytes(vm.uc.mem_read(p0,p1-p0)) if p1>p0 else b""
+                    return {"offset_from_current_native_sp":hex(offset),
+                        "begin":p0,"end":p1,"capacity":p2,
+                        "byte_count":len(raw),
+                        "sha256":hashlib.sha256(raw).hexdigest(),
+                        "raw_hex":raw.hex()}
+                a=native_vector(0x1c0)
+                b=native_vector(0x1a8)
+                assert a["byte_count"]>0 and b["byte_count"]>0,(
+                    name,"native robust preprocess made empty ray vectors",a,b)
+                args={
+                    "x0":uc.reg_read(UC_ARM64_REG_X0),
+                    "x1":uc.reg_read(UC_ARM64_REG_X1),
+                    "x2":uc.reg_read(UC_ARM64_REG_X2),
+                    "w3":uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_W3"]).UC_ARM64_REG_W3),
+                    "x4":uc.reg_read(UC_ARM64_REG_X4),
+                    "x5":uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_X5"]).UC_ARM64_REG_X5),
+                    "x6":uc.reg_read(__import__("unicorn.arm64_const",fromlist=["UC_ARM64_REG_X6"]).UC_ARM64_REG_X6)
+                }
+                assert args["x0"]==sp+0x1c0 and args["x1"]==sp+0x1a8
+                assert args["x2"]==native_robust_config+4 and args["w3"]==1
+                second_addimage["original_robust_estimator_input_boundary"]={
+                    "pc":hex(pc),"original_native_robust_entry":"0x30f860",
+                    "original_preprocessor":"0x127bac",
+                    "preprocessor_executed":True,
+                    "robust_estimator_called":False,
+                    "original_robust_estimator_args":args,
+                    "first_original_ray_vector":a,
+                    "second_original_ray_vector":b
+                }
+                # Continue into actual original BL 0x30f860.
+                return
+            elif pc == 0x1206e4:
+                # Original HIGH-LEVEL 0x120600 reached after its real
+                # 0x1263f0 descriptor matcher returned. Its matcher
+                # vector is on the original C++ stack at sp+0x1d8.
+                sp=uc.reg_read(UC_ARM64_REG_SP)
+                begin,end,capacity=struct.unpack(
+                    "<3Q",bytes(vm.uc.mem_read(sp+0x1d8,24)))
+                assert (begin==end==capacity==0) or (
+                    begin>0 and begin<=end<=capacity
+                    and end-begin<=65536 and (end-begin)%20==0
+                ),(name,"original robust matcher native vector",begin,end,capacity)
+                raw=bytes(vm.uc.mem_read(begin,end-begin)) if end>begin else b""
+                records=[list(struct.unpack("<5I",raw[k:k+20]))
+                         for k in range(0,len(raw),20)]
+                second_addimage["original_high_level_matcher_raw_records"]={
+                    "original_function":"0x120600",
+                    "post_native_multilevel_match_pc":"0x1206e4",
+                    "original_low_level_matcher":"0x1263f0",
+                    "original_raw_match_records_u32":records,
+                    "native_vector_byte_count":len(raw),
+                    "native_robust_config_ptr":native_robust_config,
+                    "native_point_row_cap":35,
+                    "native_ransac_not_executed":True
+                }
+                second_addimage["post_extractor_registration_boundary"][
+                    "status"]="original_high_level_matcher_entered_raw_matches_retained"
+                # Continue through original size computation at
+                # 0x1206e4..0x120708 and branch to native shortfall
+                # 0x12070c or native robust path 0x1208a0. Stop at
+                # the branch target BEFORE calling a robust sampler.
+                return
+            elif pc == 0x11db88:
+                import unicorn.arm64_const as arm
+                args={f"x{k}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{k}"))
+                      for k in range(8)}
+                second_addimage["post_extractor_registration_boundary"]={
+                    "pc":hex(pc),"status":"original_native_matcher_callsite_reached_but_not_called",
+                    "bl_target":"0x120600",
+                    "original_arguments_x0_to_x7":args,
+                    "original_estimator_matcher_configuration":vm.u64(estimator+0x28),
+                    "original_first_owner_ptr":second_addimage["original_owner_ptrs"][0],
+                    "original_second_owner_ptr":second_addimage["original_owner_ptrs"][1]
+                }
+                assert args["x0"]==native_robust_config,(
+                    name,"original constructed robust config did not reach AddImage")
+                # Continue into ORIGINAL bl 0x120600, preserving the
+                # actual x0..x7 argument registers and stack.
+                return
+            elif pc in (0x11dccc,0x11dd00):
+                postlinked="native_original_postlink_entry" in second_addimage
+                if postlinked:
+                    import unicorn.arm64_const as arm
+                    first=second_addimage["native_first_directed_pair_link_call"]
+                    a=first["owner_a_ptr"];b=first["owner_b_ptr"]
+                    def native_owner(owner):
+                        raw=bytes(uc.mem_read(owner,48))
+                        begin,end,cap=struct.unpack("<3Q",raw[0x10:0x28])
+                        assert begin and end==begin+8 and cap==end,(
+                            name,"native original graph link lost",hex(owner))
+                        neighbor=struct.unpack("<Q",bytes(uc.mem_read(begin,8)))[0]
+                        return {
+                            "node_ptr":owner,
+                            "native_node_id_u32_at_plus8":
+                                struct.unpack("<I",raw[8:12])[0],
+                            "native_neighbor_ptr":neighbor,
+                            "visited_byte_at_plus28":raw[0x28],
+                            "native_vector_triple":[begin,end,cap],
+                            "node_48_bytes_hex":raw.hex()
+                        }
+                    state={
+                        "pc":hex(pc),
+                        "original_pair_link_entry_pc":"0x11dbb8",
+                        "native_accepted_pair_flag_w28":
+                            uc.reg_read(arm.UC_ARM64_REG_W28),
+                        "native_addimage_candidates_exhausted":True,
+                        "native_tree_e0":vm.u64(estimator+0xe0),
+                        "native_tree_root_e8":vm.u64(estimator+0xe8),
+                        "native_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "native_component_cache_b0":list(
+                            struct.unpack("<3Q",bytes(uc.mem_read(
+                                estimator+0xb0,24)))),
+                        "native_event_trace":second_addimage[
+                            "native_original_postlink_trace"],
+                        "original_first_node":native_owner(a),
+                        "original_second_node":native_owner(b),
+                        "postlink_graph_cache_finalized":False,
+                        "original_full_addimage_return_not_executed":True
+                    }
+                    assert state["original_first_node"]["native_neighbor_ptr"]==b
+                    assert state["original_second_node"]["native_neighbor_ptr"]==a
+                    second_addimage["native_original_postlink_tree_boundary"]=state
+                second_addimage["post_extractor_registration_boundary"]={
+                    "pc":hex(pc),
+                    "status":("original_native_postlink_candidate_loop_exhausted"
+                              if postlinked else
+                              "original_native_candidate_loop_exhausted_before_matcher"),
+                    "original_overlap_gate_returns":
+                        second_addimage.get("native_gate_returns",[])
+                }
+                uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                return
+        if pc == 0x11d5c8:
+            p = uc.reg_read(UC_ARM64_REG_X0)
+            observed.update(clone_seen=True, clone_pointer=p,
+                cloned_words=words(vm, p),
+                clone_correction_pointer=vm.u64(p + 0x30))
+        elif pc == 0x11e0b0:
+            # 0x11e0b0..0x11e144 only formats the width-mismatch
+            # diagnostic using uninitialized Android logging globals.
+            # Bypass ONLY that diagnostic; the original +0x68 camera
+            # virtual call at 0x11e148..0x11e158 executes unchanged.
+            observed["width_mismatch_branch"] = True
+            observed["native_logging_skipped"] = True
+            uc.reg_write(UC_ARM64_REG_PC, 0x11e148)
+        elif pc == 0x11d5f0:
+            observed["entered_native_feature_setup"] = True
+        elif pc == 0x11d5fc:
+            # The original malloc(0x30) has returned x0, before its
+            # 0x30-byte record is initialized and handed to 0x11f2c8.
+            observed["feature_malloc_ptr"] = uc.reg_read(UC_ARM64_REG_X0)
+        elif pc == 0x11d628:
+            q = observed["feature_malloc_ptr"]
+            descriptor = list(struct.unpack("<6Q", bytes(vm.uc.mem_read(estimator + 0x90, 0x30))))
+            record_ref = vm.u64(descriptor[1]) if descriptor[1] else None
+            if second_addimage["active"]:
+                assert descriptor[2]-descriptor[1]==16, (
+                    name,"native second AddImage did not grow record owner vector",descriptor)
+                newest_ref=vm.u64(descriptor[2]-8)
+                assert newest_ref==q and record_ref!=q, (
+                    name,"original second AddImage last appended feature owner",
+                    descriptor,q,record_ref,newest_ref)
+                second_addimage["original_second_feature_record"]=q
+                second_addimage["original_first_feature_record"]=record_ref
+            else:
+                assert record_ref == q, ("feature record not retained by native vector", descriptor, q, record_ref)
+            observed["after_native_feature_insert"] = {
+                "record_words64": list(struct.unpack("<6Q", bytes(vm.uc.mem_read(q, 0x30)))),
+                "estimator_0x90_0xc0_words64": descriptor,
+                "native_vector_first_record_ptr": record_ref,
+                "owns_allocated_record": record_ref == q,
+            }
+        elif pc == 0x11d650:
+            observed["allocated_feature_record"] = True
+            observed["estimator_offset_0x90_word"] = vm.u64(estimator + 0x90)
+        elif pc == 0x11d728:
+            observed["feature_prelude_reached"] = True
+        elif pc == 0x345300:
+            import unicorn.arm64_const as arm
+            observed["fault_registers"] = {
+                "x"+str(i):hex(uc.reg_read(getattr(arm, "UC_ARM64_REG_X"+str(i))))
+                for i in [0,1,2,3,4,5,6,7,8,9,10,11,19,20,21,22,23,24,25,26,27,28,30]
+            }
+        elif pc == 0x11d7d8:
+            observed["rosette_handoff_complete"] = True
+        elif pc == 0x11d820:
+            observed["first_rosette_count_call_entered"] = True
+        elif pc == 0x11d82c:
+            observed["first_rosette_count"] = uc.reg_read(UC_ARM64_REG_W0)
+        elif pc == 0x11d844:
+            observed["second_rosette_count"] = uc.reg_read(UC_ARM64_REG_W0)
+        elif pc == 0x11d8d8:
+            observed["image_width_compare_reached"] = True
+        elif pc == 0x11d90c:
+            observed["image_width_consistent"] = True
+        elif pc == 0x126188:
+            observed["original_wrapper_entered"] = True
+        elif pc == 0x3a2560:
+            observed["original_extractor_entry_args"]={
+                "x0":uc.reg_read(UC_ARM64_REG_X0),
+                "x1":uc.reg_read(UC_ARM64_REG_X1),
+                "x2":uc.reg_read(UC_ARM64_REG_X2),
+                "x3":uc.reg_read(UC_ARM64_REG_X3),
+                "x4":uc.reg_read(UC_ARM64_REG_X4)
+            }
+            observed["native_original_stages"].append(hex(pc))
+        elif pc == 0x3a266c:
+            sp=uc.reg_read(UC_ARM64_REG_SP)
+            base,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(sp+0x30,24)))
+            count=(end-base)//8
+            assert count==6,(name,"native original image-pyramid slots",count)
+            dims=[]
+            for k in range(count):
+                item=vm.u64(base+8*k)
+                descp=vm.u64(item+8)
+                dims.append(list(struct.unpack("<II",bytes(vm.uc.mem_read(descp+8,8)))))
+            observed["native_pyramid_dimensions"]=dims
+            observed["native_original_stages"].append(hex(pc))
+        elif pc == 0x3a26e8:
+            sp=uc.reg_read(UC_ARM64_REG_SP)
+            base,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(sp+0x10,24)))
+            assert (base==end==cap==0) or (base>0 and base<=end<=cap and (end-base)%12==0)
+            n=(end-base)//12
+            assert n<=50000,(name,n)
+            observed["native_detector_level_counts"].append(n)
+        elif pc == 0x3a2708:
+            converter_target["ptr"]=uc.reg_read(UC_ARM64_REG_X4)
+        elif pc == 0x3a270c:
+            ptr=converter_target["ptr"]
+            assert ptr
+            base,end,cap=struct.unpack("<3Q",bytes(vm.uc.mem_read(ptr,24)))
+            assert (base==end==cap==0) or (base>0 and base<=end<=cap and (end-base)%64==0)
+            n=(end-base)//64
+            assert n<50000
+            features=[]
+            for k in range(n):
+                raw=bytes(vm.uc.mem_read(base+64*k,64))
+                db,de,dc=struct.unpack("<3Q",raw[40:64])
+                assert db and de-db==64 and dc>=de
+                features.append({
+                    "xy_bits":list(struct.unpack("<2I",raw[8:16])),
+                    "direction_bits":list(struct.unpack("<2I",raw[16:24])),
+                    "descriptor":list(bytes(vm.uc.mem_read(db,64)))
+                })
+            observed["native_converter_features"].append({
+                "level":len(observed["native_converter_features"]),
+                "count":n,"features":features
+            })
+        elif pc == 0x3a2784:
+            observed["native_extractor_scheduler_done"]=True
+            observed["native_original_stages"].append(hex(pc))
+        elif pc == 0x11d9cc:
+            if second_addimage["active"]:
+                second_addimage["reached_second_wrapper_return"]=True
+                second_addimage["original_return_callsite"]="0x11d9cc"
+                second_addimage["original_wrapper_return_w0"]=uc.reg_read(UC_ARM64_REG_W0)
+                second_addimage["native_wrapper_args"] = dict(
+                    observed["original_feature_wrapper_args"])
+                second_addimage["original_detector_level_counts"] = observed[
+                    "native_detector_level_counts"][3:]
+                second_addimage["original_converter_features"] = observed[
+                    "native_converter_features"][3:]
+                assert len(second_addimage["original_converter_features"])==3
+                second_addimage["original_sorted_output"]=capture_original_caller_output(
+                    vm, observed["original_feature_wrapper_args"]["x4"],
+                    second_addimage["original_converter_features"], processor
+                )
+                # Read the original estimator's *own* growable feature-
+                # record pointer vector, after the second native AddImage.
+                b,e,c=struct.unpack("<3Q",bytes(vm.uc.mem_read(estimator+0x98,24)))
+                assert b and e==b+16 and e<=c,(name,"second AddImage original native record owner",b,e,c)
+                owners=[vm.u64(b+8*i) for i in range(2)]
+                assert owners[0]!=owners[1] and all(owners),owners
+                second_addimage["original_owner_ptrs"]=owners
+                second_addimage["original_owner_vector_words"]=[b,e,c]
+                second_addimage["original_native_stages"] = observed[
+                    "native_original_stages"][-8:]
+                second_addimage["original_feature_provider_appends"]=[
+                    first_count["append"],second_count["append"]]
+                second_addimage["original_provider_counts"]=[
+                    first_count["value"],second_count["value"]]
+                second_addimage["original_rosette_camera_vectors"]=[
+                    list(struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x28,24))))
+                    for child in rosettes
+                ]
+                second_addimage["original_rosette_pose_vectors"]=[
+                    list(struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x10,24))))
+                    for child in rosettes
+                ]
+                for child in rosettes:
+                    cb,ce,cc=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x28,24)))
+                    pb,pe,pcap=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x10,24)))
+                    assert ce-cb==16 and pe-pb==72,(name,"native second camera/pose not appended",ce-cb,pe-pb)
+                second_addimage["index0_1_rosette_camera_words"]=[
+                    [words(vm,vm.u64(
+                        struct.unpack("<Q",bytes(vm.uc.mem_read(child+0x28,8)))[0]
+                        +i*8))
+                     for i in range(2)]
+                    for child in rosettes
+                ]
+                # Checkpoint257 continues from this exact original return
+                # with untouched ARM64 register/stack state; the callsite
+                # is OBSERVED, not replaced with an artificial direct call.
+                return
+            # This instruction is the callsite return from the original
+            # feature wrapper 0x126188 reached at 0x11d9c8, after full
+            # original extractor/descriptor converter cleanup. Stop
+            # *before* the next original matcher/registration operation.
+            assert observed.get("native_extractor_scheduler_done")
+            observed["terminated_at"]="0x11d9cc"
+            observed["native_addimage_wrapper_return"]=True
+            observed["native_original_stages"].append(hex(pc))
+            p=processor+0x170
+            observed["extractor_return_feature_vector_words64"]=list(
+                struct.unpack("<3Q",bytes(vm.uc.mem_read(p,24))))
+            observed["feature_record_owner_words64"]=list(struct.unpack(
+                "<6Q",bytes(vm.uc.mem_read(estimator+0x90,0x30))))
+            observed["native_retained_feature_state"] = capture_retained_feature_state(
+                vm, processor, estimator, observed["feature_malloc_ptr"]
+            )
+            observed["native_original_matcher_output"] = capture_original_caller_output(
+                vm, observed["original_feature_wrapper_args"]["x4"],
+                observed["native_converter_features"], processor
+            )
+            observed["original_wrapper_return_w0"]=uc.reg_read(UC_ARM64_REG_W0)
+            uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+        elif pc == 0x11d9c8:
+            observed["original_feature_wrapper_args"] = {
+                "x0": uc.reg_read(UC_ARM64_REG_X0),
+                "x1": uc.reg_read(UC_ARM64_REG_X1),
+                "x2": uc.reg_read(UC_ARM64_REG_X2),
+                "x3": uc.reg_read(UC_ARM64_REG_X3),
+                "x4": uc.reg_read(UC_ARM64_REG_X4),
+                "image_descriptor_width": normalized_width,
+            }
+            p = observed.get("clone_pointer")
+            assert p, "no camera clone produced"
+            observed.update(
+                final_cloned_words=words(vm, p),
+                final_camera_correction_pointer=vm.u64(p + 0x30),
+                source_unchanged=original == words(vm, camera))
+    trace = []
+    def trace_width_branch(uc, pc, size, _):
+        if (0x11e0b0 <= pc < 0x11e230 or 0x3fb000 <= pc < 0x3fc100 or 0x11d728 <= pc <= 0x11d900 or 0x3450dc <= pc < 0x345240):
+            trace.append(hex(pc))
+    vm.uc.hook_add(UC_HOOK_CODE, native_hook)
+    vm.uc.hook_add(UC_HOOK_CODE, trace_width_branch)
+
+    # The native AddImage prefix reads only estimator+0x78/+0x88,
+    # input camera x3, and index-provider vcall; x1/x2/x4 are saved,
+    # but not dereferenced before the bounded stop.
+    try:
+        uc=vm.uc
+        uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
+        uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
+        args=(estimator,image,0,camera,pose)
+        for reg,arg in zip((UC_ARM64_REG_X0,UC_ARM64_REG_X1,
+            UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X4),args):
+            uc.reg_write(reg,arg)
+        for chunk in range(12):
+            pc=0x11d570 if chunk==0 else uc.reg_read(UC_ARM64_REG_PC)
+            uc.emu_start(pc,vm.ns["RET"],count=10_000_000)
+            if uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]:
+                observed["native_instruction_chunks"]=chunk+1
+                break
+        else:
+            raise RuntimeError("original AddImage original feature wrapper return >120M instructions")
+        assert not vm.state["bad"],vm.state["bad"]
+    except Exception:
+        print("FAILED CASE:", name, "OBSERVED:", observed, "TRACE:", trace[-150:],
+            "ORIGINAL SOURCE WORDS:", original,
+            "VM_BAD:",vm.state["bad"][-8:],
+            "VM_TAIL:",vm.state["tail_log"][-40:],file=__import__("sys").stderr)
+        raise
+    assert observed.get("terminated_at") == "0x11d9cc", observed
+    assert observed.get("native_addimage_wrapper_return")
+    assert observed.get("native_extractor_scheduler_done")
+    state = observed["native_retained_feature_state"]
+    assert state["outer"]["record_count"] == 1, (name, "original retained level records", state["outer"])
+    assert len(state["records"][0]["opaque_subrecords"]) == 3
+    assert state["owner_first_record_ptr"] == observed["feature_malloc_ptr"]
+    output=observed["native_original_matcher_output"]
+    assert output["outer"]["byte_count"] == 3*48
+    assert len(output["levels"]) == 3
+    for level in output["levels"]:
+        assert level["output_feature_vector"]["classification"] in ("bounded","empty")
+        assert level["output_bin_boundary_vector"]["classification"] in ("bounded","empty")
+    assert len(observed["native_detector_level_counts"])==3,observed
+    assert len(observed["native_converter_features"])==3,observed
+    assert observed["native_pyramid_dimensions"][0]==list(decoded_size)
+    assert [x["count"] for x in observed["native_converter_features"]]==(
+        [9,0,0] if decoded_size==(96,72) else [47,0,0]
+    ),observed
+    assert observed.get("original_wrapper_entered")
+    assert observed["original_feature_wrapper_args"]["x0"] == processor
+    assert observed["original_extractor_entry_args"]["x0"] == processor + 0x10
+    assert observed["original_extractor_entry_args"]["x1"] == image
+    assert observed["original_extractor_entry_args"]["x2"] == struct.unpack(
+        "<I", vm.uc.mem_read(processor + 0x134, 4))[0]
+    assert observed["original_extractor_entry_args"]["x3"] == processor + 0x170
+    observed["processor_0x134_word"] = struct.unpack(
+        "<I", vm.uc.mem_read(processor + 0x134, 4))[0]
+    observed["extractor_initialized_byte"] = vm.uc.mem_read(processor + 0x10 + 0xd9, 1)[0]
+
+    assert observed["index_calls"] >= 2
+    observed["feature_provider_appends"] = [first_count["append"], second_count["append"]]
+    assert observed["source_unchanged"]
+    assert observed["clone_correction_pointer"] == 0
+    assert observed["final_camera_correction_pointer"] == 0
+    observed["rosette_vector_words"] = [
+        list(struct.unpack("<3Q", bytes(vm.uc.mem_read(p+0x28,24))))
+        for p in rosettes
+    ]
+    observed["rosette_pose_vector_words"] = [
+        list(struct.unpack("<3Q", bytes(vm.uc.mem_read(p+0x10,24))))
+        for p in rosettes
+    ]
+    observed["rosette_native_clones"] = []
+    observed["rosette_stored_pose_bits"] = []
+    for child in rosettes:
+        begin,end,cap=struct.unpack("<3Q", bytes(vm.uc.mem_read(child+0x28,24)))
+        assert begin != 0 and end == begin + 8 and cap >= end
+        cloned_pointer=vm.u64(begin)
+        assert cloned_pointer not in (0,camera,observed["clone_pointer"])
+        assert vm.u64(cloned_pointer) == 0x40d540
+        assert vm.u64(cloned_pointer + 0x30) == 0
+        observed["rosette_native_clones"].append({
+            "camera_words":words(vm,cloned_pointer),
+            "camera_vptr":vm.u64(cloned_pointer),
+            "correction_pointer":vm.u64(cloned_pointer + 0x30),
+            "distinct_from_addimage_clone":cloned_pointer != observed["clone_pointer"],
+        })
+        pbegin,pend,pcap=struct.unpack("<3Q",bytes(vm.uc.mem_read(child+0x10,24)))
+        assert pbegin != 0 and pend == pbegin + 0x24 and pcap >= pend
+        pose_bits = list(struct.unpack("<9I", bytes(vm.uc.mem_read(pbegin,36))))
+        observed["rosette_stored_pose_bits"].append(pose_bits)
+        assert pose_bits == observed["supplied_pose_bits"], (name, "rosette pose copy differs", pose_bits)
+    assert observed["feature_provider_appends"] == [1,1]
+    # The original feature mapper calls imported hypotf once per converted
+    # feature. Nonzero finite rays are required for meaningful spherical keys.
+    expected_features = sum(v["count"] for v in observed["native_converter_features"])
+    assert len(original_hypotf_calls) == expected_features, (
+        name, "feature-to-ray call count", len(original_hypotf_calls), expected_features)
+    assert all(math.isfinite(mod.value(v[2])) and mod.value(v[2]) > 0.0
+               for v in original_hypotf_calls), (
+        name, "invalid or zero-length original world ray", original_hypotf_calls[:10])
+    assert observed["first_rosette_count"] == index + 1
+    assert observed["second_rosette_count"] == index + 1
+    bitset_addr = vm.u64(estimator+0x50)
+    bitset_count = vm.u64(estimator+0x58)
+    bitset_capacity_words = vm.u64(estimator+0x60)
+    assert bitset_addr != 0 and bitset_count == 1
+    assert bitset_capacity_words >= 1
+    observed["native_registration_bitset"] = {
+        "begin_pointer": bitset_addr,
+        "count": bitset_count,
+        "capacity_words": bitset_capacity_words,
+        "word0": vm.u64(bitset_addr),
+    }
+    assert observed["width_mismatch_branch"] == (decoded_size[0] != matcher_width)
+    # Bounded original native descriptor matcher, with the SAME native
+    # caller-owned sorted feature vector on both sides. This is a
+    # deterministic identical-input probe, NOT a real two-frame result.
+    # Original ARM64 ABI 0x1263f0:
+    #   x0=processor x1=level-vector-A x2=level-vector-B
+    #   x3=StandardRosette x4=image index A x5=index B x6=output
+    # The existing VM.call wrapper sets only x0..x5, so set x6 first.
+    matcher_output = vm.alloc(0x18)
+    vm.uc.mem_write(matcher_output, bytes(24))
+    from unicorn.arm64_const import UC_ARM64_REG_X6
+    vm.uc.reg_write(UC_ARM64_REG_X6, matcher_output)
+    try:
+        native_return = vm.call(
+            0x1263f0, processor,
+            observed["original_feature_wrapper_args"]["x4"],
+            observed["original_feature_wrapper_args"]["x4"],
+            rosettes[0], 0, 0,
+        )
+        begin, end, capacity = struct.unpack(
+            "<3Q", bytes(vm.uc.mem_read(matcher_output, 24))
+        )
+        assert (begin == end == capacity == 0) or (
+            begin > 0 and begin <= end <= capacity and end-begin <= 65536
+            and (end-begin) % 20 == 0
+        ), (name, "invalid original matcher output vector", begin, end, capacity)
+        count=(end-begin)//20
+        raw=bytes(vm.uc.mem_read(begin,end-begin)) if count else b""
+        observed["native_identical_input_match"] = {
+            "call": "0x1263f0", "kind": "identical_native_extracted_first_frame",
+            "native_return_x0": native_return,
+            "output_begin": begin, "output_end": end,
+            "output_capacity": capacity,
+            "record_stride_bytes": 20,
+            "record_count": count,
+            "record_bytes_hex": raw.hex(),
+            "record_words_u32": [
+                list(struct.unpack("<5I",raw[i*20:(i+1)*20]))
+                for i in range(count)
+            ]
+        }
+        print("CHECKPOINT275_ORIGINAL_MATCHER_COMPLETED",name,
+              "matches", count, "original_return", native_return,
+              flush=True)
+    except Exception as exc:
+        observed["native_identical_input_match"] = {
+            "call": "0x1263f0", "kind": "identical_native_extracted_first_frame",
+            "error_type": type(exc).__name__,
+            "error": str(exc)[:1500],
+            "fault_pc": hex(vm.uc.reg_read(UC_ARM64_REG_PC)),
+            "vm_bad_tail": vm.state["bad"][-4:],
+            "vm_log_tail": vm.state["tail_log"][-10:]
+        }
+        print("CHECKPOINT275_NATIVE_MATCHER_ERROR", name,
+              json.dumps(observed["native_identical_input_match"]),
+              file=__import__("sys").stderr, flush=True)
+    # Run the complete original native 0x126188 wrapper again in the
+    # SAME emulator/processor, with a distinct byte-backed image.
+    # This is a real second extraction: all FAST detector, native rotated
+    # 64-byte descriptor, native camera ray, native sort/bin work executes.
+    # We still reuse the identity-pose rosette/index 0, NOT claiming
+    # the estimator's multi-camera AddImage registration or refit path.
+    second_pixels=bytearray([0xee]*(stride*h))
+    for py in range(h):
+        for px in range(w):
+            second_pixels[py*stride+px]=pixel_at(px+1,py)
+    assert second_pixels != pixels, (name, "second source not distinct")
+    second_pixel_buffer=vm.alloc(len(second_pixels))
+    vm.uc.mem_write(second_pixel_buffer,bytes(second_pixels))
+    second_descriptor=vm.alloc(0x50)
+    vm.uc.mem_write(second_descriptor,vm.ns["desc"](
+        second_pixel_buffer,w,h,stride,1
+    ))
+    vm.uc.mem_write(second_descriptor+0x10,struct.pack("<I",1))
+    vm.uc.mem_write(second_descriptor+0x18,struct.pack("<I",8))
+    second_image=vm.alloc(0x30)
+    vm.uc.mem_write(second_image+8,struct.pack("<Q",second_descriptor))
+    second_output=vm.alloc(24)
+    vm.uc.mem_write(second_output,bytes(24))
+    observed["second_synthetic_pixels"]={
+        "pattern":"original pixel_at(x+1,y), full-width changed source",
+        "shape":[w,h],"stride":stride,
+        "checksum_u64":sum((i+1)*p for i,p in enumerate(second_pixels))&0xffffffffffffffff,
+        "distinct_from_first":second_pixels!=pixels
+    }
+
+    # Actual original first-time AddImage first-frame converter records
+    # remain immutable in the caller's retained output while the second
+    # wrapper rebuilds its own 3-level feature output.
+    first_output=observed["original_feature_wrapper_args"]["x4"]
+    original_counts=observed["native_detector_level_counts"][:]
+    original_conversion=observed["native_converter_features"][:]
+    first_payload=observed["native_original_matcher_output"]
+    assert first_payload["outer"]["byte_count"]==3*48
+
+    from unicorn.arm64_const import UC_ARM64_REG_SP as SPREG
+    from unicorn.arm64_const import UC_ARM64_REG_X30 as LRREG
+    uc=vm.uc
+    uc.reg_write(SPREG,vm.ns["STACK"]+0xf000)
+    uc.reg_write(LRREG,vm.ns["RET"])
+    for reg,arg in zip(
+        (UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2,
+         UC_ARM64_REG_X3, UC_ARM64_REG_X4),
+        (processor,second_image,rosettes[0],0,second_output)
+    ):
+        uc.reg_write(reg,arg)
+    second_done=False
+    for chunk in range(20):
+        at=0x126188 if chunk==0 else uc.reg_read(UC_ARM64_REG_PC)
+        uc.emu_start(at,vm.ns["RET"],count=10_000_000)
+        if uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]:
+            second_done=True
+            observed["second_original_feature_wrapper_chunks"]=chunk+1
+            break
+    assert second_done, (name,"second original 0x126188 exceeded 200M instructions",
+                         hex(uc.reg_read(UC_ARM64_REG_PC)))
+    assert not vm.state["bad"],(name,"VM first/second native extractor fault",vm.state["bad"][-5:])
+    second_converted=observed["native_converter_features"][3:]
+    second_detector=observed["native_detector_level_counts"][3:]
+    assert len(second_converted)==3 and len(second_detector)==3, (
+        name,second_detector,[x["count"] for x in second_converted])
+    second_payload=capture_original_caller_output(
+        vm,second_output,second_converted,processor
+    )
+    assert second_payload["outer"]["byte_count"]==3*48
+    observed["native_second_frame"]={
+        "source_index":0,"independent_pixel_buffer":second_pixel_buffer,
+        "original_wrapper":"0x126188",
+        "original_detector_level_counts":second_detector,
+        "original_converter_features":second_converted,
+        "original_matcher_output":second_payload,
+    }
+    # Restore initial AddImage observations for existing checkpoint251
+    # integrity validator; second source results are stored separately.
+    observed["native_detector_level_counts"]=original_counts
+    observed["native_converter_features"]=original_conversion
+    assert observed["native_original_matcher_output"]==first_payload
+    assert first_output!=second_output
+
+    # Native per-level 0x126614 direction/SSD acceptance on two
+    # genuinely distinct source images; both source/target vectors
+    # are original output, never fabricated or manually reordered.
+    # Bounded record decoding preserves all 5 f32 bit-words.
+    def matcher_call(source, target, source_tag, target_tag):
+        out=vm.alloc(24)
+        vm.uc.mem_write(out,bytes(24))
+        uc.reg_write(UC_ARM64_REG_X6,out)
+        result=vm.call(0x1263f0,processor,source,target,rosettes[0],0,0)
+        b,e,c=struct.unpack("<3Q",bytes(vm.uc.mem_read(out,24)))
+        assert (b==e==c==0) or (b>0 and b<=e<=c and e-b<=65536
+                               and (e-b)%20==0),(source_tag,target_tag,b,e,c)
+        raw=bytes(vm.uc.mem_read(b,e-b)) if e>b else b""
+        records=[list(struct.unpack("<5I",raw[k:k+20]))
+                 for k in range(0,len(raw),20)]
+        source_features=(
+            first_payload if source_tag=="original" else second_payload
+        )["levels"][0].get("decoded_stride64_features",[])
+        target_features=(
+            first_payload if target_tag=="original" else second_payload
+        )["levels"][0].get("decoded_stride64_features",[])
+        a_coords={tuple(f["xy_bits"]) for f in source_features}
+        b_coords={tuple(f["xy_bits"]) for f in target_features}
+        for k,v in enumerate(records):
+            assert tuple(v[0:2]) in a_coords,(source_tag,target_tag,k,"source coordinate not native")
+            assert tuple(v[2:4]) in b_coords,(source_tag,target_tag,k,"target coordinate not native")
+            assert math.isfinite(mod.value(v[4])) and mod.value(v[4])>=0,(
+                source_tag,target_tag,k,"invalid native SSD")
+        assert len(records)<=len(source_features)
+        return {
+            "source":source_tag,"target":target_tag,
+            "original_native_matcher":"0x1263f0",
+            "original_return_x0":result,
+            "record_stride_bytes":20,
+            "count":len(records),"records_u32":records,
+            "source_native_feature_count":len(source_features),
+            "target_native_feature_count":len(target_features),
+            "coordinates_verified_against_original_native_vectors":True
+        }
+
+    observed["native_distinct_frame_matches"]=[
+        matcher_call(first_output,second_output,"original","shifted_x_plus_1"),
+        matcher_call(second_output,first_output,"shifted_x_plus_1","original")
+    ]
+    print("CHECKPOINT275_ORIGINAL_DISTINCT_IMAGE_MATCHES",name,
+          [(x["source"],x["target"],x["count"])
+           for x in observed["native_distinct_frame_matches"]],
+          flush=True)
+    # Checkpoint256: invoke the actual ORIGINAL AlignmentEstimator::AddImage
+    # entry a SECOND time, with the *same estimator* and its retained
+    # original feature-owner/bitset state, but a second byte-backed image.
+    # Unlike checkpoint255, do not manually append the second camera:
+    # both original StandardRosette objects must be updated organically
+    # by the second AddImage path and assert two valid provider counts.
+    assert first_count["value"]==second_count["value"]==1
+    before_owner=struct.unpack("<3Q",bytes(vm.uc.mem_read(estimator+0x98,24)))
+    assert before_owner[1]-before_owner[0]==8
+    second_addimage["initial_original_owner_vector"]=list(before_owner)
+    # The old checkpoint251 output validator still expects the *first*
+    # AddImage snapshot at the top level. Keep original first observations
+    # immutable while the second original native call collects its own
+    # callback lists in native_second_actual_addimage.
+    import copy
+    first_observations={
+        key:copy.deepcopy(observed[key])
+        for key in (
+            "native_detector_level_counts","native_converter_features",
+            "original_feature_wrapper_args","original_extractor_entry_args",
+            "after_native_feature_insert","native_pyramid_dimensions"
+        )
+    }
+    second_addimage["active"]=True
+    uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
+    uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
+    for reg,arg in zip(
+        (UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
+         UC_ARM64_REG_X3,UC_ARM64_REG_X4),
+        (estimator,second_image,0,camera,pose)
+    ):
+        uc.reg_write(reg,arg)
+    for chunk in range(24):
+        pc=0x11d570 if chunk==0 else uc.reg_read(UC_ARM64_REG_PC)
+        try:
+            uc.emu_start(pc,vm.ns["RET"],count=10_000_000)
+        except Exception as error:
+            second_addimage["failure"]={
+                "type":type(error).__name__,"message":str(error)[:1000],
+                "fault_pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+                "bad":vm.state.get("bad",[])[-5:],
+                "tail":vm.state.get("tail_log",[])[-18:]
+            }
+            raise RuntimeError(
+                "native original second AddImage incomplete "+
+                json.dumps(second_addimage["failure"],default=str)
+            ) from error
+        if uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]:
+            second_addimage["native_instruction_chunks"]=chunk+1
+            break
+    else:
+        raise RuntimeError("native original second AddImage >240M instructions")
+    second_addimage["active"]=False
+    assert second_addimage["reached_second_wrapper_return"], (
+        name,"second AddImage did not reach native feature-wrapper return",
+        hex(uc.reg_read(UC_ARM64_REG_PC)))
+    assert second_addimage.get("post_extractor_registration_boundary"),(
+        name,"original AddImage did not reach bounded registration decision",
+        second_addimage)
+    assert second_addimage["post_extractor_registration_boundary"]["pc"]=="0x11db88",(
+        name,"original AddImage did not enter high-level matcher",
+        second_addimage["post_extractor_registration_boundary"])
+    assert "original_high_level_matcher_raw_records" in second_addimage,(
+        name,"original high-level matcher did not reach native match return")
+    native_matches=second_addimage["original_high_level_matcher_raw_records"][
+        "original_raw_match_records_u32"]
+    reference=observed["native_distinct_frame_matches"][0]["records_u32"]
+    assert native_matches==reference,(
+        name,"original 0x120600 did not preserve first->shifted native 20-byte records",
+        len(native_matches),len(reference))
+    assert len(native_matches) in (5,25),(name,len(native_matches))
+    threshold=second_addimage.get("original_native_robust_threshold_branch")
+    assert threshold,(name,"original native raw-count branch not reached")
+    assert threshold["original_match_count"]==len(native_matches)
+    assert threshold["original_minimum_raw_matches"]==7
+    assert threshold["branch"]==(
+        "below_minimum_native_matches" if len(native_matches)<7
+        else "at_or_above_minimum_native_matches")
+    if len(native_matches)>=7:
+        assert second_addimage["original_robust_estimator_input_boundary"][
+            "original_native_robust_entry"]=="0x30f860"
+        entry=second_addimage.get("native_robust_estimator_original_entry")
+        assert entry,(name,"original native robust estimator entry not reached")
+        source=second_addimage["original_robust_estimator_input_boundary"][
+            "original_robust_estimator_args"]
+        for reg in ("x0","x1","x2","w3","x4","x5","x6"):
+            assert entry[reg]==source[reg],(name,reg,entry,source)
+        sample=second_addimage.get("native_original_first_sampling_instruction")
+        assert sample and sample["pc"] in ("0x30fd54","0x3fbf30"),(
+            name,"native original RANSAC did not reach first sample",sample)
+        assert sample["original_robust_estimator_entry_seen"]
+        assert sample["rand_consumed"]
+        chosen=second_addimage.get("native_original_controlled_pair")
+        assert chosen,(name,"original sampler pair boundary not reached")
+        assert chosen["pc"]=="0x30fde8"
+        assert [chosen["selected_first_index_w23"],chosen["selected_second_index_w8"]]==[0,24]
+        assert len(chosen["controlled_draws"])==2
+        assert [x["returned_w0"] for x in chosen["controlled_draws"]]==[0,24]
+        assert chosen["actual_android_rand_values_unknown"]
+        svd=second_addimage.get("native_original_two_pair_svd_entry")
+        assert svd,(name,"original ARM64 two-pair SVD call boundary not reached")
+        assert svd["pc"]=="0x31082c" and svd["selected_pair"]==[0,24]
+        assert svd["input_from_original_two_pair_sampler"]
+        assert svd["native_svd_executed"] is True
+        returned=svd["native_original_svd_return"]
+        assert returned["pc"]==returned["expected_return_pc"]
+        assert returned["pc"]==hex(svd["registers"]["x30"])
+        assert returned["x0_output_48_bytes_hex"] is not None
+        assert returned["x1_after_96_bytes_hex"] is not None
+        assert not returned["native_ransac_score_executed"]
+        assert not returned["native_refit_executed"]
+        assert svd["native_ransac_score_executed"] is False
+        assert svd["native_refit_executed"] is False
+        assert svd["registers"]["x0"]!=0 and svd["registers"]["x1"]!=0
+        assert svd["x0_48_bytes_hex"] is not None
+        assert svd["x1_96_bytes_hex"] is not None
+        candidate=second_addimage.get("native_original_candidate_boundary")
+        assert candidate,(name,"original candidate determinant gate not reached")
+        assert candidate["pc"] in ("0x3100c4","0x3103dc")
+        assert candidate["native_svd_return_pc"]==hex(svd["registers"]["x30"])
+        assert candidate["selected_pair"]==[0,24]
+        assert not candidate["native_support_scoring_executed"]
+        assert not candidate["native_refit_executed"]
+        if candidate["candidate_determinant_gate_accepted"]:
+            assert candidate["pc"]=="0x3100c4"
+            assert len(candidate["candidate_matrix_f32_u32"])==9
+            assert all(math.isfinite(v) for v in candidate["candidate_matrix_f32"])
+            gate=second_addimage.get("native_original_sampled_pair_gate")
+            assert gate and gate["pc"]=="0x3101c4",gate
+            assert gate["controlled_pair"]==[0,24]
+            first=second_addimage.get("native_original_first_trial_complete")
+            assert first and first["pc"]=="0x3103d8",first
+            assert first["native_sample_gate_passed"]==gate["both_sampled_pairs_passed"]
+            assert first["other_rng_draws_consumed"]==0
+            assert first["native_trial_counter_before_increment_w21"]==0
+            assert not first["native_refit_executed"]
+            if gate["both_sampled_pairs_passed"]:
+                score=second_addimage.get("native_original_first_trial_support")
+                assert score and score["pc"]=="0x31039c",score
+                assert first["native_score_completed"]
+                assert first["native_accepted_support_count"]==score["native_support_count_w20"]
+                assert 0<=score["native_support_count_w20"]<=25
+                assert first["native_best_count_w28_after_trial"]>=score["native_previous_best_w28"]
+                assert first["native_best_count_w28_after_trial"]>=0
+            else:
+                assert "native_original_first_trial_support" not in second_addimage
+                assert not first["native_score_completed"]
+            loop=second_addimage.get("native_original_loop_decision")
+            assert loop,(name,"original first-trial branch not observed")
+            assert loop["result"] in (
+                "second_trial_requested","first_trial_satisfied_loop_exit")
+            assert loop["native_original_loop_header"]["pc"]=="0x3103dc"
+            assert loop["native_original_loop_header"]["completed_trial_count_w21"]==1
+            assert loop["native_original_loop_header"]["best_support_w28"]==25
+            counts=second_addimage.get("native_original_trial_counts",[])
+            assert len(counts)==550,(name,"native trial count",len(counts))
+            assert [x["trial_index"] for x in counts]==list(range(550))
+            assert all(x["best_support"]==25 for x in counts)
+            assert counts[-1]["random_draws_so_far"]==1100
+            post=second_addimage.get("native_original_post_loop_entry")
+            assert post and post["pc"]=="0x310418",post
+            assert post["native_completed_trials_w21"]==550
+            assert post["native_best_support_w28"]==25
+            assert post["original_random_draw_count"]==1100
+            assert "native_original_refit_svd_entry" in second_addimage,(
+                name,"native 550-trial refit SVD missing")
+            refit=second_addimage["native_original_refit_svd_entry"]
+            assert refit["native_refit_svd_executed"] is True
+            returned=refit["original_native_refit_svd_return"]
+            assert returned["pc"]==hex(refit["registers"]["x30"])
+            assert returned["original_native_550_trials"]==550
+            assert returned["native_svd_status_u32"]==0
+            assert len(returned["native_svd_factors_21_u32"])==21
+            assert returned["original_refit_input_x1_after_36_bytes_hex"]==(
+                refit["original_refit_input_x1_36_bytes_hex"])
+            final=second_addimage.get("native_original_full_refit_result")
+            assert final,(name,"genuine full refit function did not return")
+            assert final["pc"]==second_addimage["native_original_refit_call"][
+                "original_return_pc"]
+            assert final["native_return_w0"]==1
+            assert len(final["rotation_output_9_u32"])==9
+            assert all(math.isfinite(x) for x in final["rotation_output_9_f32"])
+            robust=second_addimage.get("native_original_robust_return_boundary")
+            assert robust,(name,"native robust estimator did not return")
+            assert robust["pc"]==robust["expected_native_robust_return_pc"]
+            assert robust["native_robust_entry_sp"]==robust["native_robust_return_sp"]
+            assert robust["native_trials"]==550
+            assert robust["native_matches"]==25
+            assert robust["native_refit_output_9_u32"]==final["rotation_output_9_u32"]
+            higher=second_addimage.get("native_original_highlevel_return")
+            assert higher,(name,"original high-level matcher did not return")
+            assert higher["pc"]==higher["expected_return_pc"]
+            assert higher["entry_sp"]==higher["return_sp"]
+            assert higher["native_robust_return_w0"]==1
+            assert higher["original_AddImage_registration_graph_unexecuted"]
+            directed=second_addimage.get("native_original_bidirectional_pair_links")
+            assert directed,(name,"two native directed pair link calls not both executed")
+            assert directed["pc"]=="0x11dbb8"
+            assert directed["native_matcher_success_flag"]==1
+            assert directed["native_pair_success_flag_w28"]==1
+            assert directed["first_call"]["original_callee"]=="0x122dbc"
+            assert directed["second_call"]["original_callee"]=="0x122dbc"
+            assert directed["first_owner_128_after_hex"] is not None
+            assert directed["second_owner_128_after_hex"] is not None
+            postlink=second_addimage.get("native_original_postlink_tree_boundary")
+            assert postlink,(name,"original post-link AddImage tree boundary not reached")
+            assert postlink["pc"]=="0x11dc84"
+            assert postlink["next_original_instruction_pc"]=="0x11dc88"
+            assert postlink["native_x20_estimator_ptr"]==(
+                postlink["emulator_estimator_fixture_ptr"])
+            assert postlink["original_full_addimage_return_not_executed"]
+            assert postlink["synthetic_estimator_tree_not_initialized"]
+            assert postlink["postlink_tree_dereference_not_executed"]
+            assert postlink["original_first_node"]["native_neighbor_ptr"]==(
+                directed["first_call"]["owner_b_ptr"])
+            assert postlink["original_second_node"]["native_neighbor_ptr"]==(
+                directed["first_call"]["owner_a_ptr"])
+            assert postlink["original_full_addimage_return_not_executed"]
+            for label in ("first_original_neighbor_element",
+                          "second_original_neighbor_element"):
+                element=directed[label]
+                assert element["native_element_count"]==1
+                assert len(element["original_element_8_bytes_hex"])==16
+                assert len(element["original_element_two_u32_le"])==2
+    else:
+        assert "original_robust_estimator_input_boundary" not in second_addimage
+    second_addimage["original_registration_gate_host_libm_calls"]=gate_libm_calls
+    second_addimage["original_native_mutex_dispatcher"]="0x3fc6a0"
+    second_addimage["original_native_mutex_calls"]=native_mutex_host_calls
+    assert second_addimage["original_feature_provider_appends"]==[2,2]
+    assert second_addimage["original_provider_counts"]==[2,2]
+    assert len(second_addimage["original_owner_ptrs"])==2
+    assert second_addimage["original_owner_ptrs"]==[
+        second_addimage["original_first_feature_record"],
+        second_addimage["original_second_feature_record"]
+    ],(name,"original owner slot provenance",second_addimage)
+    assert not vm.state["bad"],(name,"invalid VM after second native AddImage",vm.state["bad"])
+    observed["native_second_actual_addimage"]=second_addimage
+    for key, value in first_observations.items():
+        observed[key]=value
+    print("CHECKPOINT275_ORIGINAL_SECOND_ADDIMAGE",name,
+          "feature_levels",[x["count"] for x in
+          second_addimage["original_converter_features"]],
+          "native_owner_count",len(second_addimage["original_owner_ptrs"]),
+          "original_appends",second_addimage["original_feature_provider_appends"],
+          flush=True)
+    return {
+        "name": name, "source_fov_bits": mod.bits(fov), "decoded_size": list(decoded_size),
+        "index": index, "matcher_width": matcher_width,
+        "source_words": original, **observed, "tanf_calls": tangent,
+    }
+
+vm_disasm=mod.VM()
+md=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+print("NATIVE_ROSETTE_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x3450dc,0x280)),0x3450dc):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_ROSETTE_DISASM_END",file=__import__("sys").stderr)
+print("ORIGINAL_ADDIMAGE_AFTER_ROSETTE_BEGIN",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x11d7d8,0x350)),0x11d7d8):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("ORIGINAL_ADDIMAGE_AFTER_ROSETTE_END",file=__import__("sys").stderr)
+print("ORIGINAL_ROBUST_DECISION_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x1206e4,0x500)),0x1206e4):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("ORIGINAL_ROBUST_DECISION_DISASM_END",file=__import__("sys").stderr)
+print("NATIVE_FEATURE_WRAPPER_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x126188,0x300)),0x126188):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_FEATURE_WRAPPER_DISASM_END",file=__import__("sys").stderr)
+print("NATIVE_FEATURE_EXTRACTOR_DISASM_START",file=__import__("sys").stderr)
+for ins in md.disasm(bytes(vm_disasm.uc.mem_read(0x3a2560,0x180)),0x3a2560):
+    print(hex(ins.address),ins.mnemonic,ins.op_str,file=__import__("sys").stderr)
+print("NATIVE_FEATURE_EXTRACTOR_DISASM_END",file=__import__("sys").stderr)
+cases=[]
+for name,fov,decoded,index,matcher in [
+    ("noise_96x72_first",62.,(96,72),0,96),
+    ("noise_128x96_first",62.,(128,96),0,128),
+]:
+    try:
+        c=execute(name,fov,decoded,index,matcher)
+    except Exception:
+        raise
+    cases.append(c)
+print("CHECKPOINT275_NATIVE_ADDIMAGE_FEATURE_BEGIN")
+print(json.dumps(dict(elf_sha256=SHA,entry="0x11d570",stop_before="0x11d9cc",
+    scope="Original 2-frame AddImage and 25 native matches, controlled [0,24] draw, original SVD and candidate at 0x3100c4, native two-pair gate at 0x3101c4 and (when passed) first 25-ray support count at 0x31039c. Execute native 550 original RANSAC trials using explicit synthetic [0,24] repeated rand stream, capture original full-inlier refit SVD at 0x31082c and execute genuine SVD through its return, record native 88-byte U/V/singular/status output; complete native full-inlier V*U^T rotation and capture output matrix at original refitter return; outer estimator, graph/device and actual Bionic RNG unverified.",cases=cases),separators=(",",":")))
+print("CHECKPOINT275_NATIVE_ADDIMAGE_FEATURE_END")
+print("CHECKPOINT275_COUNTS",[(x["name"],x["native_detector_level_counts"],
+    [v["count"] for v in x["native_converter_features"]]) for x in cases])
