@@ -216,6 +216,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
         assert slot >= 0 and slot % 16 == 0
         reloc = rela.get_relocation(slot // 16)
         imported_name = elf.get_section(rela["sh_link"]).get_symbol(reloc["r_info_sym"]).name
+        mutex_slot = 0x3fbb00 - (plt["sh_addr"] + 0x20)
+        assert mutex_slot>=0 and mutex_slot % 16 == 0
+        mutex_reloc = rela.get_relocation(mutex_slot // 16)
+        mutex_import_name = elf.get_section(rela["sh_link"]).get_symbol(
+            mutex_reloc["r_info_sym"]).name
     wrapper_math_calls = []
     def wrapper_math(v):
         arg = v.uc.reg_read(UC_ARM64_REG_S0)
@@ -273,6 +278,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
     vm.overrides[0x3fbbe0]=native_gate_host_math("sinf",math.sin)
     vm.overrides[0x3fbc20]=native_gate_host_math("asinf",math.asin)
     vm.overrides[0x3fbc50]=native_gate_host_math("cosf",math.cos)
+    # The original robust estimator's process-global libc random()
+    # initializes a mutex through native 0x3fc6a0 -> imported PLT
+    # 0x3fbb00. In this *single-threaded* ARM64 emulator the verified
+    # imported pthread mutex function is represented by a no-op
+    # returning success. It does not replace any original native
+    # RANSAC sampler, SVD or rotation-estimator instructions.
+    assert mutex_import_name in ("pthread_mutex_lock","pthread_mutex_unlock"),(
+        "unexpected original pinned-ELF mutex import",mutex_import_name)
+    native_mutex_host_calls=[]
+    def native_mutex_host(v):
+        native_mutex_host_calls.append({
+            "import":mutex_import_name,
+            "mutex_ptr":v.uc.reg_read(UC_ARM64_REG_X0),
+            "reason":"single-threaded original native RANSAC emulator"
+        })
+        v.ret(0)
+    vm.overrides[0x3fbb00]=native_mutex_host
 
     processor = vm.alloc(0x240)
     vm.call(0x125998, processor)
@@ -1215,6 +1237,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
     else:
         assert "original_robust_estimator_input_boundary" not in second_addimage
     second_addimage["original_registration_gate_host_libm_calls"]=gate_libm_calls
+    second_addimage["original_native_mutex_import"]=mutex_import_name
+    second_addimage["original_native_mutex_calls"]=native_mutex_host_calls
     assert second_addimage["original_feature_provider_appends"]==[2,2]
     assert second_addimage["original_provider_counts"]==[2,2]
     assert len(second_addimage["original_owner_ptrs"])==2
