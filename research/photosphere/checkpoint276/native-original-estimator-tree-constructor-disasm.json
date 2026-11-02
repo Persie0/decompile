@@ -1,0 +1,49 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_disassembly_public_run": "https://github.com/Persie0/Playground/actions/runs/41459937677",
+  "original_estimator_constructor_pc": "0x11c86c",
+  "original_sentinel_init_instructions": [
+    {
+      "pc": "0x11c90c",
+      "arm64": "mov x9, x19",
+      "role": "use estimator base"
+    },
+    {
+      "pc": "0x11c91c",
+      "arm64": "str xzr, [x9, #0xe8]!",
+      "role": "zero inline root at estimator+e8 and increment x9"
+    },
+    {
+      "pc": "0x11c920",
+      "arm64": "stp xzr, x9, [x19, #0xd8]",
+      "role": "zero estimator+d8 and set estimator+e0 to address of inline root"
+    },
+    {
+      "pc": "0x11c960",
+      "arm64": "str xzr, [x19, #0xf0]",
+      "role": "zero tree counter"
+    }
+  ],
+  "exact_replayed_synthetic_descriptor_offsets": {
+    "tree_left": "0xd8",
+    "tree_owner_head": "0xe0",
+    "inline_tree_root": "0xe8",
+    "tree_counter": "0xf0"
+  },
+  "original_postlink_tree_dereference": [
+    {
+      "pc": "0x11dc84",
+      "arm64": "ldr x8, [x20, #0xe0]"
+    },
+    {
+      "pc": "0x11dc88",
+      "arm64": "ldr x8, [x8]"
+    },
+    {
+      "pc": "0x11dc8c",
+      "arm64": "cbz x8, #0x11dcac"
+    }
+  ],
+  "first_unbounded_synthetic_failure_pointer": "0x10102464c457f",
+  "status": "Original instruction-backed initialization mapped; live diagnostic is checking whether original instructions subsequently mutate this field. This alone does not prove the full constructor or native AddImage graph completion."
+}
