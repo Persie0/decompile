@@ -610,13 +610,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 call=second_addimage["native_original_refit_call"]
                 refit=second_addimage["native_original_refit_svd_entry"]
                 assert refit["native_refit_svd_executed"]
-                words=list(struct.unpack("<9I",bytes(uc.mem_read(
+                final_matrix_words=list(struct.unpack("<9I",bytes(uc.mem_read(
                     call["original_matrix_output_ptr_x2"],36))))
                 second_addimage["native_original_full_refit_result"]={
                     "pc":hex(pc),
                     "expected_return_pc":call["original_return_pc"],
                     "native_return_w0":uc.reg_read(arm.UC_ARM64_REG_W0),
-                    "rotation_output_9_u32":words,
+                    "rotation_output_9_u32":final_matrix_words,
                     "rotation_output_36_bytes_hex":
                         bytes(uc.mem_read(call["original_matrix_output_ptr_x2"],36)).hex(),
                     "rotation_output_9_f32":list(struct.unpack(
