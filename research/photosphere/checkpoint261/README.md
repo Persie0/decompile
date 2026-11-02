@@ -36,3 +36,52 @@ Pin the original GCam 8.8.225.510547499.09 APK
 and original liblightcycle.so
 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
 No private-repo Actions, nor true Bionic libm/RNG parity assumptions.
+
+
+## Verified original ARM64 execution — PASSED
+
+[Public Playground run #41365491722](https://github.com/Persie0/Playground/actions/runs/41365491722)
+**PASSED** exact APK/ELF identity and the complete bounded original
+native chain. The 128×96 25-raw-match case entered actual original
+`0x30f860` from original high-level matcher's `0x120914`
+callsite with **all x0,x1,x2,w3,x4,x5,x6 exactly equal**
+to the checkpoint260 verified input ABI. Its two native
+world-ray vectors remain 300 bytes each.
+
+The original estimator then reached **`0x30fd54`**, the real
+first `rand()` draw instruction identified in the prior
+original native sampler studies. At this boundary, native
+`rand()` has **not** returned any value, so this does not
+establish source pair, sampler retries, candidate SVD,
+support mask, accepted rotation or refit. The 96×72
+five-match case correctly remained below minimum seven.
+
+### Emulated host synchronization limitation
+
+The initial [public run 41364685651](https://github.com/Persie0/Playground/actions/runs/41364685651)
+entered the real estimator but encountered an unresolved
+native thread-lock import path
+`0x3f45ec..0x3f4610` → `0x3fc6a0` →
+ELF PLT resolver `0x3fbb00`. The second run
+[41365189177](https://github.com/Persie0/Playground/actions/runs/41365189177)
+mistakenly treated the PLT resolver as a normal per-symbol
+relocation and failed **a probe assertion**, not original ARM64.
+The passing probe uses a declared **single-thread host lock no-op**
+at native dispatcher `0x3fc6a0`, consistent with historical
+checkpoint206 emulator research. The actual RANSAC
+instructions, pointers and first rand callsite remain original.
+This emulator shim does **not** establish Android Bionic
+mutex locking, RNG seeding/state or concurrent behavior parity.
+
+The full native original JSON and stderr/validator are
+archived under public artifact
+`checkpoint261-original-robust-first-rng`.
+The compact run/ABI digest is in
+`native-original-ransac-rng-entry-compact.json`.
+
+For the next checkpoint, inject a **declared deterministic
+rand stream** only as a controlled experiment through original
+libc `rand` PLT `0x3fbf30`, capture sampled pair indices
+and native f32 pair gate at `0x30fde8`. Such a probe
+tests original pair-selection arithmetic, not the actual
+uncontrolled device RNG stream.
