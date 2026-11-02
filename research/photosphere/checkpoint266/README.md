@@ -51,4 +51,31 @@ python3 research/photosphere/checkpoint266/validate_original_first_score.py chec
 
 The probe does **not** perform all RANSAC trials, native final inlier selection/refit, calibration, distortion correction, seam provenance, whole-app integration, or device-level pixels. Synthetic image and pose setup, host libm/mutex hooks, and explicitly injected RNG results remain controlled inputs.
 
-**Status: implementation awaiting the pinned public original-ELF run.**
+## Actual validated ARM64 result
+
+[Public Playground native run #41379509032](https://github.com/Persie0/Playground/actions/runs/41379509032)
+**passed** the APK/ELF SHA256 checks, both native AddImage scenarios, original
+SVD/candidate, original two-sampled-pair residual gate, and native 25-ray
+support count/mask validation.
+
+The first controlled pair `[0,24]` **passed** original gate
+`0x3101c4` (native reduced W8 = 0). At `0x31039c`, native W20 was **25**
+and native previous-best W28 was **0**. The original full support mask is
+**25 consecutive 0x01 bytes**. The best count became **25** and the
+original output rotation was copied unchanged from the checkpoint265
+candidate. The trial ended at `0x3103d8` without a third RNG call and
+without refit.
+
+The retained
+`native-first-support-original-rays-compact.json` preserves:
+- full original source and target 25×XYZ binary32 ray buffers (600 bytes),
+  independently verified against checkpoint260 native SHA256 values;
+- accepted original candidate matrix float32 bits;
+- native gate decision, native 25-byte mask and support count;
+- original run provenance and explicit limits.
+
+This proves **first-trial** native scoring on the controlled fixture, not
+complete RANSAC winner/refit parity. The corresponding production Rust
+comparison is in a separate regression and must pass before claiming port
+score parity.
+
