@@ -1,0 +1,61 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41372405805",
+  "original_research_commit": "039331119ccd17583df52f2f4443693c6bd451cf",
+  "original_native_path": "Original second AddImage 128x96 -> 25 native descriptor matches -> 25 native world-ray pairs -> native RANSAC 0x30f860 -> two test-controlled rand values [0,24] -> native SVD 0x31082c -> native candidate 0x3100c4",
+  "controlled_rand": [
+    0,
+    24
+  ],
+  "original_native_svd_input_covariance_u32": [
+    1038606253,
+    3170537127,
+    3202792192,
+    3170489805,
+    1028709276,
+    1008325120,
+    3202162144,
+    1008325120,
+    1073741824
+  ],
+  "original_native_svd_output_u32": [
+    3194143077,
+    1055806765,
+    3210436067,
+    1006291046,
+    3210787692,
+    3203738805,
+    1064936198,
+    1038522628,
+    3192088916,
+    3193560938,
+    1055862630,
+    1062974074,
+    1006556779,
+    3210781067,
+    1056279356,
+    1064968553,
+    1038001278,
+    1044083856,
+    1074153954,
+    1032273181,
+    827619662
+  ],
+  "original_candidate_gate": "0x3100c4",
+  "original_candidate_accepted": true,
+  "original_candidate_matrix_u32": [
+    1065352552,
+    3125522432,
+    1007792864,
+    977995776,
+    1065353214,
+    966703872,
+    3155276768,
+    3113950464,
+    1065352554
+  ],
+  "original_candidate_matrix_layout": "row-major rotation matrix low 32-bit Q lanes: Q1 Q2 Q16 Q7 Q4 Q3 Q5 Q6 Q0",
+  "original_support_scoring_executed": false,
+  "original_refit_executed": false,
+  "native_rng_device_parity": false
+}
