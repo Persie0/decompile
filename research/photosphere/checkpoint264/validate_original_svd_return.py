@@ -192,6 +192,27 @@ def run(path):
             assert returned["pc"]==hex(svd["registers"]["x30"])
             assert returned["x0_output_48_bytes_hex"] is not None
             assert len(bytes.fromhex(returned["x0_output_48_bytes_hex"]))==48
+            # Original 0x31082c writes 9 U + 9 V + 3 singular values,
+            # followed by a u32 status in 88 bytes (see native standalone
+            # probes). Validate the complete original output, not just U.
+            full=bytes.fromhex(returned["x0_full_svd_88_bytes_hex"])
+            assert len(full)==88,(name,len(full))
+            svd_values=struct.unpack("<21f",full[:84])
+            svd_status=struct.unpack("<I",full[84:88])[0]
+            assert svd_status==0,(name,"native SVD did not return success",svd_status)
+            assert all(math.isfinite(v) for v in svd_values),name
+            singular=svd_values[18:21]
+            assert singular[0]>=singular[1]>=singular[2]>=0,(name,singular)
+            for factor_offset in (0,9):
+                matrix=svd_values[factor_offset:factor_offset+9]
+                for i in range(3):
+                    for j in range(3):
+                        dot=sum(matrix[k*3+i]*matrix[k*3+j] for k in range(3))
+                        assert abs(dot-(1.0 if i==j else 0.0))<1.0e-3,(
+                            name,"native SVD orthogonality",factor_offset,i,j,dot)
+            fixture=json.loads((HERE.parent/"checkpoint263"/
+                "native-original-svd-input-compact.json").read_text())
+            assert svd["x1_96_bytes_hex"][:72]==fixture["native_svd_input_covariance_hex"]
             assert returned["x1_after_96_bytes_hex"] is not None
             assert len(bytes.fromhex(returned["x1_after_96_bytes_hex"]))==96
             assert not returned["native_ransac_score_executed"]
@@ -209,7 +230,7 @@ def run(path):
             svd["input_covariance_f32"]=list(covariance)
             print("CHECKPOINT264_ORIGINAL_COVARIANCE",name,list(covariance))
             print("CHECKPOINT264_ORIGINAL_SVD_RETURN",name,returned["pc"],
-                  returned["x0_output_48_bytes_hex"],flush=True)
+                  returned["x0_full_svd_88_bytes_hex"],flush=True)
         else:
             assert "native_robust_estimator_original_entry" not in native
             assert "native_original_first_sampling_instruction" not in native
