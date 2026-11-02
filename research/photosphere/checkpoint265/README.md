@@ -50,4 +50,28 @@ the full support count, support mask, refit, registration graph insertion,
 camera calibration/correction, seam blending and device PNG/JPEG output.
 Synthetic sources and host-libm/mutex callbacks also remain.
 
-**Status: implementation only; original execution not yet validated.**
+## Original native result
+
+[Public Playground run #41372405805](https://github.com/Persie0/Playground/actions/runs/41372405805)
+**passed** the pinned APK/ELF SHA checks, original two-image matcher
+and 5-match negative control, full native SVD execution, original candidate
+determinant acceptance, and native finite/proper-rotation checks.
+
+The qualified 128×96 original pair reached `0x3100c4` (accepted)
+using the test-only random stream [0,24]. The exact row-major
+f32 candidate bits are:
+
+```text
+1065352552  3125522432  1007792864
+ 977995776  1065353214   966703872
+3155276768  3113950464  1065352554
+```
+
+The input covariance, actual native SVD factors and candidate bits,
+original run link, and explicit limits are archived in
+`native-original-candidate-compact.json`.
+
+This establishes original candidate construction **before** the
+sampled-pair score, winning model, support mask, or refit. Production Rust
+bit equality must be tested separately.
+
