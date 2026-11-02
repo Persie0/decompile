@@ -365,6 +365,8 @@ def run(path):
                         assert higher["entry_sp"]==higher["return_sp"]
                         assert higher["native_robust_return_pc"]==robust["pc"]
                         assert higher["native_robust_return_w0"]==1
+                        assert higher["highlevel_original_arg_x4_scalar_flag"]==1
+                        assert higher["highlevel_original_arg_x4_64_bytes_after_hex"] is None
                         assert higher["original_AddImage_registration_graph_unexecuted"]
                         assert not higher["actual_bionic_rng_used"]
                         assert higher["registers"]["w0"] in range(2**32)
