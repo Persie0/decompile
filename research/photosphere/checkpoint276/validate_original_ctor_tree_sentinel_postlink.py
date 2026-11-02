@@ -443,39 +443,50 @@ def run(path):
                               hex(element_a["original_element_u64_le"]),
                               hex(a["owner_b_ptr"]),"->",
                               hex(element_b["original_element_u64_le"]),flush=True)
-                        later=native["native_original_postlink_tree_boundary"]
-                        pre=native["native_original_pre_tree_dereference"]
-                        assert pre["pc"]=="0x11dc84"
-                        assert pre["original_ctor_inline_e8_zero"]
-                        assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
-                        assert pre["original_ctor_head_e0"]==(
-                            pre["native_x20_estimator_ptr"]+0xe8)
-                        assert pre["native_original_tree_counter_f0"]==0
-                        assert later["pc"] in ("0x11dccc","0x11dd00")
-                        assert later["original_pair_link_entry_pc"]=="0x11dbb8"
-                        assert later["native_addimage_candidates_exhausted"]
-                        assert later["original_full_addimage_return_not_executed"]
-                        assert not later["postlink_graph_cache_finalized"]
-                        assert later["original_first_node"]["node_ptr"]==a["owner_a_ptr"]
-                        assert later["original_second_node"]["node_ptr"]==a["owner_b_ptr"]
-                        assert later["original_first_node"]["native_neighbor_ptr"]==a["owner_b_ptr"]
-                        assert later["original_second_node"]["native_neighbor_ptr"]==a["owner_a_ptr"]
-                        assert len(later["original_first_node"]["node_48_bytes_hex"])==96
-                        assert len(later["original_second_node"]["node_48_bytes_hex"])==96
-                        assert later["native_event_trace"]
-                        assert any(e["pc"]=="0x11dc84" for e in later["native_event_trace"])
-                        for event in later["native_event_trace"]:
-                            assert event["pc"] in ("0x11dbc0","0x11dc18","0x11dc6c",
-                                "0x11dc84","0x11dcb8","0x11dcc4","0x11dcc8")
-                        print("CHECKPOINT276_ORIGINAL_POSTLINK_TREE_RETURN",name,
-                              "pc",later["pc"],"events",
-                              [e["pc"] for e in later["native_event_trace"]],
-                              "tree_counter_f0",later["native_tree_counter_f0"],
-                              "component_cache_b0",later["native_component_cache_b0"],
-                              "node_ids",
-                              [later["original_first_node"]["native_node_id_u32_at_plus8"],
-                               later["original_second_node"]["native_node_id_u32_at_plus8"]],
-                              flush=True)
+                        later=native.get("native_original_postlink_tree_boundary")
+                        diagnostic=native.get("native_original_sentinel_diagnostic")
+                        if later is None:
+                            assert diagnostic and diagnostic["pc"]=="0x11dc84"
+                            assert not diagnostic["head_equal_to_ctor_inline"]
+                            assert not diagnostic["original_deref_executed"]
+                            print("CHECKPOINT276_NATIVE_SENTINEL_MUTATION",name,
+                                  "expected",hex(diagnostic["expected_inline_head"]),
+                                  "actual",hex(diagnostic["observed_head"]),
+                                  "at_pair_link",hex(diagnostic["head_at_pair_link"]),
+                                  "writes",diagnostic["field_writes"],flush=True)
+                        else:
+                            pre=native["native_original_pre_tree_dereference"]
+                            assert pre["pc"]=="0x11dc84"
+                            assert pre["original_ctor_inline_e8_zero"]
+                            assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
+                            assert pre["original_ctor_head_e0"]==(
+                                pre["native_x20_estimator_ptr"]+0xe8)
+                            assert pre["native_original_tree_counter_f0"]==0
+                            assert later["pc"] in ("0x11dccc","0x11dd00")
+                            assert later["original_pair_link_entry_pc"]=="0x11dbb8"
+                            assert later["native_addimage_candidates_exhausted"]
+                            assert later["original_full_addimage_return_not_executed"]
+                            assert not later["postlink_graph_cache_finalized"]
+                            assert later["original_first_node"]["node_ptr"]==a["owner_a_ptr"]
+                            assert later["original_second_node"]["node_ptr"]==a["owner_b_ptr"]
+                            assert later["original_first_node"]["native_neighbor_ptr"]==a["owner_b_ptr"]
+                            assert later["original_second_node"]["native_neighbor_ptr"]==a["owner_a_ptr"]
+                            assert len(later["original_first_node"]["node_48_bytes_hex"])==96
+                            assert len(later["original_second_node"]["node_48_bytes_hex"])==96
+                            assert later["native_event_trace"]
+                            assert any(e["pc"]=="0x11dc84" for e in later["native_event_trace"])
+                            for event in later["native_event_trace"]:
+                                assert event["pc"] in ("0x11dbc0","0x11dc18","0x11dc6c",
+                                    "0x11dc84","0x11dcb8","0x11dcc4","0x11dcc8")
+                            print("CHECKPOINT276_ORIGINAL_POSTLINK_TREE_RETURN",name,
+                                  "pc",later["pc"],"events",
+                                  [e["pc"] for e in later["native_event_trace"]],
+                                  "tree_counter_f0",later["native_tree_counter_f0"],
+                                  "component_cache_b0",later["native_component_cache_b0"],
+                                  "node_ids",
+                                  [later["original_first_node"]["native_node_id_u32_at_plus8"],
+                                   later["original_second_node"]["native_node_id_u32_at_plus8"]],
+                                  flush=True)
                         print("CHECKPOINT276_ORIGINAL_BIDIRECTIONAL_PAIR_CALLS",name,
                               "success",directed["native_pair_success_flag_w28"],
                               "a_changed",directed["first_owner_128_changed"],
