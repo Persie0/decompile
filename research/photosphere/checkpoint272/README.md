@@ -19,4 +19,10 @@ python3 research/photosphere/checkpoint272/validate_original_highlevel_matcher_r
 
 **Boundary:** This captures high-level matcher return *before* the original outer AddImage registration graph has been exercised. Camera calibration, seam provenance, real Android RNG and device pixels are unverified.
 
-_Status: awaiting original native pinned CI execution._
+## Validated original ARM64 result
+
+[Public Playground pinned original ELF #41453997958](https://github.com/Persie0/Playground/actions/runs/41453997958) **passed** all original input-case controls, 25 original matches and ray pairs, 550 native RANSAC trials with 1,100 injected deterministic random returns, native full-inlier SVD/rotation refit, robust RANSAC return, and actual high-level matcher return.
+
+The original high-level matcher **`0x120600` returned to `0x11db8c` with W0=1** after a successful original robust RANSAC return `0x120918`, W0=1. The original stack pointer was restored. Original caller input **x4=1 is a scalar flag, not an output pointer**; the early probe incorrectly read ELF header bytes at address 1. The verified corrected probe records it as a scalar without reading that address. It retains bounded x5/x6 input-owner memory windows, but their full C++ struct semantics are not yet established.
+
+The retained `native-original-highlevel-success-compact.json` preserves the original ELF fingerprint, exact PC/status boundaries, the x4 scalar and unchanged 25-match native rotation words. This proves matcher **successful completion**, not the outer AddImage callsite's acceptance branch or directed graph-owner link calls. These are investigated next in checkpoint273.
