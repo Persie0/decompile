@@ -446,22 +446,23 @@ def run(path):
                         later=native.get("native_original_postlink_tree_boundary")
                         diagnostic=native.get("native_original_sentinel_diagnostic")
                         if later is None:
-                            assert diagnostic and diagnostic["pc"]=="0x11dc84"
-                            assert not diagnostic["head_equal_to_ctor_inline"]
-                            assert not diagnostic["original_deref_executed"]
-                            print("CHECKPOINT276_NATIVE_SENTINEL_MUTATION",name,
-                                  "expected",hex(diagnostic["expected_inline_head"]),
-                                  "actual",hex(diagnostic["observed_head"]),
-                                  "at_pair_link",hex(diagnostic["head_at_pair_link"]),
-                                  "writes",diagnostic["field_writes"],flush=True)
+                            raise AssertionError((name,
+                                "original tree dereference did not reach postlink exit",
+                                diagnostic))
                         else:
+                            assert diagnostic and diagnostic["pc"]=="0x11dc84"
+                            assert diagnostic["original_dynamic_tree_owner_mapped"]
+                            assert diagnostic["original_e0_equals_e8_value"]
+                            assert set(("0x11daa0","0x11dab0","0x11dae0")).issubset(
+                                set(diagnostic["native_field_write_pcs"]))
                             pre=native["native_original_pre_tree_dereference"]
                             assert pre["pc"]=="0x11dc84"
-                            assert pre["original_ctor_inline_e8_zero"]
-                            assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
-                            assert pre["original_ctor_head_e0"]==(
+                            assert pre["original_dynamic_tree_head_e0"]==(
+                                pre["original_dynamic_tree_head_e8"])
+                            assert pre["original_dynamic_tree_head_e0"]!=(
                                 pre["native_x20_estimator_ptr"]+0xe8)
-                            assert pre["native_original_tree_counter_f0"]==0
+                            assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
+                            assert pre["native_original_tree_counter_f0"]>=1
                             assert later["pc"] in ("0x11dccc","0x11dd00")
                             assert later["original_pair_link_entry_pc"]=="0x11dbb8"
                             assert later["native_addimage_candidates_exhausted"]
