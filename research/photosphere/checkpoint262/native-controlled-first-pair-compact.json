@@ -1,0 +1,31 @@
+{
+  "elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_run": "https://github.com/Persie0/Playground/actions/runs/41366151062",
+  "scope": "Original ARM64 0x30f860 RANSAC sampled 25 independently native-extracted world-ray pairs. At original libc rand PLT 0x3fbf30 controlled test values [0,24] were supplied; actual original pair accepted at 0x30fde8 and native selected indices W23=0,W8=24. No true Bionic RNG or SVD/model/refit.",
+  "cases": [
+    {
+      "name": "noise_96x72_first",
+      "native_raw_match_count": 5,
+      "original_native_minimum": 7,
+      "original_robust_branch": "0x12070c",
+      "native_rng_invoked": false
+    },
+    {
+      "name": "noise_128x96_first",
+      "native_raw_match_count": 25,
+      "original_native_minimum": 7,
+      "original_native_sampler_entry": "0x30fd54",
+      "original_rand_import": "0x3fbf30",
+      "original_sampling_result_pc": "0x30fde8",
+      "controlled_rand_values": [
+        0,
+        24
+      ],
+      "original_selected_first_index": 0,
+      "original_selected_second_index": 24,
+      "original_rand_call_count": 2,
+      "native_model_solver_executed": false,
+      "actual_bionic_rng_sequence_unknown": true
+    }
+  ]
+}
