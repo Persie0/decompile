@@ -55,4 +55,18 @@ The original constructor initially uses an **inline sentinel**; the native AddIm
 
 The revised probe checks that both dynamic owner fields agree, the owner is mapped, the actual native write PCs include `0x11daa0`, `0x11dab0` and `0x11dae0`, and then allows both original `0x11dc84` and `0x11dc88` to run unchanged. It requires an actual later native stop at `0x11dccc` or `0x11dd00` before declaring success. No postlink graph or complete AddImage acceptance is claimed until this new original run passes.
 
-_Status: postlink tree exit replay pending._
+## Final verified original native outcome
+
+[Public Playground pinned original ELF run #41463733954](https://github.com/Persie0/Playground/actions/runs/41463733954) **passed** the original two AddImage fixture, 25-match native robust estimator with **550 unchanged ARM64 trials**, full native SVD/refit, successful high-level matcher, both reciprocal pointer graph calls, source-backed tree initialization/mutation, **both real instructions at `0x11dc84` and `0x11dc88`**, and the native postlink candidate-loop exit.
+
+The actual original trace after accepted pair insertion was:
+
+```text
+0x11dc18 → 0x11dc6c → 0x11dc84 → 0x11dcb8 → 0x11dcc4 → 0x11dcc8 → 0x11dccc
+```
+
+The native tree insertion advanced estimator **`+0xf0` counter to 2**. Original graph node IDs remained **1 and 0**, and both reciprocal adjacency pointers were preserved. Original **component cache at `+0xb0` remained empty `[0,0,0]`**, consistent with lazily built components only upon an eligibility query. The native owner head was dynamically moved at real `0x11daa0/0x11dab0`, not left equal to the constructor's inline sentinel. The compact `native-original-postlink-exit-compact.json` preserves this proof.
+
+The prior [run #41462901159](https://github.com/Persie0/Playground/actions/runs/41462901159) completed native execution but its CI reporter failed with a stale key `expected_inline_head`; source keys were corrected and the successful run verifies the full workflow.
+
+This checkpoint stops at **`0x11dccc`, before further AddImage bitset/output processing**. It does *not* prove full AddImage return, lazy component-cache materialization, image eligibility, Android Bionic RNG, camera calibration/correction, seam provenance or device pixels.
