@@ -41,4 +41,18 @@ The revised probe records all native Unicorn **writes** to the original estimato
 
 The goal is to determine whether the original native code intentionally updates this field or the synthetic fixture overlaps another object. The original full constructor remains unexecuted in this fixture; only its exact relevant stores were replayed. All AddImage edge, Bionic RNG and device limits above still apply.
 
-_Status: revised original-field-write trace pending._
+## Original native mutation resolved
+
+[Public Playground write-trace run #41461809614](https://github.com/Persie0/Playground/actions/runs/41461809614) **passed** a bounded diagnostic and exposed the actual native field overwrites (not a synthetic C++-struct alias):
+
+```text
+0x11daa0  [estimator+0xe8] = 0x7822d260
+0x11dab0  [estimator+0xe0] = 0x7822d260
+0x11dae0  [estimator+0xf0] = 1
+```
+
+The original constructor initially uses an **inline sentinel**; the native AddImage candidate-tree setup legitimately **replaces it with a dynamically allocated owner pointer** and advances the count. Our first checkpoint276 run falsely asserted that `+0xe0` must still equal `estimator+0xe8`. This assumption is now corrected.
+
+The revised probe checks that both dynamic owner fields agree, the owner is mapped, the actual native write PCs include `0x11daa0`, `0x11dab0` and `0x11dae0`, and then allows both original `0x11dc84` and `0x11dc88` to run unchanged. It requires an actual later native stop at `0x11dccc` or `0x11dd00` before declaring success. No postlink graph or complete AddImage acceptance is claimed until this new original run passes.
+
+_Status: postlink tree exit replay pending._
