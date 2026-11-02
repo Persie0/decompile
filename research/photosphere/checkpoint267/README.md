@@ -24,4 +24,14 @@ python3 research/photosphere/checkpoint267/validate_original_ransac_loop_exit.py
 
 The injected `rand()=[0,24]` stream is a **controlled test source, not actual Bionic RNG state**. This run does not execute subsequent sampling, final refit, graph insertion, seams or Android device pixels.
 
-_Status: awaiting original native CI trace._
+## Confirmed original result
+
+[Public Playground run #41382014891](https://github.com/Persie0/Playground/actions/runs/41382014891) **passed** all original AddImage, native SVD/candidate, 25-byte support-mask, and loop-branch assertions.
+
+At the real `0x3103dc` loop header the original four config words pointed to by `x23` were **[550, 5000, 7, 150]**. After one completed trial the original registers were `w21=1`, `w28=25`, `w22=25`.
+
+The native machine **requested a second random sample at `0x30fd54`**. We stopped **before the new `rand()` call**, so no additional random seed/sequence claims are made.
+
+The retained `native-original-loop-policy-compact.json` is the original-ELF loop policy fixture. It agrees with the production Rust limits `NORMAL_RANSAC_TRIALS=550`, `HARD_RANSAC_TRIALS=5000`, `EARLY_RANSAC_SUPPORT=150`. The original minimum support parameter is 7, which also needs to be interpreted together with the original outer match-count gate.
+
+Follow-up: run the remaining native loop with an explicit controlled deterministic test RNG and observe the full winning model, mask, refit and exit, then compare native outputs against Rust. This checkpoint alone **does not** establish full RANSAC or device parity.
