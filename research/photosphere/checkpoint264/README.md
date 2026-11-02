@@ -11,7 +11,7 @@ The earlier checkpoint stopped at genuine native SVD entry `0x31082c`
 and archived its 3×3 binary32 covariance. This checkpoint records the
 **actual LR in x30**, lets the **original ELF SVD run unmodified**,
 then stops the first time that original return address is reached. It
-captures the original input and return argument registers, output and
+captures the original input and return argument registers, complete 88-byte U/V/singular-value/status output and
 input memory windows, and caller stack. It stops **before** the native
 candidate determinant correction, scoring, support selection or refit.
 
@@ -45,8 +45,12 @@ and the ELF must equal
 - `native_original_two_pair_svd_entry.x1_96_bytes_hex`: original SVD input
 - `native_original_two_pair_svd_entry.native_original_svd_return.pc`:
   first observed original return PC
+- `x0_full_svd_88_bytes_hex`: complete native U(9), V(9), three singular
+  values (binary32), and trailing native u32 status
 - `x0_output_48_bytes_hex`, `x1_after_96_bytes_hex`, and
-  `sp_after_512_bytes_hex`: unmodified native memory snapshots on return
+  `sp_after_512_bytes_hex`: additional native memory snapshots on return
+- The validator compares input covariance bit-for-bit against checkpoint263
+  and checks successful SVD status and finite orthonormal factor columns.
 
 The control 96×72 frame has only five matches and must never enter
 this native estimator/SVD path.
