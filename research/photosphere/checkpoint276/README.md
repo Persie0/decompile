@@ -1,0 +1,36 @@
+# Checkpoint 276 — replay original estimator tree-sentinel initialization; execute native postlink tree
+
+## What broke in checkpoint 275
+
+The first original GCam 8.8.225 ARM64 postlink run [#41457642970](https://github.com/Persie0/Playground/actions/runs/41457642970) faulted at `0x11dc88` because the **synthetic estimator test object** did not have a valid tree owner. A bounded rerun [#41458810028](https://github.com/Persie0/Playground/actions/runs/41458810028) stopped at `0x11dc84`, retained original bidirectional image graph pointers and showed an unmapped tree-head pointer `0x10102464c457f`. This does **not** demonstrate a production GCam crash.
+
+## Original code, not invented pointers
+
+The exact unchanged original APK/ELF instruction [public Playground disassembly #41459937677](https://github.com/Persie0/Playground/actions/runs/41459937677) establishes the **constructor writes** for the inline sentinel of a properly initialized native `AlignmentEstimator` (constructor `0x11c86c`):
+
+```text
+0x11c90c mov x9, x19
+0x11c918 stp xzr, xzr, [x19, #0x1a8]
+0x11c91c str xzr, [x9, #0xe8]!     ; *(estimator+e8) = 0; x9 = estimator+e8
+0x11c920 stp xzr, x9, [x19, #0xd8] ; *(estimator+d8) = 0; *(estimator+e0) = estimator+e8
+0x11c960 str xzr, [x19, #0xf0]     ; tree counter = 0
+```
+
+This checkpoint replays **only those exact relevant source-backed field writes** on the already synthetic estimator *before* either AddImage call, keeping its existing native processor, rosette, image, camera and original config owner setup. It is **not** a complete replay of `0x11c86c`; all other synthesized fields remain bounded and must not be mistaken for a fully authentic session.
+
+## Native experiment
+
+Execute exactly the same two genuine original ARM64 AddImage inputs with 25 original feature descriptors/world-ray correspondences, original 550-trial RANSAC with fully declared test-only `rand()=[0,24]×550`, native full-inlier refit SVD and rotation, original matcher W0=1, and two reciprocal original `0x122dbc` graph link calls. Verify at original `0x11dc84` that the tree-head pointer is now **the inline `estimator+0xe8` sentinel with eight zero bytes**, and allow original `0x11dc84` and `0x11dc88` to execute normally.
+
+Trace the original postlink tree-search/allocation path and stop at actual `0x11dccc` or `0x11dd00` *before subsequent full AddImage graph/bitset stages*. Retain original node IDs, reverse owner pointers, estimator tree counter and uninitialized component-cache descriptor.
+
+Run **only** via public `Persie0/Playground` Actions, pin the research source SHA and original APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` / liblightcycle.so SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Checkout via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
+
+```sh
+python3 research/photosphere/checkpoint276/native_original_ctor_tree_sentinel_and_postlink.py > checkpoint276-original.log 2> checkpoint276-original.stderr
+python3 research/photosphere/checkpoint276/validate_original_ctor_tree_sentinel_postlink.py checkpoint276-original.log
+```
+
+**Not established:** authentic Android Bionic RNG, complete original estimator constructor state, full AddImage/graph component processing, device camera correction, seams or physical-device pixels.
+
+_Status: original native verification pending._
