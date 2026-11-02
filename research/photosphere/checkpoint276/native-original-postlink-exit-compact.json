@@ -1,0 +1,56 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_apk_sha256": "9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47",
+  "successful_original_run": "https://github.com/Persie0/Playground/actions/runs/41463733954",
+  "original_constructor_tree_init_pcs": [
+    "0x11c91c",
+    "0x11c920",
+    "0x11c960"
+  ],
+  "source_backed_replayed_estimator_fields": [
+    "+0xd8",
+    "+0xe0",
+    "+0xe8",
+    "+0xf0"
+  ],
+  "original_native_tree_owner_mutation_pcs": [
+    "0x11daa0",
+    "0x11dab0",
+    "0x11dae0"
+  ],
+  "genuine_original_tree_load_pcs": [
+    "0x11dc84",
+    "0x11dc88"
+  ],
+  "original_postlink_trace_pcs": [
+    "0x11dc18",
+    "0x11dc6c",
+    "0x11dc84",
+    "0x11dcb8",
+    "0x11dcc4",
+    "0x11dcc8"
+  ],
+  "original_postlink_exit_pc": "0x11dccc",
+  "native_final_estimator_tree_counter_f0": 2,
+  "native_component_cache_b0_u64": [
+    0,
+    0,
+    0
+  ],
+  "original_connected_node_image_ids": [
+    1,
+    0
+  ],
+  "original_bidirectional_neighbor_pointer_graph_preserved": true,
+  "original_feature_descriptor_matches": 25,
+  "original_native_ransac_trials": 550,
+  "controlled_original_test_rand_pair": [
+    0,
+    24
+  ],
+  "controlled_test_rand_repetitions": 550,
+  "native_actual_rand_sequence_from_android": false,
+  "original_full_addimage_return_executed": false,
+  "original_component_cache_built": false,
+  "device_panorama_pixels_compared": false
+}
