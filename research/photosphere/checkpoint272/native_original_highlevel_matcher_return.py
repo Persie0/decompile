@@ -618,8 +618,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "native_robust_return_w0":robust["native_robust_return_w0"],
                     "native_robust_return_pc":robust["pc"],
                     "original_args_at_entry":highlevel["original_args"],
-                    "highlevel_original_arg_x4_64_bytes_after_hex":
-                        safe_bytes(highlevel["original_args"]["x4"],64),
+                    "highlevel_original_arg_x4_scalar_flag":
+                        highlevel["original_args"]["x4"],
+                    "highlevel_original_arg_x4_64_bytes_after_hex":None,
                     "highlevel_original_arg_x5_64_bytes_after_hex":
                         safe_bytes(highlevel["original_args"]["x5"],64),
                     "highlevel_original_arg_x6_64_bytes_after_hex":
