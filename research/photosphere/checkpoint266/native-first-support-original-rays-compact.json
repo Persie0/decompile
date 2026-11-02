@@ -1,0 +1,45 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_original_run": "https://github.com/Persie0/Playground/actions/runs/41379509032",
+  "source_research_commit": "bae730fb2dab4c2a6f127893ab144c893525bb58",
+  "source_original_evidence": "Actual original ARM64 second AddImage, two distinct 128x96 byte-backed images, 25 native original descriptor matches; original 0x127bac source and target world ray vectors; controlled original rand [0,24]; original SVD/candidate; original sampled-pair residual gate; first 25-support scoring before second RNG or refit.",
+  "original_synthetic_image_shape": [
+    128,
+    96
+  ],
+  "match_count": 25,
+  "below_minimum_control_matches": 5,
+  "original_ransac_entry": "0x30f860",
+  "original_sampled_pair": [
+    0,
+    24
+  ],
+  "actual_bionic_rng_executed": false,
+  "original_source_ray_vector_bytes_sha256": "ce66adbcdef882f06347910e8e8076f674cdebb68a724978b710210986a7ddf4",
+  "original_target_ray_vector_bytes_sha256": "056d5ce2295a43df7316a7edd4c89e00580e9e54c220ac4840ab66b985ae75eb",
+  "original_source_25_xyz_f32_le_hex": "50660b3e90a01e3e000080bf8046c0bc50660b3e000080bfb86a973e50660b3e000080bf2058f0bde01ddd3d000080bfd0c37ebea0e3c93d000080bf40f579bd206fa33d000080bfb026753e206fa33d000080bfb03d283ee034903d000080bfa0e3c93d40f5793d000080bf48399cbe40f5793d000080bf30c901bec080533d000080bf30b24ebe8046c03c000080bf7830843e00d299bb000080bf50660b3e00d299bb000080bf2058f0bd00d299bb000080bf8046c0bcc09706bd000080bf08ff88be400c2dbd000080bf504f583e400c2dbd000080bf101545be400c2dbd000080bf30c901bec08053bd000080bf30c9013ee03490bd000080bfb03d283e2058f0bd000080bf2058f0bd2058f0bd000080bf00d299bb90a01ebe000080bfd807a13eb03d28be000080bf",
+  "original_target_25_xyz_f32_le_hex": "30c9013e90a01e3e000080bfc09706bd50660b3e000080bf289c923e50660b3e000080bf30c901bee01ddd3d000080bf783084bea0e3c93d000080bfe03490bd206fa33d000080bf90896b3e206fa33d000080bf90a01e3ee034903d000080bf60a9b63d40f5793d000080bfd807a1be40f5793d000080bf50660bbec080533d000080bf504f58be8046c03c000080bfd0c37e3e00d299bb000080bf30c9013e00d299bb000080bf30c901be00d299bb000080bfc09706bdc09706bd000080bf98cd8dbe400c2dbd000080bf30b24e3e400c2dbd000080bf30b24ebe400c2dbd000080bf50660bbec08053bd000080bf2058f03de03490bd000080bf90a01e3e2058f0bd000080bf30c901be2058f0bd000080bf00bb66bc90a01ebe000080bf48399c3eb03d28be000080bf",
+  "candidate_rotation_f32_u32": [
+    1065352552,
+    3125522432,
+    1007792864,
+    977995776,
+    1065353214,
+    966703872,
+    3155276768,
+    3113950464,
+    1065352554
+  ],
+  "original_sample_gate_pc": "0x3101c4",
+  "original_reduced_gate_w8": 0,
+  "original_sample_gate_passed": true,
+  "original_score_comparison_pc": "0x31039c",
+  "original_inlier_count": 25,
+  "original_inlier_mask_25_bytes_hex": "01010101010101010101010101010101010101010101010101",
+  "native_previous_best": 0,
+  "native_best_after_first_trial": 25,
+  "original_first_trial_end_pc": "0x3103d8",
+  "other_rng_draws": 0,
+  "full_ransac_or_refit_executed": false,
+  "android_device_image_parity": false
+}
