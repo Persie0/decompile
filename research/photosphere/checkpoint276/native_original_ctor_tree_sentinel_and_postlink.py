@@ -771,35 +771,44 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     second_addimage["native_original_postlink_trace"]=[]
                 return
             elif pc == 0x11dc84:
-                # No artificial jump: the original 0x11dc84 and
-                # 0x11dc88 instructions MUST execute with the exact
-                # source-backed original constructor sentinel.
+                # Original AddImage 0x11daa0/0x11dab0 MUTATES the
+                # constructor's sentinel to the newly created tree
+                # owner. Source-backed 0x11c91c/0x11c920 initialize
+                # it first, but equality to the inline pointer must
+                # NOT be required once native AddImage has run.
                 if "native_original_postlink_entry" in second_addimage:
                     import unicorn.arm64_const as arm
                     x20=uc.reg_read(arm.UC_ARM64_REG_X20)
                     head=struct.unpack("<Q",bytes(uc.mem_read(x20+0xe0,8)))[0]
                     assert x20==estimator
+                    writes=observed["original_ctor_tree_owner_writes"][:]
+                    write_pcs={w["pc"] for w in writes}
+                    assert {"0x11daa0","0x11dab0","0x11dae0"}.issubset(write_pcs),(
+                        name,"original native tree-owner transition missing",writes)
+                    assert head==vm.u64(estimator+0xe8),(
+                        name,"original +e0/+e8 tree owner mismatch",
+                        hex(head),hex(vm.u64(estimator+0xe8)))
+                    assert head != estimator+0xe8,(
+                        name,"original postlink tree has not switched from inline root")
+                    root=bytes(uc.mem_read(head,8))
                     second_addimage["native_original_sentinel_diagnostic"]={
-                        "pc":hex(pc),"expected_inline_head":estimator+0xe8,
-                        "observed_head":head,
-                        "head_equal_to_ctor_inline":head==estimator+0xe8,
-                        "head_at_pair_link":second_addimage["native_original_postlink_entry"]["native_estimator_tree_e0"],
-                        "field_writes":observed["original_ctor_tree_owner_writes"][:],
-                        "counter_f0":vm.u64(estimator+0xf0),
-                        "inline_root_e8":vm.u64(estimator+0xe8),
+                        "pc":hex(pc),
+                        "expected_constructor_inline_head":estimator+0xe8,
+                        "observed_postlink_tree_head":head,
+                        "original_dynamic_tree_owner_mapped":True,
+                        "original_e0_equals_e8_value":True,
+                        "native_field_write_pcs":sorted(write_pcs),
+                        "native_field_writes":writes,
+                        "native_tree_first_8_bytes_hex":root.hex(),
+                        "native_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "native_instruction_not_skipped":True
                     }
-                    if head!=estimator+0xe8:
-                        second_addimage["native_original_sentinel_diagnostic"]["original_deref_executed"]=False
-                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
-                        return
-                    zero=bytes(uc.mem_read(head,8))
-                    assert zero==bytes(8),(
-                        name,"original 0x11c91c inline sentinel not zero",zero)
                     second_addimage["native_original_pre_tree_dereference"]={
                         "pc":hex(pc),
                         "native_x20_estimator_ptr":x20,
-                        "original_ctor_head_e0":head,
-                        "original_ctor_inline_e8_zero":True,
+                        "original_dynamic_tree_head_e0":head,
+                        "original_dynamic_tree_head_e8":vm.u64(estimator+0xe8),
+                        "original_tree_root_8_bytes_hex":root.hex(),
                         "native_original_tree_counter_f0":
                             vm.u64(estimator+0xf0),
                         "original_0x11dc84_and_0x11dc88_not_skipped":True
@@ -807,7 +816,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     second_addimage["native_original_postlink_trace"].append({
                         "pc":hex(pc),
                         "native_tree_head_ptr_x20_plus_e0":head,
-                        "original_tree_head_target_8_bytes":zero.hex()
+                        "original_tree_head_target_8_bytes":root.hex()
                     })
                 return
             elif pc in (0x11dbc0,0x11dc18,0x11dc6c,
@@ -2131,10 +2140,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert ctor["constructor_instructions_replayed"]
                 pre=second_addimage["native_original_pre_tree_dereference"]
                 assert pre["pc"]=="0x11dc84"
-                assert pre["original_ctor_head_e0"]==estimator+0xe8
-                assert pre["original_ctor_inline_e8_zero"]
+                assert pre["original_dynamic_tree_head_e0"]==(
+                    pre["original_dynamic_tree_head_e8"])
+                assert pre["original_dynamic_tree_head_e0"]!=estimator+0xe8
+                assert pre["native_original_tree_counter_f0"]>=1
                 assert pre["original_0x11dc84_and_0x11dc88_not_skipped"]
-                assert postlink["native_tree_e0"]==estimator+0xe8
                 assert postlink["original_first_node"]["native_neighbor_ptr"]==(
                     directed["first_call"]["owner_b_ptr"])
                 assert postlink["original_second_node"]["native_neighbor_ptr"]==(
