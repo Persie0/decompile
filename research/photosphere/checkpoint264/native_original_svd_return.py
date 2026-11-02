@@ -620,10 +620,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "pc":hex(pc),"expected_return_pc":hex(before["x30"]),
                     "registers":after,
                     "x0_output_48_bytes_hex":read_window(before["x0"],48),
+                    "x0_full_svd_88_bytes_hex":read_window(before["x0"],88),
                     "x1_after_96_bytes_hex":read_window(before["x1"],96),
                     "x2_after_48_bytes_hex":read_window(before["x2"],48),
                     "sp_after_512_bytes_hex":read_window(after["sp"],512),
-                    "sp_before_512_bytes_hex":read_window(before["sp"],512),
+                    "entry_sp_512_bytes_hex":svd["sp_512_bytes_hex"],
                     "native_ransac_score_executed":False,
                     "native_refit_executed":False
                 }
