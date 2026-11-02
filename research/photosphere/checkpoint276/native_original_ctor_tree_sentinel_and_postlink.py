@@ -1595,6 +1595,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
     def trace_width_branch(uc, pc, size, _):
         if (0x11e0b0 <= pc < 0x11e230 or 0x3fb000 <= pc < 0x3fc100 or 0x11d728 <= pc <= 0x11d900 or 0x3450dc <= pc < 0x345240):
             trace.append(hex(pc))
+    def observe_original_tree_field_write(uc,access,address,size,value,_):
+        # Native writes only; preserve source-backed initialization.
+        writes=observed.setdefault("original_ctor_tree_owner_writes",[])
+        if len(writes)<80:
+            writes.append({
+                "pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+                "address":hex(address),"size":size,
+                "value_u64":value & ((1<<64)-1),
+                "previous_words":list(struct.unpack(
+                    "<4Q",bytes(uc.mem_read(estimator+0xd8,32))))
+            })
+    observed["original_ctor_tree_owner_writes"]=[]
+    vm.uc.hook_add(UC_HOOK_MEM_WRITE,observe_original_tree_field_write,
+                   begin=estimator+0xd8,end=estimator+0xf7)
     vm.uc.hook_add(UC_HOOK_CODE, native_hook)
     vm.uc.hook_add(UC_HOOK_CODE, trace_width_branch)
 
