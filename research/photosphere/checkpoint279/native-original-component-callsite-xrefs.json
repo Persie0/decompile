@@ -1,0 +1,45 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "source_public_original_xref_run": "https://github.com/Persie0/Playground/actions/runs/41466201224",
+  "original_arm64_target_references": [
+    {
+      "function": "largest_component_eligibility",
+      "raw_pc": "0x11ef24",
+      "direct_bl_callsites": [],
+      "direct_unconditional_b_callsites": [],
+      "raw_elf_qword_offsets": [
+        "0x62a8"
+      ]
+    },
+    {
+      "function": "component_cache_builder",
+      "raw_pc": "0x1252d4",
+      "direct_bl_callsites": [
+        "0x11ef68"
+      ],
+      "direct_unconditional_b_callsites": [],
+      "raw_elf_qword_offsets": []
+    },
+    {
+      "function": "image_removal_cache_invalidation",
+      "raw_pc": "0x11e3e4",
+      "direct_bl_callsites": [],
+      "direct_unconditional_b_callsites": [],
+      "raw_elf_qword_offsets": [
+        "0x61e8"
+      ]
+    },
+    {
+      "function": "reciprocal_image_graph_append",
+      "raw_pc": "0x122dbc",
+      "direct_bl_callsites": [
+        "0x11dba4",
+        "0x11dbb0"
+      ],
+      "direct_unconditional_b_callsites": [],
+      "raw_elf_qword_offsets": []
+    }
+  ],
+  "analysis_scope": "Original ELF scan of all AArch64 4-byte aligned direct BL/B immediates and exact 8-byte little-endian target-pointer words. Indirect BLR dispatch and runtime relocated/constructed pointers are NOT scanned.",
+  "full_original_eligibility_caller_not_yet_identified": true
+}
