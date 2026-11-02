@@ -1,0 +1,51 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_apk_sha256": "9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47",
+  "original_arm64_run": "https://github.com/Persie0/Playground/actions/runs/41454632340",
+  "original_research_source_commit": "011665733f209f9d87f69b05920c835dfad32ad8",
+  "original_high_level_matcher_return_pc": "0x11db8c",
+  "original_high_level_matcher_return_w0": 1,
+  "original_first_directed_callsite": "0x11dba4",
+  "original_second_directed_callsite": "0x11dbb0",
+  "original_both_directed_call_function": "0x122dbc",
+  "original_accepted_pair_flag_pc": "0x11dbb8",
+  "original_accepted_pair_flag_w28": 1,
+  "native_original_first_owner_ptr": 2015327072,
+  "native_original_second_owner_ptr": 2014848096,
+  "original_first_owner_neighbor_vector_offset_hex": "0x10",
+  "first_owner_before_vector_pointers": [
+    0,
+    0,
+    0
+  ],
+  "second_owner_before_vector_pointers": [
+    0,
+    0,
+    0
+  ],
+  "original_first_owner_after_vector_pointers": [
+    2015552896,
+    2015552904,
+    2015552904
+  ],
+  "original_second_owner_after_vector_pointers": [
+    2015552912,
+    2015552920,
+    2015552920
+  ],
+  "original_first_owner_neighbor_vector_byte_count": 8,
+  "original_second_owner_neighbor_vector_byte_count": 8,
+  "original_first_owner_128_changed": true,
+  "original_second_owner_128_changed": true,
+  "original_native_match_count": 25,
+  "original_completed_ransac_trials": 550,
+  "controlled_test_rand_pair": [
+    0,
+    24
+  ],
+  "controlled_test_rand_repetitions": 550,
+  "actual_original_neighbor_vector_elements_not_yet_read": true,
+  "original_addimage_later_graph_processing_executed": false,
+  "real_bionic_rng_reconstructed": false,
+  "physical_device_parity_proven": false
+}
