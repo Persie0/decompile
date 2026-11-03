@@ -52,7 +52,7 @@ PINS = {
     0x3456b4: "ret",
     # StandardRosette constructor checks orientation count == camera count
     # and checks original image accessor count separately.
-    0x343ed0: "sub x8, x10, x9",
+    0x343ed0: "sub x8, x8, x9",
     0x343ee4: "asr x1, x8, #3",
     0x343ee8: "cmp x0, x1",
     0x343eec: "b.ne #0x343ffc",
