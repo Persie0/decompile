@@ -66,6 +66,7 @@ def main():
         from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
         cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
         direct_targets=defaultdict(list)
+        direct_tail_targets=defaultdict(list)
         candidate_indirect=[]
         bl_count=0
         for i in cs.disasm(original[start:start+size],start):
@@ -77,6 +78,8 @@ def main():
                 if i.mnemonic=="bl":
                     bl_count+=1
                     direct_targets[target].append(i.address)
+                elif i.mnemonic=="b":
+                    direct_tail_targets[target].append(i.address)
             if i.mnemonic=="blr":
                 candidate_indirect.append(i.address)
         rng_calls={}
@@ -87,9 +90,14 @@ def main():
             # string dictionary keys (which would silently produce no calls).
             for addr in symbol_plt[name]:
                 callsites.extend(direct_targets.get(addr,[]))
+            tails=[]
+            for addr in symbol_plt[name]:
+                tails.extend(direct_tail_targets.get(addr,[]))
             rng_calls[name]=dict(
                 total_direct_calls=len(callsites),
                 callsites=[hex(pc) for pc in sorted(callsites)],
+                total_direct_tail_branches=len(tails),
+                tail_branches=[hex(pc) for pc in sorted(tails)],
                 plt=dynamic_imports[name]["plt"]
             )
         assert any(0x30fd54 <= pc <= 0x30fdf0 for pc in direct_targets.get(0x3fbf30,[])),(
@@ -97,14 +105,29 @@ def main():
             [hex(i) for i in direct_targets.get(0x3fbf30,[])[:20]]
         )
 
-        requested_pc=[0x30fd54,0x30fd5c,0x30fd64,0x30fd84,0x30fdb0]
+        assert 0x2d80d8 in direct_tail_targets.get(0x3fbf20,[]),(
+            "original wrapper tail-branches into libc srand",
+            direct_tail_targets.get(0x3fbf20,[])
+        )
+        random_wrapper_sites={}
+        for pc in (0x2d80d8,0x2d80dc,0x31394c):
+            random_wrapper_sites[hex(pc)]={
+                "incoming_direct_bl":[hex(x) for x in sorted(direct_targets.get(pc,[]))],
+                "incoming_direct_b":[hex(x) for x in sorted(direct_tail_targets.get(pc,[]))],
+            }
+        requested_pc=[0x2d80d8,0x2d80e0,0x2d80e8,
+                      0x30fd54,0x30fd5c,0x30fd60,0x30fd6c,
+                      0x30fd64,0x30fd84,0x30fdb0,0x31394c]
         orig_inst={}
         for pc in requested_pc:
             rows=list(cs.disasm(original[pc:pc+4],pc))
             assert len(rows)==1,hex(pc)
             orig_inst[hex(pc)]=(rows[0].mnemonic+" "+rows[0].op_str).strip()
         site_context={}
-        all_direct=sorted(set(pc for name in rng_calls for pc_hex in rng_calls[name]["callsites"] for pc in [int(pc_hex,16)]))
+        all_direct=sorted(set(
+            int(pc_hex,16) for name in rng_calls
+            for key in ("callsites","tail_branches") for pc_hex in rng_calls[name][key]
+        ))
         for pc in all_direct:
             begin=max(start,pc-0x24)
             end=min(start+size,pc+0x34)
@@ -122,6 +145,7 @@ def main():
             "indirect_blr_sites_not_exhaustively_resolved":len(candidate_indirect),
             "rng_seed_and_clock_imports":dynamic_imports,
             "rng_seed_and_clock_direct_import_calls":rng_calls,
+            "candidate_rng_wrapper_inbound_branch_sites":random_wrapper_sites,
             "original_ransac_sampling_instruction_pins":orig_inst,
             "direct_rng_callsite_context":site_context,
             "analysis_scope":"direct bl to recognized PLT entries in one original liblightcycle.so ELF only",
@@ -133,6 +157,7 @@ def main():
         print("CHECKPOINT300_ORIGINAL_RNG_SYMBOLS",json.dumps(dynamic_imports,sort_keys=True))
         print("CHECKPOINT300_ORIGINAL_RNG_CALLS",json.dumps(rng_calls,sort_keys=True))
         print("CHECKPOINT300_RANSAC_INST",json.dumps(orig_inst,sort_keys=True))
+        print("CHECKPOINT300_INCOMING_RNG_WRAPPERS",json.dumps(random_wrapper_sites,sort_keys=True))
         print("CHECKPOINT300_ORIGINAL_RNG_LINKAGE_PASSED",len(dynamic_imports),len(all_direct))
 
 if __name__=="__main__":main()
