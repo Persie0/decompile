@@ -1,0 +1,113 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_elf_run": "https://github.com/Persie0/Playground/actions/runs/41561490457",
+  "native_constructor": "0x11c86c",
+  "original_vptr_formation": [
+    {
+      "pc": "0x11c8d0",
+      "instruction": "adrp x8, #0x3fd000"
+    },
+    {
+      "pc": "0x11c8d4",
+      "instruction": "add x8, x8, #0xca0"
+    },
+    {
+      "pc": "0x11c8e0",
+      "instruction": "str x8, [x0]"
+    }
+  ],
+  "original_cxx_object_vtable_pointer": "0x3fdca0",
+  "original_vtable_index_to_original_function": [
+    {
+      "index": 0,
+      "slot": "0x3fdca0",
+      "function": "0x11d2d0"
+    },
+    {
+      "index": 1,
+      "slot": "0x3fdca8",
+      "function": "0x11d530"
+    },
+    {
+      "index": 2,
+      "slot": "0x3fdcb0",
+      "function": "0x11d548"
+    },
+    {
+      "index": 3,
+      "slot": "0x3fdcb8",
+      "function": "0x11d550"
+    },
+    {
+      "index": 4,
+      "slot": "0x3fdcc0",
+      "function": "0x11d558"
+    },
+    {
+      "index": 5,
+      "slot": "0x3fdcc8",
+      "function": "0x11d570"
+    },
+    {
+      "index": 6,
+      "slot": "0x3fdcd0",
+      "function": "0x11e3e4"
+    },
+    {
+      "index": 7,
+      "slot": "0x3fdcd8",
+      "function": "0x11e86c"
+    },
+    {
+      "index": 8,
+      "slot": "0x3fdce0",
+      "function": "0x11e87c"
+    },
+    {
+      "index": 9,
+      "slot": "0x3fdce8",
+      "function": "0x11ec84"
+    },
+    {
+      "index": 10,
+      "slot": "0x3fdcf0",
+      "function": "0x11eef4"
+    },
+    {
+      "index": 11,
+      "slot": "0x3fdcf8",
+      "function": "0x11eef4"
+    },
+    {
+      "index": 12,
+      "slot": "0x3fdd00",
+      "function": "0x11eefc"
+    },
+    {
+      "index": 13,
+      "slot": "0x3fdd08",
+      "function": "0x11ef04"
+    },
+    {
+      "index": 14,
+      "slot": "0x3fdd10",
+      "function": "0x11ef24"
+    }
+  ],
+  "original_component_eligibility": {
+    "index": 14,
+    "offset_from_object_vptr_hex": "0x70",
+    "original_arm64_function": "0x11ef24",
+    "actual_relocated_slot": "0x3fdd10"
+  },
+  "original_removal_cache_invalidation": {
+    "index": 6,
+    "offset_from_object_vptr_hex": "0x30",
+    "original_arm64_function": "0x11e3e4",
+    "actual_relocated_slot": "0x3fdcd0"
+  },
+  "original_indirect_ldr_followed_by_blr_candidates_in_scan": 0,
+  "candidate_search_limited_to_direct_ldr_displacement_and_blr_same_register_within_nine_instructions": true,
+  "actual_runtime_caller_not_proven": true,
+  "original_real_camera_session_stage_unverified": true
+}
