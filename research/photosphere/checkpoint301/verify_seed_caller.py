@@ -15,6 +15,7 @@ ELF_SHA256 = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 SITES = {
     "seed_caller_tail": 0x2cbb90,
     "seed_precursor_branch": 0x2d70b0,
+    "seed_entry": 0x2d70a4,
     "seed_tail_thunk": 0x2d80d8,
     "srand_plt": 0x3fbf20,
     "other_rng_wrapper": 0x2d80dc,
@@ -56,12 +57,17 @@ def main():
         text_start = int(text["sh_addr"])
         text_end = text_start + int(text["sh_size"])
         seed_pointer_relocations = []
+        seed_entry_relocations = []
         seed_exports = []
         for sec in image.iter_sections():
             if isinstance(sec, RelocationSection):
                 for reloc in sec.iter_relocations():
-                    if reloc.is_RELA() and int(reloc["r_addend"]) == SITES["seed_caller_tail"]:
-                        seed_pointer_relocations.append({"section":sec.name,"offset":hex(int(reloc["r_offset"])),"type":int(reloc["r_info_type"])})
+                    if reloc.is_RELA():
+                        row = {"section":sec.name,"offset":hex(int(reloc["r_offset"])),"type":int(reloc["r_info_type"])}
+                        if int(reloc["r_addend"]) == SITES["seed_caller_tail"]:
+                            seed_pointer_relocations.append(row)
+                        if int(reloc["r_addend"]) == SITES["seed_entry"]:
+                            seed_entry_relocations.append(row)
             elif sec["sh_type"] in ("SHT_SYMTAB", "SHT_DYNSYM"):
                 for symbol in sec.iter_symbols():
                     if int(symbol["st_value"]) == SITES["seed_caller_tail"]:
@@ -76,6 +82,9 @@ def main():
     assert branch_target(lookup[SITES["seed_caller_tail"]]) == SITES["seed_tail_thunk"]
     assert lookup[SITES["seed_precursor_branch"]]["mnemonic"] == "b"
     assert branch_target(lookup[SITES["seed_precursor_branch"]]) == SITES["seed_caller_tail"]
+    assert [(lookup[i]["mnemonic"],lookup[i]["operands"]) for i in range(0x2d70a4,0x2d70b4,4)] == [
+        ("mov","w8, #0x10e1"), ("cmn","x0, #1"), ("csel","x0, x8, x0, eq"), ("b","#0x2cbb90")
+    ], "native -1 sentinel maps to 0x10e1 before srand"
     assert branch_target(lookup[SITES["seed_tail_thunk"]]) == SITES["srand_plt"]
 
     calls = defaultdict(list)
@@ -109,6 +118,11 @@ def main():
             {"site":hex(SITES["seed_caller_tail"]),"target":hex(SITES["seed_tail_thunk"]),"kind":"b"},
             {"site":hex(SITES["seed_tail_thunk"]),"target":hex(SITES["srand_plt"]),"kind":"b"},
         ],
+        "seed_entry_incoming_direct_bl":calls[SITES["seed_entry"]],
+        "seed_entry_incoming_direct_b":tails[SITES["seed_entry"]],
+        "seed_entry_exact_addend_relocations":seed_entry_relocations,
+        "seed_default_if_x0_equals_minus_one":0x10e1,
+        "seed_precedence":"compare full x0 against -1 before truncation to w0",
         "seed_precursor_incoming_direct_bl":calls[SITES["seed_precursor_branch"]],
         "seed_precursor_incoming_direct_b":tails[SITES["seed_precursor_branch"]],
         "seed_wrapper_incoming_direct_bl":calls[SITES["seed_caller_tail"]],
@@ -128,6 +142,11 @@ def main():
     }
     a.output.write_text(json.dumps(result,indent=2)+"\n")
     print("CHECKPOINT301_SEED_CHAIN",json.dumps(result["original_seed_call_chain"]))
+    print("CHECKPOINT301_SEED_ENTRY_REFERENCES",json.dumps({
+        "bl":calls[SITES["seed_entry"]],
+        "b":tails[SITES["seed_entry"]],
+        "relocations":seed_entry_relocations
+    }))
     print("CHECKPOINT301_SEED_PRECURSOR_REFERENCES",json.dumps({
         "bl":calls[SITES["seed_precursor_branch"]],
         "b":tails[SITES["seed_precursor_branch"]]
