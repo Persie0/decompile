@@ -46,12 +46,24 @@ def main():
     assert hashlib.sha256(elf).hexdigest() == ELF_SHA256, "original ELF changed"
     from elftools.elf.elffile import ELFFile
     from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+    from elftools.elf.relocation import RelocationSection
     with a.elf.open("rb") as f:
         image = ELFFile(f)
         text = image.get_section_by_name(".text")
         assert text is not None and int(text["sh_addr"]) == 0xed630
         text_start = int(text["sh_addr"])
         text_end = text_start + int(text["sh_size"])
+        seed_pointer_relocations = []
+        seed_exports = []
+        for sec in image.iter_sections():
+            if isinstance(sec, RelocationSection):
+                for reloc in sec.iter_relocations():
+                    if reloc.is_RELA() and int(reloc["r_addend"]) == SITES["seed_caller_tail"]:
+                        seed_pointer_relocations.append({"section":sec.name,"offset":hex(int(reloc["r_offset"])),"type":int(reloc["r_info_type"])})
+            elif sec["sh_type"] in ("SHT_SYMTAB", "SHT_DYNSYM"):
+                for symbol in sec.iter_symbols():
+                    if int(symbol["st_value"]) == SITES["seed_caller_tail"]:
+                        seed_exports.append({"table":sec.name,"name":symbol.name,"binding":str(symbol["st_info"]["bind"])})
     dec = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
     caller = scan(elf, *SEED_CONTEXT, dec)
     thunk = scan(elf, *THUNK_CONTEXT, dec)
@@ -91,6 +103,10 @@ def main():
             {"site":hex(SITES["seed_caller_tail"]),"target":hex(SITES["seed_tail_thunk"]),"kind":"b"},
             {"site":hex(SITES["seed_tail_thunk"]),"target":hex(SITES["srand_plt"]),"kind":"b"},
         ],
+        "seed_wrapper_incoming_direct_bl":calls[SITES["seed_caller_tail"]],
+        "seed_wrapper_incoming_direct_b":tails[SITES["seed_caller_tail"]],
+        "seed_wrapper_exact_addend_relocations":seed_pointer_relocations,
+        "seed_wrapper_symbol_names":seed_exports,
         "seed_tail_thunk_incoming_direct_bl":calls[SITES["seed_tail_thunk"]],
         "seed_tail_thunk_incoming_direct_b":tails[SITES["seed_tail_thunk"]],
         "other_rng_wrapper_incoming_direct_bl":calls[SITES["other_rng_wrapper"]],
@@ -103,6 +119,12 @@ def main():
     }
     a.output.write_text(json.dumps(result,indent=2)+"\n")
     print("CHECKPOINT301_SEED_CHAIN",json.dumps(result["original_seed_call_chain"]))
+    print("CHECKPOINT301_SEED_WRAPPER_REFERENCES",json.dumps({
+        "bl":calls[SITES["seed_caller_tail"]],
+        "b":tails[SITES["seed_caller_tail"]],
+        "relocations":seed_pointer_relocations,
+        "symbols":seed_exports
+    }))
     print("CHECKPOINT301_INBOUND_SEED_REGION",json.dumps(inbound))
     print("CHECKPOINT301_ORIGINAL_CALLER_START")
     for row in caller:
