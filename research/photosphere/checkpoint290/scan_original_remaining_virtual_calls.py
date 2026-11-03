@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checkpoint290: verify and catalog ORIGINAL remaining +0x70 ARM64 callsites.
 
-This is not a vptr proof. ABI argument shape, nearby instruction windows and
+This is not a vptr proof. Not every +0x70 slot-load is an indirect call. ABI argument shape, nearby instruction windows and
 machine register definitions help prioritize follow-up work only. Never
 promote a virtual +0x70 call to 0x11ef24 without receiver identity.
 """
@@ -33,7 +33,7 @@ def scan(data, candidates):
     report = []
     for name, pc in candidates:
         start = pc - 0x100
-        end = pc + 0x28
+        end = pc + 0x80
         insns = list(dis.disasm(data[start:end], start))
         assert len(insns) == (end - start) // 4, (name, len(insns))
         rows = []
@@ -55,11 +55,17 @@ def scan(data, candidates):
         x0_setters = [r for r in prior if r["writes_x0"]]
         x1_setters = [r for r in prior if r["writes_x1"]]
         calls = [r for r in prior if r["instruction"].startswith(("bl ", "blr "))]
-        has_virtual_blr = any(r["instruction"].startswith(("blr ", "br ")) for r in after[1:8])
-        assert has_virtual_blr, (name, [r["instruction"] for r in after[:8]])
+        indirect_branches = [
+            r for r in after[1:] if r["instruction"].startswith(("blr ", "br "))
+        ]
+        # A slot load followed by unrelated instructions may be non-call
+        # vtable manipulation. Do not infer a virtual method dispatch from
+        # the slot-load encoding alone.
         report.append({
             "load_pc": name,
-            "category": "unresolved_original_virtual_+0x70",
+            "category": ("near_indirect_branch_unverified_receiver"
+                         if indirect_branches else "no_near_indirect_branch"),
+            "following_indirect_branches_within_0x80": indirect_branches,
             "load_instruction": site["instruction"],
             "following_instructions": after[:8],
             "last_prior_x0_writes": x0_setters[-7:],
@@ -97,11 +103,19 @@ def main():
         "verified_normal_path_exclusions_from_checkpoints_286_289": sorted(
             EXCLUDED_ON_VERIFIED_PATHS, key=lambda x: int(x,16)
         ),
-        "remaining_32_callsite_windows": result,
+        "remaining_32_slot_load_windows": result,
         "receiver_identity_inferred_by_vtable_offset_alone": False,
         "real_original_eligibility_production_caller_found": False,
     }
     args.output.write_text(json.dumps(output, indent=2) + "\n")
+    categories = {}
+    for r in result:
+        categories[r["category"]] = categories.get(r["category"], 0) + 1
+    print("CHECKPOINT290_SLOT_LOAD_CATEGORIES", json.dumps(categories, sort_keys=True))
+    for r in result:
+        if r["category"] == "no_near_indirect_branch":
+            print("CHECKPOINT290_NONBRANCH_SLOT_LOAD", r["load_pc"],
+                  r["load_instruction"])
     for pc in PRIORITY:
         r = bypc[pc]
         print("CHECKPOINT290_CANDIDATE", pc, r["load_instruction"])
@@ -109,7 +123,7 @@ def main():
             print("  ORIGINAL", v["pc"], v["instruction"])
         for v in r["following_instructions"][:5]:
             print("  AFTER", v["pc"], v["instruction"])
-    print("CHECKPOINT290_ORIGINAL_32_RECEIVER_WINDOWS_PASSED",len(result))
+    print("CHECKPOINT290_ORIGINAL_32_SLOT_LOAD_WINDOWS_PASSED",len(result))
 
 
 if __name__ == "__main__":
