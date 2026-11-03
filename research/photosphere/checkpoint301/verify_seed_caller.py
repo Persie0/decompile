@@ -14,6 +14,7 @@ from pathlib import Path
 ELF_SHA256 = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 SITES = {
     "seed_caller_tail": 0x2cbb90,
+    "seed_precursor_branch": 0x2d70b0,
     "seed_tail_thunk": 0x2d80d8,
     "srand_plt": 0x3fbf20,
     "other_rng_wrapper": 0x2d80dc,
@@ -21,6 +22,7 @@ SITES = {
 }
 SEED_CONTEXT = (0x2cb980, 0x2cbdf0)
 THUNK_CONTEXT = (0x2d8070, 0x2d8130)
+PRECURSOR_CONTEXT = (0x2d6f70, 0x2d71c0)
 
 def scan(elf: bytes, start: int, end: int, disasm):
     assert start % 4 == 0 and end % 4 == 0
@@ -67,10 +69,13 @@ def main():
     dec = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
     caller = scan(elf, *SEED_CONTEXT, dec)
     thunk = scan(elf, *THUNK_CONTEXT, dec)
-    lookup = {int(row["pc"],16): row for row in caller + thunk}
+    precursor = scan(elf, *PRECURSOR_CONTEXT, dec)
+    lookup = {int(row["pc"],16): row for row in caller + thunk + precursor}
     for name in ("seed_caller_tail", "seed_tail_thunk"):
         assert lookup[SITES[name]]["mnemonic"] == "b", lookup[SITES[name]]
     assert branch_target(lookup[SITES["seed_caller_tail"]]) == SITES["seed_tail_thunk"]
+    assert lookup[SITES["seed_precursor_branch"]]["mnemonic"] == "b"
+    assert branch_target(lookup[SITES["seed_precursor_branch"]]) == SITES["seed_caller_tail"]
     assert branch_target(lookup[SITES["seed_tail_thunk"]]) == SITES["srand_plt"]
 
     calls = defaultdict(list)
@@ -100,9 +105,12 @@ def main():
         "original_elf_sha256":ELF_SHA256,
         "original_seed_argument_register":"w0",
         "original_seed_call_chain":[
+            {"site":hex(SITES["seed_precursor_branch"]),"target":hex(SITES["seed_caller_tail"]),"kind":"b"},
             {"site":hex(SITES["seed_caller_tail"]),"target":hex(SITES["seed_tail_thunk"]),"kind":"b"},
             {"site":hex(SITES["seed_tail_thunk"]),"target":hex(SITES["srand_plt"]),"kind":"b"},
         ],
+        "seed_precursor_incoming_direct_bl":calls[SITES["seed_precursor_branch"]],
+        "seed_precursor_incoming_direct_b":tails[SITES["seed_precursor_branch"]],
         "seed_wrapper_incoming_direct_bl":calls[SITES["seed_caller_tail"]],
         "seed_wrapper_incoming_direct_b":tails[SITES["seed_caller_tail"]],
         "seed_wrapper_exact_addend_relocations":seed_pointer_relocations,
@@ -111,6 +119,7 @@ def main():
         "seed_tail_thunk_incoming_direct_b":tails[SITES["seed_tail_thunk"]],
         "other_rng_wrapper_incoming_direct_bl":calls[SITES["other_rng_wrapper"]],
         "possible_caller_function_entrypoints":inbound,
+        "bounded_seed_precursor_disassembly":precursor,
         "bounded_seed_caller_disassembly":caller,
         "bounded_rng_thunk_disassembly":thunk,
         "runtime_seed_value_observed":False,
@@ -119,6 +128,10 @@ def main():
     }
     a.output.write_text(json.dumps(result,indent=2)+"\n")
     print("CHECKPOINT301_SEED_CHAIN",json.dumps(result["original_seed_call_chain"]))
+    print("CHECKPOINT301_SEED_PRECURSOR_REFERENCES",json.dumps({
+        "bl":calls[SITES["seed_precursor_branch"]],
+        "b":tails[SITES["seed_precursor_branch"]]
+    }))
     print("CHECKPOINT301_SEED_WRAPPER_REFERENCES",json.dumps({
         "bl":calls[SITES["seed_caller_tail"]],
         "b":tails[SITES["seed_caller_tail"]],
@@ -130,6 +143,10 @@ def main():
     for row in caller:
         print(row["pc"],row["mnemonic"],row["operands"])
     print("CHECKPOINT301_ORIGINAL_CALLER_END")
+    print("CHECKPOINT301_ORIGINAL_PRECURSOR_START")
+    for row in precursor:
+        print(row["pc"],row["mnemonic"],row["operands"])
+    print("CHECKPOINT301_ORIGINAL_PRECURSOR_END")
     print("CHECKPOINT301_ORIGINAL_THUNK_START")
     for row in thunk:
         print(row["pc"],row["mnemonic"],row["operands"])
