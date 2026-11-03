@@ -66,6 +66,7 @@ def measured_case(name,fov,size,finalizer_clone):
 
     # Check the original dynamic camera subtype remains stable after
     # cloning the rosette image-0 prototype, as at 0x11b938–0x11b940.
+    initial_obj=obj
     clone_ptr=None
     if finalizer_clone:
         clone_ptr=vm.call(camera_clone_method,obj)
@@ -83,9 +84,8 @@ def measured_case(name,fov,size,finalizer_clone):
     assert words[7:]==list(size),(name,"original resized dimensions",words,size)
     assert words[1] and words[2] and words[3] and words[4]
     if finalizer_clone:
-        assert bytes(vm.uc.mem_read(obj if clone_ptr is None else
-            # source pointer remains address of initial allocation
-            (clone_ptr if False else clone_ptr),0))==b""
+        assert bytes(vm.uc.mem_read(initial_obj,0x38))==original_before, (
+            name, "native clone resize unexpectedly mutated original camera")
     return {
         "case":name,
         "fov_degrees_f32_bits":bits(fov),
