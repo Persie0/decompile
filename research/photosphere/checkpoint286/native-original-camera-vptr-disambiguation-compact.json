@@ -1,0 +1,107 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_native_public_run": "https://github.com/Persie0/Playground/actions/runs/41571297296",
+  "original_linear_camera_vptr": "0x40d540",
+  "original_linear_camera_resize_plus70": "0x3317bc",
+  "original_linear_camera_clone_plus10": "0x3315f8",
+  "original_estimator_vptr": "0x3fdca0",
+  "original_estimator_eligibility_plus70": "0x11ef24",
+  "original_disambiguation": {
+    "original_session_source_camera_constructor_store": "0x11a298 str x24, [x0,#0x58]",
+    "original_session_decode_camera_load": "0x11bec0 ldr x0, [x20,#0x58]",
+    "original_session_decoded_image_dimensions": "0x11becc ldp w1,w2, [x8,#8]",
+    "original_session_camera_virtual_call": "0x11bed0 ldr x8,[x9,#0x70]; 0x11bed4 blr x8",
+    "original_finalizer_camera_clone": "0x11b940 blr x8",
+    "original_finalizer_dimension_load": "0x11b94c ldp w2,w1,[sp,#0x4c]",
+    "original_finalizer_camera_resize_virtual_call": "0x11b950 ldr x8,[x8,#0x70]; 0x11b954 blr x8"
+  },
+  "native_actual_cases": [
+    {
+      "name": "session_camera_source_4032x3024",
+      "source_camera_clone": false,
+      "size": [
+        4032,
+        3024
+      ],
+      "native_camera_word_bits": [
+        1066957011,
+        1161424169,
+        1161424169,
+        967851493,
+        967851493,
+        1157361664,
+        1153232896,
+        4032,
+        3024
+      ]
+    },
+    {
+      "name": "session_camera_source_3024x4032",
+      "source_camera_clone": false,
+      "size": [
+        3024,
+        4032
+      ],
+      "native_camera_word_bits": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ]
+    },
+    {
+      "name": "finalizer_rosette_camera0_clone_1600x1200",
+      "source_camera_clone": true,
+      "size": [
+        1600,
+        1200
+      ],
+      "native_camera_word_bits": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ]
+    },
+    {
+      "name": "finalizer_rosette_camera0_clone_3000x4000",
+      "source_camera_clone": true,
+      "size": [
+        3000,
+        4000
+      ],
+      "native_camera_word_bits": [
+        1066041955,
+        1159464629,
+        1159464629,
+        970064921,
+        970064921,
+        1153134592,
+        1157230592,
+        3000,
+        4000
+      ]
+    }
+  ],
+  "native_camera_construction_and_virtual_resize_executed": true,
+  "native_clone_preserves_source_camera_bytes": true,
+  "source_backed_static_camera_lineage_checkpoints": [
+    187,
+    217,
+    218,
+    226
+  ],
+  "original_full_session_or_finalizer_entry_executed": false,
+  "native_bionic_tanf_matched": false,
+  "actual_component_eligibility_session_caller_identified": false
+}
