@@ -1,0 +1,51 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_arm64_pinned_public_run": "https://github.com/Persie0/Playground/actions/runs/41569375115",
+  "original_source_disassembly_windows": [
+    "0x11b7e0..0x11ba70",
+    "0x11be38..0x11bf20",
+    "0x3221d0..0x3222e0",
+    "0x323ba0..0x323c40",
+    "0x0f1e40..0x0f1f30"
+  ],
+  "original_estimator_virtual_method_query": "0x11ef24",
+  "original_estimator_vptr": "0x3fdca0",
+  "original_estimator_session_field": "+0x48",
+  "original_session_align_one_image_candidate_11bed0": {
+    "function_entry": "0x11be38",
+    "saved_receiver": "0x11be4c: mov x20, x0",
+    "candidate_owner": "0x11bec0: ldr x0, [x20,#0x58]",
+    "original_load_virtual_method": "0x11bed0: ldr x8, [x9,#0x70]",
+    "original_indirect_call": "0x11bed4: blr x8",
+    "separate_estimator_owner": "0x11bed8: ldr x0, [x20,#0x48]",
+    "genuine_AddImage_dispatch": "0x11bef0: ldr x8, [x8,#0x28]; 0x11bef4: blr x8",
+    "receiver_is_direct_estimator_field": false,
+    "actual_receiver_vptr_unverified": true
+  },
+  "original_session_candidate_11b950": {
+    "earlier_estimator_field": "0x11b918: ldr x0,[x21,#0x48]",
+    "intermediate_native_virtual_calls": [
+      "0x11b924: blr x8",
+      "0x11b934: blr x8",
+      "0x11b940: blr x8"
+    ],
+    "candidate_receiver": "native x0 returned from 0x11b940",
+    "candidate_indirect_call": "0x11b954: blr x8",
+    "candidate_is_direct_estimator_field_load": false,
+    "returned_receiver_vptr_unverified": true
+  },
+  "original_candidate_322280": {
+    "index_write": "0x32227c: mov w1,w23",
+    "three_case_loop": "0x322250: cmp x23,#3",
+    "native_vtable_call": "0x322284: blr x8",
+    "receiver_vptr_unverified": true
+  },
+  "original_candidate_323bf8": {
+    "index_write": "0x323bec: mov w1,w2",
+    "native_vtable_call": "0x323bfc: blr x8",
+    "receiver_vptr_unverified": true
+  },
+  "proven_actual_original_eligibility_caller": false,
+  "real_original_session_stage_unverified": true,
+  "tested_android_device_output": false
+}
