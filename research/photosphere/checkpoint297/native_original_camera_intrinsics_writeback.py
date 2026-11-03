@@ -39,6 +39,17 @@ def case(name,base_fov,dimensions,focal,center,correction=False):
         libm_tanf.append([b,r])
         v.uc.reg_write(UC_ARM64_REG_S0,r);v.ret()
     vm.overrides[stub]=native_tanf
+    # Original +0x58 recomputes cached FOV via 0x3314b4 -> PLT atanf
+    # 0x3fbc70. Host atan shim preserves the exact f32 input/output for
+    # downstream native instructions, but is NOT an Android Bionic oracle.
+    imported_atanf=[]
+    def native_atanf(v):
+        arg=v.uc.reg_read(UC_ARM64_REG_S0)
+        result=bits(math.atan(value(arg)))
+        imported_atanf.append([arg,result])
+        v.uc.reg_write(UC_ARM64_REG_S0,result)
+        v.ret()
+    vm.overrides[0x3fbc70]=native_atanf
     obj=vm.alloc(0x38)
     vm.uc.reg_write(UC_ARM64_REG_S0,bits(base_fov))
     vm.call(0x331344,obj,*dimensions)
@@ -80,6 +91,7 @@ def case(name,base_fov,dimensions,focal,center,correction=False):
     after_center=list(struct.unpack("<9I",vm.uc.mem_read(obj+8,36)))
     assert bytes(vm.uc.mem_read(focal_ptr,8))==before_focal_input
     assert bytes(vm.uc.mem_read(center_ptr,8))==before_center_input
+    assert len(imported_atanf)==1,(name,"original focal setter must recalculate FOV once",imported_atanf)
     assert after_center[1:5]==after_focal[1:5],(name,"center mutated focal/inverse")
     assert after_center[0]==after_focal[0],(name,"center mutated FOV")
     assert after_center[7:]==before[7:]==list(dimensions)
@@ -102,6 +114,7 @@ def case(name,base_fov,dimensions,focal,center,correction=False):
         "optional_correction_pointer_installed":correction,
         "correction_virtual_plus18_controlled_callback":callback_receivers,
         "native_original_tanf_import_shim":libm_tanf,
+        "native_original_atanf_import_shim":imported_atanf,
     }
 
 def main():
