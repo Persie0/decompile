@@ -1,0 +1,797 @@
+{
+  "checkpoint": 297,
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_native_linear_camera_vptr": "0x40d540",
+  "original_linear_camera_focal_setter": "0x331368",
+  "original_linear_camera_center_setter": "0x330a8c",
+  "original_camera_words": [
+    "fov_radians",
+    "fx",
+    "fy",
+    "inv_fx",
+    "inv_fy",
+    "cx",
+    "cy",
+    "width",
+    "height"
+  ],
+  "original_ARM64_methods_executed": true,
+  "real_ceres_solver_executed": false,
+  "real_device_camera_correction_executed": false,
+  "nullable_correction_virtual_callback_is_controlled_not_original_implementation": true,
+  "native_tanf_is_host_f32_proxy_not_Android_bionic": true,
+  "cases": [
+    {
+      "name": "square_1600",
+      "original_fov_degrees_f32_bits": 1115160576,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "input_focal_f32_u32_bits": [
+        1146060800,
+        1146060800
+      ],
+      "input_center_f32_u32_bits": [
+        1145561088,
+        1142284288
+      ],
+      "original_native_camera_before_u32": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_focal_u32": [
+        1069832655,
+        1146060800,
+        1146060800,
+        983427847,
+        983427847,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_center_u32": [
+        1069832655,
+        1146060800,
+        1146060800,
+        983427847,
+        983427847,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1057653347,
+          1058656768
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1064746811,
+          1061444047
+        ]
+      ]
+    },
+    {
+      "name": "asymmetric",
+      "original_fov_degrees_f32_bits": 1115160576,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "input_focal_f32_u32_bits": [
+        1142947840,
+        1142456320
+      ],
+      "input_center_f32_u32_bits": [
+        1145194496,
+        1142499328
+      ],
+      "original_native_camera_before_u32": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_focal_u32": [
+        1071997923,
+        1142947840,
+        1142456320,
+        986500301,
+        987160388,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_center_u32": [
+        1071997923,
+        1142947840,
+        1142456320,
+        986500301,
+        987160388,
+        1145194496,
+        1142499328,
+        1600,
+        1200
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1057653347,
+          1058656768
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1067450368,
+          1063609315
+        ]
+      ]
+    },
+    {
+      "name": "portrait",
+      "original_fov_degrees_f32_bits": 1116241920,
+      "dimensions": [
+        3024,
+        4032
+      ],
+      "input_focal_f32_u32_bits": [
+        1150681088,
+        1150681088
+      ],
+      "input_center_f32_u32_bits": [
+        1153142784,
+        1157320704
+      ],
+      "original_native_camera_before_u32": [
+        1066957011,
+        1158377951,
+        1158377951,
+        971701553,
+        971701553,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "original_native_camera_after_focal_u32": [
+        1072063077,
+        1150681088,
+        1150681088,
+        979006478,
+        979006478,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "original_native_camera_after_center_u32": [
+        1072063077,
+        1150681088,
+        1150681088,
+        979006478,
+        979006478,
+        1153142784,
+        1157320704,
+        3024,
+        4032
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1058568403,
+          1059945709
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1067534254,
+          1063674469
+        ]
+      ]
+    },
+    {
+      "name": "small_frame",
+      "original_fov_degrees_f32_bits": 1116471296,
+      "dimensions": [
+        17,
+        13
+      ],
+      "input_focal_f32_u32_bits": [
+        1082130432,
+        1082130432
+      ],
+      "input_center_f32_u32_bits": [
+        1090519040,
+        1086324736
+      ],
+      "original_native_camera_before_u32": [
+        1067213226,
+        1094859367,
+        1094859367,
+        1034466677,
+        1034466677,
+        1090519040,
+        1086324736,
+        17,
+        13
+      ],
+      "original_native_camera_after_focal_u32": [
+        1074840344,
+        1082130432,
+        1082130432,
+        1048576000,
+        1048576000,
+        1090519040,
+        1086324736,
+        17,
+        13
+      ],
+      "original_native_camera_after_center_u32": [
+        1074840344,
+        1082130432,
+        1082130432,
+        1048576000,
+        1048576000,
+        1090519040,
+        1086324736,
+        17,
+        13
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1058824618,
+          1060323533
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1074266112,
+          1066451736
+        ]
+      ]
+    },
+    {
+      "name": "large_frame",
+      "original_fov_degrees_f32_bits": 1117782016,
+      "dimensions": [
+        4032,
+        3024
+      ],
+      "input_focal_f32_u32_bits": [
+        1157842944,
+        1157842944
+      ],
+      "input_center_f32_u32_bits": [
+        1157361664,
+        1153232896
+      ],
+      "original_native_camera_before_u32": [
+        1068677314,
+        1159080245,
+        1159080245,
+        970602523,
+        970602523,
+        1157361664,
+        1153232896,
+        4032,
+        3024
+      ],
+      "original_native_camera_after_focal_u32": [
+        1069797062,
+        1157842944,
+        1157842944,
+        972659197,
+        972659197,
+        1157361664,
+        1153232896,
+        4032,
+        3024
+      ],
+      "original_native_camera_after_center_u32": [
+        1069797062,
+        1157842944,
+        1157842944,
+        972659197,
+        972659197,
+        1157361664,
+        1153232896,
+        4032,
+        3024
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1060288706,
+          1062653755
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1064678293,
+          1061408454
+        ]
+      ]
+    },
+    {
+      "name": "fractional",
+      "original_fov_degrees_f32_bits": 1119223808,
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "input_focal_f32_u32_bits": [
+        1134995456,
+        1145206784
+      ],
+      "input_center_f32_u32_bits": [
+        1040187392,
+        3200253952
+      ],
+      "original_native_camera_before_u32": [
+        1070287811,
+        1147918572,
+        1147918572,
+        982183925,
+        982183925,
+        1148182528,
+        1141301248,
+        1920,
+        1080
+      ],
+      "original_native_camera_after_focal_u32": [
+        1075726717,
+        1134995456,
+        1145206784,
+        994352843,
+        984121349,
+        1148182528,
+        1141301248,
+        1920,
+        1080
+      ],
+      "original_native_camera_after_center_u32": [
+        1075726717,
+        1134995456,
+        1145206784,
+        994352843,
+        984121349,
+        1040187392,
+        3200253952,
+        1920,
+        1080
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1061899203,
+          1065500917
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1077433567,
+          1067338109
+        ]
+      ]
+    },
+    {
+      "name": "large_focals",
+      "original_fov_degrees_f32_bits": 1120403456,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "input_focal_f32_u32_bits": [
+        1176256512,
+        1184645120
+      ],
+      "input_center_f32_u32_bits": [
+        1142939648,
+        1135853568
+      ],
+      "original_native_camera_before_u32": [
+        1071605491,
+        1141260677,
+        1141260677,
+        989073975,
+        989073975,
+        1142939648,
+        1135853568,
+        1280,
+        720
+      ],
+      "original_native_camera_after_focal_u32": [
+        1040377020,
+        1176256512,
+        1184645120,
+        953267991,
+        944879383,
+        1142939648,
+        1135853568,
+        1280,
+        720
+      ],
+      "original_native_camera_after_center_u32": [
+        1040377020,
+        1176256512,
+        1184645120,
+        953267991,
+        944879383,
+        1142939648,
+        1135853568,
+        1280,
+        720
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1063216883,
+          1066961762
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1032000111,
+          1031988412
+        ]
+      ]
+    },
+    {
+      "name": "tiny_positive",
+      "original_fov_degrees_f32_bits": 1120403456,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "input_focal_f32_u32_bits": [
+        1056964608,
+        1061158912
+      ],
+      "input_center_f32_u32_bits": [
+        1142939648,
+        1135853568
+      ],
+      "original_native_camera_before_u32": [
+        1071605491,
+        1141260677,
+        1141260677,
+        989073975,
+        989073975,
+        1142939648,
+        1135853568,
+        1280,
+        720
+      ],
+      "original_native_camera_after_focal_u32": [
+        1078523457,
+        1056964608,
+        1061158912,
+        1073741824,
+        1068149419,
+        1142939648,
+        1135853568,
+        1280,
+        720
+      ],
+      "original_native_camera_after_center_u32": [
+        1078523457,
+        1056964608,
+        1061158912,
+        1073741824,
+        1068149419,
+        1142939648,
+        1135853568,
+        1280,
+        720
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1063216883,
+          1066961762
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1151336448,
+          1070134849
+        ]
+      ]
+    },
+    {
+      "name": "signed_zero_center",
+      "original_fov_degrees_f32_bits": 1115160576,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "input_focal_f32_u32_bits": [
+        1143930880,
+        1143930880
+      ],
+      "input_center_f32_u32_bits": [
+        2147483648,
+        0
+      ],
+      "original_native_camera_before_u32": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_focal_u32": [
+        1071258231,
+        1143930880,
+        1143930880,
+        985349863,
+        985349863,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_center_u32": [
+        1071258231,
+        1143930880,
+        1143930880,
+        985349863,
+        985349863,
+        2147483648,
+        0,
+        1600,
+        1200
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1057653347,
+          1058656768
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1066551589,
+          1062869623
+        ]
+      ]
+    },
+    {
+      "name": "negative_center",
+      "original_fov_degrees_f32_bits": 1117126656,
+      "dimensions": [
+        1600,
+        900
+      ],
+      "input_focal_f32_u32_bits": [
+        1147207680,
+        1147224064
+      ],
+      "input_center_f32_u32_bits": [
+        3242196992,
+        3250061312
+      ],
+      "original_native_camera_before_u32": [
+        1067945270,
+        1149391506,
+        1149391506,
+        981168141,
+        981168141,
+        1145561088,
+        1138802688,
+        1600,
+        900
+      ],
+      "original_native_camera_after_focal_u32": [
+        1069155644,
+        1147207680,
+        1147224064,
+        982622900,
+        982612307,
+        1145561088,
+        1138802688,
+        1600,
+        900
+      ],
+      "original_native_camera_after_center_u32": [
+        1069155644,
+        1147207680,
+        1147224064,
+        982622900,
+        982612307,
+        3242196992,
+        3250061312,
+        1600,
+        900
+      ],
+      "optional_correction_pointer_installed": false,
+      "correction_virtual_plus18_controlled_callback": [],
+      "native_original_tanf_import_shim": [
+        [
+          1059556662,
+          1061449610
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1063489081,
+          1060767036
+        ]
+      ]
+    },
+    {
+      "name": "correction_callback",
+      "original_fov_degrees_f32_bits": 1115160576,
+      "dimensions": [
+        1600,
+        1200
+      ],
+      "input_focal_f32_u32_bits": [
+        1145896960,
+        1145896960
+      ],
+      "input_center_f32_u32_bits": [
+        1145409536,
+        1142130688
+      ],
+      "original_native_camera_before_u32": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_focal_u32": [
+        1069934287,
+        1145896960,
+        1145896960,
+        983554058,
+        983554058,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "original_native_camera_after_center_u32": [
+        1069934287,
+        1145896960,
+        1145896960,
+        983554058,
+        983554058,
+        1145409536,
+        1142130688,
+        1600,
+        1200
+      ],
+      "optional_correction_pointer_installed": true,
+      "correction_virtual_plus18_controlled_callback": [
+        {
+          "receiver_is_installed_correction": true,
+          "dimensions_f32_bits": [
+            1153957888,
+            1150681088
+          ]
+        }
+      ],
+      "native_original_tanf_import_shim": [
+        [
+          1057653347,
+          1058656768
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1064944016,
+          1061545679
+        ]
+      ]
+    },
+    {
+      "name": "correction_portrait",
+      "original_fov_degrees_f32_bits": 1115815936,
+      "dimensions": [
+        3024,
+        4032
+      ],
+      "input_focal_f32_u32_bits": [
+        1153232896,
+        1153232896
+      ],
+      "input_center_f32_u32_bits": [
+        1153216512,
+        1157361664
+      ],
+      "original_native_camera_before_u32": [
+        1066481182,
+        1158960597,
+        1158960597,
+        970778540,
+        970778540,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "original_native_camera_after_focal_u32": [
+        1070144177,
+        1153232896,
+        1153232896,
+        976056026,
+        976056026,
+        1153232896,
+        1157361664,
+        3024,
+        4032
+      ],
+      "original_native_camera_after_center_u32": [
+        1070144177,
+        1153232896,
+        1153232896,
+        976056026,
+        976056026,
+        1153216512,
+        1157361664,
+        3024,
+        4032
+      ],
+      "optional_correction_pointer_installed": true,
+      "correction_virtual_plus18_controlled_callback": [
+        {
+          "receiver_is_installed_correction": true,
+          "dimensions_f32_bits": [
+            1161625600,
+            1165754368
+          ]
+        }
+      ],
+      "native_original_tanf_import_shim": [
+        [
+          1058092574,
+          1059264266
+        ]
+      ],
+      "native_original_atanf_import_shim": [
+        [
+          1065355991,
+          1061755569
+        ]
+      ]
+    }
+  ]
+}
