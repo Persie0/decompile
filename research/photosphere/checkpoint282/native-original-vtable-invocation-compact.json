@@ -1,0 +1,78 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_arm64_public_run": "https://github.com/Persie0/Playground/actions/runs/41561982822",
+  "original_cxx_estimator_vptr": "0x3fdca0",
+  "original_vtable_component_eligibility_slot": "0x3fdd10",
+  "original_vtable_component_eligibility_target": "0x11ef24",
+  "original_vtable_image_removal_slot": "0x3fdcd0",
+  "original_vtable_image_removal_target": "0x11e3e4",
+  "original_native_graph_helper": "0x122dbc",
+  "original_component_builder": "0x1252d4",
+  "original_component_traversal": "0x125514",
+  "original_native_component_outcomes": [
+    {
+      "name": "two_linked",
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "original_return_values": [
+        1,
+        1
+      ],
+      "native_component_records": 1
+    },
+    {
+      "name": "three_one_link",
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "original_return_values": [
+        1,
+        1,
+        0
+      ],
+      "native_component_records": 2
+    },
+    {
+      "name": "four_tied_two_links",
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "original_return_values": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_component_records": 2
+    },
+    {
+      "name": "three_isolated",
+      "edges": [],
+      "original_return_values": [
+        1,
+        1,
+        1
+      ],
+      "native_component_records": 3
+    }
+  ],
+  "real_original_ELF_relocations_loaded": true,
+  "loaded_real_vtable_target_used_as_native_emulator_call_entry": true,
+  "actual_production_app_indirect_BLR_caller_executed": false,
+  "synthetic_native_graph_fixture_not_camera_image": true,
+  "full_photo_sphere_parity_established": false
+}
