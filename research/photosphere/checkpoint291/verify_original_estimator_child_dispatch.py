@@ -25,7 +25,7 @@ PINS = {
     0x11cab0: "ldr x0, [x19, #0x80]",
     0x11cab4: "bl #0x343d24",
     0x11cabc: "ldr x0, [x19, #0x70]",
-    0x11cac0: "ldr x8, [x19, #0x70]",
+    0x11cac0: "str x8, [x19, #0x70]",
     0x343e88: "adrp x8, #0x40d000",
     0x343e94: "add x8, x8, #0xc10",
     0x343ea8: "str x8, [x0]",
