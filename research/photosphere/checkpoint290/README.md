@@ -42,3 +42,5 @@ The native `BundleAdjustedEstimator` real vptr remains `0x3fdca0` and its compon
 The PhotosphereCleanroom checkpoint290 app PR models a different, already verified native **LinearCamera** clone → dimension resize → width-normalize sequence (`0xf1d48`), as an explicitly typed private helper. This is safe to port without pretending an estimator filtering caller or correction provenance exists. Android Bionic RNG, camera calibration/correction, seam provenance and real device panorama output still require independent tests.
 
 Only public `Persie0/Playground` GitHub Actions were used with private checkout via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. No private-repository Actions or unreviewed production filtering change.
+
+Final public Playground run #41580982352 **passed** original ELF instruction and relocation assertions, the 32-window scan, the scoped Rust camera helper regression, and the full PhotosphereCleanroom library suite (**430 passed, 0 failed, 1 ignored**). This does not include Android/device testing.
