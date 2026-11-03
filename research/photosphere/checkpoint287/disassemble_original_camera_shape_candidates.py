@@ -9,6 +9,7 @@ this script does not assume that all +0x70 calls are camera calls.
 import hashlib,json,sys
 from pathlib import Path
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
+from elftools.elf.elffile import ELFFile
 
 ELF_SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 WINDOWS={
@@ -68,6 +69,39 @@ def main():
             ins["pc"],ins["instruction"],flush=True)
   for pc,expected in EXPECTED.items():
     assert indexed.get(pc)==expected,(pc,indexed.get(pc),expected)
+  # The original StandardRosette C++ vtable proves both containing
+  # functions are genuine rosette camera-adjustment methods, not
+  # arbitrary +0x70 callsites. Relocation addends describe actual ELF
+  # method targets after loader relocation.
+  with file.open("rb") as fh:
+    elf=ELFFile(fh)
+    relocs={}
+    for sec in elf.iter_sections():
+      if sec["sh_type"]!="SHT_RELA":continue
+      for item in sec.iter_relocations():
+        if item["r_info_type"]==1027:
+          relocs[int(item["r_offset"])]=int(item["r_addend"])
+  ROSETTE_VPTR=0x40dc10
+  original_rosette_methods={
+    "+0x48":0x344d54,
+    "+0x50":0x344f18,
+    "+0x60":0x3450dc,
+  }
+  assert relocs[ROSETTE_VPTR+0x48]==0x344d54
+  assert relocs[ROSETTE_VPTR+0x50]==0x344f18
+  assert relocs[ROSETTE_VPTR+0x60]==0x3450dc
+  assert 0x344d54<=0x344ee4<0x344f18
+  assert 0x344f18<=0x3450a8<0x3450dc
+  assert indexed["0x344eb8"]=="ldr x8, [x20, #0x28]"
+  assert indexed["0x344ec0"]=="ldr x20, [x8, x23, lsl #3]"
+  assert indexed["0x34507c"]=="ldr x8, [x20, #0x28]"
+  assert indexed["0x345084"]=="ldr x20, [x8, x23, lsl #3]"
+  assert indexed["0x344edc"]=="mov x0, x20"
+  assert indexed["0x3450a0"]=="mov x0, x20"
+  print("CHECKPOINT287_ORIGINAL_ROSETTE_VPTR_CAMERA_PROVENANCE",
+        hex(ROSETTE_VPTR),
+        [(k,hex(v)) for k,v in original_rosette_methods.items()],
+        "camera_storage_offset +0x28",flush=True)
   assert int("0x344ee4",16) in range(*WINDOWS["standard_rosette_scale_candidate_344ee4"])
   assert int("0x3450a8",16) in range(*WINDOWS["standard_rosette_scale_candidate_3450a8"])
   assert int("0xf1ebc",16) in range(*WINDOWS["other_native_camera_shape_candidate_0f1ebc"])
@@ -79,6 +113,21 @@ def main():
     ],
     "native_rosette_candidates_two_dimension_arguments_verified":True,
     "other_candidate_clones_then_sets_two_dimensions_and_width":True,
+    "original_standard_rosette_vptr":"0x40dc10",
+    "original_standard_rosette_relocated_method_slots":{
+      "+0x48":"0x344d54",
+      "+0x50":"0x344f18",
+      "+0x60":"0x3450dc",
+    },
+    "original_rosette_camera_vector_offset_hex":"0x28",
+    "original_rosette_camera_pointer_loads":{
+      "0x344ee4":"0x344eb8 ldr x8,[x20,#0x28]; 0x344ec0 ldr x20,[x8,x23,lsl #3]",
+      "0x3450a8":"0x34507c ldr x8,[x20,#0x28]; 0x345084 ldr x20,[x8,x23,lsl #3]"
+    },
+    "original_rosette_two_callers_load_actual_camera_vector_elements":True,
+    "original_rosette_method_0x344ee4_is_not_estimator_component_query":True,
+    "original_rosette_method_0x3450a8_is_not_estimator_component_query":True,
+    "other_candidate_0xf1ebc_camera_shape_but_vptr_unverified":True,
     "original_linear_camera_plus70_target_known_from_checkpoint286":"0x3317bc",
     "original_estimator_plus70_target_known_from_checkpoint281":"0x11ef24",
     "original_real_receiver_vptr_observed_at_callsite":False,
