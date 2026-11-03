@@ -147,7 +147,7 @@ def main():
         checkpoint=299,original_elf_sha256=SHA,
         original_constructor="0x331344",original_linear_clone="0x3315f8",
         source_correction_objects_injected_manually_not_created_by_GCam=True,
-        original_device_nonnul_correction_producer_identified=False,
+        original_device_nonnull_correction_producer_identified=False,
         original_camera_methods_executed=True,
         original_tanf_is_host_f32_proxy=True,
         cases=cases
