@@ -1,0 +1,512 @@
+{
+  "checkpoint": 299,
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_constructor": "0x331344",
+  "original_linear_clone": "0x3315f8",
+  "source_correction_objects_injected_manually_not_created_by_GCam": true,
+  "original_device_nonnul_correction_producer_identified": false,
+  "original_camera_methods_executed": true,
+  "original_tanf_is_host_f32_proxy": true,
+  "cases": [
+    {
+      "name": "default_1600x1200",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1115160576,
+      "input_dimensions": [
+        1600,
+        1200
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": false,
+      "injected_pointer_reached_original_clone": false,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": false,
+          "destination_correction_present": false,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "default_nested_clones",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1116798976,
+      "input_dimensions": [
+        1280,
+        960
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": false,
+      "injected_pointer_reached_original_clone": false,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": false,
+          "destination_correction_present": false,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1067579248,
+            1146762852,
+            1146762852,
+            982919779,
+            982919779,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "destination_camera_vptr": "0x40d540"
+        },
+        {
+          "stage": "second_clone",
+          "source_correction_present": false,
+          "destination_correction_present": false,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1067579248,
+            1146762852,
+            1146762852,
+            982919779,
+            982919779,
+            1142939648,
+            1139785728,
+            1280,
+            960
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1059190640,
+          1060877564
+        ],
+        [
+          1059190640,
+          1060877564
+        ],
+        [
+          1059190640,
+          1060877564
+        ]
+      ]
+    },
+    {
+      "name": "portrait_nested_null",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1116241920,
+      "input_dimensions": [
+        3024,
+        4032
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": false,
+      "injected_pointer_reached_original_clone": false,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": false,
+          "destination_correction_present": false,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "destination_camera_vptr": "0x40d540"
+        },
+        {
+          "stage": "second_clone",
+          "source_correction_present": false,
+          "destination_correction_present": false,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    },
+    {
+      "name": "small_null",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1119223808,
+      "input_dimensions": [
+        17,
+        13
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": false,
+      "injected_pointer_reached_original_clone": false,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": false,
+          "destination_correction_present": false,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1070287811,
+            1090889111,
+            1090889111,
+            1039478522,
+            1039478522,
+            1090519040,
+            1086324736,
+            17,
+            13
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1061899203,
+          1065500917
+        ],
+        [
+          1061899203,
+          1065500917
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_preinstalled_1600x1200",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1115160576,
+      "input_dimensions": [
+        1600,
+        1200
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": true,
+      "injected_pointer_reached_original_clone": true,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [
+        {
+          "invoked_on_preexisting_correction": true,
+          "source_correction_addr": 2013855872,
+          "new_correction_addr": 2013855904,
+          "returned_new_pointer_distinct_from_source": true,
+          "vtable_unchanged": true,
+          "correction_payload_preserved": true
+        }
+      ],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": true,
+          "destination_correction_present": true,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1066041955,
+            1151757710,
+            1151757710,
+            977593304,
+            977593304,
+            1145561088,
+            1142284288,
+            1600,
+            1200
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1057653347,
+          1058656768
+        ],
+        [
+          1057653347,
+          1058656768
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_preinstalled_nested",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1116241920,
+      "input_dimensions": [
+        3024,
+        4032
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": true,
+      "injected_pointer_reached_original_clone": true,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [
+        {
+          "invoked_on_preexisting_correction": true,
+          "source_correction_addr": 2013855872,
+          "new_correction_addr": 2013855904,
+          "returned_new_pointer_distinct_from_source": true,
+          "vtable_unchanged": true,
+          "correction_payload_preserved": true
+        },
+        {
+          "invoked_on_preexisting_correction": false,
+          "source_correction_addr": 2013855904,
+          "new_correction_addr": 2013855936,
+          "returned_new_pointer_distinct_from_source": true,
+          "vtable_unchanged": true,
+          "correction_payload_preserved": true
+        }
+      ],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": true,
+          "destination_correction_present": true,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "destination_camera_vptr": "0x40d540"
+        },
+        {
+          "stage": "second_clone",
+          "source_correction_present": true,
+          "destination_correction_present": true,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1066957011,
+            1158377951,
+            1158377951,
+            971701553,
+            971701553,
+            1153232896,
+            1157361664,
+            3024,
+            4032
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ],
+        [
+          1058568403,
+          1059945709
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_preinstalled_tiny",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1119223808,
+      "input_dimensions": [
+        17,
+        13
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": true,
+      "injected_pointer_reached_original_clone": true,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [
+        {
+          "invoked_on_preexisting_correction": true,
+          "source_correction_addr": 2013855872,
+          "new_correction_addr": 2013855904,
+          "returned_new_pointer_distinct_from_source": true,
+          "vtable_unchanged": true,
+          "correction_payload_preserved": true
+        }
+      ],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": true,
+          "destination_correction_present": true,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1070287811,
+            1090889111,
+            1090889111,
+            1039478522,
+            1039478522,
+            1090519040,
+            1086324736,
+            17,
+            13
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1061899203,
+          1065500917
+        ],
+        [
+          1061899203,
+          1065500917
+        ]
+      ]
+    },
+    {
+      "name": "synthetic_preinstalled_wide",
+      "native_constructor": "0x331344",
+      "native_linear_clone": "0x3315f8",
+      "input_fov_degrees_f32_bits": 1121615872,
+      "input_dimensions": [
+        4032,
+        3024
+      ],
+      "original_constructor_correction_null": true,
+      "source_correction_injected_manually": true,
+      "injected_pointer_reached_original_clone": true,
+      "actual_original_correction_creator_executed": false,
+      "synthetic_correction_clone_calls": [
+        {
+          "invoked_on_preexisting_correction": true,
+          "source_correction_addr": 2013855872,
+          "new_correction_addr": 2013855904,
+          "returned_new_pointer_distinct_from_source": true,
+          "vtable_unchanged": true,
+          "correction_payload_preserved": true
+        },
+        {
+          "invoked_on_preexisting_correction": false,
+          "source_correction_addr": 2013855904,
+          "new_correction_addr": 2013855936,
+          "returned_new_pointer_distinct_from_source": true,
+          "vtable_unchanged": true,
+          "correction_payload_preserved": true
+        }
+      ],
+      "original_native_clone_stages": [
+        {
+          "stage": "first_clone",
+          "source_correction_present": true,
+          "destination_correction_present": true,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1072959773,
+            1152576496,
+            1152576496,
+            976692290,
+            976692290,
+            1157361664,
+            1153232896,
+            4032,
+            3024
+          ],
+          "destination_camera_vptr": "0x40d540"
+        },
+        {
+          "stage": "second_clone",
+          "source_correction_present": true,
+          "destination_correction_present": true,
+          "source_ptr_same_after_original_clone": true,
+          "destination_camera_words": [
+            1072959773,
+            1152576496,
+            1152576496,
+            976692290,
+            976692290,
+            1157361664,
+            1153232896,
+            4032,
+            3024
+          ],
+          "destination_camera_vptr": "0x40d540"
+        }
+      ],
+      "native_tanf_host_import_proxy": [
+        [
+          1064571165,
+          1068779441
+        ],
+        [
+          1064571165,
+          1068779441
+        ],
+        [
+          1064571165,
+          1068779441
+        ]
+      ]
+    }
+  ]
+}
