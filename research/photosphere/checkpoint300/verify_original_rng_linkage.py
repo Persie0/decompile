@@ -80,9 +80,12 @@ def main():
             if i.mnemonic=="blr":
                 candidate_indirect.append(i.address)
         rng_calls={}
-        for name,plts in dynamic_imports.items():
+        for name in dynamic_imports:
             callsites=[]
-            for addr in plts:
+            # The displayed dynamic_imports entry is a {plt,got} dictionary.
+            # Iterate the integer PLT addresses from symbol_plt, not its
+            # string dictionary keys (which would silently produce no calls).
+            for addr in symbol_plt[name]:
                 callsites.extend(direct_targets.get(addr,[]))
             rng_calls[name]=dict(
                 total_direct_calls=len(callsites),
