@@ -21,7 +21,7 @@ def classify(item):
     # Calls clobber ABI argument registers, so only consider writes
     # since the last nearby call as an explicit argument-setter clue.
     barrier=next((k for k in range(len(before)-1,-1,-1)
-                  if re.match(r"^(bl|blr)\b",before[k]["instruction"])), -1)
+                  if re.match(r"^(bl|blr|ret)\b|^b\s+#",before[k]["instruction"])), -1)
     writes=[]
     for i in before[barrier+1:]:
         ins=i["instruction"]
@@ -93,6 +93,8 @@ def main():
         "recent_x1_pointer_or_word_write_not_proven_index")
     assert bypc["0x11d6f4"]["apparent_argument1_category"]==(
         "recent_x1_pointer_or_word_write_not_proven_index")
+    assert bypc["0x17cc24"]["apparent_argument1_category"]==(
+        "no_recent_explicit_w1_or_x1_write")
     assert bypc["0xefd24"]["apparent_argument1_category"]==(
         "indirect_branch_target_is_x1")
     result={
