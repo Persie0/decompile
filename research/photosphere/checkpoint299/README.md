@@ -104,6 +104,33 @@ Original source scan is in the public workflow, and the independent
 vtable counts, typeinfo mapping, original opcode pins and eleven-store
 classification against the SHA-pinned ELF.
 
+## Optional real-device provenance collection (not executed)
+
+`device-correction-trace.frida.js` is a read-only, on-device
+Frida instrumentation script for a compatible stock original GCam
+8.8.225 ARM64 process. It logs the actual correction pointer from
+the verified `LinearCamera` constructor/clone, `FisheyeCamera`
+clone, `StandardRosette+0x20` indexed-camera getter, and camera
+focal/center/resize entry points. It emits class, runtime camera
+pointer, optional correction pointer and transitions using Frida
+`send()`, without reading image bytes, location, or JPEG content.
+
+For a suitable Android device running a separately installed
+`frida-server`, an example invocation is:
+
+```sh
+frida -U -f com.google.android.GoogleCamera \
+  -l research/photosphere/checkpoint299/device-correction-trace.frida.js
+```
+
+This requires compatible device access, instrumentation privileges
+and the **matching original library version**. Injection/observation
+may perturb execution timing; output should not be used as timing
+parity evidence. The script is only syntax-checked by the public
+workflow, **not tested against any physical original-device session**.
+It is a future data-collection tool to identify a real first non-null
+instance, should one occur.
+
 ## Parity decision and next useful evidence
 
 No new Rust distortion correction, camera field, or production
