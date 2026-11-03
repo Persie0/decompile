@@ -65,8 +65,8 @@ def main():
         if ti is None:return None
         at=rel.get(ti+8)
         if at is None or not 0<at<len(raw):return None
-        end=raw.find(b"\0",at,at+300)
-        if end<0:return None
+        end=raw.find(b"\0",at,at+350)
+        if end<0 or end-at>300:return None
         try:return raw[at:end].decode("ascii")
         except UnicodeDecodeError:return None
     candidates=[]
