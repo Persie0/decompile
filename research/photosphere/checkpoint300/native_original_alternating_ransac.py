@@ -53,7 +53,7 @@ assert len(pairs)==550,(len(pairs),pairs[:4])
 expected=[[0,24],[24,0]]*275
 assert pairs==expected,(pairs[:12],len(pairs), "actual original sampler pair selection differs")
 assert len(capture["native_original_trial_counts"])==550
-return_record=capture["native_original_robust_return"]
+return_record=capture["native_original_robust_return_boundary"]
 assert return_record["native_robust_return_w0"]==1,return_record
 refit=return_record["native_refit_output_9_u32"]
 assert len(refit)==9
@@ -76,7 +76,7 @@ output={
     "original_second_sample_pair":pairs[1],
     "original_completed_trial_count":len(capture["native_original_trial_counts"]),
     "original_best_support_count":capture["native_original_post_loop_entry"]["native_best_support_w28"],
-    "source_descriptor_match_count":capture["original_robust_estimator_input_boundary"]["original_native_robust_entry"] if False else 25,
+    "source_descriptor_match_count":return_record["native_matches"],
     "real_bionic_rand_or_seed_executed":False,
     "native_libm_and_mutex_imports_controlled":True,
     "original_native_model_sampler_svd_refit_executed":True,
