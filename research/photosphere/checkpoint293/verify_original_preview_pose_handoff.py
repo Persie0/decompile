@@ -91,6 +91,26 @@ def main():
     post_update = rel[0x40dc10+0x90]
     assert 0x10000 < post_update < 0x3fb000
     assert post_update != 0x3454ec
+    assert post_update == 0x3456f4, ("original +0x90 moved",hex(post_update))
+    # The original post-alignment setter checks element counts and falls into
+    # the same 36-byte assignment helper on equal-count, non-alias paths.
+    body_pins = {
+      0x345704: "ldp x1, x2, [x1]",
+      0x34570c: "ldp x10, x11, [x0, #0x10]!",
+      0x345718: "sub x12, x2, x1",
+      0x34571c: "sub x10, x11, x10",
+      0x345730: "cmp x10, x9",
+      0x345734: "b.ne #0x345758",
+      0x345738: "cmp x0, x8",
+      0x34573c: "b.eq #0x34574c",
+      0x345748: "b #0x124510",
+      0x345754: "ret",
+    }
+    for pc, expected in body_pins.items():
+        ins = list(dec.disasm(raw[pc:pc+4], pc))
+        assert len(ins) == 1
+        actual = ins[0].mnemonic + " " + ins[0].op_str
+        assert actual == expected, (hex(pc), actual, expected)
     method = []
     for i in dec.disasm(raw[post_update:post_update+0x240], post_update):
         method.append({"pc": hex(i.address), "instruction": i.mnemonic+" "+i.op_str})
@@ -118,6 +138,8 @@ def main():
         "destination": "SessionImpl+0x60 preview_rosette",
         "method_slot": "StandardRosette+0x90",
         "actual_native_method": hex(post_update),
+        "same_count_native_helper": "0x124510",
+        "count_mismatch_branch": "0x345758",
       },
       "performed_original_multiframe_execution": False,
       "exact_pose_rotation_output_claimed": False,
