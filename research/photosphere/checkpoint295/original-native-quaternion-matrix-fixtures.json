@@ -1,0 +1,479 @@
+{
+  "checkpoint": 295,
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_executed_arm64_entry": "0x129868",
+  "original_executed_arm64_range_end": "0x129810 (halted after indexed rosette+0x88)",
+  "original_executed_rosette_setter": "0x34565c",
+  "original_quaternion_order": "wxyz (four f64; each downcast to f32)",
+  "normalization": "f32 length (sequential squared sums) sqrt, if nonzero reciprocal multiply; zero norm left zero",
+  "record_stride_bytes": 36,
+  "cases": [
+    {
+      "name": "identity",
+      "original_f64_quaternion_wxyz_bits_hex": "000000000000f03f000000000000000000000000000000000000000000000000",
+      "original_f64_quaternion_wxyz_decimal": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f",
+      "original_matrix_9_f32_bits_hex": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f",
+      "original_matrix_9_f32_u32_words": [
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "zero_quaternion",
+      "original_f64_quaternion_wxyz_bits_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "original_f64_quaternion_wxyz_decimal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f",
+      "original_matrix_9_f32_bits_hex": "0000803f0000000000000000000000000000803f0000000000000000000000000000803f",
+      "original_matrix_9_f32_u32_words": [
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "x_180",
+      "original_f64_quaternion_wxyz_bits_hex": "0000000000000000000000000000f03f00000000000000000000000000000000",
+      "original_f64_quaternion_wxyz_decimal": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "0000803f000000000000000000000000000080bf000000000000000000000000000080bf",
+      "original_matrix_9_f32_bits_hex": "0000803f000000000000000000000000000080bf000000000000000000000000000080bf",
+      "original_matrix_9_f32_u32_words": [
+        1065353216,
+        0,
+        0,
+        0,
+        3212836864,
+        0,
+        0,
+        0,
+        3212836864
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "y_180",
+      "original_f64_quaternion_wxyz_bits_hex": "00000000000000000000000000000000000000000000f03f0000000000000000",
+      "original_f64_quaternion_wxyz_decimal": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "000080bf0000000000000000000000000000803f000000000000000000000000000080bf",
+      "original_matrix_9_f32_bits_hex": "000080bf0000000000000000000000000000803f000000000000000000000000000080bf",
+      "original_matrix_9_f32_u32_words": [
+        3212836864,
+        0,
+        0,
+        0,
+        1065353216,
+        0,
+        0,
+        0,
+        3212836864
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "z_180",
+      "original_f64_quaternion_wxyz_bits_hex": "000000000000000000000000000000000000000000000000000000000000f03f",
+      "original_f64_quaternion_wxyz_decimal": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "000080bf000000000000000000000000000080bf0000000000000000000000000000803f",
+      "original_matrix_9_f32_bits_hex": "000080bf000000000000000000000000000080bf0000000000000000000000000000803f",
+      "original_matrix_9_f32_u32_words": [
+        3212836864,
+        0,
+        0,
+        0,
+        3212836864,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "z_90",
+      "original_f64_quaternion_wxyz_bits_hex": "cd3b7f669ea0e63f00000000000000000000000000000000cd3b7f669ea0e63f",
+      "original_f64_quaternion_wxyz_decimal": [
+        0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "000000b4010080bf000000000100803f000000b40000000000000000000000000000803f",
+      "original_matrix_9_f32_bits_hex": "000000b4010080bf000000000100803f000000b40000000000000000000000000000803f",
+      "original_matrix_9_f32_u32_words": [
+        3019898880,
+        3212836865,
+        0,
+        1065353217,
+        3019898880,
+        0,
+        0,
+        0,
+        1065353216
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "x_90",
+      "original_f64_quaternion_wxyz_bits_hex": "cd3b7f669ea0e63fcd3b7f669ea0e63f00000000000000000000000000000000",
+      "original_f64_quaternion_wxyz_decimal": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "0000803f000000000000000000000000000000b4010080bf000000000100803f000000b4",
+      "original_matrix_9_f32_bits_hex": "0000803f000000000000000000000000000000b4010080bf000000000100803f000000b4",
+      "original_matrix_9_f32_u32_words": [
+        1065353216,
+        0,
+        0,
+        0,
+        3019898880,
+        3212836865,
+        0,
+        1065353217,
+        3019898880
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "y_90",
+      "original_f64_quaternion_wxyz_bits_hex": "cd3b7f669ea0e63f0000000000000000cd3b7f669ea0e63f0000000000000000",
+      "original_f64_quaternion_wxyz_decimal": [
+        0.7071067811865476,
+        0,
+        0.7071067811865476,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "000000b4000000000100803f000000000000803f00000000010080bf00000000000000b4",
+      "original_matrix_9_f32_bits_hex": "000000b4000000000100803f000000000000803f00000000010080bf00000000000000b4",
+      "original_matrix_9_f32_u32_words": [
+        3019898880,
+        0,
+        1065353217,
+        0,
+        1065353216,
+        0,
+        3212836865,
+        0,
+        3019898880
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "mixed_nonunit",
+      "original_f64_quaternion_wxyz_bits_hex": "333333333333d33f9a9999999999c93f9a9999999999d9bf000000000000e03f",
+      "original_f64_quaternion_wxyz_decimal": [
+        0.3,
+        0.2,
+        -0.4,
+        0.5
+      ],
+      "original_native_record_index": 1,
+      "original_native_record_count": 3,
+      "original_native_capacity": 5,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67fa776767fb787867fc798967fd7a9a67fe7bab67ff7cbc67007ecd67017fde670280ef678d8867678e8978678f8a8967908b9a67918cab67928dbc67938ecd67948fde679590ef67",
+      "original_after_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef679ebd04bff5125abf24b497bda2bd843e20b497bdbc8476bfb297503fa0bd04bfa6bd843e8d8867678e8978678f8a8967908b9a67918cab67928dbc67938ecd67948fde679590ef67",
+      "original_matrix_9_f32_bits_hex": "9ebd04bff5125abf24b497bda2bd843e20b497bdbc8476bfb297503fa0bd04bfa6bd843e",
+      "original_matrix_9_f32_u32_words": [
+        3204758942,
+        3210351349,
+        3180835876,
+        1048886690,
+        3180835872,
+        3212215484,
+        1062246322,
+        3204758944,
+        1048886694
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "mixed_sign_negated",
+      "original_f64_quaternion_wxyz_bits_hex": "333333333333d3bf9a9999999999c9bf9a9999999999d93f000000000000e0bf",
+      "original_f64_quaternion_wxyz_decimal": [
+        -0.3,
+        -0.2,
+        0.4,
+        -0.5
+      ],
+      "original_native_record_index": 2,
+      "original_native_record_count": 3,
+      "original_native_capacity": 3,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67fa776767fb787867fc798967fd7a9a67fe7bab67ff7cbc67007ecd67017fde670280ef678d8867678e8978678f8a8967908b9a67918cab67928dbc67938ecd67948fde679590ef67",
+      "original_after_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67fa776767fb787867fc798967fd7a9a67fe7bab67ff7cbc67007ecd67017fde670280ef679ebd04bff5125abf24b497bda2bd843e20b497bdbc8476bfb297503fa0bd04bfa6bd843e",
+      "original_matrix_9_f32_bits_hex": "9ebd04bff5125abf24b497bda2bd843e20b497bdbc8476bfb297503fa0bd04bfa6bd843e",
+      "original_matrix_9_f32_u32_words": [
+        3204758942,
+        3210351349,
+        3180835876,
+        1048886690,
+        3180835872,
+        3212215484,
+        1062246322,
+        3204758944,
+        1048886694
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "nonunit_large",
+      "original_f64_quaternion_wxyz_bits_hex": "000000000000104000000000000008c00000000000000040000000000000f0bf",
+      "original_f64_quaternion_wxyz_decimal": [
+        4,
+        -3,
+        2,
+        -1
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 2,
+      "original_native_capacity": 2,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67fa776767fb787867fc798967fd7a9a67fe7bab67ff7cbc67007ecd67017fde670280ef67",
+      "original_after_all_poses_hex": "abaa2a3f8a8808bebbbb3b3faaaa2abfaaaaaa3eabaa2a3faaaaaabeefee6ebf8888083efa776767fb787867fc798967fd7a9a67fe7bab67ff7cbc67007ecd67017fde670280ef67",
+      "original_matrix_9_f32_bits_hex": "abaa2a3f8a8808bebbbb3b3faaaa2abfaaaaaa3eabaa2a3faaaaaabeefee6ebf8888083e",
+      "original_matrix_9_f32_u32_words": [
+        1059760811,
+        3188230282,
+        1060879291,
+        3207244458,
+        1051372202,
+        1059760811,
+        3198855850,
+        3211718383,
+        1040746632
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "four_equal",
+      "original_f64_quaternion_wxyz_bits_hex": "000000000000f03f000000000000f03f000000000000f03f000000000000f03f",
+      "original_f64_quaternion_wxyz_decimal": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "original_native_record_index": 1,
+      "original_native_record_count": 2,
+      "original_native_capacity": 2,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67fa776767fb787867fc798967fd7a9a67fe7bab67ff7cbc67007ecd67017fde670280ef67",
+      "original_after_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef6700000000000000000000803f0000803f0000000000000000000000000000803f00000000",
+      "original_matrix_9_f32_bits_hex": "00000000000000000000803f0000803f0000000000000000000000000000803f00000000",
+      "original_matrix_9_f32_u32_words": [
+        0,
+        0,
+        1065353216,
+        1065353216,
+        0,
+        0,
+        0,
+        1065353216,
+        0
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "finite_tiny",
+      "original_f64_quaternion_wxyz_bits_hex": "3a8c30e28e79453e3a8c30e28e79553e2b69a4292b1b60be3a8c30e28e79653e",
+      "original_f64_quaternion_wxyz_decimal": [
+        1e-8,
+        2e-8,
+        -3e-8,
+        4e-8
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "a8aa2abfaaaa2abfaaaaaa3e888808bea8aaaabeeeee6ebfbbbb3b3faaaa2abf9088083e",
+      "original_matrix_9_f32_bits_hex": "a8aa2abfaaaa2abfaaaaaa3e888808bea8aaaabeeeee6ebfbbbb3b3faaaa2abf9088083e",
+      "original_matrix_9_f32_u32_words": [
+        3207244456,
+        3207244458,
+        1051372202,
+        3188230280,
+        3198855848,
+        3211718382,
+        1060879291,
+        3207244458,
+        1040746640
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "finite_mid",
+      "original_f64_quaternion_wxyz_bits_hex": "fca9f1d24d62403f2d431cebe2362abf613255302aa9333fc7bab88d06f0463f",
+      "original_f64_quaternion_wxyz_decimal": [
+        0.0005,
+        -0.0002,
+        0.0003,
+        0.0007
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "a8aaaabe904971bf8052bc3caaaa2a3fd0a15fbed26f363fabaa2abfa578813e877e333f",
+      "original_matrix_9_f32_bits_hex": "a8aaaabe904971bf8052bc3caaaa2a3fd0a15fbed26f363fabaa2abfa578813e877e333f",
+      "original_matrix_9_f32_u32_words": [
+        3198855848,
+        3211872656,
+        1018974848,
+        1059760810,
+        3193938384,
+        1060532178,
+        3207244459,
+        1048672421,
+        1060339335
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "rounding_mix",
+      "original_f64_quaternion_wxyz_bits_hex": "59f64637dd9abf3fb8e91b3cdd9aefbf908b46aa852e203fe0f09c762f1bd4bf",
+      "original_f64_quaternion_wxyz_decimal": [
+        0.1234567890123456,
+        -0.9876543210987654,
+        0.00012345678,
+        -0.3141592653589793
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "4b9d513f595e913d8bd5113f134992bd30d678bf1427653ee1d1113f684c65be7c734abf",
+      "original_matrix_9_f32_bits_hex": "4b9d513f595e913d8bd5113f134992bd30d678bf1427653ee1d1113f684c65be7c734abf",
+      "original_matrix_9_f32_u32_words": [
+        1062313291,
+        1032937049,
+        1058133387,
+        3180480787,
+        3212367408,
+        1046816532,
+        1058132449,
+        3194309736,
+        3209327484
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    },
+    {
+      "name": "all_negative",
+      "original_f64_quaternion_wxyz_bits_hex": "000000000000f0bf000000000000008000000000000000000000000000000080",
+      "original_f64_quaternion_wxyz_decimal": [
+        -1,
+        0,
+        0,
+        0
+      ],
+      "original_native_record_index": 0,
+      "original_native_record_count": 1,
+      "original_native_capacity": 1,
+      "original_before_all_poses_hex": "6767676768687867696989676a6a9a676b6bab676c6cbc676d6dcd676e6ede676f6fef67",
+      "original_after_all_poses_hex": "0000803f0000008000000000000000000000803f0000008000000000000000000000803f",
+      "original_matrix_9_f32_bits_hex": "0000803f0000008000000000000000000000803f0000008000000000000000000000803f",
+      "original_matrix_9_f32_u32_words": [
+        1065353216,
+        2147483648,
+        0,
+        0,
+        1065353216,
+        2147483648,
+        0,
+        0,
+        1065353216
+      ],
+      "original_wrote_only_target_index": true,
+      "original_rosette_vector_pointers_preserved": true
+    }
+  ],
+  "actual_ceres_solver_executed": false,
+  "real_capture_image_pose_order_verified": false,
+  "source": "Original ARM64 code with bounded synthetic quaternion inputs and host substitutes for memory allocation"
+}
