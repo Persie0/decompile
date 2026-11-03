@@ -60,4 +60,14 @@ Private source checkouts use
 - Original exact wrapper reference scan: [Playground #41739681212](https://github.com/Persie0/Playground/actions/runs/41739681212).
 - Original predecessor disassembly: [Playground #41739867277](https://github.com/Persie0/Playground/actions/runs/41739867277).
 
-The latest native input-probe run is separately recorded after execution.
+- Original eight-case ARM64 seed input oracle: [Playground #41740140827](https://github.com/Persie0/Playground/actions/runs/41740140827), **passed**.
+
+The exact native output `w0` words are `[4321, 0, 1, 4321,
+4294967295, 0, 2309737967, 0]` for the eight declared inputs.
+
+The entry at `0x2d70a4` has direct `BL` callers at `0x2d41d8`
+and `0x2d4e3c`. Their **runtime** arguments and normal-capture
+reachability remain next steps; an original import wrapper's existence
+alone does not justify changing the production RNG.
+
+Companion Rust port: [PhotosphereCleanroom PR #122](https://github.com/Persie0/PhotosphereCleanroom/pull/122).
