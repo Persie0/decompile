@@ -1,0 +1,48 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_arm64_source": "https://github.com/Persie0/Playground/actions/runs/41569375115",
+  "original_blender_native_trace": "research/photosphere/checkpoint209/native-canvas-output-trace.json",
+  "original_blender_native_writeup": "research/photosphere/checkpoint209/native-canvas-output-findings.md",
+  "arm64_original_instructions": {
+    "0x322240": "str x0, [sp, #0x48]",
+    "0x322250": "cmp x23, #3",
+    "0x322258": "ldr x19, [sp, #0x48]",
+    "0x322278": "mov x0, x19",
+    "0x32227c": "mov w1, w23",
+    "0x322280": "ldr x8, [x8, #0x70]",
+    "0x322284": "blr x8",
+    "0x323be4": "ldr x8, [x0]",
+    "0x323bec": "mov w1, w2",
+    "0x323bf4": "mov x24, x0",
+    "0x323bf8": "ldr x8, [x8, #0x70]",
+    "0x323bfc": "blr x8"
+  },
+  "source_native_blender_vptr": "0x40cff8",
+  "source_native_blender_slot_0x70": "0x321c74",
+  "source_native_channel_offsets": [
+    0,
+    1,
+    1
+  ],
+  "source_native_blender_calls": [
+    {
+      "caller": "0x328ec0",
+      "branch_pc": "0x328ef0",
+      "target": "0x322208"
+    },
+    {
+      "caller": "0x32114c",
+      "branch_pc": "0x32146c",
+      "target": "0x323bc4"
+    }
+  ],
+  "estimator_vptr": "0x3fdca0",
+  "estimator_slot_0x70": "0x11ef24",
+  "conclusions": {
+    "two_blender_receiver_paths_identified": true,
+    "normal_blender_dispatch_is_not_estimator_eligibility": true,
+    "unproven_candidate": "0xf1ebc",
+    "claim_for_all_possible_receivers": false,
+    "original_whole_session_eligibility_caller_proven": false
+  }
+}
