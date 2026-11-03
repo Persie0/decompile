@@ -1,0 +1,62 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_executable_section_scan": "https://github.com/Persie0/Playground/actions/runs/41562370692",
+  "scan_method": "Capstone original ELF SHF_EXECINSTR sections, skipdata enabled; same-register BLR/BR within 16 instructions and at most 0x40 bytes of displacement load",
+  "positive_control": {
+    "ldr_pc": "0x11e414",
+    "blr_pc": "0x11e418",
+    "original_vtable_displacement": "0x20",
+    "detected": true
+  },
+  "displacement_scan": {
+    "0x20": {
+      "loads": 1383,
+      "candidate_indirect_calls": 256
+    },
+    "0x30": {
+      "loads": 872,
+      "candidate_indirect_calls": 160
+    },
+    "0x70": {
+      "loads": 222,
+      "candidate_indirect_calls": 39
+    }
+  },
+  "representative_original_plus_0x70_candidate_pairs": [
+    [
+      "0x10f8ac",
+      "0x10f8b0"
+    ],
+    [
+      "0x11b8f4",
+      "0x11b8f8"
+    ],
+    [
+      "0x11b950",
+      "0x11b954"
+    ],
+    [
+      "0x11ba24",
+      "0x11ba28"
+    ],
+    [
+      "0x11bed0",
+      "0x11bed4"
+    ],
+    [
+      "0x11d6f4",
+      "0x11d6f8"
+    ],
+    [
+      "0x31e104",
+      "0x31e108"
+    ]
+  ],
+  "original_estimator_vptr": "0x3fdca0",
+  "estimator_eligibility_method_offset": "0x70",
+  "original_estimator_eligibility_native_method": "0x11ef24",
+  "original_estimator_eligibility_indirect_callsite_identified": false,
+  "candidate_matches_may_belong_to_other_cpp_classes": true,
+  "previous_pt_load_scan_zero_was_incomplete": true,
+  "session_stage_image_selection_unproven": true
+}
