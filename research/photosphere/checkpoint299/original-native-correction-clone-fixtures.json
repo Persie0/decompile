@@ -4,7 +4,7 @@
   "original_constructor": "0x331344",
   "original_linear_clone": "0x3315f8",
   "source_correction_objects_injected_manually_not_created_by_GCam": true,
-  "original_device_nonnul_correction_producer_identified": false,
+  "original_device_nonnull_correction_producer_identified": false,
   "original_camera_methods_executed": true,
   "original_tanf_is_host_f32_proxy": true,
   "cases": [
