@@ -109,7 +109,7 @@ def main():
     for pc, expected in body_pins.items():
         ins = list(dec.disasm(raw[pc:pc+4], pc))
         assert len(ins) == 1
-        actual = ins[0].mnemonic + " " + ins[0].op_str
+        actual = (ins[0].mnemonic + " " + ins[0].op_str).strip()
         assert actual == expected, (hex(pc), actual, expected)
     method = []
     for i in dec.disasm(raw[post_update:post_update+0x240], post_update):
