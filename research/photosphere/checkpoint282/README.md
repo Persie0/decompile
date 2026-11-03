@@ -27,4 +27,10 @@ python3 research/photosphere/checkpoint282/native_original_component_vptr_dispat
 
 Do not wire the Rust helper into `solve_alignment_from_edges` without proving the actual original caller and its purpose. Real Android RNG, device camera calibration/correction, seams and output pixels remain unverified.
 
-_Status: native ELF vtable dispatch CI pending._
+## Verified native result
+
+[Public Playground original native vtable run #41561982822](https://github.com/Persie0/Playground/actions/runs/41561982822) **passed**. With the actual ARM64 ELF relocations applied, the host loaded the real original estimator virtual function pointer from `0x3fdca0+0x70 = 0x3fdd10` and verified it resolves to `0x11ef24`. The independently loaded removal slot `0x3fdca0+0x30 = 0x3fdcd0` resolved to `0x11e3e4`.
+
+All four previous native graph cases passed with the method address obtained through the original C++ vptr: `[1,1]`, `[1,1,0]`, `[1,1,1,1]`, `[1,1,1]`. The original component cache had 1, 2, 2 and 3 records respectively, and was reused across each graph's image-index queries.
+
+The fixture `native-original-vtable-invocation-compact.json` preserves actual original run provenance and the limited ABI claim. **This does not resolve the real production caller:** the emulator harness initiates the native function after reading the genuine virtual-table entry; it does not execute GCam's (as yet unknown) original callsite.
