@@ -1,0 +1,101 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_arm64_reference_run": "https://github.com/Persie0/Playground/actions/runs/41562370692",
+  "verified_abi_triage_run": "https://github.com/Persie0/Playground/actions/runs/41568650097",
+  "original_estimator_object_vptr": "0x3fdca0",
+  "original_eligibility_virtual_method_slot_offset": "0x70",
+  "original_eligibility_function": "0x11ef24",
+  "all_original_candidate_loads": 39,
+  "heuristic_categories": {
+    "integer_w1_possible_index": [
+      "0xf1ebc",
+      "0x11b950",
+      "0x11bed0",
+      "0x322280",
+      "0x323bf8",
+      "0x344ee4",
+      "0x3450a8"
+    ],
+    "pointer_like_x1": [
+      "0x11b8f4",
+      "0x11ba24",
+      "0x11d6f4",
+      "0x316bcc",
+      "0x316cd4",
+      "0x31c208",
+      "0x31e104",
+      "0x31edd4",
+      "0x333f00",
+      "0x334004",
+      "0x337694",
+      "0x3381f8",
+      "0x344480",
+      "0x349aa4",
+      "0x349adc"
+    ],
+    "no_recent_explicit_w1_or_x1_write": [
+      "0xee410",
+      "0xeeff0",
+      "0x10f8ac",
+      "0x10f8c0",
+      "0x1124cc",
+      "0x17cc24",
+      "0x23b15c",
+      "0x333ee8",
+      "0x333fec",
+      "0x334584",
+      "0x3345c8",
+      "0x33af94",
+      "0x33f8c4",
+      "0x349b40",
+      "0x3fbdb4"
+    ],
+    "indirect_branch_target_x1": [
+      "0xefd24",
+      "0x10fc38"
+    ]
+  },
+  "positive_examples": [
+    {
+      "load": "0x322280",
+      "call": "0x322284",
+      "arg1_setter": "mov w1, w23"
+    },
+    {
+      "load": "0x323bf8",
+      "call": "0x323bfc",
+      "arg1_setter": "mov w1, w2"
+    },
+    {
+      "load": "0x11b950",
+      "call": "0x11b954",
+      "arg1_setter": "ldp w2, w1, [sp,#0x4c]"
+    }
+  ],
+  "negative_clues": [
+    {
+      "load": "0x11b8f4",
+      "call": "0x11b8f8",
+      "arg1_setter": "add x1, sp, #8",
+      "result": "pointer-like x1"
+    },
+    {
+      "load": "0x11d6f4",
+      "call": "0x11d6f8",
+      "arg1_setter": "sub x1, x8, #0x18",
+      "result": "pointer-like x1"
+    },
+    {
+      "load": "0xefd24",
+      "call": "0xefd2c",
+      "result": "x1 contains indirect branch target"
+    },
+    {
+      "load": "0x17cc24",
+      "result": "apparent mov w1 is prior function; ret barrier prevents false classification"
+    }
+  ],
+  "original_full_elf_receiver_vptr_match_checked": false,
+  "original_real_eligibility_session_caller_identified": false,
+  "user_app_runtime_changed": false
+}
