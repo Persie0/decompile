@@ -1,0 +1,37 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_public_run": "https://github.com/Persie0/Playground/actions/runs/41582039198",
+  "original_run_artifact": "checkpoint291-original-estimator-child-and-rosette",
+  "source_verified_dispatch": {
+    "0x11d590": "mov x20, x0",
+    "0x11d6e4": "ldr x0, [x20, #0x70]",
+    "0x11d6f0": "sub x1, x8, #0x18",
+    "0x11d6f4": "ldr x8, [x9, #0x70]",
+    "0x11d6f8": "blr x8"
+  },
+  "original_vtable_relocations": {
+    "0x3fdcf0": "0x11eef4",
+    "0x3fdd10": "0x11ef24",
+    "0x40dc70": "0x3450dc",
+    "0x40dc80": "0x3454ec"
+  },
+  "native_rosette_method": {
+    "0x3454ec": "add x8, x0, #0x10",
+    "0x3454f0": "cmp x8, x1",
+    "0x3454f4": "b.eq #0x345508",
+    "0x3454f8": "ldp x8, x2, [x0, #0x10]",
+    "0x3454fc": "mov x0, x1",
+    "0x345500": "mov x1, x8",
+    "0x345504": "b #0x124510",
+    "0x345508": "ret"
+  },
+  "excluded_on_original_verified_paths_or_instruction_form": [
+    "0x11d6f4",
+    "0xeeff0",
+    "0x349b40"
+  ],
+  "remaining_heuristic_plus70_patterns": 23,
+  "original_eligibility_session_caller_proven": false,
+  "original_helper_0x124510_semantics_executed": false,
+  "rust_runtime_changed": false
+}
