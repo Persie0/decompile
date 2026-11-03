@@ -1,0 +1,57 @@
+{
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "public_gcam_pinned_disassembly_run": "https://github.com/Persie0/Playground/actions/runs/41572269337",
+  "original_standard_rosette_vptr": "0x40dc10",
+  "original_rosette_virtual_method_slots": [
+    {
+      "vtable_offset": "+0x48",
+      "original_target": "0x344d54",
+      "contains_indirect_camera_resize_pc": "0x344ee4"
+    },
+    {
+      "vtable_offset": "+0x50",
+      "original_target": "0x344f18",
+      "contains_indirect_camera_resize_pc": "0x3450a8"
+    },
+    {
+      "vtable_offset": "+0x60",
+      "original_target": "0x3450dc",
+      "meaning": "per-image camera clone append per earlier original research"
+    }
+  ],
+  "original_first_rosette_method_camera_pointer_provenance": [
+    "0x344eb8 ldr x8,[x20,#0x28]",
+    "0x344ec0 ldr x20,[x8,x23,lsl #3]",
+    "0x344edc mov x0,x20",
+    "0x344ed8 mov w1,w0",
+    "0x344ee0 mov w2,w22",
+    "0x344ee4 ldr x8,[x8,#0x70]",
+    "0x344ee8 blr x8"
+  ],
+  "original_second_rosette_method_camera_pointer_provenance": [
+    "0x34507c ldr x8,[x20,#0x28]",
+    "0x345084 ldr x20,[x8,x23,lsl #3]",
+    "0x3450a0 mov x0,x20",
+    "0x34509c mov w1,w0",
+    "0x3450a4 mov w2,w22",
+    "0x3450a8 ldr x8,[x8,#0x70]",
+    "0x3450ac blr x8"
+  ],
+  "original_rosette_plus0x28_is_native_camera_pointer_vector": true,
+  "original_standard_linear_camera_vptr": "0x40d540",
+  "original_linear_camera_resize_method_at_plus0x70": "0x3317bc",
+  "original_estimator_vptr": "0x3fdca0",
+  "original_estimator_component_method_at_plus0x70": "0x11ef24",
+  "normal_native_linear_camera_rosette_call_344ee4_is_not_estimator_eligibility": true,
+  "normal_native_linear_camera_rosette_call_3450a8_is_not_estimator_eligibility": true,
+  "third_candidate_0xf1ebc": {
+    "source": "0xf1ea8 virtual +0x10 returns clone at x0",
+    "native_two_dimensions": "0xf1eb8 ldp w1,w2,[x8,#8]",
+    "camera_like_plus0x70": "0xf1ebc ldr x8,[x9,#0x70]; 0xf1ec0 blr x8",
+    "subsequent_width_call": "0xf1ed0 ldr x8,[x8,#0x68]; 0xf1ed4 blr x8",
+    "receiver_vptr_proven": false,
+    "excluded_from_eligibility": false
+  },
+  "exact_original_rosette_whole_callers_not_executed_in_this_checkpoint": true,
+  "actual_component_eligibility_session_caller_identified": false
+}
