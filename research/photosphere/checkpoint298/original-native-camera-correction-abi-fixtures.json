@@ -1,0 +1,583 @@
+{
+  "checkpoint": 298,
+  "original_elf_sha256": "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1",
+  "original_linear_camera_vptr": "0x40d540",
+  "original_linear_project_entry": "0x331b54",
+  "original_linear_unproject_entry": "0x331c38",
+  "original_correction_virtual_project_slot": "+0x20",
+  "original_correction_virtual_unproject_slot": "+0x28",
+  "synthetic_correction_call_stubs": true,
+  "real_nonnull_correction_object_type_identified": false,
+  "true_original_device_lens_correction_output_executed": false,
+  "native_lens_parent_and_camera_methods_executed": true,
+  "native_camera_constructor_tanf_is_host_f32_proxy": true,
+  "cases": [
+    {
+      "name": "project_null_no_correction",
+      "method": "project",
+      "source_input_f32_bits": [
+        1041865114,
+        3184315597,
+        3212836864
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": false,
+      "controlled_callback_behavior": "identity",
+      "controlled_callback_success": null,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        1148833195,
+        1144465692
+      ],
+      "controlled_virtual_calls": [],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "project_correction_identity",
+      "method": "project",
+      "source_input_f32_bits": [
+        1041865114,
+        3184315597,
+        3212836864
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "identity",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        1148833195,
+        1144465692
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "project",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1148833195,
+            1144465692
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1148833195,
+            1144465692
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "project_correction_offset",
+      "method": "project",
+      "source_input_f32_bits": [
+        1048576000,
+        3175926989,
+        3212836864
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "offset",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        1150317412,
+        1143258254
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "project",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1150126948,
+            1143374990
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1150317412,
+            1143258254
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "project_correction_false",
+      "method": "project",
+      "source_input_f32_bits": [
+        1048576000,
+        3175926989,
+        3212836864
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "offset",
+      "controlled_callback_success": false,
+      "original_arm64_return_success": false,
+      "original_arm64_return_output_bits": [
+        1150126948,
+        1143374990
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "project",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1150126948,
+            1143374990
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1150317412,
+            1143258254
+          ],
+          "returned_success": false,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "project_correction_outside",
+      "method": "project",
+      "source_input_f32_bits": [
+        1048576000,
+        3175926989,
+        3212836864
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "outside",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": false,
+      "original_arm64_return_output_bits": [
+        1157234688,
+        1152319488
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "project",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1150126948,
+            1143374990
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1157234688,
+            1152319488
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "project_correction_positive_z_skipped",
+      "method": "project",
+      "source_input_f32_bits": [
+        1041865114,
+        3184315597,
+        1065353216
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "offset",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": false,
+      "original_arm64_return_output_bits": [
+        1142288981,
+        1139355079
+      ],
+      "controlled_virtual_calls": [],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "project_correction_zero_center",
+      "method": "project",
+      "source_input_f32_bits": [
+        0,
+        0,
+        3212836864
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "signed_zero",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        2147483648,
+        0
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "project",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1145561088,
+            1142284288
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            2147483648,
+            0
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "unproject_null_no_correction",
+      "method": "unproject",
+      "source_input_f32_bits": [
+        1125531648,
+        1138843648
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": false,
+      "controlled_callback_behavior": "identity",
+      "controlled_callback_success": null,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        3204033388,
+        1038405320,
+        3212836864
+      ],
+      "controlled_virtual_calls": [],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "unproject_correction_identity",
+      "method": "unproject",
+      "source_input_f32_bits": [
+        1125531648,
+        1138843648
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "identity",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        3204033388,
+        1038405320,
+        3212836864
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "unproject",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1125531648,
+            1138843648
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1125531648,
+            1138843648
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "unproject_correction_offset",
+      "method": "unproject",
+      "source_input_f32_bits": [
+        1125531648,
+        1138843648
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "offset",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        3203239527,
+        1040144252,
+        3212836864
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "unproject",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1125531648,
+            1138843648
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1127596032,
+            1138278400
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "unproject_correction_false",
+      "method": "unproject",
+      "source_input_f32_bits": [
+        1125531648,
+        1138843648
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "offset",
+      "controlled_callback_success": false,
+      "original_arm64_return_success": false,
+      "original_arm64_return_output_bits": [
+        2711790500,
+        2981278644,
+        3250766788
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "unproject",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            1125531648,
+            1138843648
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            1127596032,
+            1138278400
+          ],
+          "returned_success": false,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    },
+    {
+      "name": "unproject_correction_signed_zero",
+      "method": "unproject",
+      "source_input_f32_bits": [
+        0,
+        0
+      ],
+      "camera_original_before_optional_hook_raw_56_hex": "40d540000000000063828a3f8e6da6448e6da644d8e3443ad8e3443a00e0474400e0154440060000b0040000000000000000000000000000",
+      "camera_original_intrinsic_f32_i32_words": [
+        1066041955,
+        1151757710,
+        1151757710,
+        977593304,
+        977593304,
+        1145561088,
+        1142284288,
+        1600,
+        1200
+      ],
+      "correction_installed_in_controlled_VM": true,
+      "controlled_callback_behavior": "signed_zero",
+      "controlled_callback_success": true,
+      "original_arm64_return_success": true,
+      "original_arm64_return_output_bits": [
+        3206134116,
+        1055295944,
+        3212836864
+      ],
+      "controlled_virtual_calls": [
+        {
+          "kind": "unproject",
+          "receiver_is_installed_correction": true,
+          "input_f32_bits": [
+            0,
+            0
+          ],
+          "output_words_before_call": [
+            0,
+            0
+          ],
+          "output_f32_bits_supplied": [
+            2147483648,
+            0
+          ],
+          "returned_success": true,
+          "input_output_alias": false
+        }
+      ],
+      "native_camera_mem_unchanged": true,
+      "source_buffer_unchanged": true,
+      "correction_is_synthetic_not_a_real_GCam_calibration": true
+    }
+  ]
+}
