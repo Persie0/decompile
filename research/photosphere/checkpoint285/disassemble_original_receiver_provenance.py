@@ -51,6 +51,10 @@ def main():
     # Original two session candidate sequences observed in prior
     # checkpoint283: x0 comes from a virtual return at 11b940, versus
     # x0 from field +0x58 at 11bec0.
+    assert indexed["0x11be4c"]=="mov x20, x0"
+    assert indexed["0x11bed8"]=="ldr x0, [x20, #0x48]"
+    assert indexed["0x11b918"]=="ldr x0, [x21, #0x48]"
+    assert indexed["0x11b948"]=="mov x25, x0"
     assert indexed["0x11b940"]=="blr x8",indexed.get("0x11b940")
     assert indexed["0x11bed0"].startswith("ldr x8, [x9, #0x70]")
     assert indexed["0x11bec0"]=="ldr x0, [x20, #0x58]"
@@ -63,15 +67,22 @@ def main():
         "two_session_nearby_candidates":{
             "0x11b950":{
                 "original_indirect_blr":"0x11b954",
+                "original_estimator_field_load":"0x11b918: ldr x0, [x21,#0x48]",
+                "intervening_native_virtual_call":"0x11b940: blr x8",
                 "original_receiver_x0_most_recent_source":"return of native virtual BLR at 0x11b940",
+                "direct_estimator_field_load_into_receiver":False,
                 "is_estimator_receiver_proven":False
             },
             "0x11bed0":{
                 "original_indirect_blr":"0x11bed4",
                 "original_receiver_x0_load_pc":"0x11bec0",
                 "original_receiver_x0_field_displacement_hex":"0x58",
+                "original_session_function_entry":"0x11be38",
+                "original_x20_session_receiver_setup":"0x11be4c: mov x20,x0",
+                "original_separate_estimator_field_load":"0x11bed8: ldr x0,[x20,#0x48]",
                 "original_session_estimator_known_field_displacement_hex":"0x48",
-                "x20_is_session_receiver_proven":False
+                "receiver_is_direct_estimator_field_load":False,
+                "actual_receiver_vptr_unverified":True
             }
         },
         "actual_original_call_target_proven":False,
