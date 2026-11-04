@@ -74,7 +74,7 @@ def run_case(elf,case):
     vm.mem_map(0x250000,0x2000)
     vm.mem_map(EXIT,0x1000)
     vm.mem_write(EXIT,bytes.fromhex("c0035fd6"))
-    vm.mem_map(0x300000,0x20000)
+    vm.mem_map(0x500000,0x20000)
 
     source_vec,dest_vec=0x210000,0x210080
     heap_next=0
@@ -88,7 +88,7 @@ def run_case(elf,case):
         nonlocal heap_next
         assert byte_count>0 and byte_count<=1024,(name,kind,byte_count)
         assert heap_next<32,(name,heap_next)
-        ptr=0x300000+heap_next*0x1000
+        ptr=0x500000+heap_next*0x1000
         heap_next+=1
         allocations[ptr]={"size":byte_count,"kind":kind,"freed":False}
         return ptr
