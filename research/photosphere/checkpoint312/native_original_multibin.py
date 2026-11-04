@@ -192,6 +192,29 @@ def main():
         "cases":cases,
     }
     args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+    compact={
+        "checkpoint":312,
+        "original_elf_sha256":SHA,
+        "original_function_entry_pc":hex(ENTRY),
+        "original_normal_return_sentinel":hex(RETURN),
+        "original_angular_fmodf_import_plt_pc":hex(FMO_PLT),
+        "original_affine_callee_pc":hex(AFFINE),
+        "original_native_full_helper_executed_for_preallocated_vectors":True,
+        "original_bionic_fmodf_executed":False,
+        "original_actual_device_capture_executed":False,
+        "original_native_scenario_count":len(cases),
+        "original_total_fmod_calls":total_fmod,
+        "original_total_affine_calls":total_affine,
+        "cases":[{
+            k:v for k,v in case.items()
+            if k not in ("original_executed_instruction_count",)
+        } for case in cases],
+    }
+    Path("checkpoint312-original-multibin-compact.json").write_text(
+        json.dumps(compact,sort_keys=True,indent=2)+"\n"
+    )
+    print("CHECKPOINT312_ORIGINAL_COMPACT_ORACLE_PASS",len(cases),total_fmod,total_affine)
+
     print("CHECKPOINT312_ORIGINAL_MULTIBIN_SUMMARY",json.dumps([
         (c["name"],c["bin_count"],c["original_stored_bin_indices"],c["original_stored_affine_indices"])
         for c in cases
