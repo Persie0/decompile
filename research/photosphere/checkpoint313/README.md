@@ -53,6 +53,12 @@ the test-only PLT RET stub supplies a value computed from the
 source** rather than an arbitrary synthetic remainder. The result
 contains both original native bin and mapped-index vectors.
 
+In the 12 synthetic native scenarios, using **AOSP-source-derived**
+remainder values produces **52 fmodf calls but only one qualifying
+affine lookup**; the checkpoint312 synthetic injection intentionally
+selected values yielding 30 affine lookups. These corpora serve
+different purposes and must not be compared as capture-quality scores.
+
 The same 12 original preallocated-vector scenarios are reused,
 covering empty input, multiple bins, phase wrap-around and
 strict tolerance boundaries. Each original pre-import f32 dividend,
