@@ -169,7 +169,7 @@ def main():
         } for x in cases],
     }
     Path("checkpoint307-native-multidraw-compact.json").write_text(
-        json.dumps(compact,indent=2,sort_keys=True)+"\\n"
+        json.dumps(compact,indent=2,sort_keys=True)+"\n"
     )
     print("CHECKPOINT307_ORIGINAL_COMPACT_WRITTEN",len(compact["cases"]),compact["original_executed_draw_total"])
     print("CHECKPOINT307_NATIVE_MULTI_DRAW_SUMMARY",json.dumps([
