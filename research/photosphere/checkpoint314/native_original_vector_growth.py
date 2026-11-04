@@ -171,14 +171,9 @@ def run_case(elf,case):
             observed["accepted_bins"].append(int(uc.reg_read(UC_ARM64_REG_W23)))
         elif pc==0x3146b4:
             observed["mapped_values"].append(int(uc.reg_read(UC_ARM64_REG_W0)))
-        elif pc in (0x314750,0x314804):
-            # The native growth branch has just completed allocation,
-            # payload store and optional memcpy. Read the vector
-            # triple AFTER the original store at 0x314750/0x314804
-            # in the following instruction to record exact capacity.
-            pass
-        elif pc in (0x314754,0x314808):
-            which="mapped" if pc==0x314754 else "bin"
+        # Observe AFTER the original begin/end and capacity header stores.
+        elif pc in (0x31476c,0x31480c):
+            which="mapped" if pc==0x31476c else "bin"
             vec=dest_vec if which=="mapped" else source_vec
             growth_events.append({"which":which,"original_pc":hex(pc),
                                   "vector":vector_snapshot(vec)})
@@ -207,6 +202,7 @@ def run_case(elf,case):
         "bin_count":n,
         "initial_vector_capacity":initial_capacity,
         "initial_vector_length":filled,
+        "tolerance_f32_bits":f32_bits(tolerance),
         "original_synthetic_fmodf_return_f32_bits":[f32_bits(x) for x in rems],
         "original_fmod_calls":len(observed["fmod_bins"]),
         "original_accepted_bins":out_bin,
