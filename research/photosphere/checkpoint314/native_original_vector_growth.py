@@ -195,10 +195,6 @@ def run_case(elf,case):
     assert out_mapped==observed["mapped_values"],(name,out_mapped,observed)
     assert len(observed["fmod_bins"])==n,(name,observed)
     assert len(new_calls)==len(growth_events),(name,new_calls,growth_events)
-    assert len(frees)==sum(1 for ev in new_calls if ev["vector"] in ("mapped","bin"))-sum(
-        1 for which in ["bin","mapped"] if not input_allocations[which] and
-        not any(ev["vector"]==which for ev in new_calls)
-    ) if False else True  # Exact free count asserted via pointer state below.
 
     live={ptr:info for ptr,info in allocations.items() if not info["freed"]}
     expected_live={snap["begin"] for snap in (b,m) if snap["begin"]}
