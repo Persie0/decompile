@@ -25,6 +25,16 @@ the unconditional tail at `0x2d80d8`, so a plain
 direct-`BL` scanner would miss its use. This is a static
 single-library inventory, not the entire app process.
 
+The newly resolved original `0x31394c` `rand()` shuffle call
+belongs to unwind FDE owner **`0x31367c`**, distinct from native
+robust RANSAC owner **`0x30f860`**. Both have an original direct-call
+ancestry intersecting at **`0x303cf8`**, an RTTI-backed
+`cityblock::portable::LineAlignerImpl` method (checkpoint304).
+Therefore even within `liblightcycle.so` a single high-level
+alignment path can have more than just the two RANSAC draws per
+attempt. Static ancestry **does not** prove this shuffle executes,
+its order, or the real Bionic state for an individual capture.
+
 ## Actually executed original ARM64 retry exhaustion
 
 `native_original_ransac_retry.py` reuses the checkpoint271 original
