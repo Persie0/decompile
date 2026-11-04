@@ -68,3 +68,15 @@ Bionic state and output pixel parity remain unresolved.
 Follow original incoming `0x17d724`/`0x1ad7f4`/JNI ownership and
 original capture's actual `rand` call ordering. Do not infer reachability
 from shared low-level numeric routines alone.
+
+## Optional device observation (not yet run on a phone)
+
+`device-rng-entry-trace.frida.js` hooks only four original native
+function entries: the mode-2 wrapper, its constructor, the seed entry
+just before imported `srand()`, and the original RANSAC entry/return.
+It emits bounded numeric input words, call origins and thread IDs,
+**never JPEG/image buffers or location**, and never invokes or mutates
+the RNG. It does not instrument libc `rand()` draws, so it cannot
+reconstruct Bionic's process-global stream. The Frida observer itself
+can perturb scheduling. JavaScript syntax is checked via public CI,
+but no device behavior is claimed until a captured trace exists.
