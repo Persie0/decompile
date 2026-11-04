@@ -74,7 +74,22 @@ def main():
         got=(instr[0].mnemonic,instr[0].op_str)
         assert got==expected,(hex(pc),got,expected)
     imports_at={hex(k):imports.get(k) for k in [0x3f19f4,0x3f1a98,0x3fbb60,0x3fbf70]}
-    assert all(imports_at.values()),imports_at
+    assert imports_at["0x3fbb60"]=="memcpy",imports_at
+    assert imports_at["0x3fbf70"]=="fmodf",imports_at
+    # 0x3f19f4 and 0x3f1a98 are original local helper targets;
+    # unlike memcpy/fmodf, they are NOT entries in .rela.plt.
+    assert imports_at["0x3f19f4"] is None,imports_at
+    assert imports_at["0x3f1a98"] is None,imports_at
+    assert (0x3f19f4 < int(elf.get_section_by_name(".text")["sh_addr"])+int(elf.get_section_by_name(".text")["sh_size"]))
+    for name,lo,hi in [
+        ("local_allocate_helper",0x3f19f4,0x3f1a30),
+        ("local_release_helper",0x3f1a98,0x3f1acc),
+    ]:
+        print("CHECKPOINT314_LOCAL_HELPER_START",name)
+        for ins in cs.disasm(b[lo:hi],lo):
+            print(f"{ins.address:#010x} {ins.mnemonic:8} {ins.op_str}")
+        print("CHECKPOINT314_LOCAL_HELPER_END",name)
+
     # The final two original allocator calls must refer to the same PLT
     # endpoints on both independent vector-growth paths.
     result={
@@ -83,7 +98,8 @@ def main():
         "original_exact_opcode_pins":len(PINS),
         "original_unwind_fde_count":len(fdes),
         "original_loop_owner":["0x3145c8","0x3148b8"],
-        "original_plts":imports_at,
+        "original_callee_targets":imports_at,
+        "original_new_delete_are_local_elf_helpers_not_imported_plt":True,
         "original_mapped_growth_branch_pc":"0x3146d0",
         "original_bin_growth_branch_pc":"0x314784",
         "original_mapped_new_pc":"0x31471c",
