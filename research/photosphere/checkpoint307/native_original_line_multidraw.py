@@ -64,7 +64,8 @@ def main():
         # Imported libc rand PLT is stubbed ONLY to return a test word.
         # The original native BL at 0x31394c and all post-return code execute.
         vm.mem_write(0x3fbf30,bytes.fromhex('c0035fd6'))  # ret x30
-        vm.mem_write(PICK,b[PICK:AFTER_PICK])
+        # Include the original SUB count-1 and BL rand before the picker.
+        vm.mem_write(0x313948,b[0x313948:AFTER_PICK])
         vm.mem_write(COUNT_GATE,b[COUNT_GATE:0x3140C4])
         orig=[((0xa0000+i)<<32)|(0x10000+i) for i in range(n)]
         vm.mem_write(0x210000,struct.pack("<"+"Q"*n,*orig))
