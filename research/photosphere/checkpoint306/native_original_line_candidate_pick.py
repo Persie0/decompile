@@ -71,6 +71,7 @@ def main():
         vm.hook_add(UC_HOOK_CODE, lambda uc, pc, size, user: trace.append(pc))
         vm.emu_start(PICK_START, PICK_END, timeout=1_000_000, count=12)
         assert trace == selected_program_pcs, (label, trace)
+        pick_trace = trace.copy()  # The next independent emulation reuses this VM.
         assert vm.reg_read(UC_ARM64_REG_PC) == PICK_END
         index = rand_word % count
         selected = candidate_words[index]
@@ -99,7 +100,7 @@ def main():
             "original_candidate_u64_after_replace_last": actual,
             "original_selected_saved_to_sp_e8": selected,
             "original_next_candidate_count": count-1,
-            "original_pick_pcs": [hex(pc) for pc in trace],
+            "original_pick_pcs": [hex(pc) for pc in pick_trace],
             "original_count_gate_pcs": [hex(pc) for pc in trace_count],
             "original_next_pc": hex(COUNT_EXIT),
         })
