@@ -144,6 +144,34 @@ def main():
         "cases":cases,
     }
     a.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    compact={
+        "checkpoint":307,
+        "original_elf_sha256":SHA,
+        "original_pick_entry":hex(PICK),
+        "original_count_decrement_gate":hex(COUNT_GATE),
+        "original_count_loop_target":hex(NEXT_PICK),
+        "original_count_termination_target":hex(EXIT),
+        "original_executed_scenarios":len(cases),
+        "original_executed_draw_total":sum(len(x["original_executed_steps"]) for x in cases),
+        "intervening_line_validity_logic_executed":False,
+        "android_bionic_rand_executed":False,
+        "actual_capture_order_or_seed_observed":False,
+        "cases":[{
+            "name":x["name"],
+            "initial_candidates_u64":x["initial_candidates_u64"],
+            "injected_rand_words":x["injected_rand_words"],
+            "original_selected_indices":[r["selected_index"] for r in x["original_executed_steps"]],
+            "original_selected_words_u64":[r["selected_u64"] for r in x["original_executed_steps"]],
+            "original_active_candidate_words_after_each":[r["active_pool_after"] for r in x["original_executed_steps"]],
+            "original_count_after_each":[r["count_after"] for r in x["original_executed_steps"]],
+            "original_stop_at_one_gate_executed":x["last_candidate_count_gate_exit_pcs"] is not None,
+            "remaining_active_u64":x["remaining_active_u64"],
+        } for x in cases],
+    }
+    Path("checkpoint307-native-multidraw-compact.json").write_text(
+        json.dumps(compact,indent=2,sort_keys=True)+"\\n"
+    )
+    print("CHECKPOINT307_ORIGINAL_COMPACT_WRITTEN",len(compact["cases"]),compact["original_executed_draw_total"])
     print("CHECKPOINT307_NATIVE_MULTI_DRAW_SUMMARY",json.dumps([
         (x["name"],len(x["original_executed_steps"]),x["remaining_active_count"])
         for x in cases
