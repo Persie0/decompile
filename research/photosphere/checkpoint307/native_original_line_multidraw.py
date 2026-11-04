@@ -53,13 +53,17 @@ def main():
     )
     cases=[]
     assert len(STREAMS)==11
-    for label,n,draws in STREAMS:
+    for case_index,(label,n,draws) in enumerate(STREAMS):
         assert 2<=n<=100 and len(draws)<=n-1
         assert all(0<=v<=0x7fffffff for v in draws)
         vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
         vm.mem_map(0x313000,0x3000)
         vm.mem_map(0x210000,0x1000)
         vm.mem_map(0x220000,0x1000)
+        vm.mem_map(0x3fb000,0x1000)
+        # Imported libc rand PLT is stubbed ONLY to return a test word.
+        # The original native BL at 0x31394c and all post-return code execute.
+        vm.mem_write(0x3fbf30,bytes.fromhex('c0035fd6'))  # ret x30
         vm.mem_write(PICK,b[PICK:AFTER_PICK])
         vm.mem_write(COUNT_GATE,b[COUNT_GATE:0x3140C4])
         orig=[((0xa0000+i)<<32)|(0x10000+i) for i in range(n)]
@@ -110,13 +114,54 @@ def main():
                 "count_gate_executed_pcs":[hex(x) for x in gatepcs],
                 "next_pc":hex(NEXT_PICK),
             })
+        terminal=None
         if active==1:
-            vm.reg_write(UC_ARM64_REG_X27,active)
+            # Off-by-one boundary: original count=2 gate *decrements to 1*
+            # then unconditionally branches to 0x313948, followed by a
+            # further original BL rand at 0x31394c while count is ONE.
+            # Execute the original SUB+BL+7 pick instructions, with a
+            # synthetic rand() PLT stub returning the controlled W0.
+            terminal_rand_word=0x7fffffff if case_index%2==0 else 0
+            pre_terminal=list(struct.unpack("<"+"Q"*n,vm.mem_read(0x210000,n*8)))
+            vm.reg_write(UC_ARM64_REG_X27,1)
+            vm.reg_write(UC_ARM64_REG_X28,0)
+            vm.reg_write(UC_ARM64_REG_X19,0x210000)
+            def inject_import_rand(uc,pc,sz,ud):
+                if pc==0x3fbf30:
+                    uc.reg_write(UC_ARM64_REG_W0,terminal_rand_word)
+            vm.hook_add(UC_HOOK_CODE,inject_import_rand)
+            initial_trace_len=len(trace)
+            vm.emu_start(0x313948,AFTER_PICK,timeout=1_000_000,count=15)
+            terminal_trace=trace[initial_trace_len:]
+            assert terminal_trace==[0x313948,0x31394c,0x3fbf30]+list(range(PICK,AFTER_PICK,4)),(
+                label,terminal_trace
+            )
+            assert vm.reg_read(UC_ARM64_REG_X27)==1
+            assert vm.reg_read(UC_ARM64_REG_X28)==0
+            assert vm.reg_read(UC_ARM64_REG_X29)==pre_terminal[0]
+            assert struct.unpack("<Q",vm.mem_read(0x2200e8,8))[0]==pre_terminal[0]
+            assert list(struct.unpack("<"+"Q"*n,vm.mem_read(0x210000,n*8)))==pre_terminal
             count=len(trace)
             vm.emu_start(COUNT_GATE,EXIT,timeout=1_000_000,count=4)
             assert trace[count:]==[COUNT_GATE,COUNT_GATE+4]
+            assert vm.reg_read(UC_ARM64_REG_PC)==EXIT
             assert vm.reg_read(UC_ARM64_REG_X27)==1
             termination_pcs=[hex(x) for x in trace[count:]]
+            terminal={
+                "original_entry_pc":"0x313948",
+                "original_libc_rand_bl_pc":"0x31394c",
+                "libc_rand_result_test_injected":True,
+                "rand_w0":terminal_rand_word,
+                "original_selected_index":0,
+                "original_selected_u64":pre_terminal[0],
+                "original_full_array_before":pre_terminal,
+                "original_full_array_after":pre_terminal,
+                "original_active_count_before":1,
+                "original_active_count_after":1,
+                "original_pick_trace_pcs":[hex(x) for x in terminal_trace],
+                "original_count_one_exit_pcs":termination_pcs,
+                "original_exit_pc":hex(EXIT),
+            }
         else:
             termination_pcs=None
         cases.append({
@@ -127,6 +172,7 @@ def main():
             "remaining_active_count":active,
             "remaining_active_u64":list(struct.unpack("<"+"Q"*active,vm.mem_read(0x210000,active*8))),
             "last_candidate_count_gate_exit_pcs":termination_pcs,
+            "original_count_one_terminal_draw":terminal,
         })
     report={
         "checkpoint":307,
@@ -136,7 +182,6 @@ def main():
         "original_count_loop_target":hex(NEXT_PICK),
         "original_count_termination_target":hex(EXIT),
         "original_executed_scenarios":len(cases),
-        "original_executed_draw_total":sum(len(x["original_executed_steps"]) for x in cases),
         "original_arm64_fragment_reexecuted_per_draw":True,
         "intervening_line_validity_logic_executed":False,
         "android_bionic_rand_executed":False,
@@ -165,6 +210,7 @@ def main():
             "original_active_candidate_words_after_each":[r["active_pool_after"] for r in x["original_executed_steps"]],
             "original_count_after_each":[r["count_after"] for r in x["original_executed_steps"]],
             "original_stop_at_one_gate_executed":x["last_candidate_count_gate_exit_pcs"] is not None,
+            "original_count_one_terminal_draw":x["original_count_one_terminal_draw"],
             "remaining_active_u64":x["remaining_active_u64"],
         } for x in cases],
     }
@@ -172,6 +218,7 @@ def main():
         json.dumps(compact,indent=2,sort_keys=True)+"\n"
     )
     print("CHECKPOINT307_ORIGINAL_COMPACT_WRITTEN",len(compact["cases"]),compact["original_executed_draw_total"])
+    print("CHECKPOINT307_ORIGINAL_COUNT_ONE_TERMINAL_VERIFIED",sum(x["original_count_one_terminal_draw"] is not None for x in cases))
     print("CHECKPOINT307_NATIVE_MULTI_DRAW_SUMMARY",json.dumps([
         (x["name"],len(x["original_executed_steps"]),x["remaining_active_count"])
         for x in cases
