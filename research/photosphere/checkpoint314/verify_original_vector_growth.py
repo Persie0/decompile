@@ -61,6 +61,8 @@ def main():
     from elftools.dwarf.callframe import FDE
     with a.elf.open("rb") as f:
         elf=ELFFile(f)
+        text_section=elf.get_section_by_name(".text")
+        original_text_end=int(text_section["sh_addr"])+int(text_section["sh_size"])
         fdes=sorted((int(x["initial_location"]),int(x["initial_location"])+int(x["address_range"])) for x in elf.get_dwarf_info().EH_CFI_entries() if isinstance(x,FDE))
         assert (0x3145c8,0x3148b8) in fdes
         plt=elf.get_section_by_name(".plt")
@@ -80,7 +82,7 @@ def main():
     # unlike memcpy/fmodf, they are NOT entries in .rela.plt.
     assert imports_at["0x3f19f4"] is None,imports_at
     assert imports_at["0x3f1a98"] is None,imports_at
-    assert (0x3f19f4 < int(elf.get_section_by_name(".text")["sh_addr"])+int(elf.get_section_by_name(".text")["sh_size"]))
+    assert 0x3f19f4 < original_text_end
     for name,lo,hi in [
         ("local_allocate_helper",0x3f19f4,0x3f1a30),
         ("local_release_helper",0x3f1a98,0x3f1acc),
@@ -90,8 +92,8 @@ def main():
             print(f"{ins.address:#010x} {ins.mnemonic:8} {ins.op_str}")
         print("CHECKPOINT314_LOCAL_HELPER_END",name)
 
-    # The final two original allocator calls must refer to the same PLT
-    # endpoints on both independent vector-growth paths.
+    # Both original vector-growth paths call the same internal
+    # allocation/release helpers, and imported memcpy and fmodf.
     result={
         "checkpoint":314,
         "original_elf_sha256":SHA,
