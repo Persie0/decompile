@@ -9,8 +9,10 @@ The new checker `verify_original_ceres_rng_bridge.py` pins original
 instructions, 5 ELF vtable relocations and their original Itanium RTTI,
 `.eh_frame` FDE boundaries and **the full transitive direct-call graph**.
 The separate `native_original_ceres_schur_type.py` executes the
-**original three ARM64 instructions** at `0x1ba858/5c/60` for 12 input
-types; it does not execute the entire Ceres solve or invoke libc.
+**original three ARM64 classifier instructions** at `0x1ba858/5c/60`
+and the original `0x1adb7c..8c` preprocessor branch gate (including the
+original `BL` and `RET`) for 12 controlled solver-type words. Neither
+successor body nor the entire Ceres solve/libc is executed.
 
 ## Why the six-deep direct-call graph was not enough
 
@@ -86,3 +88,15 @@ Bionic's process-global draw stream including any interleaving. The
 existing read-only checkpoint303 device hook is a starting point;
 without those measurements, no production RNG switch or output-pixel
 parity assertion is justified.
+
+## Read-only physical-device observation plan
+
+`device-ceres-rng-trace.frida.js` optionally observes the exact original
+TrustRegionPreprocessor entry/return, its output effective solver-type
+words, entry into the conditional numeric helper, mode-2 config-nullness,
+actual seed entry and RANSAC entry/return on a real phone. The script
+must be syntax-checked before use and has **not** been executed against
+any phone. It emits no images, location, JPEG bytes or sensitive input
+buffers, does not hook libc draws, and never alters the RNG. Its own
+instrumentation can perturb timing. The original device and library hash
+must be verified separately before interpreting any logs.
