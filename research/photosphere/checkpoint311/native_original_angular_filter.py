@@ -68,7 +68,7 @@ def main():
         UC_ARM64_REG_X22,UC_ARM64_REG_W23,UC_ARM64_REG_W29,
         UC_ARM64_REG_S0,UC_ARM64_REG_S1,UC_ARM64_REG_S8,
         UC_ARM64_REG_S9,UC_ARM64_REG_S10,UC_ARM64_REG_S11,
-        UC_ARM64_REG_PC,
+        UC_ARM64_REG_PC, UC_ARM64_REG_Q10, UC_ARM64_REG_Q1,
     )
     expected_pc=[hex(pc) for pc in range(ENTRY,0x3146A4,4)]
     results=[]
@@ -88,6 +88,14 @@ def main():
         vm.reg_write(UC_ARM64_REG_S11,bits(0.5))
         vm.reg_write(UC_ARM64_REG_S9,bits(target))
         vm.reg_write(UC_ARM64_REG_S8,bits(tol))
+        if name=="exact_zero_tie":
+            print("CHECKPOINT311_DEBUG_INITIAL",repr((
+                vm.reg_read(UC_ARM64_REG_S10),
+                vm.reg_read(UC_ARM64_REG_Q10),
+                vm.reg_read(UC_ARM64_REG_S11),
+                vm.reg_read(UC_ARM64_REG_S9),
+                vm.reg_read(UC_ARM64_REG_S8),
+            )))
         seen=[]
         state={"calls":0}
         ended=[]
@@ -97,6 +105,14 @@ def main():
                 state["calls"]+=1
                 state["original_fmod_argument_bits"]=uc.reg_read(UC_ARM64_REG_S0)
                 state["original_fmod_modulus_bits"]=uc.reg_read(UC_ARM64_REG_S1)
+                if name=="exact_zero_tie":
+                    print("CHECKPOINT311_DEBUG_IMPORTED",repr((
+                        uc.reg_read(UC_ARM64_REG_S0),
+                        uc.reg_read(UC_ARM64_REG_S1),
+                        uc.reg_read(UC_ARM64_REG_Q1),
+                        uc.reg_read(UC_ARM64_REG_S10),
+                        uc.reg_read(UC_ARM64_REG_Q10),
+                    )))
                 uc.reg_write(UC_ARM64_REG_S0,bits(rem))
             elif pc==COMPARE_PC:
                 state["original_shortest_arc_bits"]=uc.reg_read(UC_ARM64_REG_S0)
