@@ -59,8 +59,17 @@ def run_case(elf,case):
         UC_ARM64_REG_W0, UC_ARM64_REG_W23,
         UC_ARM64_REG_S0, UC_ARM64_REG_S1,
     )
-    (name,n,rems,tolerance,initial_capacity,filled,prior_bin,prior_index)=case
-    assert n<=MAX_BINS and len(rems)==n and 0<=filled<=initial_capacity
+    if len(case)==8:
+        (name,n,rems,tolerance,initial_capacity,filled,prior_bin,prior_index)=case
+        mapped_capacity,mapped_filled=initial_capacity,filled
+    elif len(case)==10:
+        (name,n,rems,tolerance,initial_capacity,filled,prior_bin,prior_index,
+         mapped_capacity,mapped_filled)=case
+    else:
+        raise ValueError("expected original 8-field or asymmetric 10-field scenario")
+    assert n<=MAX_BINS and len(rems)==n
+    assert 0<=filled<=initial_capacity and 0<=mapped_filled<=mapped_capacity
+    assert max(initial_capacity,mapped_capacity)<=12
 
     vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
     vm.mem_map(0x313000,0x4000)
@@ -92,12 +101,15 @@ def run_case(elf,case):
         heap_next+=1
         allocations[ptr]={"size":byte_count,"kind":kind,"freed":False}
         return ptr
-    for vec,kind,val in [(source_vec,"bin",prior_bin),(dest_vec,"mapped",prior_index)]:
-        if initial_capacity:
-            ptr=allocate(initial_capacity*4,"initial_"+kind)
-            for i in range(filled):
+    for vec,kind,val,capacity,old_length in [
+        (source_vec,"bin",prior_bin,initial_capacity,filled),
+        (dest_vec,"mapped",prior_index,mapped_capacity,mapped_filled),
+    ]:
+        if capacity:
+            ptr=allocate(capacity*4,"initial_"+kind)
+            for i in range(old_length):
                 vm.mem_write(ptr+i*4,struct.pack("<i",val+i))
-            vm.mem_write(vec,struct.pack("<QQQ",ptr,ptr+filled*4,ptr+initial_capacity*4))
+            vm.mem_write(vec,struct.pack("<QQQ",ptr,ptr+old_length*4,ptr+capacity*4))
             input_allocations[kind]=ptr
         else:
             vm.mem_write(vec,b"\0"*24)
@@ -197,7 +209,7 @@ def run_case(elf,case):
     # Allocation stubs affect only addresses, NEVER original growth logic.
     for event in new_calls:
         assert event["vector"] in ("mapped","bin"),(name,event)
-    return {
+    result={
         "name":name,
         "bin_count":n,
         "initial_vector_capacity":initial_capacity,
@@ -220,6 +232,12 @@ def run_case(elf,case):
         "original_new_delete_memcpy_were_test_stubs":True,
         "original_bionic_fmodf_executed":False,
     }
+    # Keep the checkpoint314 JSON byte-for-byte compatible; the two
+    # extra descriptors exist only in new asymmetric checkpoint315 cases.
+    if len(case)==10:
+        result["initial_mapped_vector_capacity"]=mapped_capacity
+        result["initial_mapped_vector_length"]=mapped_filled
+    return result
 
 def main():
     ap=argparse.ArgumentParser()
