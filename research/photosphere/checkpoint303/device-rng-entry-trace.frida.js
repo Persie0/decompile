@@ -17,6 +17,7 @@
   const moduleName = 'liblightcycle.so';
   let installed = false;
   let moduleBase = null;
+  let moduleSize = 0;
   let emitted = 0;
   const maxEvents = 300;
 
@@ -34,6 +35,8 @@
   function offsetOf(value) {
     if (moduleBase === null || value === null) return null;
     try {
+      if (value.compare(moduleBase) < 0 ||
+          value.compare(moduleBase.add(moduleSize)) >= 0) return null;
       return '0x' + value.sub(moduleBase).toString(16).replace(/^0x/, '');
     } catch (error) {
       return null;
@@ -53,6 +56,7 @@
     if (installed) return;
     installed = true;
     moduleBase = module.base;
+    moduleSize = module.size;
     emit({ event: 'library-attached', module: moduleName, base: moduleBase.toString() });
 
     hook(0x2d4de4, 'mode2 wrapper', {
