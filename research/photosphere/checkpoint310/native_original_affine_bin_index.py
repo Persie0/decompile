@@ -52,7 +52,7 @@ CASES = [
     ("large_finite_index",0,1000000,1000000,0,0.0,0.5,0.0,0.0,"return_index",500000),
     ("constant_positive_trunc",0,100,0,0,10.9,0.0,0.0,0.0,"return_index",10),
     ("second_bin_bias",2,100,5,4,7.0,0.25,0.5,0.0,"return_index",10),
-    ("mixed_negative_to_zero",1,100,-7,3,3.0,0.25,-0.5,0.0,"negative_affine_index_diagnostic",None),
+    ("mixed_negative_to_negative",1,100,-7,3,2.0,0.25,-0.5,0.0,"negative_affine_index_diagnostic",None),
 ]
 # Each entry: name, bin_index, exclusive upper index, xy, additive offset,
 # current-bin coefficient_x/y, unused placeholder, expected outcome.
