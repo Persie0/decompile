@@ -208,10 +208,13 @@ def main():
   "original_atomic_fastpath_cas_execution_count":sum(x["original_unmodified_cas_executed"] for x in cas),
   "original_fwrite_caller_source_executed":True,
   "original_actual_libc_fwrite_executed":False,
-  "original_atomic_exclusive_ldxr_stlxr_source_executed":True,\n  "original_atomic_lse_casl_opcode_pinned_but_not_executed":True,\n  "original_emulator_does_not_support_casl":True,
+  "original_atomic_exclusive_ldxr_stlxr_source_executed":True,
+  "original_atomic_lse_casl_opcode_pinned_but_not_executed":True,
+  "original_emulator_does_not_support_casl":True,
   "original_mutex_slowpath_executed":False,
   "original_android_device_executed":False,
   "fwrite_cases":fwrite,"atomic_cases":cas}
- args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
+ args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"
+")
  print("CHECKPOINT323_ORIGINAL_FWRITE_CAS_PASS",len(fwrite),len(cas),report["original_atomic_fastpath_cas_execution_count"],len(PINS))
 if __name__=="__main__":main()
