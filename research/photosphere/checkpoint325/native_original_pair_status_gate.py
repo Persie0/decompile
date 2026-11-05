@@ -100,7 +100,7 @@ def run_case(elf,case):
  if expected_bad is not None:
   assert final["x19"]==expected_bad,(name,expected_bad,final)
  else:
-  assert final["x19"]==OUTPUT,(name,final)
+  assert final["x19"]==PAIRS,(name,final) # original 0xf1170 restores result-vector begin
  return {"name":name,"synthetic_pair_statuses":statuses,
   "original_pair_record_size":PAIR_BYTES,"original_status_offset":STATUS_OFF,
   "original_first_failed_pair_index":expected_bad,
