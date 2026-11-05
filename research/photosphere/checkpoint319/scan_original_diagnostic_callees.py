@@ -8,7 +8,7 @@ direct call targets; do NOT infer runtime termination from a RET existing.
 import argparse,bisect,hashlib,json
 from pathlib import Path
 SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
-TARGETS=(0x3b69a4,0x3b6e30,0x3148b8,0x3b6b58)
+TARGETS=(0x3b69a4,0x3b6a24,0x3b6674,0x3b6e30,0x3148b8,0x3b6b58,0x3b6ba0,0x3b6ce4,0x3b79bc,0x3b7840,0x3b7ad0)
 def main():
  ap=argparse.ArgumentParser()
  ap.add_argument("elf",type=Path)
