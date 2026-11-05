@@ -60,7 +60,7 @@ COLLECT_CASES=[
 ]
 def run_collector(binary,case):
  from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE
- from unicorn.arm64_const import UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X30,UC_ARM64_REG_SP
+ from unicorn.arm64_const import UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X30,UC_ARM64_REG_SP,UC_ARM64_REG_X24
  name,query,records,expect=case
  vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
  vm.mem_map(0x318000,0x2000)
@@ -88,12 +88,12 @@ def run_collector(binary,case):
     "pc":hex(pc),
     "output_begin":struct.unpack("<Q",bytes(u.mem_read(OUTPUT,8)))[0],
     "output_end":struct.unpack("<Q",bytes(u.mem_read(OUTPUT+8,8)))[0],
-    "record_index":int.from_bytes(bytes(u.mem_read(SP+0xe0,8)),"little"),
+    "record_index":u.reg_read(UC_ARM64_REG_X24)//128 if pc!=STOP else None,
     "source_x0":u.reg_read(UC_ARM64_REG_X0),
    })
    if pc==SELECT:
-    boundary["selected_first"]=struct.unpack("<i",bytes(u.mem_read(SP+0x54,4)))[0]
-    boundary["selected_second"]=struct.unpack("<i",bytes(u.mem_read(SP+0x58,4)))[0]
+    boundary["selected_first"]=struct.unpack("<i",bytes(u.mem_read(u.reg_read(UC_ARM64_REG_SP)+0x54,4)))[0]
+    boundary["selected_second"]=struct.unpack("<i",bytes(u.mem_read(u.reg_read(UC_ARM64_REG_SP)+0x58,4)))[0]
    if pc==INVALID:
     boundary["invalid_first"]=u.reg_read(UC_ARM64_REG_X0)
    u.emu_stop()
