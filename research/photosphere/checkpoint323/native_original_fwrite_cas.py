@@ -214,7 +214,6 @@ def main():
   "original_mutex_slowpath_executed":False,
   "original_android_device_executed":False,
   "fwrite_cases":fwrite,"atomic_cases":cas}
- args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"
-")
+ args.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
  print("CHECKPOINT323_ORIGINAL_FWRITE_CAS_PASS",len(fwrite),len(cas),report["original_atomic_fastpath_cas_execution_count"],len(PINS))
 if __name__=="__main__":main()
