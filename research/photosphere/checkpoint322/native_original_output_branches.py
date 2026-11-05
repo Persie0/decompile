@@ -81,7 +81,7 @@ def run_case(binary,case):
    UC_ARM64_REG_X30,UC_ARM64_REG_X19,UC_ARM64_REG_X20)
  name,ready,flags,lock_success,tls_byte,secondary_count=case
  vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
- for base,size in ((0x3b8000,0x3000),(0x3f1000,0x1000),(0x3f4000,0x1000),
+ for base,size in ((0x3b8000,0x3000),(0x3bb000,0x1000),(0x3f1000,0x1000),(0x3f4000,0x1000),
                    (0x3f7000,0x1000),(PAGE,0x1000),(0x230000,0x1000),
                    (0x240000,0x9000),(0x250000,0x2000)):
   vm.mem_map(base,size)
@@ -130,7 +130,10 @@ def run_case(binary,case):
                              "message":uc.reg_read(UC_ARM64_REG_X1),
                              "return_to":hex(uc.reg_read(UC_ARM64_REG_X30))})
  vm.hook_add(UC_HOOK_CODE,hook)
- vm.emu_start(OUTPUT,0x3b9000,timeout=1_000_000,count=500)
+ try:
+  vm.emu_start(OUTPUT,0x3b9000,timeout=1_000_000,count=500)
+ except Exception as err:
+  raise RuntimeError((name, type(err).__name__, [hex(pc) for pc in pcs[-35:]])) from err
  expected_exit=(STOP if ready==0 or flags&1 else
                 SOURCE_ANDROID_TAIL if tls_byte==1 else SOURCE_SECONDARY_TAIL)
  assert pcs[-1]==expected_exit,(name,[hex(x) for x in pcs[-25:]],hex(expected_exit))
