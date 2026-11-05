@@ -67,11 +67,11 @@ def run(binary,case):
     for row,col,val in cells:
         assert 0<=row<4 and 0<=col<5 and -(1<<31)<=val<(1<<31)
         struct.pack_into("<i",table,row*stride+col*4,val)
-    vm.mem_write(data,table)
+    vm.mem_write(data,bytes(table))
     desc=bytearray(0x20)
     struct.pack_into("<Q",desc,0,data)
     struct.pack_into("<i",desc,0x14,stride)
-    vm.mem_write(descriptor,desc)
+    vm.mem_write(descriptor,bytes(desc))
     vm.mem_write(sp+0x148,struct.pack("<Q",descriptor))
     vm.reg_write(UC_ARM64_REG_SP,sp)
     pcs=[];attempts=[]
