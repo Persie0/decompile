@@ -24,7 +24,10 @@ ERRNO=0x3fc090
 FINAL_RET=0x3b6b9c
 WRITER_RET=0x3b6ce0
 HALT=0x230200
-SHIMS=(WRITE_LOG,FLUSH,DESTROY,ERRNO)
+OUTPUT=0x3b8144
+META_DETACH=0x3d1270
+FREE=0x3f1a98
+SHIMS=(WRITE_LOG,OUTPUT,META_DETACH,FREE,ERRNO)
 PINS={
  0x3b87f4:("adrp","x8, #0x42d000"),
  0x3b87f8:("add","x8, x8, #0x854"),
@@ -50,6 +53,15 @@ PINS={
  0x3b6cb4:("bl","#0x3b67cc"),
  0x3b6cd0:("bl","#0x3b70b8"),
  0x3b6ce0:("ret",""),
+ 0x3b70c8:("cmp","w8, #3"),
+ 0x3b70cc:("b.ne","#0x3b70e0"),
+ 0x3b7100:("bl","#0x3b8144"),
+ 0x3b710c:("cmp","w8, #3"),
+ 0x3b7110:("b.ne","#0x3b711c"),
+ 0x3b7120:("ret",""),
+ 0x3b6cec:("str","xzr, [x0]"),
+ 0x3b6cf8:("bl","#0x3d1270"),
+ 0x3b6d24:("b","#0x3f1a98"),
 }
 CASES=[
  ("below_min_severity_0",0,0),
@@ -69,6 +81,8 @@ def run(binary,case):
  vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
  vm.mem_map(0x3b6000,0x3000)
  vm.mem_write(0x3b6000,binary[0x3b6000:0x3b9000])
+ vm.mem_map(0x3d1000,0x1000)
+ vm.mem_map(0x3f1000,0x1000)
  vm.mem_map(0x3fc000,0x1000)
  vm.mem_write(0x3fc000,binary[0x3fc000:0x3fd000])
  ret=b"\xc0\x03\x5f\xd6"
@@ -115,9 +129,14 @@ def run(binary,case):
  assert finalizer_returned,(name,finalizer_returned)
  assert (WRITE_LOG in pcs)==expected_emit,(name,"writer",WRITE_LOG in pcs,expected_emit)
  assert (FLUSH in pcs)==expected_emit,(name,FLUSH in pcs,expected_emit)
+ assert (OUTPUT in pcs)==expected_emit,(name,OUTPUT in pcs,expected_emit)
+ assert (0x3b7120 in pcs)==expected_emit,(name,0x3b7120 in pcs,expected_emit)
+ assert 0x3b70d0 not in pcs and 0x3b7114 not in pcs,(name,"special level-3 flush path")
  assert (THRESHOLD in pcs)==expected_writer,(name,THRESHOLD in pcs)
  assert (THRESHOLD_ATOMIC_LOAD in pcs)==expected_writer,(name,"original atomic threshold read")
  assert (DESTROY in pcs) and (ERRNO in pcs),(name,pcs[-20:])
+ assert (META_DETACH in pcs) and (FREE in pcs),(name,"real destructor tail source")
+ assert struct.unpack("<Q",bytes(vm.mem_read(outer+8,8)))[0]==0,(name,"original destructor clears owner pointer")
  assert 0x3b6c80 not in pcs and 0x3b8764 not in pcs,(name,"fatal branch")
  assert bytes(vm.mem_read(errptr,4))==struct.pack("<i",previous_errno),(name,"errno restoration")
  assert vm.reg_read(UC_ARM64_REG_SP)==sp,(name,"stack")
@@ -133,6 +152,9 @@ def run(binary,case):
    "original_writer_entered":writer_entered,
    "original_writer_ret_executed":writer_returned,
    "original_formatter_emitter_shims_entered":expected_emit,
+   "original_flush_source_executed":expected_emit,
+   "original_destructor_source_executed":True,
+   "original_source_owner_pointer_after_destruct":struct.unpack("<Q",bytes(vm.mem_read(outer+8,8)))[0],
    "original_finalizer_ret_executed":finalizer_returned,
    "original_level_3_special_branch_entered":False,
    "original_function_helper_shim_calls":calls,
@@ -161,6 +183,7 @@ def main():
    "original_returned_finalizer_case_count":sum(x["original_finalizer_ret_executed"] for x in results),
    "original_original_logger_wrapper_instructions_executed":True,
    "original_atomic_threshold_getter_executed":True,
+   "original_flush_and_destructor_original_source_executed":True,
    "original_nested_helper_entries_shimmed_with_ret":True,
    "original_all_nested_helpers_executed":False,
    "original_android_device_execution":False,
