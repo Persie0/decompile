@@ -194,7 +194,7 @@ def main():
   d=list(decoder.disasm(blob[pc:pc+4],pc))
   assert len(d)==1 and (d[0].mnemonic,d[0].op_str)==want,(hex(pc),want,d)
  fwrite=[run_fwrite(blob,c) for c in WRITES]
- cas=[run_atomic(blob,name,tag,race,lse) for lse in (0,1) for name,tag,race in FAST]
+ cas=[run_atomic(blob,name,tag,race,0) for name,tag,race in FAST]
  report={"checkpoint":323,"original_elf_sha256":SHA,
   "original_fwrite_import":"fwrite",
   "original_fwrite_caller_entry":"0x3b81b8",
@@ -208,7 +208,7 @@ def main():
   "original_atomic_fastpath_cas_execution_count":sum(x["original_unmodified_cas_executed"] for x in cas),
   "original_fwrite_caller_source_executed":True,
   "original_actual_libc_fwrite_executed":False,
-  "original_atomic_helper_source_executed":True,
+  "original_atomic_exclusive_ldxr_stlxr_source_executed":True,\n  "original_atomic_lse_casl_opcode_pinned_but_not_executed":True,\n  "original_emulator_does_not_support_casl":True,
   "original_mutex_slowpath_executed":False,
   "original_android_device_executed":False,
   "fwrite_cases":fwrite,"atomic_cases":cas}
