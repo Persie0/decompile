@@ -49,6 +49,9 @@ def run_case(binary,case):
  vm.mem_map(0x210000,0x3000);vm.mem_map(0x250000,0x2000)
  sp=0x250800
  vm.reg_write(UC_ARM64_REG_SP,sp)
+ # Source invariant: for nonempty original loop X0 is retained bin begin;
+ # empty-loop path 0x31433c copies X8 (same begin) to X0.
+ vm.reg_write(UC_ARM64_REG_X0,binptr)
  vm.mem_write(sp+0x188,struct.pack("<QQQ",mappedptr,mappedptr+ml*4 if mc else 0,mappedptr+mc*4 if mc else 0))
  vm.mem_write(sp+0x1a0,struct.pack("<QQQ",binptr,binptr+bl*4 if bc else 0,binptr+bc*4 if bc else 0))
  trace=[];releases=[]
