@@ -150,7 +150,10 @@ def run_atomic(blob,name,tag,contended,lse):
     "sp":u.reg_read(UC_ARM64_REG_SP)})
    u.emu_stop()
  vm.hook_add(UC_HOOK_CODE,hook)
- vm.emu_start(0x3bb4b0,SLOW+4,timeout=1000000,count=100)
+ try:
+  vm.emu_start(0x3bb4b0,SLOW+4,timeout=1000000,count=100)
+ except Exception as exc:
+  raise RuntimeError((name,tag,contended,lse,type(exc).__name__,[hex(x) for x in pcs[-30:]])) from exc
  eligible=tag&0x15==1
  desired=(tag-(0x100 if tag>=0x200 else 0x101))&MASK
  if eligible:
