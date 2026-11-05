@@ -5,7 +5,7 @@
 Original `liblightcycle.so` SHA256:
 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
 
-Existing [checkpoint81 evidence](../../../../docs/photosphere/google-camera-photosphere-checkpoint-81-fov-calibration-fallback-seeds.md)
+Existing [checkpoint81 evidence](../../../docs/photosphere/google-camera-photosphere-checkpoint-81-fov-calibration-fallback-seeds.md)
 established the fallback sequence **55° → 65° → 45°**, but
 these values are *initial guesses* to the original image-pair
 alignment estimator, not fixed output FOVs. The original
