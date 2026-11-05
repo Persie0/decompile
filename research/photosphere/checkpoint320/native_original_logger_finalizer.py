@@ -3,7 +3,7 @@
 
 Unmodified original 0x3b6b58 finalizer + 0x3b6ba0 writer code executes
 through real return instructions for synthetic message severity 0/1/2
-with source constructor's flag [record+0x8a]==0. Five nested helper
+with source constructor's flag [record+0x8a]==0. Four nested helper
 entries (threshold, formatter/emitter, writer cleanup, errno, record
 teardown) are replaced by explicit returning test shims. This proves
 conditional return edges, NOT actual Android logger behavior.
@@ -15,6 +15,8 @@ SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 FINALIZER=0x3b6b58
 WRITER=0x3b6ba0
 THRESHOLD=0x3b87f4
+THRESHOLD_ATOMIC_LOAD=0x3b87fc
+THRESHOLD_STORAGE=0x42d854
 WRITE_LOG=0x3b67cc
 FLUSH=0x3b70b8
 DESTROY=0x3b6ce4
@@ -22,8 +24,12 @@ ERRNO=0x3fc090
 FINAL_RET=0x3b6b9c
 WRITER_RET=0x3b6ce0
 HALT=0x230200
-SHIMS=(THRESHOLD,WRITE_LOG,FLUSH,DESTROY,ERRNO)
+SHIMS=(WRITE_LOG,FLUSH,DESTROY,ERRNO)
 PINS={
+ 0x3b87f4:("adrp","x8, #0x42d000"),
+ 0x3b87f8:("add","x8, x8, #0x854"),
+ 0x3b87fc:("ldar","w0, [x8]"),
+ 0x3b8800:("ret",""),
  0x3b6b68:("ldr","x8, [x20, #8]!"),
  0x3b6b6c:("ldr","w8, [x8, #0x28]"),
  0x3b6b70:("cmp","w8, #1"),
@@ -71,6 +77,8 @@ def run(binary,case):
  vm.mem_write(HALT,ret)
  vm.mem_map(0x240000,0x9000)
  vm.mem_map(0x250000,0x2000)
+ vm.mem_map(0x42d000,0x1000)
+ vm.mem_write(THRESHOLD_STORAGE,struct.pack("<I",threshold))
  sp=0x250800
  outer=0x240100
  backing=0x241000
@@ -91,7 +99,7 @@ def run(binary,case):
   pcs.append(pc)
   if pc in SHIMS:
    calls.append({"target":hex(pc),"return_to":hex(uc.reg_read(UC_ARM64_REG_X30))})
-   if pc==THRESHOLD:uc.reg_write(UC_ARM64_REG_X0,threshold)
+
    if pc==ERRNO:uc.reg_write(UC_ARM64_REG_X0,errptr)
   if pc==HALT:uc.emu_stop()
  vm.hook_add(UC_HOOK_CODE,cb)
@@ -108,6 +116,7 @@ def run(binary,case):
  assert (WRITE_LOG in pcs)==expected_emit,(name,"writer",WRITE_LOG in pcs,expected_emit)
  assert (FLUSH in pcs)==expected_emit,(name,FLUSH in pcs,expected_emit)
  assert (THRESHOLD in pcs)==expected_writer,(name,THRESHOLD in pcs)
+ assert (THRESHOLD_ATOMIC_LOAD in pcs)==expected_writer,(name,"original atomic threshold read")
  assert (DESTROY in pcs) and (ERRNO in pcs),(name,pcs[-20:])
  assert 0x3b6c80 not in pcs and 0x3b8764 not in pcs,(name,"fatal branch")
  assert bytes(vm.mem_read(errptr,4))==struct.pack("<i",previous_errno),(name,"errno restoration")
@@ -118,6 +127,9 @@ def run(binary,case):
    "initial_errno":initial_errno,
    "saved_errno":previous_errno,
    "final_errno":struct.unpack("<i",bytes(vm.mem_read(errptr,4)))[0],
+   "original_threshold_load_address":hex(THRESHOLD_STORAGE),
+   "original_threshold_ldar_pc":hex(THRESHOLD_ATOMIC_LOAD),
+   "original_threshold_getter_executed":expected_writer,
    "original_writer_entered":writer_entered,
    "original_writer_ret_executed":writer_returned,
    "original_formatter_emitter_shims_entered":expected_emit,
@@ -148,6 +160,7 @@ def main():
    "original_returned_writer_case_count":sum(x["original_writer_ret_executed"] for x in results),
    "original_returned_finalizer_case_count":sum(x["original_finalizer_ret_executed"] for x in results),
    "original_original_logger_wrapper_instructions_executed":True,
+   "original_atomic_threshold_getter_executed":True,
    "original_nested_helper_entries_shimmed_with_ret":True,
    "original_all_nested_helpers_executed":False,
    "original_android_device_execution":False,
