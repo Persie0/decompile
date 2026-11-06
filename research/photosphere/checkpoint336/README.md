@@ -89,6 +89,61 @@ The original numerical fixture contains **17 helper** and
 word, exact synthetic input matrix words, test-only imported
 math calls and original bounded PC trace counts.
 
+## Original ARM64 *end-to-end* numerical scorer → candidate filter
+
+[Public Playground integrated run #42260605680](https://github.com/Persie0/Playground/actions/runs/42260605680)
+**passed 18 original source-executed cases with 12 additional
+opcode pins**. The new harness
+`research/photosphere/checkpoint336/native_original_numeric_candidate_join.py`
+starts at original `0x3173c8` and executes:
+
+1. the original candidate loop's call to scorer `0x318084`;
+2. the **original** scorer and metric helper `0xf4b7c`;
+3. the original return to the caller at `0x31742c`, including its
+   f32 score/threshold comparison and branch;
+4. original candidate-index C++ vector growth, per-vertex signed
+   W32 degree counts and **minimum score of all scored triangles**.
+
+The test creates one native-memory graph with original 128-byte record
+layout, source 12-byte signed-i32 triplets and original source
+allocation/copy. **No scorer-result stub is used in this integrated
+experiment**. Only the external `acosf`/`sinf` imports and libc
+allocation/memcpy are stubbed test-only.
+
+The experiment checks actual source-executed score words and that the
+native candidate/degree/minimum buffers match an independent
+reference computed from the numeric scores observed on the
+`0x31742c` return boundary. It also pins expected accepted-index
+sets **independently of the numeric output**, to catch incorrect
+threshold interpretation.
+
+| Controlled source input | Original score | Native threshold | Original accepted indices |
+| --- | ---: | ---: | --- |
+| Identity rotation | 0° | 10° | none |
+| 5° Z rotation | ~5° | 10° | none |
+| **10° Z rotation** | **10.00000095°** | **10°** | **[0]** |
+| 30° Z rotation | 30° | 30° | none |
+| 30° Z rotation | 30° | 29° | [0] |
+| Consecutive 5° / 30° rotations sharing vertices | ~5°, 30° | 10° | [1] |
+| Z(30°), Z(60°), Z(30°) consistent triangle | 0° | 10° | none |
+| Noncommuting X/Y/Z triangle | 69.355873° | 10° | [0] |
+| Four accepted identical triangles | four 30° scores | 10° | [0, 1, 2, 3] |
+
+All **18/18 source cases passed**. The original graph candidate
+vector is grown dynamically, and repeated triangle endpoints increment
+the count multiple times as in checkpoint335.
+
+The **10.00000095° threshold case is a real f32 boundary hazard**:
+a cleaner mathematical approximation may return a slightly
+different score and therefore must not promise exact native
+`score > 10` classification.
+
+Real Android bionic math, native graph preparation, original
+pair-record producer/ownership and device pixel output remain
+unverified. The input matrices and triangle topology are synthetic.
+This experiment is a **bounded join of verified stages**, not a
+whole-photo-sphere parity proof.
+
 ## Rust app companion and deliberate limitations
 
 The separate, isolated app model
