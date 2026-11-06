@@ -62,6 +62,20 @@ def main():
             report[name]["instructions"] = rows
             for row in rows:
                 print("CHECKPOINT336_SOURCE",name,row["pc"],row["mnemonic"],row["op_str"],row["word"])
+    with a.elf.open("rb") as fp:
+        elf=ELFFile(fp)
+        plt=elf.get_section_by_name(".plt")
+        rela=elf.get_section_by_name(".rela.plt")
+        if plt is not None and rela is not None:
+            symtab=elf.get_section(rela["sh_link"])
+            print("CHECKPOINT336_PLT_INFO",hex(int(plt["sh_addr"])),hex(int(plt["sh_size"])),rela.num_relocations())
+            for pc in (0x3fbbd0,0x3fbbe0):
+                stride=16
+                index=(pc-int(plt["sh_addr"])-32)//stride
+                if (pc-int(plt["sh_addr"])-32)%stride==0 and 0<=index<rela.num_relocations():
+                    rel=rela.get_relocation(index)
+                    sym=symtab.get_symbol(rel["r_info_sym"])
+                    print("CHECKPOINT336_PLT_SYMBOL",hex(pc),sym.name)
     for pc in [0x618d0,0x61a78,0x61000]:
         if pc+8 <= len(data):
             print("CHECKPOINT336_RODATA",hex(pc),data[pc:pc+8].hex(),
