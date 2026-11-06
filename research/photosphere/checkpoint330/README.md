@@ -41,9 +41,41 @@ python3 -m pip install capstone unicorn pyelftools
 python3 research/photosphere/checkpoint330/native_original_registration_entry.py original.so --output checkpoint330-entry.json
 python3 research/photosphere/checkpoint330/scan_original_factory.py original.so --output checkpoint330-factory.json
 python3 research/photosphere/checkpoint330/resolve_original_writer_vtable.py original.so --output checkpoint330-vtable.json
+python3 research/photosphere/checkpoint330/scan_original_finalization.py original.so --output checkpoint330-finalization.json
 ```
 
 `resolve_original_writer_vtable.py` has a historical filename: it resolves the actual **AddImage** slot, NOT a final pair-record status writer.
+
+## Finalization/camera-model update dispatch
+
+[Public Playground run #42159425604](https://github.com/Persie0/Playground/actions/runs/42159425604)
+verified two additional relocated vtable entries and their original
+unwind-owned function boundaries:
+
+| Callsite in registration | Model slot | Original method | Original ARM64 instruction count |
+| --- | --- | --- | ---: |
+| `0xf1f7c` | `+0x40` | `0x11e87c–0x11ec84` | 258 |
+| `0xf1fc8` | `+0x48` | `0x11ec84–0x11eef4` | 156 |
+| `0xf1f90` / `0xf1fb0` | `+0x50` | `0x11eef4–0x11eefc` | 2 |
+
+The `+0x40` method is the concrete finalization path reached by the
+registration producer after `AddImage`. It calls `0x122fcc` at
+`0x11eaf4`, and masks W25 to bit zero in its own epilogue at
+`0x11ec4c: AND W0,W25,#1`. The registration producer stores that
+method's returned W0 in W22 at `0xf1f80`, and again masks W22 to
+bit zero at its own `0xf206c` return.
+
+The `+0x48` method performs further model/camera updates, calls
+the same `0x122fcc` helper at `0x11edb8`, and ends with
+`0x11ee8c: AND W0,W20,#1`.
+
+These are **static disassembly / relocation observations only**:
+neither original finalization method, `0x122fcc`, nor the
+numerical registration solver was executed in this checkpoint.
+They **do not** establish the full `+0x40` pair-result status
+producer or numerical camera-FOV parity. Next trace the inputs,
+outputs and callees of `0x122fcc`, including which native
+128-byte record vector (if any) it owns or mutates.
 
 ## Next outstanding work
 
