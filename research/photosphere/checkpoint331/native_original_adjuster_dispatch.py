@@ -91,7 +91,7 @@ def run_case(binary,status,rosette_offset=0):
     }
     assert captured==expected,(status,captured,expected)
     assert calls==["model_provider_virtual_0x10","synthetic_adjuster_virtual_0x18"],(status,calls)
-    assert vm.reg_read(UC_ARM64_REG_SP)==SP
+    assert vm.reg_read(UC_ARM64_REG_SP)==SP-0x130, "wrapper has not returned; stack frame remains active"
     return {
         "virtual_adjuster_status_return_u32":status,
         "native_rosette_pointer":hex(ROSETTE+rosette_offset),
