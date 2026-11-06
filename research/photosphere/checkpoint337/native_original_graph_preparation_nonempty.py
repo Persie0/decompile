@@ -47,6 +47,18 @@ CASES=[
  ("triangle_status9",[(0,0,1),(0,1,2),(9,0,2)]),
  ("triangle_status10",[(0,0,1),(0,1,2),(10,0,2)]),
  ("duplicate_edges",[(0,0,1),(0,0,1),(0,1,2),(0,0,2)]),
+ ("triangle_status2",[(0,0,1),(0,1,2),(2,0,2)]),
+ ("triangle_status3",[(0,0,1),(0,1,2),(3,0,2)]),
+ ("triangle_status4",[(0,0,1),(0,1,2),(4,0,2)]),
+ ("triangle_status8",[(0,0,1),(0,1,2),(8,0,2)]),
+ ("triangle_status11",[(0,0,1),(0,1,2),(11,0,2)]),
+ ("triangle_status12",[(0,0,1),(0,1,2),(12,0,2)]),
+ ("triangle_status31",[(0,0,1),(0,1,2),(31,0,2)]),
+ ("triangle_high_bit",[(0,0,1),(0,1,2),(0x80000000,0,2)]),
+ ("triangle_status_max",[(0,0,1),(0,1,2),(0xffffffff,0,2)]),
+ ("duplicate_first_invalid",[(6,0,1),(0,0,1),(0,1,2),(0,0,2)]),
+ ("duplicate_second_invalid",[(0,0,1),(6,0,1),(0,1,2),(0,0,2)]),
+ ("status7_on_first_edge",[(7,0,1),(0,1,2),(0,0,2)]),
 ]
 
 def run(raw,c):
