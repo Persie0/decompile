@@ -24,6 +24,7 @@ from unicorn.arm64_const import (
 SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 ENTRY=0x3173c8
 STOP=0x317574
+EMPTY_TRIPLETS_STOP=0x317a30
 TRIPLET_SCORER_STUB=0x318084
 ALLOC=0x3f19f4
 FREE=0x3f1a98
@@ -117,7 +118,7 @@ def execute_case(raw,case):
     stats={"heap":HEAP,"alloc":[],"free":[],"memcpy":[]}
     def hook(u,pc,size,ud):
         pcs.append(pc)
-        if pc==STOP:
+        if pc in (STOP,EMPTY_TRIPLETS_STOP):
             u.emu_stop()
             return
         if pc==TRIPLET_SCORER_STUB:
@@ -143,7 +144,7 @@ def execute_case(raw,case):
             stats["memcpy"].append(size)
     vm.hook_add(UC_HOOK_CODE,hook)
     vm.emu_start(ENTRY,STOP+4,timeout=2_000_000,count=8000)
-    assert pcs and pcs[0]==ENTRY and pcs[-1]==STOP,(name,[hex(x) for x in pcs[-25:]])
+    assert pcs and pcs[0]==ENTRY and pcs[-1]==(STOP if triangles else EMPTY_TRIPLETS_STOP),(name,[hex(x) for x in pcs[-25:]])
     assert calls==list(range(len(triangles))),(name,calls)
     begin=struct.unpack("<Q",bytes(vm.mem_read(STACK+0x20,8)))[0]
     end=struct.unpack("<Q",bytes(vm.mem_read(STACK+0xa0,8)))[0]
