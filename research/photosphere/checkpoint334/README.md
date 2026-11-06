@@ -192,6 +192,66 @@ stitching or camera/FOV calibration**. It must not be
 invoked on an arbitrary set of record indices without
 reconstructing the source graph-group builder.
 
+## FOV owner pointer provenance — separate source check
+
+[Public Playground original ARM64 run #42250316660](https://github.com/Persie0/Playground/actions/runs/42250316660)
+passed **12 source-executed original owner-pointer stores
+and 15 original opcode pins**.
+
+The source caller and constructor chain is concrete:
+
+~~~asm
+0xf0ff8  add  x21, sp, #0xd0   ; FOV's local owner/context
+0xf1014  add  x5, sp, #0xd0   ; pass that owner to model setup
+0xf105c  bl   #0xf1cd0
+0xf1cf8  mov  x1, x5         ; forwarded to estimator factory
+0xf1cfc  bl   #0x11c86c
+0x11c888 mov  x21, x1        ; original factory saves owner
+0x11c9ac str  x21, [x19, #0x270] ; estimator+0x270 := FOV owner
+~~~
+
+The exact original `STR X21,[X19,#0x270]` instruction
+was source-executed with 12 synthetic owner addresses.
+It preserved the entire synthetic estimator object apart
+from those eight stored bytes. Source-original FOV
+`0xf10d0: ADD X0,X21,#0x48` identifies the caller-owned
+128-byte pair-vector header at **FOV owner+0x48**,
+which is the registration configuration's **+0x68**
+header (checkpoint332).
+
+**This establishes pointer reachability** from estimator
+`+0x270` to the caller's pair-vector header, *not*
+an alias between that header and the estimator's
+separately allocated `+0xf8` record-vector header.
+Source-original factory initializes its own +0xf8
+member at `0x11c94c`. A separate writer or transfer
+must still be traced to establish exact record ownership.
+
+The native vtable `+0x20` method is also identified
+precisely by original relocation target `0x11d558`:
+
+~~~asm
+0x11d558 ldr  x8, [x0, #0x28]
+0x11d55c ldr  w9, [x1, #0x10]
+0x11d560 ldr  q0, [x1]
+0x11d564 str  w9, [x8, #0x14]
+0x11d568 stur q0, [x8, #4]
+0x11d56c ret
+~~~
+
+This method performs a **20-byte configuration transfer**
+from the caller-provided X1 buffer into an estimator-owned
+auxiliary object at `[model+0x28]+4`. It is **not**
+a getter for the model's `+0x270` owner pointer, and
+is not evidence that the original pair vectors alias.
+This method was disassembled and opcode-linked,
+not executed in the original owner-store fragment.
+
+Reproduce the source owner-store probe with
+`research/photosphere/checkpoint334/native_original_fov_owner_bridge.py`
+on the checksum-verified original ELF in public
+`Persie0/Playground`.
+
 ## Next work
 
 Trace source candidate and graph-count generation at
