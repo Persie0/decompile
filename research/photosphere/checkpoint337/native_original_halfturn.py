@@ -102,12 +102,13 @@ def execute(raw,name,mode,mats):
     # The half-turn and normal sine/axis branches have mutually exclusive paths.
     half=HALF in trace["pcs"]
     normal=AXIS in trace["pcs"]
-    assert half!=normal,(name,mode,"half",half,"normal",normal)
+    assert not (half and normal),(name,mode,"half",half,"normal",normal)
     return {
         "source_output_f32_bits":output_bits,
         "source_output_float":output,
         "source_halfturn_diagonal_branch":half,
         "source_normal_skew_branch":normal,
+        "source_near_zero_path":(not half and not normal),
         "source_rare_pi_clamp_branch":0xf4c80 in trace["pcs"],
         "source_direct_return_pc":hex(trace["pcs"][-1]),
         "source_input_matrices_f32_bits":[[original.bits(x) for x in m] for m in mats],
