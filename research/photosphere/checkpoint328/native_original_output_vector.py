@@ -130,7 +130,7 @@ def direct_case(original, status, count28, count36):
     vm, state = make_vm(original)
     source = record(status, -7, 9, 37)
     put_children(vm, source, count28, count36)
-    vm.mem_write(SRC, source)
+    vm.mem_write(SRC, bytes(source))
     vm.mem_write(DIRECT, b"\xa5" * 0x80)
     vm.reg_write(UC_ARM64_REG_X0, DIRECT)
     vm.reg_write(UC_ARM64_REG_X1, SRC)
@@ -158,13 +158,13 @@ def growth_case(original, count, status, nested):
     vm, state = make_vm(original)
     source = record(status, -7, 9, 71)
     put_children(vm, source, 1 if nested else 0, 1 if nested else 0)
-    vm.mem_write(SRC, source)
+    vm.mem_write(SRC, bytes(source))
     old_statuses = []
     for i in range(count):
         old_status = (0x80000001 + i * 119) & 0xffffffff
         old_statuses.append(old_status)
         data = record(old_status, i, i + 1, 9 + i)
-        vm.mem_write(OLD + i * 0x80, data)
+        vm.mem_write(OLD + i * 0x80, bytes(data))
     vm.mem_write(HEADER, struct.pack("<QQQ", OLD if count else 0, OLD + count * 128 if count else 0, OLD + count * 128 if count else 0))
     vm.reg_write(UC_ARM64_REG_X0, HEADER)
     vm.reg_write(UC_ARM64_REG_X1, SRC)
