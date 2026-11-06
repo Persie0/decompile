@@ -143,7 +143,11 @@ def execute_case(raw,case):
             u.mem_write(dest,bytes(u.mem_read(source,size)))
             stats["memcpy"].append(size)
     vm.hook_add(UC_HOOK_CODE,hook)
-    vm.emu_start(ENTRY,STOP+4,timeout=2_000_000,count=8000)
+    try:
+        vm.emu_start(ENTRY,STOP+4,timeout=2_000_000,count=8000)
+    except Exception:
+        print("CHECKPOINT335_DIAGNOSTIC_CASE",name,"recent_pcs",[hex(v) for v in pcs[-28:]],"score_calls",calls,"allocations",stats["alloc"],"frees",stats["free"])
+        raise
     assert pcs and pcs[0]==ENTRY and pcs[-1]==(STOP if triangles else EMPTY_TRIPLETS_STOP),(name,[hex(x) for x in pcs[-25:]])
     assert calls==list(range(len(triangles))),(name,calls)
     begin=struct.unpack("<Q",bytes(vm.mem_read(STACK+0x20,8)))[0]
