@@ -24,7 +24,7 @@ import argparse,hashlib,json,math,struct,sys
 from pathlib import Path
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
-from unicorn.arm64_const import UC_ARM64_REG_X20,UC_ARM64_REG_W21,UC_ARM64_REG_W26
+from unicorn.arm64_const import UC_ARM64_REG_X20,UC_ARM64_REG_W21,UC_ARM64_REG_W26,UC_ARM64_REG_X19,UC_ARM64_REG_X22
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"checkpoint328"))
 import native_original_output_vector as copy
@@ -36,6 +36,8 @@ PAIR_INIT=0x316e24
 PAIR_APPEND=0x3171cc
 ESTIMATOR=0x245000
 PAIR_HEADER=ESTIMATOR+0xf8
+FOV_OWNER=0x247000
+FOV_DEST=FOV_OWNER+0x48
 FIRST_CAM=copy.STACK+0x1a0
 SECOND_CAM=copy.STACK+0x170
 TMP=copy.STACK+0xf0
@@ -126,6 +128,47 @@ def run(raw,c):
  assert dest[0x40:0x4c]==temp[0x40:0x4c],(name,"new record status/endpoints not copied")
  assert dest[0x50:0x80]==bytes(48),(name,"source nested record unexpectedly aliases vectors")
  assert s["member_copy"]>=1,(name,"original +0x28 C++ member copy not reached")
+ # Join the actual original producer's live 128-byte estimator+0xf8
+ # vector to the original finalizer's 0x11ec00..0x11ec18 copy, all in
+ # the SAME original emulated memory. No synthesizing any source record
+ # after the original 0x316e24 constructor and 0x3171cc append.
+ vm.mem_map(0x11e000,0x1000)
+ vm.mem_write(0x11e000,raw[0x11e000:0x11f000])
+ vm.mem_write(ESTIMATOR+0x270,struct.pack("<Q",FOV_OWNER))
+ vm.mem_write(FOV_DEST,bytes(24))
+ before_pair=bytes(vm.mem_read(begin,(nprior+1)*128))
+ vm.reg_write(UC_ARM64_REG_X19,ESTIMATOR)
+ vm.reg_write(UC_ARM64_REG_X22,0)
+ joined=[]
+ def copy_join_stop(u,pc,size,ud):
+  joined.append(pc)
+  if pc==0x11ec18:u.emu_stop()
+ vm.hook_add(UC_HOOK_CODE,copy_join_stop)
+ try:
+  vm.emu_start(0x11ec00,0x11ec1c,timeout=2_500_000,count=20000)
+ except Exception:
+  print("CHECKPOINT339_PRODUCER_FOV_JOIN_DIAGNOSTIC",name,"pcs",[hex(x) for x in s["pcs"][-30:]],"caller",[hex(x) for x in joined[-15:]])
+  raise
+ assert joined and joined[0]==0x11ec00 and joined[-1]==0x11ec18,(name,"finalizer did not return from copy")
+ assert 0x124098 in s["pcs"],(name,"original FOV copy helper not executed")
+ fbegin,fend,fcap=struct.unpack("<QQQ",bytes(vm.mem_read(FOV_DEST,24)))
+ assert fend-fbegin==(nprior+1)*128,(name,"original FOV copy output size")
+ assert fbegin!=begin,(name,"source estimator pair and FOV destination alias")
+ fov_source_records=[]
+ for i in range(nprior+1):
+  srcbytes=bytes(vm.mem_read(begin+i*128,128))
+  fovbytes=bytes(vm.mem_read(fbegin+i*128,128))
+  assert fovbytes[:0x28]==srcbytes[:0x28],(name,i,"FOV copied 40-byte prefix")
+  assert fovbytes[0x40:0x4c]==srcbytes[0x40:0x4c],(name,i,"FOV full u32 status/index copy")
+  assert fovbytes[0x50:0x80]==bytes(48),(name,i,"FOV nested empty source")
+  fov_source_records.append({
+   "status":struct.unpack_from("<I",fovbytes,0x40)[0],
+   "endpoints":list(struct.unpack_from("<ii",fovbytes,0x44)),
+   "source_40_hex":fovbytes[:40].hex(),
+  })
+ assert bytes(vm.mem_read(begin,(nprior+1)*128))==before_pair,(name,"finalizer transfer mutates estimator pair source")
+ assert (fcap-fbegin)//128==nprior+1,(name,"FOV assignment capacity not exact")
+
  matrix_bits=list(struct.unpack("<9I",dest[:36]))
  assert matrix_bits==list(struct.unpack("<9I",temp[:36]))
  return {
@@ -136,6 +179,12 @@ def run(raw,c):
   "source_record_size":128,"source_pair_record_f32_matrix_bits":matrix_bits,
   "source_new_record_first_40_hex":dest[:40].hex(),
   "source_new_record_full_status_u32":struct.unpack_from("<I",dest,0x40)[0],
+  "source_original_pair_creator_to_fov_copier_joined":True,
+  "source_original_FOV_owner_vector_is_separately_allocated":True,
+  "source_original_FOV_pair_copy_helper_called":True,
+  "source_original_FOV_copied_record_metadata":fov_source_records,
+  "source_original_FOV_output_capacity_records":(fcap-fbegin)//128,
+
   "source_new_record_endpoints_i32":list(struct.unpack_from("<ii",dest,0x44)),
   "source_new_record_nested_pointer_headers_zero":True,
   "source_original_destination_capacity":(cap-begin)//128,
@@ -176,6 +225,11 @@ def main():
   0x3171f8:("mov","x0, x20"),
   0x3171fc:("bl","#0x1246e8"),
   0x317228:("b","#0x318b28"),
+  0x11ec00:("ldr","x21, [x19, #0x270]"),
+  0x11ec04:("add","x0, x21, #0x48"),
+  0x11ec10:("ldp","x1, x2, [x19, #0xf8]"),
+  0x11ec14:("bl","#0x124098"),
+  0x11ec18:("ldp","x1, x2, [x19, #0x110]"),
  }
  for pc,expected in pins.items():
   ins=list(cs.disasm(raw[pc:pc+4],pc))
@@ -191,7 +245,8 @@ def main():
   "source_original_matcher_and_RANSAC_executed_in_this_probe":False,
   "source_camera_matrices_are_synthetic":True,
   "source_original_bionic_memory_and_opaque_member_copy_stubbed":True,
-  "source_original_FOV_transfer_executed_in_this_probe":False,
+  "source_original_FOV_transfer_executed_in_this_probe":True,
+  "source_original_addimage_constructor_through_finalizer_transfer_joined":True,
   "cases":rows,
  }
  a.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
