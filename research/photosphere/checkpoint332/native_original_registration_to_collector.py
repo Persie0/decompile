@@ -88,6 +88,12 @@ def run_case(binary,case):
    flow["stop"]=pc
  u.hook_add(UC_HOOK_CODE,flow_hook)
  u.emu_start(ENTRY, GATE_FAILED+4,timeout=2_000_000,count=20000)
+ # Existing checkpoint329 hook stops the VM synchronously when it
+ # sees GATE_OK/GATE_FAILED, so a subsequently registered hook is
+ # not guaranteed to observe that same instruction. Read its actual
+ # stop PC instead of requiring a second hook to observe it.
+ if flow["stop"] is None and st["stop"] in (GATE_OK,GATE_FAILED):
+  flow["stop"]=st["stop"]
  assert flow["visited_after_reg"]
  expected_stop=REGISTRATION_FAILED_STOP if expected_ok is None else (GATE_OK if expected_ok else GATE_FAILED)
  assert flow["stop"]==expected_stop,(name,flow["stop"],hex(expected_stop),[hex(v) for v in flow["pc_trace"][-15:]])
