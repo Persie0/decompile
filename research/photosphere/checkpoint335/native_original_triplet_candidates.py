@@ -105,6 +105,7 @@ def execute_case(raw,case):
     vm.mem_write(CTX+0x30,struct.pack("<QQ",TRIPLES,TRIPLES+12*len(triangles)))
     vm.mem_write(VERTEX_MIN,struct.pack("<"+"f"*nvertices,*([-1.0]*nvertices)))
     vm.mem_write(DEGREES,bytes(nvertices*4))
+    vm.mem_write(STACK+0x28,struct.pack("<Q",CTX)) # original 0x3172fc saved graph context
     vm.mem_write(STACK+0xb8,struct.pack("<Q",DEGREES))
     vm.mem_write(STACK+0x98,struct.pack("<Q",0))
     vm.mem_write(STACK+0xa0,struct.pack("<Q",0))
