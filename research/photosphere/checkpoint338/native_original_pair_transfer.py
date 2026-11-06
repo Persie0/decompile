@@ -120,6 +120,10 @@ CASES=[
  ("nested36_new", [5],0,0,0,2),
  ("nested_both_new", [0xffffffff],0,0,2,1),
  ("nested_both_reserved", [0x80000002],0,2,1,2),
+ ("nested_both_overwrite", [0x12345678],1,1,2,1),
+ ("nested_both_shrink", [9],3,3,1,2),
+ ("nested_both_grow_from_one", [0,5],1,1,1,2),
+ ("nested_36_expand_reuse", [0,6,9],2,3,0,2),
 ]
 
 def run(original,case):
