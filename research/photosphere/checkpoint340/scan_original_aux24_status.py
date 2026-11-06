@@ -12,6 +12,8 @@ from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 TARGETS={
  "aux24_assignment":(0x124880,0x124adc),
+ "aux24_existing_record_assign":(0x124adc,0x124e14),
+ "aux24_record_copy_constructor":(0x124e14,0x12512c),
  "source_graph_winner_and_status_writer":(0x317920,0x3179e0),
  "original_full_graph_group_implementation":(0x3172a4,0x317b28),
  "original_alignment_finalizer":(0x11e87c,0x11ec84),
@@ -34,14 +36,14 @@ def main():
     "instruction_count":len(ins),"original_instructions":data,"calls":calls})
   print("CHECKPOINT340_FDE",name,hex(begin),hex(end),len(ins))
   for x in data:
-   if name=="aux24_assignment" or name=="source_graph_winner_and_status_writer" or (
+   if name in ("aux24_assignment","aux24_existing_record_assign","aux24_record_copy_constructor") or name=="source_graph_winner_and_status_writer" or (
       x["mnemonic"] in ("bl","blr","br") or any(z in x["operand"] for z in
          ("#0xf8","#0x40","#0x24","#0x50","#0x58","#0x60","#0x270","#0x110"))):
     print("CHECKPOINT340_ARM64",name,x["pc"],x["mnemonic"],x["operand"])
- assert len(rows)==5
+ assert len(rows)==7
  report={"checkpoint":340,"original_elf_sha256":SHA,
   "original_static_disassembly_only":True,"source_record_mutation_join_executed":False,
   "source_aux24_copy_executed":False,"source_functions":rows}
  a.output.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
- print("CHECKPOINT340_STATIC_SOURCE_PASS 5")
+ print("CHECKPOINT340_STATIC_SOURCE_PASS 7")
 if __name__=="__main__":main()
