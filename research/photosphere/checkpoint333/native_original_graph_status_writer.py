@@ -15,7 +15,7 @@ import argparse,hashlib,json,struct
 from pathlib import Path
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE
-from unicorn.arm64_const import UC_ARM64_REG_X8,UC_ARM64_REG_SP
+from unicorn.arm64_const import UC_ARM64_REG_X8,UC_ARM64_REG_X10,UC_ARM64_REG_SP
 SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 ENTRY=0x317994
 STOP=0x3179e0
@@ -41,6 +41,7 @@ def case(binary,status):
  u.mem_write(RECORD,bytes(original))
  u.mem_write(STACK+0xc,struct.pack("<I",BEFORE_MARKS))
  u.reg_write(UC_ARM64_REG_X8,RECORD)
+ u.reg_write(UC_ARM64_REG_X10,0) # graph record index, original 128-byte stride
  u.reg_write(UC_ARM64_REG_SP,STACK)
  pcs=[]
  def hook(vm,pc,size,unused):
