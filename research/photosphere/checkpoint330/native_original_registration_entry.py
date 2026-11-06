@@ -100,7 +100,7 @@ def exec_case(binary, case):
     vm.emu_start(ENTRY, 0xf2100, timeout=1_000_000, count=260)
     assert pcs and pcs[0] == ENTRY and pcs[-1] == expected_pc, (label, [hex(i) for i in pcs[-20:]])
     assert REGISTER_CALL in pcs and CHECK_REGISTER in pcs, (label, pcs)
-    assert COUNT_CALL in pcs == call_count, label
+    assert (COUNT_CALL in pcs) == call_count, label
     assert calls == (["registration_virtual_0x10", "image_count_virtual_0x20"] if call_count else ["registration_virtual_0x10"]), (label, calls)
     assert bytes(vm.mem_read(OUT, 32)) == b"\xa5" * 32, label
     assert len(pcs) < 260
