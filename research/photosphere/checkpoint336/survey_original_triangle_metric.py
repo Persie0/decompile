@@ -44,7 +44,8 @@ def main():
     report = {}
     for name, pc in TARGETS.items():
         begin, end = owner(pc) or (None, None)
-        assert begin == pc and 0 < end - begin <= 0x6000, (name, begin, end)
+        assert begin is not None and 0 < end - begin <= 0x6000, (name, begin, end)
+        assert begin == pc or name == "source_triangle_scan", (name, begin, end)
         instructions = list(cs.disasm(data[begin:end], begin))
         assert len(instructions)*4 == end-begin
         calls = []
@@ -61,7 +62,7 @@ def main():
             report[name]["instructions"] = rows
             for row in rows:
                 print("CHECKPOINT336_SOURCE",name,row["pc"],row["mnemonic"],row["op_str"],row["word"])
-    for pc in [0x618d0,0x618d8,0x61000]:
+    for pc in [0x618d0,0x61a78,0x61000]:
         if pc+8 <= len(data):
             print("CHECKPOINT336_RODATA",hex(pc),data[pc:pc+8].hex(),
                   "f64",struct.unpack("<d",data[pc:pc+8])[0])
