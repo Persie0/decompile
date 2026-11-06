@@ -66,7 +66,7 @@ than claiming unmeasured ARM64 parity.
 
 ## Original `0x122fcc` wrapper ABI
 
-The separate `native_original_adjuster_dispatch.py` executes the
+[Public Playground original dispatch run #42233062712](https://github.com/Persie0/Playground/actions/runs/42233062712) passed **8/8 synthetic return values and 9 extra opcode pins**. The separate `native_original_adjuster_dispatch.py` executes the
 original wrapper from `0x122fcc` until the instruction immediately
 after indirect adjuster call `0x123020` (`0x123024`).
 Only external provider/adjuster vtable method bodies are stubbed.
