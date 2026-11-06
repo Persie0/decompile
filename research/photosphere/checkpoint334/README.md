@@ -104,6 +104,72 @@ group indices, full earlier graph grouping, real
 registration metadata, actual device graphics and
 Ceres numerical calibration are outside the tested set.
 
+## Extended source execution: max-degree candidate cohort
+
+[Public Playground original ARM64 run #42248221648](https://github.com/Persie0/Playground/actions/runs/42248221648)
+passed **24 additional cases and 18 opcode pins**, starting
+earlier at original `0x3177c4` and executing through the
+same group-score comparison and status-6 writer.
+
+The experiment provides synthetic input records, an **ordered
+candidate pair-index vector** at original X24..X22, and a
+synthetic **signed 32-bit per-record graph count array**
+at original [SP+0x68]. The original ARM64 instructions
+create the *maximum-count cohort* dynamically, with test-only
+native malloc/free/memcpy ABI callbacks (returning ordinary
+test memory rather than altering source instructions).
+
+The exact observed bounded cohort rule is:
+
+1. Start maximum signed W21 count at **0** and an empty
+   group of selected candidate pair indices.
+2. If candidate count is **greater** than the maximum,
+   discard the prior cohort and keep just that index.
+3. If candidate count **equals** the maximum, append
+   the candidate index in its original order. The
+   original vector growth performed actual native
+   instruction-level copies using test-only malloc/memcpy.
+4. If candidate count is **less** than the maximum,
+   do not add that candidate.
+5. Choose the **lowest binary32 score** among the
+   resulting maximum-count indices, preserving the
+   first cohort member on ties. Apply checkpoint333's
+   status-6 predicate **only to that winner**.
+
+Consequences: a count of **0** can win when no positive
+count exists; negative counts cannot win with initial max
+zero. A lower-scoring record with a lower graph count is
+not eligible to become the winner.
+
+| Original bounded branch | Original stop PC |
+| --- | --- |
+| No input candidate indices | `0x317a0c` |
+| Candidates exist but all counts are negative | `0x3179f0` |
+| One or more maximum-degree candidate records | `0x3179e0` |
+
+The 24 source cases cover empty, zero, negative, positive
+and maximum i32 counts, group order, duplicate candidates,
+reallocation/growth up to 16-byte group-index buffers,
+strict float32 ties, a noneligible status on the winning
+record, and complete 128-byte record byte preservation.
+The native sample report contains the exact original
+memory-service request sizes and executed instruction PCs.
+
+This **does not yet reproduce the earlier native graph
+candidate/degree computation**; both inputs were synthesized.
+It only proves how the source consumes an already constructed
+candidate-index and degree array. The original full graph
+function is not source executed to return.
+
+The Rust companion now includes a separate
+`native_graph_choose_max_degree_cohort_and_mark` wrapper,
+a 24-case original source fixture at
+`tests/fixtures/native_original_graph_cohort_334.json`,
+and defensive validation of both the candidate and count
+array. Nonfinite float values and malformed indices are
+not claimed to reproduce native crashes or FP unordered
+branches.
+
 ## Rust companion
 
 The isolated app module
@@ -128,9 +194,10 @@ reconstructing the source graph-group builder.
 
 ## Next work
 
-Trace `0x3175b0–0x317920` to establish how original
-graph groups/indices are constructed, including the
-edge-score threshold and grouping order. Then separately
+Trace source candidate and graph-count generation at
+`0x3172a4–0x3177c4`, including the edge-score threshold
+and original ordered candidate vector. Maximum-degree
+cohort and minimum-score winner are now source executed. Then separately
 establish the relationship (if any) between
 `AlignmentEstimator+0xf8` and the FOV estimator's
 registration configuration `+0x68`, before claiming
