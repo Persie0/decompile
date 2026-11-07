@@ -88,8 +88,12 @@ remain unchanged for all 69 inputs.
 
 The original provider constructor 0x343e74
 initializes provider+0x28 child-vector begin/end/cap
-and copies runtime-provided *child pointers* from
-its configuration vector. The source getter
+and copies *child-pointer slot values* from the
+factory's temporary 8-byte pointer vector. The original
+0x343d24 factory initially zero-fills that vector;
+nonzero model-child pointers are populated later by
+original AddImage provider+0x60 method 0x3450dc
+(checkpoint353). The source getter
 0x3448d0 does not construct new child objects or
 change their vtables; it only selects an existing
 8-byte child pointer. This is why its complete
@@ -108,8 +112,9 @@ truth.
 
 Original provider constructor 0x343e74 stores its
 provider+0x28 child-pointer vector header and copies
-EXISTING 8-byte child pointers from X1 configuration
-input, saved as X19 at 0x343ecc:
+8-byte child-pointer slots from the factory-provided
+X1 temporary vector, saved as X19 at 0x343ecc.
+**These slots start as zero**, not real child pointers:
 
     0x343eb4 str q0,[x21,#0x28]!  ; provider child header
     0x343ecc mov x19,x1           ; source child-pointer vector
@@ -125,8 +130,10 @@ input, saved as X19 at 0x343ecc:
     0x3448f4 ldr x0,[x8,x0,lsl #3] ; original getter element
 
 This source dataflow explains why the getter returns an
-EXISTING configured child rather than allocating a new
-model object. It does NOT identify the caller that
+ALREADY-STORED child-pointer slot rather than allocating
+a new model object. The original factory first MEMSETs
+its slots to zero; actual child pointers are appended
+through the source AddImage+0x60 path (checkpoint353). It does NOT identify the caller that
 constructed those child objects or their actual vtables.
 Source original +0x30/+0x28 child implementations remain
 unverified; no fake child class is promoted to production.
