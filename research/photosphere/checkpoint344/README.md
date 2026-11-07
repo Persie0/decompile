@@ -27,20 +27,30 @@ Unicorn memory; the harness never overwrites or reconstructs a
    FOV-owner+0x48 pair buffer. Original estimator data are
    unchanged by this last copy.
 
-### Critical structural distinction
+### Critical structural correction — superseded by checkpoint345
 
-Graph +0x18/+0x30/+0x48 temporary vectors are **NOT**
-estimator+0x110/+0x128/+0x140 auxiliary vectors. Estimator+0x110
-owns 24-byte ordered-tree headers, not graph node slots.
-Do not cast estimator+0xf8 itself to the entire graph object:
-that would overwrite estimator auxiliary headers. In this
-source experiment only the **PAIR BUFFER** is shared; the graph
-header and scratch fields are independent.
+Checkpoint344's test harness constructed a DISTINCT synthetic
+graph header pointing to the estimator's original pair buffer.
+This experiment correctly tested the 128-byte pair payload
+mutation and final FOV deep-copy, but its inference that graph
++0x18/+0x30/+0x48 were not estimator member vectors was WRONG.
 
-The source run proves that a graph-view temporary *can* reuse
-the AddImage-produced pair payload on the real ARM64 data layout.
-The ACTUAL natural AddImage caller that creates this temporary,
-its timing and normal camera-phase ownership remain UNVERIFIED.
+[Checkpoint345 original full finalizer call and FOV gate
+#42327087363](https://github.com/Persie0/Playground/actions/runs/42327087363)
+executes original 0x11e920 ADD X22,X19,#0xf8;
+0x11e928 FMOV S0,#10; 0x11e92c MOV X0,X22;
+0x11e930 BL #0x3172a4; and the graph's original return
+to 0x11e934. Therefore graph +0x18/+0x30/+0x48 ARE
+estimator+0x110/+0x128/+0x140 respectively. These are
+original node/tree header, pair-triplet and image-triplet
+vector owners. The native graph function modifies them
+as part of the estimator object. A distinct synthetic
+graph header must not be substituted when modeling its
+natural finalizer ownership.
+
+Checkpoint344 remains a valid bounded SAME-PAIR-BUFFER source
+experiment; checkpoint345 corrects its parent object model
+and directly source-executes the real finalizer graph call.
 
 ### Source input cases
 
