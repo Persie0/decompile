@@ -73,6 +73,16 @@ def main():
         "owner_fde":owner(pc),"original_opcode_word":hex(w),
         "source_context":context}
    found[name].append(row)
+ # Source-original finalizer prologue, including actual X22 provenance.
+ finalizer_begin=0x11e87c
+ finalizer_end=0x11e950
+ assert off<=finalizer_begin and (finalizer_end-finalizer_begin)%4==0
+ static_finalizer=[{"pc":hex(ins.address),"op":ins.mnemonic,"args":ins.op_str,
+                    "original_opcode_word":raw[ins.address:ins.address+4].hex()}
+                   for ins in dec.disasm(raw[finalizer_begin:finalizer_end],finalizer_begin)]
+ assert len(static_finalizer)==(finalizer_end-finalizer_begin)//4
+ for row in static_finalizer:
+  print("CHECKPOINT345_FINALIZER_SOURCE",row["pc"],row["op"],row["args"])
  for name,rows in found.items():
   assert len(rows)<=256,(name,len(rows))
   print("CHECKPOINT345_DIRECT_CALLS",name,"target",hex(TARGETS[name]),"count",len(rows))
@@ -91,6 +101,7 @@ def main():
   "elf_text_file_offset":hex(off),
   "elf_text_byte_size":length,
   "source_exact_direct_call_or_branch_sites":found,
+  "original_finalizer_pre_graph_instructions":static_finalizer,
  }
  args.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
  print("CHECKPOINT345_DIRECT_CALL_SOURCE_SCAN_PASS",len(TARGETS),sum(len(v) for v in found.values()))
