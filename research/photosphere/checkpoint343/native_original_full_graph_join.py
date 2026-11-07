@@ -227,7 +227,7 @@ def main_case(raw,case):
  assert scorer_indices==list(range(len(ref_tri))),(name,"original source scorer indices",scorer_indices,ref_tri)
  assert len(triangle_score_words)==len(ref_tri),(name,"source score words",len(triangle_score_words),len(ref_tri))
  expected_candidates=[i for i,w in enumerate(triangle_score_words) if unbits(w)>f32(threshold)]
- assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri)
+ assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri,"after compare", [hex(x) for x in pcs[pcs.index(0x317430):pcs.index(0x317430)+18]] if 0x317430 in pcs else [],"store visits",pcs.count(CANDIDATE_STORE))
  assert pcs[-1]==(DONE if candidate_ids else NONE),(name,"unexpected stop",hex(pcs[-1]),[hex(x) for x in pcs[-30:]])
  headers={}
  for off,key,stride in ((0x18,"nodes",24),(0x30,"pair_triangles",12),(0x48,"vertex_triangles",12)):
