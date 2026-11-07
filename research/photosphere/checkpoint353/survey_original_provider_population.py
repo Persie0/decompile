@@ -86,7 +86,7 @@ def main():
   interesting=[]
   for row in rows:
    mnemonic=row["op"]
-   args=row["args"]
+   operands=row["args"]
    if mnemonic in ("bl","blr","br","ret") or mnemonic.startswith(("str","stur","stp","stnp")) or \
        (("0x28" in args or "0x30" in args or "0x38" in args) and mnemonic in ("ldr","ldp","add")):
     interesting.append(row)
