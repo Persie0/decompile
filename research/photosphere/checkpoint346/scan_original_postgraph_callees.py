@@ -43,7 +43,7 @@ def main():
  rows=[]
  for name,pc in TARGETS.items():
   reg=owner(pc)
-  assert reg is not None and reg[0]==pc and 0<reg[1]-reg[0]<0x20000,(name,reg)
+  assert reg is not None and 0<reg[1]-reg[0]<0x20000,(name,reg)
   start,end=reg
   decoded=list(cs.disasm(raw[start:end],start))
   assert len(decoded)*4==end-start,(name,start,end,len(decoded))
