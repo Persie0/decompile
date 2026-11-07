@@ -18,14 +18,18 @@ from pathlib import Path
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE,UC_HOOK_MEM_WRITE,UC_HOOK_MEM_INVALID
 from unicorn.arm64_const import (UC_ARM64_REG_X0,UC_ARM64_REG_X1,
- UC_ARM64_REG_X2,UC_ARM64_REG_X30,UC_ARM64_REG_SP)
+ UC_ARM64_REG_X2,UC_ARM64_REG_X30,UC_ARM64_REG_SP,
+ UC_ARM64_REG_X20,UC_ARM64_REG_X28,UC_ARM64_REG_X25)
 
 SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 ENTRY=0x3450dc
+ADDIMAGE_CALLER=0x11d794
+ADDIMAGE_CALLER_STOP=0x11d7ac
 ORIGINAL_RETURN=0x34532c
 ORIGINAL_VPTR=0x40dc10
 ORIGINAL_VTABLE_SLOT=ORIGINAL_VPTR+0x60
 BASE=0x21000000
+ESTIMATOR=BASE+0x4000
 PROVIDER=BASE+0x10000
 SOURCE=BASE+0x11000
 SOURCE_VT=BASE+0x12000
@@ -41,6 +45,12 @@ STACK=BASE+0x28000
 RET=BASE+0x29000
 MAX_CAPACITY=5
 PINS={
+ 0x11d794:("ldr","x0, [x20, #0x70]"),
+ 0x11d798:("mov","x1, x28"),
+ 0x11d79c:("mov","x2, x25"),
+ 0x11d7a0:("ldr","x8, [x0]"),
+ 0x11d7a4:("ldr","x8, [x8, #0x60]"),
+ 0x11d7a8:("blr","x8"),
  0x3450dc:("sub","sp, sp, #0x80"),
  0x3450f4:("ldr","x8, [x1]"),
  0x345100:("mov","x20, x2"),
@@ -80,6 +90,7 @@ def original_case(raw,count):
  vm.mem_write(RET,bytes.fromhex("c0035fd6"))
  vm.mem_write(CHILD_SOURCE_STUB,bytes.fromhex("c0035fd6"))
  vm.mem_write(COUNT_STUB,bytes.fromhex("c0035fd6"))
+ vm.mem_write(ESTIMATOR+0x70,struct.pack("<Q",PROVIDER))
  vm.mem_write(PROVIDER,struct.pack("<Q",ORIGINAL_VPTR))
  # Explicitly source-resolve only the provider+0x60 target. Other
  # vtable slots are irrelevant for this bounded native call.
@@ -98,7 +109,7 @@ def original_case(raw,count):
  expected=0
  def on_code(u,pc,size,_):
   original_pc_hits.append(pc)
-  if pc==RET:
+  if pc in (RET,ADDIMAGE_CALLER_STOP):
    u.emu_stop()
    return
   if pc==CHILD_SOURCE_STUB:
@@ -124,16 +135,25 @@ def original_case(raw,count):
   vm.mem_write(META_INPUT,meta)
   vm.reg_write(UC_ARM64_REG_SP,STACK)
   vm.reg_write(UC_ARM64_REG_X30,RET)
+  vm.reg_write(UC_ARM64_REG_X20,ESTIMATOR)
+  vm.reg_write(UC_ARM64_REG_X28,SOURCE)
+  vm.reg_write(UC_ARM64_REG_X25,META_INPUT)
   vm.reg_write(UC_ARM64_REG_X0,PROVIDER)
   vm.reg_write(UC_ARM64_REG_X1,SOURCE)
   vm.reg_write(UC_ARM64_REG_X2,META_INPUT)
   try:
-   vm.emu_start(ENTRY,RET+4,timeout=2_000_000,count=450)
+   vm.emu_start(ADDIMAGE_CALLER,ADDIMAGE_CALLER_STOP+4,
+                timeout=2_000_000,count=500)
   except Exception:
    print("CHECKPOINT353_NATIVE_APPEND_DIAGNOSTIC",count,i,
          [hex(pc) for pc in original_pc_hits[-50:]],invalid[-5:])
    raise
-  assert original_pc_hits[0]==ENTRY and original_pc_hits[-1]==RET,(count,i,original_pc_hits)
+  assert original_pc_hits[0]==ADDIMAGE_CALLER and original_pc_hits[-1]==ADDIMAGE_CALLER_STOP,(count,i,original_pc_hits)
+  assert original_pc_hits.count(ADDIMAGE_CALLER+0x14)==1,(count,i,"original AddImage +0x60 BLR")
+  assert original_pc_hits.count(ENTRY)==1,(count,i,"source original provider append vtable target")
+  assert vm.reg_read(UC_ARM64_REG_X20)==ESTIMATOR,(count,i,"AddImage estimator receiver preserved")
+  assert vm.reg_read(UC_ARM64_REG_X28)==SOURCE,(count,i,"AddImage source receiver preserved")
+  assert vm.reg_read(UC_ARM64_REG_X25)==META_INPUT,(count,i,"AddImage metadata receiver preserved")
   assert original_pc_hits.count(CHILD_SOURCE_STUB)==1,(count,i,"child virtual stub count")
   assert original_pc_hits.count(COUNT_STUB)==1,(count,i,"config count virtual stub count")
   assert original_pc_hits.count(0x34511c)==1,(count,i,"append pointer original instruction")
@@ -156,6 +176,10 @@ def original_case(raw,count):
   assert bytes(vm.mem_read(META_ROWS,36*(i+1))).hex()=="".join(rows)
   steps.append({
    "append_index":i,
+   "source_original_addimage_caller_entry_pc":hex(ADDIMAGE_CALLER),
+   "source_original_addimage_original_blr_pc":"0x11d7a8",
+   "source_original_addimage_resume_stop_pc":hex(ADDIMAGE_CALLER_STOP),
+   "source_original_addimage_estimator_plus_0x70_provider":True,
    "source_original_method_entry_pc":hex(ENTRY),
    "source_original_method_return_pc":hex(ORIGINAL_RETURN),
    "source_original_pointer_appended":hex(child),
@@ -171,6 +195,7 @@ def original_case(raw,count):
   })
  return {
   "requested_count":count,
+  "source_original_addimage_real_estimator_plus70_blr_executed":True,
   "source_original_full_provider_append_0x3450dc_executed":True,
   "original_appends":steps,
   "source_original_final_child_pointer_values":[hex(p) for p in pointers],
@@ -208,6 +233,8 @@ def main():
   "source_original_real_children_vtable_proven":False,
   "source_original_nonpreallocated_growth_executed":False,
   "source_original_0x3450dc_entire_normal_return_path_executed":True,
+  "source_original_addimage_concrete_provider_dispatch_executed":True,
+  "source_original_full_addimage_body_executed":False,
   "source_original_case_count":len(cases),
   "source_original_total_appends":11,
   "cases":cases,
@@ -216,6 +243,6 @@ def main():
  for c in cases:
   print("CHECKPOINT353_NATIVE_PROVIDER_APPEND_CASE_PASS",c["requested_count"],
         len(c["original_appends"]))
- print("CHECKPOINT353_ORIGINAL_PROVIDER_APPEND_SOURCE_PASS",
+ print("CHECKPOINT353_ORIGINAL_ADDIMAGE_PROVIDER_APPEND_SOURCE_PASS",
        len(PINS),len(cases),sum(len(c["original_appends"]) for c in cases))
 if __name__=="__main__":main()
