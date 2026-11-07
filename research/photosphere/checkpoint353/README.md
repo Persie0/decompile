@@ -130,6 +130,49 @@ secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN ||
 secrets.GH_RELEASE_TOKEN fallback. Proprietary
 APK/ELF never archived.
 
+## Original AddImage argument provenance: X3/X4
+
+[Public source-original AddImage owner research #42413791600](https://github.com/Persie0/Playground/actions/runs/42413791600)
+PASSED **9 exact original opcode pins** across the
+**143-instruction** 0x11d570–0x11d7ac original
+AddImage entry and provider callsite window.
+
+Original AddImage FDE 0x11d570–0x11e3e4:
+
+    0x11d590 mov  x20,x0          ; this estimator receiver
+    0x11d598 mov  x25,x4          ; input 36-byte metadata
+    0x11d59c mov  x19,x3          ; input model-source receiver
+    0x11d5b4 ldr  x8,[x19]       ; X3's actual vptr
+    0x11d5bc mov  x0,x19
+    0x11d5c0 ldr  x8,[x8,#0x10]
+    0x11d5c4 blr  x8             ; original X3.vtable+0x10
+    0x11d5cc mov  x28,x0         ; returned cloned(?) source
+    ...
+    0x11d794 ldr  x0,[x20,#0x70] ; estimator's provider
+    0x11d798 mov  x1,x28         ; returned X3 clone
+    0x11d79c mov  x2,x25         ; original input X4 metadata
+    0x11d7a4 ldr  x8,[x8,#0x60]
+    0x11d7a8 blr  x8             ; original provider +0x60
+
+Concrete provider+0x60 0x3450dc AGAIN calls
+X28.vtable+0x10 at 0x345108 to obtain the
+8-byte child pointer appended to provider+0x28.
+This is **two source virtual +0x10 stages**:
+AddImage's incoming X3 -> X28, then X28 ->
+provider's new child pointer. The word "clone" is
+a functional inference from callsite usage and
+does NOT prove the actual class or semantic deep copy.
+
+The concrete X3 provider object's constructor,
+its first virtual +0x10 method, X28's class
+and the resulting child vtable +0x30/+0x28
+are still NOT identified or source-executed.
+The real AddImage function is not executed
+continuously, and image-feature parity remains open.
+
+Static research file:
+trace_original_addimage_child_source.py.
+
 ## Next: real child vtable
 
 Establish what runtime X28 source object is at the
