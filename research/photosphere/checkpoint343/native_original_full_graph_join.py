@@ -8,8 +8,11 @@ degree/cohort/winner/status6 loop, on ONE native memory graph.
 
 All pair records, matrices, graph source and threshold are synthetic.
 Only imported Bionic malloc/free/memcpy/memset/acosf/sinf are
-test-only ABI stubs. Stops BEFORE original cleanup/reporting at
-0x317a34 (zero candidates) or 0x317a44 (nonempty candidates).
+test-only ABI stubs. By default stops BEFORE source cleanup
+at 0x317a34 (zero candidates) or 0x317a44 (nonempty).
+Optional --continue-marked-return runs the ORIGINAL cleanup/epilogue
+and checks returned W0 on successful marked cases. Zero-mark
+source reporting/return remains outside the tested path.
 NO original camera capture, image matching, Ceres/FOV/device pixels.
 """
 from __future__ import annotations
@@ -372,7 +375,9 @@ def main():
       "source_original_entry_builder_scorer_and_multi_candidate_loop_joined":True,
       "source_original_pair_records_and_matrices_synthetic":True,
       "source_original_imported_libc_libm_test_stubs":True,
-      "source_original_cleanup_and_return_executed":a.continue_marked_return and all(not c["source_original_marked_pair_indices"] or c["source_original_cleanup_and_return_executed"] for c in result),
+      "source_original_cleanup_and_return_executed_for_all_cases":False,
+      "source_original_marked_case_cleanup_and_return_executed":a.continue_marked_return and all(not c["source_original_marked_pair_indices"] or c["source_original_cleanup_and_return_executed"] for c in result),
+      "source_original_zero_mark_reporting_and_return_executed":False,
       "source_original_camera_device_parity":False,"cases":result}
  a.output.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
  for v in result:
