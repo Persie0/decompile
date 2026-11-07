@@ -38,7 +38,7 @@ model sample counts, endpoint bounds, residual angles and
 opaque virtual callbacks, so it cannot be safely simulated
 as an ordinary unconditional "success" marker.
 
-[Public Playground source original run #42330959916](https://github.com/Persie0/Playground/actions/runs/42330959916):
+[Public Playground source original run #42331280965](https://github.com/Persie0/Playground/actions/runs/42331280965):
 **15/15 original ARM64 native cases, 39 exact opcode pins**.
 
 The original native source execution uses a SINGLE Unicorn
@@ -108,6 +108,11 @@ Inside original 0x122fcc:
     0x123020 blr  x8         ; untraced virtual implementation
     ...
     0x1232b4 and  w0, w20, #1
+
+The same public Playground source run verified 17 additional
+exact ARM64 opcode pins for this 35-instruction solver
+receiver/call/return survey, separately from the 39
+source-executed postgraph and FOV opcode pins.
 
 This identifies the next high-value target: the actual
 receiver vtable +0x18 implementation of original 0x123020.
