@@ -21,9 +21,14 @@ Original liblightcycle.so SHA256
   and return sentinel in **all 13 cases with at least one native
   status6 mutation**. The original return W0 equals the number
   of newly marked records on each of those paths.
-  Seven no-candidate/zero-mark cases are stopped at the original
-  0x317a34 no-candidate boundary; their original error-reporting
-  and return path is **not yet executed**.
+- [Public Playground all-case original return #42323112461](https://github.com/Persie0/Playground/actions/runs/42323112461):
+  **all 20 original entry-to-return paths passed**. That includes
+  the 13 marked-success cases and the seven no-candidate cases
+  that enter 0x317a34, execute source-original memory cleanup,
+  and return W0 = 0. This source path does **not** invoke the
+  separate complex error-reporting branch at 0x317aa4.
+  The case with at least one candidate but zero marks, which
+  can reach 0x317aa4, remains unexecuted by this corpus.
 
 ### Synthetic input cases and outcomes
 
@@ -67,8 +72,8 @@ and acosf/sinf are test-only ABI stubs. Original Bionic
 execution, native SIMD/platform-specific numeric behavior,
 camera image matching, randomized RANSAC/refit, Ceres solve,
 FOV collector status-zero gate, actual device image output,
-seam provenance, pixel comparison and the seven no-mark
-source error/return paths remain unverified.
+seam provenance, pixel comparison and the distinct
+candidate-present/zero-mark error-reporting branch remain unverified.
 
 ## Ported app-side differential model
 
@@ -88,9 +93,9 @@ are intentionally not imitated.
 
 ## Next
 
-Execute no-candidate error formatting/cleanup/return in the
-original safely (including C++ temporary ownership), then
-trace real AddImage/registration pair-record production and
+Investigate the separate candidate-present/zero-mark source
+error-reporting branch when a sound synthetic trigger can be
+constructed. Then trace real AddImage/registration pair-record production and
 connect its estimator and FOV ownership across source callsites
 before considering a production port or 1:1 device parity.
 
