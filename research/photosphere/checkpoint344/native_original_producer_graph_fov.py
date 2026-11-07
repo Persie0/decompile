@@ -300,7 +300,7 @@ def run_case(raw,c):
         assert graph_pc.count(LOOP_ENTRY)==len(expected_candidates)
         assert graph_pc.count(BACKEDGE)==len(expected_candidates)-1
     else:
-        assert TRANSFER not in graph_pc,(name,"zero-candidate source unexpectedly entered selection")
+        assert LOOP_ENTRY not in graph_pc,(name,"zero-candidate source unexpectedly processed a candidate")
     minima=[-1.]*len(pairs)
     degrees=[0]*len(pairs)
     for tri,scorebits in zip(ref_pairs,scores):
