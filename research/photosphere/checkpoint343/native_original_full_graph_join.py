@@ -146,7 +146,7 @@ def main_case(raw,case):
 
  heap=HEAP
  pcs=[];alloc=[];frees=[];copies=[];memsets=[];math_calls=[]
- scorer_indices=[];triangle_score_words=[];candidate_ids=[];native_compare_words=[];loop_counters=[]
+ scorer_indices=[];triangle_score_words=[];candidate_ids=[];direct_store_candidates=[];native_compare_words=[];loop_counters=[]
  mark_pair_ids=[];invalid=[]
  snapshot={}
  def bad(u,access,addr,size,value,ud):
@@ -165,7 +165,7 @@ def main_case(raw,case):
   elif pc==0x317430:
    native_compare_words.append([u.reg_read(UC_ARM64_REG_S0)&0xffffffff,u.reg_read(UC_ARM64_REG_S8)&0xffffffff])
   elif pc==CANDIDATE_STORE:
-   candidate_ids.append(u.reg_read(UC_ARM64_REG_X23)&0xffffffff)
+   direct_store_candidates.append(u.reg_read(UC_ARM64_REG_X23)&0xffffffff)
   elif pc==CANDIDATE_STEP:
    loop_counters.append(u.reg_read(UC_ARM64_REG_X29))
   elif pc==MARK:
@@ -179,7 +179,10 @@ def main_case(raw,case):
    minima_ptr=struct.unpack("<Q",bytes(u.mem_read(sp+0x80,8)))[0]
    degrees_ptr=struct.unpack("<Q",bytes(u.mem_read(sp+0xb8,8)))[0]
    cand_ptr=struct.unpack("<Q",bytes(u.mem_read(sp+0x20,8)))[0]
-   snapshot.update({"minima":minima_ptr,"degrees":degrees_ptr,"candidates":cand_ptr})
+   cand_end=u.reg_read(UC_ARM64_REG_X29)
+   assert cand_end>=cand_ptr and (cand_end-cand_ptr)%4==0 and (cand_end-cand_ptr)//4<=1000,(name,"native source candidate vector",hex(cand_ptr),hex(cand_end))
+   candidate_ids[:]=list(struct.unpack("<"+"i"*((cand_end-cand_ptr)//4),bytes(u.mem_read(cand_ptr,cand_end-cand_ptr)))) if cand_end>cand_ptr else []
+   snapshot.update({"minima":minima_ptr,"degrees":degrees_ptr,"candidates":cand_ptr,"native_candidate_end":cand_end})
   if pc in (ACOS,SIN):
    w=u.reg_read(UC_ARM64_REG_S0)&0xffffffff
    v=unbits(w)
@@ -227,7 +230,7 @@ def main_case(raw,case):
  assert scorer_indices==list(range(len(ref_tri))),(name,"original source scorer indices",scorer_indices,ref_tri)
  assert len(triangle_score_words)==len(ref_tri),(name,"source score words",len(triangle_score_words),len(ref_tri))
  expected_candidates=[i for i,w in enumerate(triangle_score_words) if unbits(w)>f32(threshold)]
- assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri,"after compare", [hex(x) for x in pcs[pcs.index(0x317430):pcs.index(0x317430)+18]] if 0x317430 in pcs else [],"store visits",pcs.count(CANDIDATE_STORE))
+ assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri,"direct store visits",direct_store_candidates)
  assert pcs[-1]==(DONE if candidate_ids else NONE),(name,"unexpected stop",hex(pcs[-1]),[hex(x) for x in pcs[-30:]])
  headers={}
  for off,key,stride in ((0x18,"nodes",24),(0x30,"pair_triangles",12),(0x48,"vertex_triangles",12)):
