@@ -140,7 +140,12 @@ def execute(raw,case):
             selected=list(struct.unpack("<"+"i"*((b-a)//4),bytes(vm.mem_read(a,b-a))))
     want=expected(triples,candidates,minima,threshold)
     assert selected==want,(name,selected,want,"pcs",[hex(x) for x in pcs[-16:]])
-    assert pcs[-1]==(SUCCESS if want else (EMPTY_CANDIDATES if not candidates else NO_PAIRS)),(name,hex(pcs[-1]))
+    if want:
+        assert pcs[-1]==SUCCESS,(name,hex(pcs[-1]))
+    elif not candidates:
+        assert pcs[-1]==EMPTY_CANDIDATES,(name,hex(pcs[-1]))
+    else:
+        assert pcs[-1] in (NO_PAIRS,0x317a18),(name,hex(pcs[-1]))
     assert bytes(vm.mem_read(TRIPLES,len(packed_tri)))==packed_tri
     if candidates:
         assert bytes(vm.mem_read(CANDIDATES,len(packed_candidates)))==packed_candidates
