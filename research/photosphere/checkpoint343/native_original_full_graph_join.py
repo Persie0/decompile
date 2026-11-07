@@ -114,7 +114,7 @@ def graph_reference(pairs):
    image_triangles.append([a,b,c])
  return pair_triangles,image_triangles,vertex_count
 
-def main_case(raw,case):
+def main_case(raw,case,continue_marked_return=False):
  name,pairs,threshold=case
  assert len(pairs)<100 and threshold>=0 and all(0<=a<64 and 0<=b<64 for _,a,b,_,_ in pairs)
  vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
@@ -155,7 +155,11 @@ def main_case(raw,case):
  def hook(u,pc,size,ud):
   nonlocal heap
   pcs.append(pc)
-  if pc in (DONE,NONE,RETURN):
+  if pc==DONE:
+   if not (continue_marked_return and bool(mark_pair_ids)):
+    u.emu_stop()
+   return
+  if pc in (NONE,RETURN):
    u.emu_stop()
    return
   if pc==SCORER:
@@ -231,7 +235,8 @@ def main_case(raw,case):
  assert len(triangle_score_words)==len(ref_tri),(name,"source score words",len(triangle_score_words),len(ref_tri))
  expected_candidates=[i for i,w in enumerate(triangle_score_words) if unbits(w)>f32(threshold)]
  assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri,"direct store visits",direct_store_candidates)
- assert pcs[-1]==(DONE if candidate_ids else NONE),(name,"unexpected stop",hex(pcs[-1]),[hex(x) for x in pcs[-30:]])
+ expected_terminal=RETURN if (continue_marked_return and candidate_ids and mark_pair_ids) else (DONE if candidate_ids else NONE)
+ assert pcs[-1]==expected_terminal,(name,"unexpected stop",hex(pcs[-1]),[hex(x) for x in pcs[-30:]])
  headers={}
  for off,key,stride in ((0x18,"nodes",24),(0x30,"pair_triangles",12),(0x48,"vertex_triangles",12)):
   beg,end,cap=struct.unpack("<QQQ",bytes(vm.mem_read(GRAPH+off,24)))
@@ -284,6 +289,9 @@ def main_case(raw,case):
    statuses[winner]=6
    pair_score[winner]=-1.
  assert mark_pair_ids==expected_mark,(name,"original live mutation",mark_pair_ids,expected_mark)
+ returned_mark_count=(vm.reg_read(UC_ARM64_REG_X0)&0xffffffff) if pcs[-1]==RETURN else None
+ if returned_mark_count is not None:
+  assert returned_mark_count==len(expected_mark),(name,"source original caller return",returned_mark_count,len(expected_mark))
  expect_bytes=bytearray(before)
  for k in expected_mark:
   struct.pack_into("<I",expect_bytes,128*k+0x24,0xbf800000)
@@ -321,6 +329,9 @@ def main_case(raw,case):
   "source_original_metric_calls":pcs.count(METRIC),
   "source_original_mutation_writer_calls":pcs.count(MARK),
   "source_original_last_pc":hex(pcs[-1]),
+  "source_original_cleanup_and_return_executed":pcs[-1]==RETURN,
+  "source_original_return_mark_count":returned_mark_count,
+  "source_original_continuation_requested":continue_marked_return,
   "source_imported_libm_calls":len(math_calls),
   "source_imported_allocator_sizes":alloc,
   "source_imported_memcpy_sizes":copies,
@@ -334,6 +345,7 @@ def main():
  p=argparse.ArgumentParser()
  p.add_argument("elf",type=Path)
  p.add_argument("--output",type=Path,default=Path("checkpoint343-original-joined.json"))
+ p.add_argument("--continue-marked-return",action="store_true")
  a=p.parse_args()
  raw=a.elf.read_bytes()
  assert hashlib.sha256(raw).hexdigest()==SHA, "Unexpected Google Camera ARM64 ELF"
@@ -355,12 +367,12 @@ def main():
  for pc,want in pins.items():
   rows=list(cs.disasm(raw[pc:pc+4],pc))
   assert len(rows)==1 and (rows[0].mnemonic,rows[0].op_str)==want,(hex(pc),want,rows)
- result=[main_case(raw,c) for c in CASES]
+ result=[main_case(raw,c,a.continue_marked_return) for c in CASES]
  out={"checkpoint":343,"original_elf_sha256":SHA,"source_opcode_pins":len(pins),
       "source_original_entry_builder_scorer_and_multi_candidate_loop_joined":True,
       "source_original_pair_records_and_matrices_synthetic":True,
       "source_original_imported_libc_libm_test_stubs":True,
-      "source_original_cleanup_and_return_executed":False,
+      "source_original_cleanup_and_return_executed":a.continue_marked_return and all(not c["source_original_marked_pair_indices"] or c["source_original_cleanup_and_return_executed"] for c in result),
       "source_original_camera_device_parity":False,"cases":result}
  a.output.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
  for v in result:
@@ -368,4 +380,8 @@ def main():
         v["source_original_candidate_triangle_indices"],
         v["source_original_marked_pair_indices"],v["source_original_last_pc"])
  print("CHECKPOINT343_JOINED_ORIGINAL_PASS",len(result),len(pins))
+ if a.continue_marked_return:
+  complete=sum(c["source_original_cleanup_and_return_executed"] for c in result)
+  assert complete==sum(bool(c["source_original_marked_pair_indices"]) for c in result)
+  print("CHECKPOINT343_MARKED_RETURN_PASS",complete,len(result))
 if __name__=="__main__":main()
