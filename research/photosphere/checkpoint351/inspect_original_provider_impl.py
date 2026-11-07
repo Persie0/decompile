@@ -27,7 +27,7 @@ def main():
  args=a.parse_args()
  raw=args.elf.read_bytes()
  assert hashlib.sha256(raw).hexdigest()==SHA
- with a.elf.open("rb") as fd:
+ with args.elf.open("rb") as fd:
   elf=ELFFile(fd)
   sec=elf.get_section_by_name(".text")
   assert sec is not None
