@@ -2,9 +2,9 @@
 """Checkpoint341 bounded original ARM64 candidate triangle -> pair-index bridge.
 
 Execute original Google Camera 8.8.225 liblightcycle.so instructions
-0x317574..0x3177c4 with SYNTHETIC triangle-index candidates, 12-byte
+0x317574..0x3177c4 for ONE candidate triangle, with SYNTHETIC triangle-index candidates, 12-byte
 pair-index triplets and per-pair minimum f32 scores. Original ARM64
-selection/vector growth runs unmodified. Only libc malloc/free/memcpy
+selection/vector growth runs unmodified up to 0x3177c4. The later outer\nloop over additional triangles is NOT executed here. Only libc malloc/free/memcpy
 are TEST-ONLY stubs. Not the complete graph function, not cameras.
 """
 import argparse
@@ -68,7 +68,9 @@ def f32(value):
     return struct.unpack("<f",struct.pack("<f",value))[0]
 
 def expected(triangles,candidates,minima,threshold):
-    return [pair for idx in candidates for pair in triangles[idx] if f32(minima[pair])>f32(threshold)]
+    # This bounded window runs ONE candidate triangle only. The original
+    # 0x3177c4 continuation is outside the probe and may iterate later.
+    return [pair for pair in triangles[candidates[0]] if f32(minima[pair])>f32(threshold)] if candidates else []
 
 def execute(raw,case):
     name,triples,candidates,minima,threshold=case
@@ -191,7 +193,7 @@ def main():
         "original_elf_sha256":SHA256,
         "original_opcode_pins":len(pins),
         "source_original_index_transfer_executed":True,
-        "source_original_full_graph_partition_executed":False,
+        "source_original_full_graph_partition_executed":False,\n        "source_original_all_candidate_iteration_executed":False,
         "source_original_candidate_triplets_synthetic":True,
         "source_original_imported_allocator_memcpy_stubbed":True,
         "cases":results,
