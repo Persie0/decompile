@@ -8,9 +8,12 @@ Execute UNMODIFIED GCam 8.8.225 ARM64 native instructions in one Unicorn VM:
   source finalizer 0x11ec00..0x11ec18 -> original 0x124098 deep copy.
 No synthetic pair-record bytes are written between these phases.
 
-An independent graph-view header shares the original estimator-owned
-PAIR BUFFER pointer, but the graph's temporary node/triangle vectors
-are SEPARATE from estimator+0x110/+0x128/+0x140 auxiliary vectors.
+Original finalizer 0x11e920 constructs X22=estimator+0xf8, sets
+S0=10.0f, and directly BL calls the graph function at 0x11e930.
+The graph's node/triangle members are in the SAME estimator object
+at estimator+0x110/+0x128/+0x140, not a separate graph view.
+The probe source-executes the finalizer call window and native graph
+return on exactly the source-produced estimator memory.
 This is a controlled native call-boundary join, not a single continuous
 normal AddImage call. Inputs are synthetic camera matrices and indices.
 Imported libc/libm and original C++ member copier are ABI test stubs.
@@ -41,6 +44,9 @@ PRODUCER_STOP=0x11de4c
 PAIR_CONSTRUCT=0x316e24
 PAIR_APPEND=0x3171cc
 GRAPH_START=0x3172a4
+NATURAL_GRAPH_CALL=0x11e920
+NATURAL_GRAPH_BL=0x11e930
+NATURAL_GRAPH_RETURN=0x11e934
 GRAPH_BUILDER=0x318354
 GRAPH_PREP=0x317b28
 SCORE=0x318084
@@ -79,7 +85,7 @@ ESTIMATOR=DATA+0x10000
 PAIR_HEADER=ESTIMATOR+0xf8
 FOV_OWNER=DATA+0x20000
 FOV_DEST=FOV_OWNER+0x48
-GRAPH=DATA+0x30000
+GRAPH=PAIR_HEADER
 STACK=DATA+0xe8000
 MATRIX1=STACK+0x1a0
 MATRIX2=STACK+0x170
@@ -100,7 +106,7 @@ CASES=[
  ("chain",[p(0,1),p(1,2)],10.),
  ("triangle_identity",[p(0,1),p(0,2),p(1,2)],10.),
  ("triangle_z30",[p(0,1),p(0,2),p(1,2,0,-30)],10.),
- ("triangle_z30_above_threshold",[p(0,1),p(0,2),p(1,2,0,-30)],40.),
+ ("triangle_z5_below_threshold",[p(0,1),p(0,2),p(1,2,0,-5)],10.),
  ("triangle_rotated_camera_a",[p(0,1,30,30),p(0,2),p(1,2,0,-30)],10.),
  ("triangle_rotated_camera_b",[p(0,1),p(0,2,-30,-30),p(1,2,0,-30)],10.),
  ("triangle_reverse_pair_order",[p(1,2,0,-30),p(0,2),p(0,1)],10.),
@@ -142,6 +148,7 @@ def data_graph_expected(pairs):
 
 def run_case(raw,c):
     name,pairs,threshold=c
+    assert threshold==10.0,(name,"original finalizer hardcodes graph threshold 10")
     assert len(pairs)<32 and all(0<=a<b<20 for a,b,_,_ in pairs)
     vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
     base=0x10000
@@ -207,9 +214,11 @@ def run_case(raw,c):
                 k=(p-estimator_pair_begin-0x40)//128
                 assert 0<=k<len(pairs),(name,"writer target",k)
                 status6_pair_indices.append(k)
-            if pc==RETURN:
+            if pc==NATURAL_GRAPH_RETURN:
                 u.emu_stop()
                 return
+            if pc==RETURN:
+                raise AssertionError((name,"graph unexpectedly jumped to test return sentinel"))
         if phase=="gate":
             gate_pcs.append(pc)
             if pc in (FOV_ACCEPT,FOV_REJECT,REG_FAILED):
@@ -286,25 +295,32 @@ def run_case(raw,c):
     assert [struct.unpack_from("<I",before_records,128*i+0x24)[0] for i in range(len(pairs))]==[
         bits(0.)]*len(pairs),(name,"source constructor initial score")
 
-    # Distinct graph context with first 24 bytes sharing source estimator
-    # PAIR ARRAY storage pointers. Estimator+0x110 is NOT a graph vertex
-    # vector: its real use is a 24-byte ordered-tree header vector.
-    vm.mem_write(GRAPH,bytes(vm.mem_read(PAIR_HEADER,24)))
+    # Natural original finalizer graph call:
+    #   0x11e920 ADD X22,X19,#0xf8   (the estimator-owned member)
+    #   0x11e928 FMOV S0,#10         (NOT arbitrary test threshold)
+    #   0x11e92c MOV X0,X22
+    #   0x11e930 BL #0x3172a4       (complete source-original graph)
+    # The graph's +0x18/0x30/0x48 members ARE the estimator's
+    # +0x110/+0x128/+0x140 owners. Synthetic graph-view copying is
+    # deliberately forbidden by this checkpoint.
+    assert GRAPH==PAIR_HEADER==ESTIMATOR+0xf8
+    assert bytes(vm.mem_read(PAIR_HEADER,24))==struct.pack("<QQQ",start,end,cap)
     for off in (0x18,0x30,0x48):
-        vm.mem_write(GRAPH+off,bytes(24))
+        assert bytes(vm.mem_read(PAIR_HEADER+off,24))==bytes(24),(name,hex(off),"aux owner not empty before graph")
     phase="graph"
     vm.reg_write(UC_ARM64_REG_SP,STACK)
-    vm.reg_write(UC_ARM64_REG_X0,GRAPH)
-    vm.reg_write(UC_ARM64_REG_S0,bits(threshold))
+    vm.reg_write(UC_ARM64_REG_X19,ESTIMATOR)
+    vm.reg_write(UC_ARM64_REG_X0,1)  # test-controlled upstream virtual success W0
     vm.reg_write(UC_ARM64_REG_X30,RETURN)
     try:
-        vm.emu_start(GRAPH_START,RETURN+4,timeout=15_000_000,count=450000)
+        vm.emu_start(NATURAL_GRAPH_CALL,NATURAL_GRAPH_RETURN+4,timeout=15_000_000,count=450000)
     except Exception:
-        print("CHECKPOINT344_GRAPH_DIAGNOSTIC",name,"last",
+        print("CHECKPOINT345_FINALIZER_GRAPH_DIAGNOSTIC",name,"last",
               [hex(x) for x in pc_trace[-50:]],"invalid",invalid[-5:],
               "scores",scores,"marks",status6_pair_indices)
         raise
-    assert graph_pc[0]==GRAPH_START and graph_pc[-1]==RETURN,(name,"original full graph not returned",graph_pc[-20:])
+    assert graph_pc[0]==NATURAL_GRAPH_CALL and graph_pc[-1]==NATURAL_GRAPH_RETURN,(name,"original finalizer graph call did not return",graph_pc[-20:])
+    assert NATURAL_GRAPH_BL in graph_pc and GRAPH_START in graph_pc,(name,"source original natural graph caller not executed")
     assert GRAPH_PREP in graph_pc and GRAPH_BUILDER in graph_pc,(name,"original graph builder")
     ref_pairs,ref_images,vertex_count=data_graph_expected(pairs)
     assert graph_pc.count(SCORE)==len(ref_pairs),(name,"scorer count",graph_pc.count(SCORE),len(ref_pairs))
@@ -369,6 +385,13 @@ def run_case(raw,c):
         assert orig[0x44:0x80]==after[0x44:0x80],(name,i,"original pair metadata changed")
         if i not in ref_marked:assert orig==after,(name,i,"unselected original record changed")
     assert bytes(vm.mem_read(PAIR_HEADER,24))==struct.pack("<QQQ",start,end,cap),(name,"graph corrupted estimator pair header")
+    native_aux_headers={}
+    for off,k in ((0x18,"graph_node_tree_headers"),(0x30,"graph_pair_triangles"),(0x48,"graph_image_triangles")):
+        start_aux,end_aux,cap_aux=struct.unpack("<QQQ",bytes(vm.mem_read(ESTIMATOR+0xf8+off,24)))
+        assert start_aux<=end_aux<=cap_aux,(name,k,"original native owner invalid")
+        native_aux_headers[k]=[start_aux,end_aux,cap_aux]
+    assert native_aux_headers["graph_pair_triangles"][1]-native_aux_headers["graph_pair_triangles"][0]==len(ref_pairs)*12,(name,"estimator source pair-triangle owner")
+    assert native_aux_headers["graph_image_triangles"][1]-native_aux_headers["graph_image_triangles"][0]==len(ref_images)*12,(name,"estimator source image-triangle owner")
 
     # ORIGINAL finalizer reads estimator+0x270 -> FOV owner,
     # original estimator+0xf8 -> original 0x124098 FOV-owned deep copy.
@@ -463,6 +486,11 @@ def run_case(raw,c):
         "source_original_producer_calls":len(producer_calls)//2,
         "source_original_producer_abi_window_executed":True,
         "source_original_graph_input_aliases_estimator_pair_storage":True,
+        "source_original_graph_member_owner_is_estimator_plus_f8":True,
+        "source_original_natural_finalizer_graph_bl_executed":True,
+        "source_original_graph_struct_not_separate_synthetic_object":True,
+        "source_original_graph_threshold_from_caller_f32_bits":bits(10.),
+        "source_original_estimator_auxiliary_graph_field_element_counts":{"node_headers":native_header["vertices"],"pair_triangles":native_header["pair_triangles"],"image_triangles":native_header["image_triangles"]},
         "source_original_graph_builder_executed":True,
         "source_original_scorer_executed":bool(ref_pairs),
         "source_graph_pair_record_index_triangles":ref_pairs,
@@ -521,6 +549,10 @@ def main():
         0x11ec00:("ldr","x21, [x19, #0x270]"),
         0x11ec10:("ldp","x1, x2, [x19, #0xf8]"),
         0x11ec14:("bl","#0x124098"),
+        0x11e920:("add","x22, x19, #0xf8"),
+        0x11e928:("fmov","s0, #10.00000000"),
+        0x11e92c:("mov","x0, x22"),
+        0x11e930:("bl","#0x3172a4"),
         0xf10cc:("tbz","w0, #0, #0xf11e0"),
         0xf10d0:("add","x0, x21, #0x48"),
         0xf10e8:("bl","#0x318770"),
