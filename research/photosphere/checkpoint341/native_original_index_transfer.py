@@ -200,8 +200,7 @@ def main():
         "source_original_imported_allocator_memcpy_stubbed":True,
         "cases":results,
     }
-    args.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"
-")
+    args.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     for row in results:
         print("CHECKPOINT341_TRANSFER_CASE_PASS",row["name"],row["original_output_pair_record_indices"],row["original_stop_pc"])
     print("CHECKPOINT341_ORIGINAL_INDEX_TRANSFER_PASS",len(results),len(pins))
