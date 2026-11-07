@@ -20,7 +20,7 @@ from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_MEM_IN
 from unicorn.arm64_const import (
  UC_ARM64_REG_SP, UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2,
  UC_ARM64_REG_X9, UC_ARM64_REG_X23, UC_ARM64_REG_X29,
- UC_ARM64_REG_S0, UC_ARM64_REG_X30,
+ UC_ARM64_REG_S0, UC_ARM64_REG_S8, UC_ARM64_REG_X30,
 )
 SHA="878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 ENTRY=0x3172a4
@@ -146,7 +146,7 @@ def main_case(raw,case):
 
  heap=HEAP
  pcs=[];alloc=[];frees=[];copies=[];memsets=[];math_calls=[]
- scorer_indices=[];triangle_score_words=[];candidate_ids=[];loop_counters=[]
+ scorer_indices=[];triangle_score_words=[];candidate_ids=[];native_compare_words=[];loop_counters=[]
  mark_pair_ids=[];invalid=[]
  snapshot={}
  def bad(u,access,addr,size,value,ud):
@@ -162,6 +162,8 @@ def main_case(raw,case):
    scorer_indices.append(u.reg_read(UC_ARM64_REG_X1)&0xffffffff)
   elif pc==SCORE_RETURN:
    triangle_score_words.append(u.reg_read(UC_ARM64_REG_S0)&0xffffffff)
+  elif pc==0x317430:
+   native_compare_words.append([u.reg_read(UC_ARM64_REG_S0)&0xffffffff,u.reg_read(UC_ARM64_REG_S8)&0xffffffff])
   elif pc==CANDIDATE_STORE:
    candidate_ids.append(u.reg_read(UC_ARM64_REG_X23)&0xffffffff)
   elif pc==CANDIDATE_STEP:
@@ -225,7 +227,7 @@ def main_case(raw,case):
  assert scorer_indices==list(range(len(ref_tri))),(name,"original source scorer indices",scorer_indices,ref_tri)
  assert len(triangle_score_words)==len(ref_tri),(name,"source score words",len(triangle_score_words),len(ref_tri))
  expected_candidates=[i for i,w in enumerate(triangle_score_words) if unbits(w)>f32(threshold)]
- assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates)
+ assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri)
  assert pcs[-1]==(DONE if candidate_ids else NONE),(name,"unexpected stop",hex(pcs[-1]),[hex(x) for x in pcs[-30:]])
  headers={}
  for off,key,stride in ((0x18,"nodes",24),(0x30,"pair_triangles",12),(0x48,"vertex_triangles",12)):
