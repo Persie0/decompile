@@ -88,7 +88,7 @@ def main():
    mnemonic=row["op"]
    operands=row["args"]
    if mnemonic in ("bl","blr","br","ret") or mnemonic.startswith(("str","stur","stp","stnp")) or \
-       (("0x28" in args or "0x30" in args or "0x38" in args) and mnemonic in ("ldr","ldp","add")):
+       (("0x28" in operands or "0x30" in operands or "0x38" in operands) and mnemonic in ("ldr","ldp","add")):
     interesting.append(row)
   mallocs=[row for row in rows if row["op"]=="bl" and row["args"]=="#0x3f19f4"]
   stores=[row for row in rows if row["op"].startswith(("str","stur","stp","stnp"))]
