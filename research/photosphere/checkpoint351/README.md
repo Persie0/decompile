@@ -94,3 +94,82 @@ All GitHub Actions only in public Persie0/Playground,
 with exact SHA private read-only checkout and approved
 secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN ||
 secrets.GH_RELEASE_TOKEN. Original binary never archived.
+
+
+## Concrete estimator+0x70 model-provider factory and vtable
+
+[Public Playground original ELF provider/factory verification #42405178439](https://github.com/Persie0/Playground/actions/runs/42405178439)
+PASSED. It confirms the actual source-original estimator constructor
+and virtual provider ownership rather than guessing on common offsets:
+
+- Original constructor FDE 0x11c86c–0x11ccf4 has **290 original
+  ARM64 instructions**. It allocates 0x278-byte estimator:
+  0x11c8c4 MOV W0,#0x278; 0x11c8d8 MOV X19,X0,
+  initializes the graph vector at estimator+0xf8 and initially
+  zeros provider pointer estimator+0x70 at 0x11c944.
+- It builds source configuration at estimator+0x80 through
+  original 0x345b14, then 0x11cab0 loads that source
+  configuration and 0x11cab4 BL 0x343d24 builds the
+  **actual provider object**, stored by 0x11cac0 to
+  estimator+0x70.
+- Original provider factory 0x343d24–0x343e74
+  **84 source instructions** allocates 0x40-byte object
+  and calls constructor 0x343e74 with two temporary
+  vectors and its source configuration.
+- Original provider concrete constructor
+  0x343e74–0x3440ec **158 source instructions** writes
+  vtable pointer **0x40dc10** at 0x343ea8:
+  ADRP X8,#0x40d000 at 0x343e88,
+  ADD X8,X8,#0xc10 at 0x343e94,
+  STR X8,[X0] at 0x343ea8.
+- The original ELF **R_AARCH64_RELATIVE** relocation
+  at **vtable slot 0x40dc38 (vptr+0x28)** has
+  original addend **0x3448d0**, identifying
+  the actual per-pair provider getter called by
+  native source solver BLR at 0x128b54.
+- Original provider getter FDE **0x3448d0–0x344978**
+  consists of **42 ARM64 instructions**. For a
+  nonnegative W1 image index it reads the pointer
+  vector begin/end at **provider+0x28**,
+  computes element count (end-begin)/8, checks
+  index < count and returns an **8-byte child pointer
+  at begin+index*8**. Negative/out-of-range
+  indices branch to original diagnostic routines.
+  This getter itself is identified and disassembled
+  but is NOT YET source-executed with a real child.
+- Other source provider vtable methods from the
+  same relocation table: +0x18 -> 0x344818;
+  +0x20 -> 0x344828; +0x30 -> 0x344978.
+
+This establishes concrete source provenance for the
+provider and its first +0x28 method. **The returned
+child pointer is populated through a runtime vector**
+and its actual child vtable +0x30/+0x28 implementations
+remain unresolved. Source statics do not prove which
+concrete child is selected during a real camera session.
+
+A broad original ELF disassembly survey checked
+**8546 source function FDEs**, finding 75 function
+owners and 96 potential +0x70 write instructions.
+Most are unrelated classes with the SAME numeric offset;
+a candidate listing is not treated as proof of ownership.
+The confirmed constructor sequence (original 0x11c86c)
+removes this ambiguity. Distinct pair-relative +0x70
+at original 0x128d84 remains the native 36-byte
+residual-vector END pointer, **not** the estimator provider.
+
+Research scripts:
+- scan_original_model_provider_writers.py
+- inspect_original_owner_candidate.py
+- scan_original_provider_factory.py
+- inspect_original_provider_impl.py
+- resolve_original_provider_vtable.py
+
+Original provider relocation and getter disassembly
+are static source evidence, NOT verified actual model
+residual or status0 behavior. Next work should use
+original 0x3448d0 getter in a bounded same-memory native
+solver callback with a faithful provider child-pointer
+vector; then identify the concrete child constructor
+and both child virtual functions before porting
+real residual models to Rust.
