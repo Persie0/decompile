@@ -394,7 +394,7 @@ def main():
         v["source_original_marked_pair_indices"],v["source_original_last_pc"])
  print("CHECKPOINT343_JOINED_ORIGINAL_PASS",len(result),len(pins))
  if a.continue_marked_return:
-  complete=sum(c["source_original_cleanup_and_return_executed"] for c in result)
+  complete=sum(bool(c["source_original_marked_pair_indices"]) and c["source_original_cleanup_and_return_executed"] for c in result)
   assert complete==sum(bool(c["source_original_marked_pair_indices"]) for c in result)
   print("CHECKPOINT343_MARKED_RETURN_PASS",complete,len(result))
  if a.continue_no_candidate_return:
