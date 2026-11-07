@@ -1,0 +1,450 @@
+#!/usr/bin/env python3
+"""Checkpoint344: same-memory original AddImage pair producer -> graph -> FOV.
+
+Execute UNMODIFIED GCam 8.8.225 ARM64 native instructions in one Unicorn VM:
+  repeat AddImage 0x11de1c..0x11de4c -> 0x316e24 + 0x3171cc
+  graph original 0x3172a4 -> 0x317b28/0x318354 -> 0x318084
+        -> multi-candidate original 0x3179d8 and original return
+  source finalizer 0x11ec00..0x11ec18 -> original 0x124098 deep copy.
+No synthetic pair-record bytes are written between these phases.
+
+An independent graph-view header shares the original estimator-owned
+PAIR BUFFER pointer, but the graph's temporary node/triangle vectors
+are SEPARATE from estimator+0x110/+0x128/+0x140 auxiliary vectors.
+This is a controlled native call-boundary join, not a single continuous
+normal AddImage call. Inputs are synthetic camera matrices and indices.
+Imported libc/libm and original C++ member copier are ABI test stubs.
+No actual camera/matcher/RANSAC/Ceres/FOV optimizer/device pixels.
+"""
+from __future__ import annotations
+import argparse
+import hashlib
+import itertools
+import json
+import math
+import struct
+from pathlib import Path
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+from unicorn import Uc, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE, UC_HOOK_MEM_INVALID
+from unicorn.arm64_const import (
+    UC_ARM64_REG_SP, UC_ARM64_REG_X0, UC_ARM64_REG_X1,
+    UC_ARM64_REG_X2, UC_ARM64_REG_X9, UC_ARM64_REG_X19,
+    UC_ARM64_REG_X20, UC_ARM64_REG_X22, UC_ARM64_REG_W21,
+    UC_ARM64_REG_W26, UC_ARM64_REG_X29,
+    UC_ARM64_REG_X30, UC_ARM64_REG_S0,
+)
+SHA = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
+PRODUCER_START=0x11de1c
+PRODUCER_STOP=0x11de4c
+PAIR_CONSTRUCT=0x316e24
+PAIR_APPEND=0x3171cc
+GRAPH_START=0x3172a4
+GRAPH_BUILDER=0x318354
+GRAPH_PREP=0x317b28
+SCORE=0x318084
+METRIC=0xf4b7c
+SCORE_RET=0x31742c
+TRANSFER=0x317574
+LOOP_ENTRY=0x3175b0
+COHORT=0x3177c4
+STATUS6_WRITE=0x3179d8
+BACKEDGE=0x317a2c
+FOV_COPY_START=0x11ec00
+FOV_COPY_STOP=0x11ec18
+FOV_DEEP_COPY=0x124098
+MEMBER_COPY=0x3f1e70
+ALLOC=0x3f19f4
+FREE=0x3f1a98
+MEMCPY=0x3fbb60
+MEMMOVE=0x3fbb50
+MEMSET=0x3fbba0
+ACOS=0x3fbbd0
+SIN=0x3fbbe0
+DATA=0x20000000
+ESTIMATOR=DATA+0x10000
+PAIR_HEADER=ESTIMATOR+0xf8
+FOV_OWNER=DATA+0x20000
+FOV_DEST=FOV_OWNER+0x48
+GRAPH=DATA+0x30000
+STACK=DATA+0xe8000
+MATRIX1=STACK+0x1a0
+MATRIX2=STACK+0x170
+TEMP=STACK+0xf0
+SAVED=STACK+0x28
+HEAP=DATA+0x120000
+RETURN=DATA+0x2e0000
+RET=bytes.fromhex("c0035fd6")
+
+# each row: image index a,b; two camera yaw rotations in degrees
+# The native pair constructor creates second_camera^T * first_camera.
+def p(a,b,first=0,second=0):
+    return (a,b,first,second)
+
+CASES=[
+ ("empty",[],10.),
+ ("single_pair",[p(0,1)],10.),
+ ("chain",[p(0,1),p(1,2)],10.),
+ ("triangle_identity",[p(0,1),p(0,2),p(1,2)],10.),
+ ("triangle_z30",[p(0,1),p(0,2),p(1,2,0,-30)],10.),
+ ("triangle_z30_above_threshold",[p(0,1),p(0,2),p(1,2,0,-30)],40.),
+ ("triangle_rotated_camera_a",[p(0,1,30,30),p(0,2),p(1,2,0,-30)],10.),
+ ("triangle_rotated_camera_b",[p(0,1),p(0,2,-30,-30),p(1,2,0,-30)],10.),
+ ("triangle_reverse_pair_order",[p(1,2,0,-30),p(0,2),p(0,1)],10.),
+ ("triangle_duplicate_edge",[p(0,1),p(0,1,0,-90),p(0,2),p(1,2,0,-30)],10.),
+ ("two_triangles_square",[p(0,1),p(0,2,0,-30),p(1,2),p(0,3),p(2,3)],10.),
+ ("two_triangles_disjoint",[p(0,1),p(0,2),p(1,2,0,-30),
+                             p(3,4),p(3,5),p(4,5,0,-30)],10.),
+ ("two_disjoint_one_under",[p(0,1),p(0,2),p(1,2,0,-30),
+                             p(3,4),p(3,5),p(4,5,0,-5)],10.),
+ ("k4_four_triangles",[p(0,1),p(0,2,0,-30),p(0,3),p(1,2),
+                        p(1,3,0,-30),p(2,3)],10.),
+ ("sparse_vertices",[p(2,5),p(2,8),p(5,8,0,-30)],10.),
+]
+
+def f32(v):
+    return struct.unpack("<f",struct.pack("<f",v))[0]
+def bits(v):
+    return struct.unpack("<I",struct.pack("<f",v))[0]
+def unbits(v):
+    return struct.unpack("<f",struct.pack("<I",v))[0]
+def rotation(deg):
+    t=math.radians(deg)
+    c=f32(math.cos(t));s=f32(math.sin(t))
+    return [c,-s,0.,s,c,0.,0.,0.,1.]
+def data_graph_expected(pairs):
+    # Independent graph reference: all source-constructed pairs have status5.
+    edge={}
+    for i,(a,b,_,_) in enumerate(pairs):
+        if a==b:continue
+        key=(min(a,b),max(a,b))
+        edge.setdefault(key,i)
+    n=max((max(a,b) for a,b,_,_ in pairs),default=-1)+1
+    pair_tri=[];image_tri=[]
+    for a,b,c in itertools.combinations(range(n),3):
+        ab=edge.get((a,b));ac=edge.get((a,c));bc=edge.get((b,c))
+        if None not in (ab,ac,bc):
+            pair_tri.append([ab,ac,bc]);image_tri.append([a,b,c])
+    return pair_tri,image_tri,n
+
+def run_case(raw,c):
+    name,pairs,threshold=c
+    assert len(pairs)<32 and all(0<=a<b<20 for a,b,_,_ in pairs)
+    vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
+    base=0x10000
+    size=((len(raw)-base+0xfff)//0x1000)*0x1000
+    vm.mem_map(base,size)
+    vm.mem_write(base,raw[base:])
+    vm.mem_map(DATA,0x300000)
+    vm.mem_write(RETURN,RET)
+    for addr in (ALLOC,FREE,MEMCPY,MEMMOVE,MEMSET,MEMBER_COPY,ACOS,SIN):
+        vm.mem_write(addr,RET)
+    vm.mem_write(PAIR_HEADER,bytes(24))
+    vm.mem_write(FOV_DEST,bytes(24))
+    vm.mem_write(ESTIMATOR+0x270,struct.pack("<Q",FOV_OWNER))
+    vm.reg_write(UC_ARM64_REG_SP,STACK)
+    vm.reg_write(UC_ARM64_REG_X30,RETURN)
+    heap=HEAP
+    pc_trace=[]
+    producer_calls=[]
+    graph_pc=[]
+    scores=[]
+    status6_pair_indices=[]
+    fov_calls=[]
+    candidate_list=[]
+    native_vec=[]
+    allocator_sizes=[]
+    member_copy_count=0
+    imported_math=[]
+    invalid=[]
+    phase="producer"
+    estimator_pair_begin=None
+    def invalid_mem(u,access,address,size,value,_):
+        invalid.append([access,hex(address),size,hex(pc_trace[-1] if pc_trace else 0),phase])
+        return False
+    def on_code(u,pc,size,_):
+        nonlocal heap,member_copy_count
+        pc_trace.append(pc)
+        if phase=="producer":
+            if pc==PRODUCER_STOP:
+                u.emu_stop()
+                return
+            if pc==PAIR_CONSTRUCT: producer_calls.append(PAIR_CONSTRUCT)
+            if pc==PAIR_APPEND: producer_calls.append(PAIR_APPEND)
+        if phase=="graph":
+            graph_pc.append(pc)
+            if pc==SCORE_RET:
+                scores.append(u.reg_read(UC_ARM64_REG_S0)&0xffffffff)
+            if pc==TRANSFER:
+                sp=u.reg_read(UC_ARM64_REG_SP)
+                begin=struct.unpack("<Q",bytes(u.mem_read(sp+0x20,8)))[0]
+                end=u.reg_read(UC_ARM64_REG_X29)
+                assert end>=begin and (end-begin)%4==0 and end-begin<10000,(name,"candidate vec",hex(begin),hex(end))
+                candidate_list[:]=list(struct.unpack("<"+"i"*((end-begin)//4),bytes(u.mem_read(begin,end-begin)))) if end>begin else []
+            if pc==STATUS6_WRITE:
+                p=u.reg_read(UC_ARM64_REG_X9)
+                assert estimator_pair_begin is not None and p>=estimator_pair_begin+0x40
+                assert (p-estimator_pair_begin-0x40)%128==0,(name,"status writer not in estimator buffer",hex(p))
+                k=(p-estimator_pair_begin-0x40)//128
+                assert 0<=k<len(pairs),(name,"writer target",k)
+                status6_pair_indices.append(k)
+            if pc==RETURN:
+                u.emu_stop()
+                return
+        if phase=="fov":
+            if pc==FOV_COPY_STOP:
+                u.emu_stop()
+                return
+            if pc==FOV_DEEP_COPY:
+                fov_calls.append(FOV_DEEP_COPY)
+        if pc==ALLOC:
+            n=u.reg_read(UC_ARM64_REG_X0)
+            assert 0<n<250000,(name,"malloc",n,phase)
+            ptr=(heap+15)&~15
+            heap=(ptr+n+15)&~15
+            assert heap < DATA+0x2c0000,(name,"alloc overflow",hex(heap))
+            u.reg_write(UC_ARM64_REG_X0,ptr)
+            allocator_sizes.append(n)
+        elif pc==FREE:
+            pass
+        elif pc in (MEMCPY,MEMMOVE):
+            dest,src,n=(u.reg_read(r) for r in (UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2))
+            assert n<250000,(name,"memcpy/memmove",n)
+            if n:u.mem_write(dest,bytes(u.mem_read(src,n)))
+        elif pc==MEMSET:
+            dest,v,n=(u.reg_read(r) for r in (UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2))
+            assert n<250000,(name,"memset",n)
+            if n:u.mem_write(dest,bytes([v&255])*n)
+        elif pc==MEMBER_COPY:
+            member_copy_count+=1
+        elif pc in (ACOS,SIN):
+            v=unbits(u.reg_read(UC_ARM64_REG_S0)&0xffffffff)
+            out=math.acos(v) if pc==ACOS and -1<=v<=1 else (math.sin(v) if pc==SIN else float("nan"))
+            u.reg_write(UC_ARM64_REG_S0,bits(out))
+            imported_math.append([hex(pc),bits(v),bits(out)])
+    vm.hook_add(UC_HOOK_CODE,on_code)
+    vm.hook_add(UC_HOOK_MEM_INVALID,invalid_mem)
+
+    # Build the REAL estimator-owned pair buffer entirely via source AddImage
+    # 0x11de1c..0x11de4c and original constructor/grower on this VM.
+    for i,(a,b,r1,r2) in enumerate(pairs):
+        phase="producer"
+        vm.mem_write(MATRIX1,struct.pack("<9f",*rotation(r1)))
+        vm.mem_write(MATRIX2,struct.pack("<9f",*rotation(r2)))
+        vm.mem_write(SAVED,struct.pack("<Q",PAIR_HEADER))
+        vm.reg_write(UC_ARM64_REG_SP,STACK)
+        vm.reg_write(UC_ARM64_REG_X20,ESTIMATOR)
+        vm.reg_write(UC_ARM64_REG_W26,a)
+        vm.reg_write(UC_ARM64_REG_W21,b)
+        try:
+            vm.emu_start(PRODUCER_START,PRODUCER_STOP+4,timeout=3_000_000,count=60000)
+        except Exception:
+            print("CHECKPOINT344_PRODUCER_DIAGNOSTIC",name,i,"last",
+                  [hex(x) for x in pc_trace[-40:]],"invalid",invalid[-5:],"malloc",allocator_sizes[-8:])
+            raise
+        assert pc_trace[-1]==PRODUCER_STOP,(name,i,"source producer did not reach stop")
+        assert struct.unpack("<Iii",bytes(vm.mem_read(TEMP+0x40,12)))==(5,a,b),(name,i,"native creator")
+    assert len(producer_calls)==len(pairs)*2,(name,"source constructor/append count",len(producer_calls))
+    start,end,cap=struct.unpack("<QQQ",bytes(vm.mem_read(PAIR_HEADER,24)))
+    assert end-start==len(pairs)*128,(name,"estimator record vector count",hex(start),hex(end))
+    estimator_pair_begin=start
+    before_records=bytes(vm.mem_read(start,len(pairs)*128)) if pairs else b""
+    statuses_before=[struct.unpack_from("<I",before_records,128*i+0x40)[0] for i in range(len(pairs))]
+    assert statuses_before==[5]*len(pairs),(name,"source AddImage initial status5",statuses_before)
+    assert [list(struct.unpack_from("<ii",before_records,128*i+0x44)) for i in range(len(pairs))]==[
+        [a,b] for a,b,_,_ in pairs],(name,"pair input image endpoints")
+    assert [struct.unpack_from("<I",before_records,128*i+0x24)[0] for i in range(len(pairs))]==[
+        bits(0.)]*len(pairs),(name,"source constructor initial score")
+
+    # Distinct graph context with first 24 bytes sharing source estimator
+    # PAIR ARRAY storage pointers. Estimator+0x110 is NOT a graph vertex
+    # vector: its real use is a 24-byte ordered-tree header vector.
+    vm.mem_write(GRAPH,bytes(vm.mem_read(PAIR_HEADER,24)))
+    for off in (0x18,0x30,0x48):
+        vm.mem_write(GRAPH+off,bytes(24))
+    phase="graph"
+    vm.reg_write(UC_ARM64_REG_SP,STACK)
+    vm.reg_write(UC_ARM64_REG_X0,GRAPH)
+    vm.reg_write(UC_ARM64_REG_S0,bits(threshold))
+    vm.reg_write(UC_ARM64_REG_X30,RETURN)
+    try:
+        vm.emu_start(GRAPH_START,RETURN+4,timeout=15_000_000,count=450000)
+    except Exception:
+        print("CHECKPOINT344_GRAPH_DIAGNOSTIC",name,"last",
+              [hex(x) for x in pc_trace[-50:]],"invalid",invalid[-5:],
+              "scores",scores,"marks",status6_pair_indices)
+        raise
+    assert graph_pc[0]==GRAPH_START and graph_pc[-1]==RETURN,(name,"original full graph not returned",graph_pc[-20:])
+    assert GRAPH_PREP in graph_pc and GRAPH_BUILDER in graph_pc,(name,"original graph builder")
+    ref_pairs,ref_images,vertex_count=data_graph_expected(pairs)
+    assert graph_pc.count(SCORE)==len(ref_pairs),(name,"scorer count",graph_pc.count(SCORE),len(ref_pairs))
+    assert len(scores)==len(ref_pairs),(name,"source triangle scores")
+    native_header={}
+    for off,key,expected,stride in [
+        (0x18,"vertices",None,24),
+        (0x30,"pair_triangles",ref_pairs,12),
+        (0x48,"image_triangles",ref_images,12),
+    ]:
+        begin,vend,vcap=struct.unpack("<QQQ",bytes(vm.mem_read(GRAPH+off,24)))
+        assert begin<=vend<=vcap and (vend-begin)%stride==0,(name,key)
+        length=(vend-begin)//stride
+        if expected is not None:
+            payload=bytes(vm.mem_read(begin,vend-begin)) if length else b""
+            actual=[list(struct.unpack_from("<iii",payload,12*i)) for i in range(length)]
+            assert actual==expected,(name,key,actual,expected)
+        else:
+            assert length==vertex_count,(name,"source vertex table",length,vertex_count)
+        native_header[key]=length
+    expected_candidates=[i for i,word in enumerate(scores) if unbits(word)>f32(threshold)]
+    if expected_candidates:
+        assert candidate_list==expected_candidates,(name,"native source candidate vector",candidate_list,expected_candidates)
+        assert graph_pc.count(LOOP_ENTRY)==len(expected_candidates)
+        assert graph_pc.count(BACKEDGE)==len(expected_candidates)-1
+    else:
+        assert LOOP_ENTRY not in graph_pc,(name,"zero-candidate source unexpectedly processed a candidate")
+    minima=[-1.]*len(pairs)
+    degrees=[0]*len(pairs)
+    for tri,scorebits in zip(ref_pairs,scores):
+        angle=unbits(scorebits)
+        for k in tri:
+            if minima[k]<-0.5 or angle<minima[k]:minima[k]=angle
+        if angle>f32(threshold):
+            for k in tri:degrees[k]+=1
+    expected_status=[5]*len(pairs)
+    expected_score=[bits(0.)]*len(pairs)
+    ref_marked=[]
+    for tri_id in expected_candidates:
+        selected=[k for k in ref_pairs[tri_id] if minima[k]>f32(threshold)]
+        top=max([0]+[degrees[k] for k in selected])
+        group=[k for k in selected if degrees[k]==top]
+        if not group:continue
+        winner=group[0]
+        for k in group[1:]:
+            if unbits(expected_score[k])<unbits(expected_score[winner]):winner=k
+        if expected_status[winner] in (0,5,7,9,10):
+            expected_status[winner]=6
+            expected_score[winner]=0xbf800000
+            ref_marked.append(winner)
+    assert status6_pair_indices==ref_marked,(name,"original source group membership",status6_pair_indices,ref_marked)
+    count=vm.reg_read(UC_ARM64_REG_X0)&0xffffffff
+    assert count==len(ref_marked),(name,"original source graph return mark count",count,ref_marked)
+    after_records=bytes(vm.mem_read(start,len(pairs)*128)) if pairs else b""
+    statuses=[struct.unpack_from("<I",after_records,128*i+0x40)[0] for i in range(len(pairs))]
+    score_words=[struct.unpack_from("<I",after_records,128*i+0x24)[0] for i in range(len(pairs))]
+    assert statuses==expected_status and score_words==expected_score,(name,"original record mutation",statuses,score_words)
+    for i in range(len(pairs)):
+        orig=before_records[128*i:128*(i+1)]
+        after=after_records[128*i:128*(i+1)]
+        assert orig[:0x24]==after[:0x24],(name,i,"original pair camera matrix changed")
+        assert orig[0x44:0x80]==after[0x44:0x80],(name,i,"original pair metadata changed")
+        if i not in ref_marked:assert orig==after,(name,i,"unselected original record changed")
+    assert bytes(vm.mem_read(PAIR_HEADER,24))==struct.pack("<QQQ",start,end,cap),(name,"graph corrupted estimator pair header")
+
+    # ORIGINAL finalizer reads estimator+0x270 -> FOV owner,
+    # original estimator+0xf8 -> original 0x124098 FOV-owned deep copy.
+    phase="fov"
+    vm.reg_write(UC_ARM64_REG_SP,STACK)
+    vm.reg_write(UC_ARM64_REG_X19,ESTIMATOR)
+    vm.reg_write(UC_ARM64_REG_X22,0)
+    vm.reg_write(UC_ARM64_REG_X30,RETURN)
+    try:
+        vm.emu_start(FOV_COPY_START,FOV_COPY_STOP+4,timeout=3_000_000,count=100000)
+    except Exception:
+        print("CHECKPOINT344_FOV_DIAGNOSTIC",name,"last",
+              [hex(x) for x in pc_trace[-35:]],"invalid",invalid[-5:],"malloc",allocator_sizes[-8:])
+        raise
+    assert pc_trace[-1]==FOV_COPY_STOP,(name,"FOV deep-copy caller not reached")
+    assert fov_calls and fov_calls[-1]==FOV_DEEP_COPY,(name,"original FOV helper not reached")
+    fbegin,fend,fcap=struct.unpack("<QQQ",bytes(vm.mem_read(FOV_DEST,24)))
+    assert fend-fbegin==len(pairs)*128,(name,"FOV copied source count",hex(fbegin),hex(fend))
+    if pairs: assert fbegin != start,(name,"FOV aliases estimator")
+    fov_payload=bytes(vm.mem_read(fbegin,len(pairs)*128)) if pairs else b""
+    for i in range(len(pairs)):
+        source=after_records[128*i:128*(i+1)]
+        copied=fov_payload[128*i:128*(i+1)]
+        assert source[:0x28]==copied[:0x28],(name,i,"FOV matrix/score differs")
+        assert source[0x40:0x4c]==copied[0x40:0x4c],(name,i,"FOV status/endpoints differs")
+        assert copied[0x50:0x80]==bytes(48),(name,i,"FOV nested copy descriptor unexpectedly nonempty")
+    assert bytes(vm.mem_read(start,len(pairs)*128))==after_records,(name,"FOV deep-copy modified estimator")
+    assert bytes(vm.mem_read(PAIR_HEADER,24))==struct.pack("<QQQ",start,end,cap),(name,"FOV copy corrupted estimator header")
+    return {
+        "name":name,
+        "synthetic_image_pairs":[list(p) for p in pairs],
+        "threshold_float32_bits":bits(threshold),
+        "source_original_pair_count":len(pairs),
+        "source_original_producer_calls":len(producer_calls)//2,
+        "source_original_producer_abi_window_executed":True,
+        "source_original_graph_input_aliases_estimator_pair_storage":True,
+        "source_original_graph_builder_executed":True,
+        "source_original_scorer_executed":bool(ref_pairs),
+        "source_graph_pair_record_index_triangles":ref_pairs,
+        "source_graph_image_vertex_triangles":ref_images,
+        "source_graph_vertex_count":vertex_count,
+        "source_original_scorer_float32_bits":scores,
+        "source_original_candidate_triangles":expected_candidates,
+        "source_original_status6_record_indices":status6_pair_indices,
+        "source_original_estimator_statuses":statuses,
+        "source_original_estimator_score_bits":score_words,
+        "source_original_graph_return_mark_count":count,
+        "source_original_fov_copied_statuses":[
+            struct.unpack_from("<I",fov_payload,128*i+0x40)[0] for i in range(len(pairs))],
+        "source_original_fov_copied_score_bits":[
+            struct.unpack_from("<I",fov_payload,128*i+0x24)[0] for i in range(len(pairs))],
+        "source_original_source_unchanged_by_fov_copy":True,
+        "source_original_estimator_and_fov_storage_separate":bool(pairs),
+        "source_original_fov_copy_helper_executed":bool(fov_calls),
+        "source_original_imported_member_copy_stubs":member_copy_count,
+        "source_original_imported_libm_calls":len(imported_math),
+        "source_original_alloc_bytes":allocator_sizes,
+        "source_original_total_instruction_count":len(pc_trace),
+        "source_original_stop_pc":hex(pc_trace[-1]),
+    }
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("elf",type=Path)
+    ap.add_argument("--output",type=Path,default=Path("checkpoint344-producer-graph-fov.json"))
+    args=ap.parse_args()
+    raw=args.elf.read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==SHA
+    cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+    pins={
+        0x11de34:("bl","#0x316e24"),
+        0x11de44:("str","w8, [sp, #0x130]"),
+        0x11de48:("bl","#0x3171cc"),
+        0x316e4c:("stp","w8, w1, [x0, #0x40]"),
+        0x3172a4:("sub","sp, sp, #0x130"),
+        0x3172e0:("bl","#0x317b28"),
+        0x317b48:("bl","#0x318354"),
+        0x317428:("bl","#0x318084"),
+        0x317574:("ldr","x28, [sp, #0x20]"),
+        0x3179d8:("str","w8, [x9]"),
+        0x317a2c:("b","#0x3175b0"),
+        0x11ec00:("ldr","x21, [x19, #0x270]"),
+        0x11ec10:("ldp","x1, x2, [x19, #0xf8]"),
+        0x11ec14:("bl","#0x124098"),
+    }
+    for pc,expected in pins.items():
+        ins=list(cs.disasm(raw[pc:pc+4],pc))
+        assert len(ins)==1 and (ins[0].mnemonic,ins[0].op_str)==expected,(hex(pc),expected,ins)
+    results=[run_case(raw,c) for c in CASES]
+    report={
+        "checkpoint":344,"original_elf_sha256":SHA,
+        "source_original_opcode_pins":len(pins),
+        "source_original_addimage_graph_and_fov_one_memory_join":True,
+        "source_original_real_camera_features_executed":False,
+        "source_original_complete_addimage_function_executed":False,
+        "source_original_graph_source_input_pair_records_not_synthetically_written":True,
+        "source_original_imported_libc_and_libm_stubbed":True,
+        "source_original_fov_optimizer_executed":False,
+        "source_original_device_pixels_verified":False,
+        "cases":results,
+    }
+    args.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+    for r in results:
+        print("CHECKPOINT344_CASE_PASS",r["name"],"pairs",r["source_original_pair_count"],
+              "triangles",r["source_graph_pair_record_index_triangles"],
+              "candidates",r["source_original_candidate_triangles"],
+              "mark",r["source_original_status6_record_indices"])
+    print("CHECKPOINT344_ORIGINAL_HANDOFF_PASS",len(results),len(pins))
+if __name__=="__main__":
+    main()
