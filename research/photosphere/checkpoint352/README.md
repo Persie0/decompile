@@ -104,9 +104,37 @@ executing model residual construction. No synthetic
 child receiver identity may be promoted to source
 truth.
 
+### Original provider-child pointer provenance (static source)
+
+Original provider constructor 0x343e74 stores its
+provider+0x28 child-pointer vector header and copies
+EXISTING 8-byte child pointers from X1 configuration
+input, saved as X19 at 0x343ecc:
+
+    0x343eb4 str q0,[x21,#0x28]!  ; provider child header
+    0x343ecc mov x19,x1           ; source child-pointer vector
+    0x343f54 ldr x8,[x19]        ; source vector first
+    0x343f7c ldr x10,[x8]        ; source first child ptr
+    0x343f84 ldr x11,[x21]       ; provider vector first
+    0x343f8c str x10,[x11]       ; copy original pointer
+    0x343f9c ldr x11,[x19]       ; source vector first
+    0x343fa4 ldr x12,[x21]       ; provider vector first
+    0x343fac ldr x11,[x11,x10]   ; load later child ptr
+    0x343fb0 str x11,[x12,x10]   ; copy later child ptr
+    0x3448dc ldp x8,x9,[x0,#0x28] ; original getter header
+    0x3448f4 ldr x0,[x8,x0,lsl #3] ; original getter element
+
+This source dataflow explains why the getter returns an
+EXISTING configured child rather than allocating a new
+model object. It does NOT identify the caller that
+constructed those child objects or their actual vtables.
+Source original +0x30/+0x28 child implementations remain
+unverified; no fake child class is promoted to production.
+
 Research scripts:
 - native_original_provider_getter_join.py
 - native_original_provider_getter_boundary.py
+- trace_original_child_pointer_origin.py
 
 All GitHub Actions run only in public Persie0/Playground,
 with SHA-pinned private research checkout read-only via
