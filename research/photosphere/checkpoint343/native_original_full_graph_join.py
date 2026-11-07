@@ -10,9 +10,10 @@ All pair records, matrices, graph source and threshold are synthetic.
 Only imported Bionic malloc/free/memcpy/memset/acosf/sinf are
 test-only ABI stubs. By default stops BEFORE source cleanup
 at 0x317a34 (zero candidates) or 0x317a44 (nonempty).
-Optional --continue-marked-return runs the ORIGINAL cleanup/epilogue
-and checks returned W0 on successful marked cases. Zero-mark
-source reporting/return remains outside the tested path.
+Optional --continue-marked-return executes success cleanup and return;
+--continue-no-candidate-return also executes the no-candidate cleanup
+branch through original return. Candidate-present but zero-mark error
+reporting remains a separate, unverified native branch.
 NO original camera capture, image matching, Ceres/FOV/device pixels.
 """
 from __future__ import annotations
@@ -117,7 +118,7 @@ def graph_reference(pairs):
    image_triangles.append([a,b,c])
  return pair_triangles,image_triangles,vertex_count
 
-def main_case(raw,case,continue_marked_return=False):
+def main_case(raw,case,continue_marked_return=False,continue_no_candidate_return=False):
  name,pairs,threshold=case
  assert len(pairs)<100 and threshold>=0 and all(0<=a<64 and 0<=b<64 for _,a,b,_,_ in pairs)
  vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
@@ -162,7 +163,11 @@ def main_case(raw,case,continue_marked_return=False):
    if not (continue_marked_return and bool(mark_pair_ids)):
     u.emu_stop()
    return
-  if pc in (NONE,RETURN):
+  if pc==NONE:
+   if not continue_no_candidate_return:
+    u.emu_stop()
+   return
+  if pc==RETURN:
    u.emu_stop()
    return
   if pc==SCORER:
@@ -238,7 +243,7 @@ def main_case(raw,case,continue_marked_return=False):
  assert len(triangle_score_words)==len(ref_tri),(name,"source score words",len(triangle_score_words),len(ref_tri))
  expected_candidates=[i for i,w in enumerate(triangle_score_words) if unbits(w)>f32(threshold)]
  assert candidate_ids==expected_candidates,(name,"original candidate IDs",candidate_ids,expected_candidates,"native compare",native_compare_words,"scorer",scorer_indices,"scores",triangle_score_words,"source",ref_tri,"direct store visits",direct_store_candidates)
- expected_terminal=RETURN if (continue_marked_return and candidate_ids and mark_pair_ids) else (DONE if candidate_ids else NONE)
+ expected_terminal=RETURN if ((continue_marked_return and candidate_ids and mark_pair_ids) or (continue_no_candidate_return and not candidate_ids)) else (DONE if candidate_ids else NONE)
  assert pcs[-1]==expected_terminal,(name,"unexpected stop",hex(pcs[-1]),[hex(x) for x in pcs[-30:]])
  headers={}
  for off,key,stride in ((0x18,"nodes",24),(0x30,"pair_triangles",12),(0x48,"vertex_triangles",12)):
@@ -335,6 +340,7 @@ def main_case(raw,case,continue_marked_return=False):
   "source_original_cleanup_and_return_executed":pcs[-1]==RETURN,
   "source_original_return_mark_count":returned_mark_count,
   "source_original_continuation_requested":continue_marked_return,
+  "source_original_no_candidate_return_requested":continue_no_candidate_return,
   "source_imported_libm_calls":len(math_calls),
   "source_imported_allocator_sizes":alloc,
   "source_imported_memcpy_sizes":copies,
@@ -349,6 +355,7 @@ def main():
  p.add_argument("elf",type=Path)
  p.add_argument("--output",type=Path,default=Path("checkpoint343-original-joined.json"))
  p.add_argument("--continue-marked-return",action="store_true")
+ p.add_argument("--continue-no-candidate-return",action="store_true")
  a=p.parse_args()
  raw=a.elf.read_bytes()
  assert hashlib.sha256(raw).hexdigest()==SHA, "Unexpected Google Camera ARM64 ELF"
@@ -370,14 +377,15 @@ def main():
  for pc,want in pins.items():
   rows=list(cs.disasm(raw[pc:pc+4],pc))
   assert len(rows)==1 and (rows[0].mnemonic,rows[0].op_str)==want,(hex(pc),want,rows)
- result=[main_case(raw,c,a.continue_marked_return) for c in CASES]
+ result=[main_case(raw,c,a.continue_marked_return,a.continue_no_candidate_return) for c in CASES]
  out={"checkpoint":343,"original_elf_sha256":SHA,"source_opcode_pins":len(pins),
       "source_original_entry_builder_scorer_and_multi_candidate_loop_joined":True,
       "source_original_pair_records_and_matrices_synthetic":True,
       "source_original_imported_libc_libm_test_stubs":True,
-      "source_original_cleanup_and_return_executed_for_all_cases":False,
+      "source_original_cleanup_and_return_executed_for_all_cases":all(c["source_original_cleanup_and_return_executed"] for c in result),
       "source_original_marked_case_cleanup_and_return_executed":a.continue_marked_return and all(not c["source_original_marked_pair_indices"] or c["source_original_cleanup_and_return_executed"] for c in result),
-      "source_original_zero_mark_reporting_and_return_executed":False,
+      "source_original_zero_candidate_cleanup_and_return_executed":a.continue_no_candidate_return and all(c["source_original_candidate_triangle_indices"] or c["source_original_cleanup_and_return_executed"] for c in result),
+      "source_original_nonempty_zero_mark_reporting_and_return_executed":False,
       "source_original_camera_device_parity":False,"cases":result}
  a.output.write_text(json.dumps(out,indent=2,sort_keys=True)+"\n")
  for v in result:
@@ -386,7 +394,14 @@ def main():
         v["source_original_marked_pair_indices"],v["source_original_last_pc"])
  print("CHECKPOINT343_JOINED_ORIGINAL_PASS",len(result),len(pins))
  if a.continue_marked_return:
-  complete=sum(c["source_original_cleanup_and_return_executed"] for c in result)
+  complete=sum(bool(c["source_original_marked_pair_indices"]) and c["source_original_cleanup_and_return_executed"] for c in result)
   assert complete==sum(bool(c["source_original_marked_pair_indices"]) for c in result)
   print("CHECKPOINT343_MARKED_RETURN_PASS",complete,len(result))
+ if a.continue_no_candidate_return:
+  complete=sum(not c["source_original_candidate_triangle_indices"] and c["source_original_cleanup_and_return_executed"] for c in result)
+  assert complete==sum(not c["source_original_candidate_triangle_indices"] for c in result)
+  print("CHECKPOINT343_NO_CANDIDATE_RETURN_PASS",complete,len(result))
+ if a.continue_marked_return and a.continue_no_candidate_return:
+  assert all(c["source_original_cleanup_and_return_executed"] for c in result)
+  print("CHECKPOINT343_ALL_CASE_RETURN_PASS",len(result),len(result))
 if __name__=="__main__":main()
