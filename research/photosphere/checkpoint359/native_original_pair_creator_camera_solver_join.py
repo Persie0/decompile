@@ -191,7 +191,9 @@ def run() -> dict:
     capacity=len(CAPTURES)
     child_ptrs=vm.alloc(capacity*8)
     meta_rows=vm.alloc(capacity*36)
-    solver_pair=vm.alloc(128)
+    pair_capacity=len(PAIRS)
+    pair_records=vm.alloc(pair_capacity*128)
+    pair_header=estimator+0xf8
     solver_samples=vm.alloc(capacity*32)
     temporary_stack=vm.alloc(0x2500)
     provider_count_stub=vm.ns["RET"]+0x640
@@ -199,6 +201,14 @@ def run() -> dict:
     def count_callback(v):
         v.ret(counter["expected"])
     vm.overrides[provider_count_stub]=count_callback
+    # The original pair-copy routine invokes an imported opaque C++
+    # member copier at offset 0x28. For source records with empty owned
+    # nested arrays use checkpoint339's explicit test-only noop shim.
+    member_copy_calls=[]
+    def member_copy(v):
+        member_copy_calls.append(1)
+        v.ret()
+    vm.overrides[PAIR_MEMBER_COPY]=member_copy
     vm.uc.mem_write(estimator,struct.pack("<Q",ORIGINAL_ESTIMATOR_VPTR))
     vm.uc.mem_write(estimator+0x70,struct.pack("<Q",provider))
     vm.uc.mem_write(estimator+0x88,bytes(4))
@@ -209,6 +219,10 @@ def run() -> dict:
     vm.uc.mem_write(config,struct.pack("<Q",config_vtable))
     vm.uc.mem_write(config_vtable+0x20,struct.pack("<Q",provider_count_stub))
     vm.uc.mem_write(solver_samples,bytes((i*11+7)&255 for i in range(capacity*32)))
+    # Only pair VECTOR CAPACITY is test-preallocated: pair payloads are
+    # constructed and appended by the actual original instructions.
+    vm.uc.mem_write(pair_header,struct.pack("<QQQ",
+        pair_records,pair_records,pair_records+pair_capacity*128))
 
     stage=None
     hits=[]
