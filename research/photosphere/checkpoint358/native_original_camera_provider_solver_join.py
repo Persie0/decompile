@@ -304,7 +304,7 @@ def run() -> dict:
     for j,(a,b) in enumerate(PAIRS):
         pair = bytearray(128)
         struct.pack_into("<Iii",pair,0x40,5,a,b)
-        vm.uc.mem_write(solver_pair,pair)
+        vm.uc.mem_write(solver_pair,bytes(pair))
         before_pair=bytes(vm.uc.mem_read(solver_pair,128))
         centers.clear()
         focals.clear()
