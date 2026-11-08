@@ -352,36 +352,104 @@ def run() -> dict:
     before_children=[bytes(vm.uc.mem_read(c,0x38)) for c in cloned_children]
     before_child_ptrs=bytes(vm.uc.mem_read(child_ptrs,capacity*8))
     before_meta=bytes(vm.uc.mem_read(meta_rows,capacity*36))
+    # Source ORIGINAL AddImage constructs every 128-byte status5 record.
+    # No synthetic pair fields are written into the estimator vector.
+    produced=[]
+    for j,(a,b,mat_a,mat_b) in enumerate(PAIRS):
+        assert 0<=a<b<capacity
+        def setup_producer():
+            setup_common()
+            sp=vm.uc.reg_read(UC_ARM64_REG_SP)
+            vm.uc.mem_write(sp+0x1a0,rotation_z(mat_a))
+            vm.uc.mem_write(sp+0x170,rotation_z(mat_b))
+            vm.uc.mem_write(sp+0x28,struct.pack("<Q",pair_header))
+            vm.uc.reg_write(UC_ARM64_REG_X20,estimator)
+            vm.uc.reg_write(UC_ARM64_REG_W26,a)
+            vm.uc.reg_write(UC_ARM64_REG_W21,b)
+        trace=execute("original AddImage pair creation/append",PRODUCER_START,
+            PRODUCER_STOP,setup_producer)
+        assert PAIR_INIT in trace and PAIR_APPEND in trace,(
+            j,"original pair constructor and append must execute")
+        assert PAIR_COPY_CONSTRUCTOR in trace,(
+            j,"original pair copy constructor must execute")
+        assert trace.count(0x11DE44)==1
+        assert len(member_copy_calls)==j+1
+        assert u64(vm,pair_header)==pair_records
+        assert u64(vm,pair_header+8)==pair_records+(j+1)*128
+        assert u64(vm,pair_header+16)==pair_records+pair_capacity*128
+        record=bytes(vm.uc.mem_read(pair_records+j*128,128))
+        assert struct.unpack_from("<Iii",record,0x40)==(5,a,b),(
+            j,record[0x40:0x4c].hex())
+        assert record[0x50:0x80]==bytes(48),(
+            j,"source record empty nested vector headers")
+        assert all(bytes(vm.uc.mem_read(pair_records+k*128,128))==
+            bytes.fromhex(prev["source_original_pair_record_128_hex"])
+            for k,prev in enumerate(produced)),(
+            j,"original append must preserve previously constructed records")
+        produced.append({
+            "pair":j,"first_image_index":a,"second_image_index":b,
+            "input_first_rotation_z_degrees":mat_a,
+            "input_second_rotation_z_degrees":mat_b,
+            "source_original_pair_record_128_hex":record.hex(),
+            "source_original_pair_matrix_bits":
+                list(struct.unpack_from("<9I",record,0)),
+            "source_original_pair_status_u32":
+                struct.unpack_from("<I",record,0x40)[0],
+            "source_original_pair_ctor_pc":hex(PAIR_INIT),
+            "source_original_pair_append_pc":hex(PAIR_APPEND),
+            "source_original_status_patch_pc":"0x11de44",
+            "original_native_constructor_append_hooks_including_stop":len(trace),
+            "synthetic_pair_record_injected":False,
+        })
+    assert len(produced)==len(PAIRS)
+    original_pair_records=bytes(vm.uc.mem_read(pair_records,128*len(PAIRS)))
+    assert u64(vm,pair_header+8)-u64(vm,pair_header)==128*len(PAIRS)
     solver_rows=[]
-    for j,(a,b) in enumerate(PAIRS):
-        pair = bytearray(128)
-        struct.pack_into("<Iii",pair,0x40,5,a,b)
-        vm.uc.mem_write(solver_pair,bytes(pair))
-        before_pair=bytes(vm.uc.mem_read(solver_pair,128))
+    for j,(_a,_b,_r1,_r2) in enumerate(PAIRS):
         centers.clear()
         focals.clear()
+        # Original solver cursor calls actual status predicate on
+        # the 128-byte record just produced by original AddImage.
+        def setup_solver_loop():
+            setup_common()
+            vm.uc.reg_write(UC_ARM64_REG_X25,pair_header)
+            vm.uc.reg_write(UC_ARM64_REG_X20,(j-1)&0xffffffffffffffff)
+        loop_trace=execute("original solver pair cursor and eligibility",
+            SOLVER_LOOP_START,SOLVER_LOOP_STOP,setup_solver_loop)
+        assert loop_trace.count(0x31701C)==1
+        assert loop_trace.count(0x128B30)==1
+        assert loop_trace.count(0x128B38)==1
+        original_pair_ptr=vm.uc.reg_read(UC_ARM64_REG_X26)
+        assert original_pair_ptr==pair_records+j*128
+        a=vm.uc.reg_read(UC_ARM64_REG_X23)
+        b=vm.uc.reg_read(UC_ARM64_REG_X22)
+        assert [a,b]==[produced[j]["first_image_index"],
+            produced[j]["second_image_index"]]
+        before_pair=bytes(vm.uc.mem_read(original_pair_ptr,128))
+        assert before_pair==bytes.fromhex(
+            produced[j]["source_original_pair_record_128_hex"])
         def setup_solver():
             setup_common()
             sp=vm.uc.reg_read(UC_ARM64_REG_SP)
             vm.uc.mem_write(sp+0x4c8,struct.pack("<Q",solver_samples))
             vm.uc.reg_write(UC_ARM64_REG_X24,provider)
-            vm.uc.reg_write(UC_ARM64_REG_X26,solver_pair)
-            vm.uc.reg_write(UC_ARM64_REG_X21,solver_pair)
+            vm.uc.reg_write(UC_ARM64_REG_X21,original_pair_ptr)
             vm.uc.reg_write(UC_ARM64_REG_X20,0)
-            vm.uc.reg_write(UC_ARM64_REG_X23,a)
-            vm.uc.reg_write(UC_ARM64_REG_X22,b)
-        solver_trace=execute("original solver three callbacks",SOLVER_START,
+            # No writes to X26, X23 or X22: they retain the
+            # ORIGINAL solver-cursor-selected record/endpoints.
+        solver_trace=execute("original solver real model getters",SOLVER_START,
                              SOLVER_STOP,setup_solver)
         assert solver_trace.count(ORIGINAL_PROVIDER_GETTER)==1
         assert solver_trace.count(ORIGINAL_CENTER_GETTER)==1
         assert solver_trace.count(ORIGINAL_FOCAL_GETTER)==1
-        assert all(solver_trace.count(pc)==1 for pc in (0x128B54,0x128B70,0x128B80))
+        assert all(solver_trace.count(pc)==1
+                   for pc in (0x128B54,0x128B70,0x128B80))
         assert len(centers)==len(focals)==1
         child_words=capture_rows[a]["original_provider_child_camera_words"]
-        # 9 word camera record +8: [fov,fx,fy,invfx,invfy,cx,cy,w,h].
         assert centers[0]==child_words[5:7],(j,centers,child_words)
         assert focals[0]==child_words[1:3],(j,focals,child_words)
-        assert bytes(vm.uc.mem_read(solver_pair,128))==before_pair
+        assert bytes(vm.uc.mem_read(original_pair_ptr,128))==before_pair
+        assert bytes(vm.uc.mem_read(pair_records,128*len(PAIRS)))==original_pair_records
         assert bytes(vm.uc.mem_read(child_ptrs,capacity*8))==before_child_ptrs
         assert bytes(vm.uc.mem_read(meta_rows,capacity*36))==before_meta
         assert all(bytes(vm.uc.mem_read(c,0x38))==before
@@ -390,17 +458,22 @@ def run() -> dict:
         assert vm.uc.reg_read(UC_ARM64_REG_X22)==solver_samples+b*32
         solver_rows.append({
             "pair":j,"first_image_index":a,"second_image_index":b,
+            "source_original_pair_record_pointer":hex(original_pair_ptr),
+            "source_original_pair_status_from_native_constructor":5,
+            "source_original_pair_record_128_hex":before_pair.hex(),
             "source_original_provider_child_pointer":hex(cloned_children[a]),
             "source_original_principal_point_bits":centers[0],
             "source_original_focal_length_bits":focals[0],
+            "source_original_solver_loop_pc_hooks_including_stop":len(loop_trace),
             "source_original_solver_getter_pc_hooks_including_stop":len(solver_trace),
             "real_original_provider_and_two_child_getters_executed":True,
             "source_original_provider_child_is_from_native_clone_and_append":True,
+            "source_original_pair_record_is_from_native_addimage_creator":True,
             "original_pair_camera_and_metadata_unchanged":True,
         })
 
     return {
-        "checkpoint":358,"original_elf_sha256":SHA,
+        "checkpoint":359,"original_elf_sha256":SHA,
         "original_verified_opcode_pins":len(PINS),
         "original_verified_rel_vtable_slots":len(SLOTS),
         "original_fresh_camera_constructor_native_executed":True,
@@ -409,6 +482,14 @@ def run() -> dict:
         "original_provider_append_real_child_clone_native_executed":True,
         "original_solver_real_provider_and_two_child_getters_native_executed":True,
         "original_model_children_test_injected":False,
+        "original_pair_records_test_injected":False,
+        "original_addimage_pair_constructor_native_executed":True,
+        "original_pair_status10_to5_source_patch_native_executed":True,
+        "original_pair_append_source_native_executed":True,
+        "original_solver_status_predicate_source_native_executed":True,
+        "original_pair_vector_capacity_test_supplied":True,
+        "original_pair_rotation_matrices_test_supplied":True,
+        "original_pair_nested_member_copy_external_stub":True,
         "original_configuration_count_test_stubbed":True,
         "original_provider_vectors_preallocated_test_supplied":True,
         "original_cameras_fresh_null_correction_only":True,
@@ -419,6 +500,7 @@ def run() -> dict:
         "original_device_pixels_or_seam_parity_proven":False,
         "original_tanf_calls":tangent_calls,
         "source_original_native_capture_cases":capture_rows,
+        "source_original_native_pair_creator_cases":produced,
         "source_original_native_solver_pair_cases":solver_rows,
     }
 
@@ -437,9 +519,10 @@ def main():
         args.output.write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
     else:
         print(json.dumps(report,indent=2,sort_keys=True))
-    print("CHECKPOINT358_ORIGINAL_CAMERA_PROVIDER_SOLVER_ONE_VM_PASS",
+    print("CHECKPOINT359_ORIGINAL_CAMERA_PAIR_CREATOR_PROVIDER_SOLVER_ONE_VM_PASS",
           len(PINS),len(SLOTS),
           len(report["source_original_native_capture_cases"]),
+          len(report["source_original_native_pair_creator_cases"]),
           len(report["source_original_native_solver_pair_cases"]))
 
 if __name__=="__main__":
