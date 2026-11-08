@@ -39,6 +39,16 @@ virtual methods on the SAME concrete estimator.
 The vptr+0x28 AddImage slot is NOT the native provider
 object's +0x28 8-byte child-pointer vector.
 
+> **Checkpoint355 update:** The original indirect AddImage caller is now
+> source-proven at 0x11bef4, with estimator constructed by
+> 0x11ccf4 -> 0x11c86c, passed as X4 to wrapper constructor
+> 0x11a204, stored at wrapper+0x48, then invoked through
+> concrete estimator vptr 0x3fdca0+0x28. Source X3 is
+> the upstream virtual+0x10 output stored at wrapper+0x58.
+> See checkpoint355/README.md. The 168 generic candidates
+> remain an accurate prior *unresolved* survey, not an
+> assertion that the newly traced actual caller is unknown.
+
 ## Original AddImage indirect caller survey
 
 [Public direct caller run #42443795034](https://github.com/Persie0/Playground/actions/runs/42443795034)
