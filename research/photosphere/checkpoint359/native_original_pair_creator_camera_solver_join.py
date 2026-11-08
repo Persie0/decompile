@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checkpoint358: source-original camera -> AddImage provider -> solver child.
+"""Checkpoint359: original camera/provider + native status5 pair creator -> solver.
 
 ONE persistent ARM64 Unicorn VM executes native 0x331344 camera construction,
 native 0x3315f8 clones, original factory virtual clone, original AddImage
@@ -10,7 +10,9 @@ pointer, camera intrinsics or child vptr is injected into the provider.
 TEST seams: fresh Init input FOVs and 1600x1200 size, estimator/provider
 headers, preallocated vector capacity, synthetic 36-byte metadata,
 configuration +0x20 count callback and synthetic eligible solver pair
-records / sample table. Imported tanf uses host math.tan rounded to f32.
+sample table. Pair matrices and indices are test inputs but the actual
+status5 pair constructor, append, eligibility and solver cursor execute
+original ARM64. Imported tanf uses host math.tan rounded to f32.
 The original C++ constructor/solver main functions and residual/Ceres
 are NOT executed from entry to return. No real panorama/device pixels.
 """
@@ -32,6 +34,7 @@ from unicorn.arm64_const import (
     UC_ARM64_REG_X20, UC_ARM64_REG_X21, UC_ARM64_REG_X22,
     UC_ARM64_REG_X23, UC_ARM64_REG_X24, UC_ARM64_REG_X25,
     UC_ARM64_REG_X26, UC_ARM64_REG_X28, UC_ARM64_REG_X30,
+    UC_ARM64_REG_W21, UC_ARM64_REG_W26,
     UC_ARM64_REG_S0, UC_ARM64_REG_S1,
 )
 
@@ -58,6 +61,14 @@ ORIGINAL_CENTER_GETTER = 0x330EBC
 ORIGINAL_FOCAL_GETTER = 0x330EB4
 SOLVER_START = 0x128B3C
 SOLVER_STOP = 0x128D84
+PRODUCER_START = 0x11DE1C
+PRODUCER_STOP = 0x11DE4C
+PAIR_INIT = 0x316E24
+PAIR_APPEND = 0x3171CC
+PAIR_COPY_CONSTRUCTOR = 0x1246E8
+PAIR_MEMBER_COPY = 0x3F1E70
+SOLVER_LOOP_START = 0x128B10
+SOLVER_LOOP_STOP = 0x128B3C
 
 PINS = {
     0x10F39C: ("ldr", "x8, [x0]"),
@@ -86,6 +97,24 @@ PINS = {
     0x128B70: ("blr", "x8"),
     0x128B80: ("blr", "x8"),
     0x128B90: ("b.ne", "#0x128d84"),
+    0x11DE20: ("add", "x0, sp, #0xf0"),
+    0x11DE24: ("add", "x3, sp, #0x1a0"),
+    0x11DE28: ("add", "x4, sp, #0x170"),
+    0x11DE2C: ("mov", "w1, w26"),
+    0x11DE30: ("mov", "w2, w21"),
+    0x11DE34: ("bl", "#0x316e24"),
+    0x11DE38: ("mov", "w8, #5"),
+    0x11DE3C: ("add", "x1, sp, #0xf0"),
+    0x11DE40: ("ldr", "x0, [sp, #0x28]"),
+    0x11DE44: ("str", "w8, [sp, #0x130]"),
+    0x11DE48: ("bl", "#0x3171cc"),
+    0x316E4C: ("stp", "w8, w1, [x0, #0x40]"),
+    0x316E50: ("str", "w2, [x0, #0x48]"),
+    0x128B10: ("ldp", "x21, x8, [x25]"),
+    0x128B28: ("add", "x26, x21, x20, lsl #7"),
+    0x128B30: ("bl", "#0x31701c"),
+    0x128B34: ("tbz", "w0, #0, #0x128b0c"),
+    0x128B38: ("ldpsw", "x23, x22, [x26, #0x44]"),
 }
 SLOTS = {
     ORIGINAL_CAMERA_VPTR + 0x10: CAMERA_CLONE,
@@ -94,8 +123,17 @@ SLOTS = {
     ORIGINAL_PROVIDER_VPTR + 0x28: ORIGINAL_PROVIDER_GETTER,
     ORIGINAL_PROVIDER_VPTR + 0x60: ORIGINAL_PROVIDER_APPEND,
 }
-CAPTURES = [(62.0, 1600, 1200), (74.5, 1600, 1200), (91.0, 1600, 1200)]
-PAIRS = [(0, 1), (1, 2), (2, 0), (0, 2), (2, 1)]
+CAPTURES = [(62.0, 1600, 1200), (74.5, 1600, 1200),
+            (91.0, 1600, 1200), (105.25, 1600, 1200)]
+# Original pair-append requires signed 0 <= first < second.
+# 3x3 rotations are controlled matcher-output inputs.
+PAIRS = [(0, 1, 0, 0), (1, 2, 0, 30), (2, 3, -30, 30),
+         (0, 2, 30, 0), (1, 3, -30, 0)]
+def rotation_z(degrees: int) -> bytes:
+    t=math.radians(degrees)
+    c=math.cos(t)
+    si=math.sin(t)
+    return struct.pack("<9f",c,-si,0.,si,c,0.,0.,0.,1.)
 
 def u64(vm: VM, addr: int) -> int:
     return struct.unpack("<Q", bytes(vm.uc.mem_read(addr, 8)))[0]
