@@ -357,11 +357,13 @@ def run() -> dict:
     produced=[]
     for j,(a,b,mat_a,mat_b) in enumerate(PAIRS):
         assert 0<=a<b<capacity
+        first_matrix_input=rotation_z(mat_a)
+        second_matrix_input=rotation_z(mat_b)
         def setup_producer():
             setup_common()
             sp=vm.uc.reg_read(UC_ARM64_REG_SP)
-            vm.uc.mem_write(sp+0x1a0,rotation_z(mat_a))
-            vm.uc.mem_write(sp+0x170,rotation_z(mat_b))
+            vm.uc.mem_write(sp+0x1a0,first_matrix_input)
+            vm.uc.mem_write(sp+0x170,second_matrix_input)
             vm.uc.mem_write(sp+0x28,struct.pack("<Q",pair_header))
             vm.uc.reg_write(UC_ARM64_REG_X20,estimator)
             vm.uc.reg_write(UC_ARM64_REG_W26,a)
@@ -390,6 +392,10 @@ def run() -> dict:
             "pair":j,"first_image_index":a,"second_image_index":b,
             "input_first_rotation_z_degrees":mat_a,
             "input_second_rotation_z_degrees":mat_b,
+            "test_first_matrix_f32_bits":
+                list(struct.unpack("<9I",first_matrix_input)),
+            "test_second_matrix_f32_bits":
+                list(struct.unpack("<9I",second_matrix_input)),
             "source_original_pair_record_128_hex":record.hex(),
             "source_original_pair_matrix_bits":
                 list(struct.unpack_from("<9I",record,0)),
