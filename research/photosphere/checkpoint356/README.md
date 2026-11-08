@@ -22,7 +22,7 @@ Checkpoint 355 correctly proved the **actual** estimator AddImage caller at `0x1
 | `+0x30` | `0x330ebc` | `+0x1c/+0x20`: `cx,cy` |
 | `+0x28` | `0x330eb4` | `+0x0c/+0x10`: `fx,fy` |
 
-The original slot meanings and offsets were previously confirmed in [checkpoint181](../checkpoint181/jpeg-camera-identity.md) and [solver gradient research](../../../../docs/photosphere/google-camera-photosphere-checkpoint-173-flow-stop-and-sampling.md).
+The original slot meanings and offsets were previously confirmed in [checkpoint181](../checkpoint181/jpeg-camera-identity.md) and [solver gradient research](../../../docs/photosphere/google-camera-photosphere-checkpoint-173-flow-stop-and-sampling.md).
 
 **Important nuance:** the vtable above applies only if the entire path really starts from the known fresh Init `LinearCamera` with that vptr. The provider appends and getter were source-executed in prior checkpoints with synthetic model callbacks. The *conjoined* fresh-session camera clone → provider append → solver getter/child pair has **not** yet been executed end-to-end on original ARM64. The check below enforces static original opcode and ELF relocation consistency, not that missing runtime proof.
 
