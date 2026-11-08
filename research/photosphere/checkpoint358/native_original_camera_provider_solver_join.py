@@ -293,7 +293,7 @@ def run() -> dict:
             "native_factory_stage_pc_hooks_including_stop":len(factory_trace),
             "native_addimage_clone_pc_hooks_including_stop":len(addimage_trace),
             "native_provider_append_pc_hooks_including_stop":len(append_trace),
-            "real_original_ctor_and_three_clone_bodies_executed":True,
+            "real_original_ctor_and_four_clone_bodies_executed":True,
             "test_child_pointer_injection":False,
         })
     assert len(cloned_children)==capacity
