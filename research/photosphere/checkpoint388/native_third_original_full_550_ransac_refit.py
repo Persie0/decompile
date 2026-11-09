@@ -705,10 +705,16 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "native_result_x2":hex(uc.reg_read(arm.UC_ARM64_REG_X2)),
                 "source_return_pc":hex(uc.reg_read(arm.UC_ARM64_REG_X30)),
             }
+            # Unicorn PCs are integers; source report PCs are hex strings.
+            # The earlier instrumentation accidentally compared unlike
+            # types here and missed a REAL original full-refit return,
+            # even though source 0x31082c SVD and robust W0=1 executed.
+            checkpoint388_third_native_full["_native_refit_return_pc"]=(
+                uc.reg_read(arm.UC_ARM64_REG_X30))
             return
         if (third_probe["active"] and
             pc==checkpoint388_third_native_full.get(
-                "source_native_refit_entry",{}).get("source_return_pc")):
+                "_native_refit_return_pc")):
             import unicorn.arm64_const as arm
             ptr=int(checkpoint388_third_native_full[
                 "source_native_refit_entry"]["native_result_x2"],16)
@@ -719,6 +725,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     bytes(uc.mem_read(ptr,36)))),
             }
             checkpoint388_third_native_full["native_third_refit_executed"]=True
+            checkpoint388_third_native_full.pop("_native_refit_return_pc")
             return
         if third_probe["active"] and pc==0x120918:
             import unicorn.arm64_const as arm
