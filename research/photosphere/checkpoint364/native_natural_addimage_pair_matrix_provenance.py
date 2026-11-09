@@ -481,7 +481,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "address":hex(address),
                 "sp_offset_at_write":hex(address-current_sp),
                 "size":size,
-                "raw_value_hex":int(value).to_bytes(8,"little",signed=False)[:min(size,8)].hex()
+                "raw_value_hex":(int(value)&((1<<64)-1)).to_bytes(8,"little",signed=False)[:min(size,8)].hex()
             })
 
     native_first_output={"ptr":None}
