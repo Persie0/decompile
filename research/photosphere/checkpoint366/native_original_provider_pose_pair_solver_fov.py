@@ -104,6 +104,10 @@ PINS = {
     0x128B70: ("blr", "x8"),
     0x128B80: ("blr", "x8"),
     0x128B90: ("b.ne", "#0x128d84"),
+    0x11DDFC: ("add", "x8, sp, #0x1a0"),
+    0x11DE00: ("blr", "x9"),
+    0x11DE14: ("add", "x8, sp, #0x170"),
+    0x11DE18: ("blr", "x9"),
     0x11DE20: ("add", "x0, sp, #0xf0"),
     0x11DE24: ("add", "x3, sp, #0x1a0"),
     0x11DE28: ("add", "x4, sp, #0x170"),
@@ -186,8 +190,28 @@ def assert_original_elf(path: Path) -> None:
             hex(pc),expected,[(x.mnemonic,x.op_str) for x in instr]
         )
 
+def original_pose_getter_relocation(elf_path: Path) -> int:
+    slot = ORIGINAL_PROVIDER_VPTR + POSE_GETTER_SLOT_OFFSET
+    with elf_path.open("rb") as fd:
+        elf=ELFFile(fd)
+        hits=[]
+        for section in elf.iter_sections():
+            if not isinstance(section,RelocationSection):
+                continue
+            for r in section.iter_relocations():
+                if int(r["r_offset"])==slot:
+                    assert r.is_RELA() and int(r["r_info_type"])==1027, (
+                        "provider pose slot must be original R_AARCH64_RELATIVE")
+                    hits.append(int(r["r_addend"]))
+        assert len(hits)==1,("original pose vtable relocation",hits)
+        return hits[0]
+
 def run() -> dict:
     vm=VM()
+    original_pose_pc=original_pose_getter_relocation(
+        ROOT/"research/native/liblightcycle.so")
+    assert u64(vm,ORIGINAL_PROVIDER_VPTR+POSE_GETTER_SLOT_OFFSET)==original_pose_pc
+    assert 0x1000<=original_pose_pc<0x3fa000
     # The preexisting checkpoint218 original-camera emulator already has
     # original relocations and native allocator/storage services installed.
     # Only imported tanf is replaced with host math.tan rounded to f32.
@@ -593,6 +617,7 @@ def run() -> dict:
         "original_natural_matcher_to_pair_constructor_executed":False,
         "original_provider_pose_vtable_slot":hex(ORIGINAL_PROVIDER_VPTR+POSE_GETTER_SLOT_OFFSET),
         "original_provider_pose_getter_pc":hex(provider_pose_getter),
+        "original_provider_pose_vtable_relocation_verified":True,
         "source_original_empty_residual_for_native_created_pairs_executed":True,
         "source_original_empty_residual_branch_cases":len(PAIRS),
         "original_real_residual_model_callbacks_executed":False,
