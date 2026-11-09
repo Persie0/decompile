@@ -653,7 +653,24 @@ def run() -> dict:
     vm.uc.hook_add(UC_HOOK_CODE,trace_source_row_writer)
     source_append_active[0]=True
     try:
-        writer_return=vm.call(original_point_writer,pair_records+0x50,row_input)
+        # Original 0x122384 receives the 128-byte pair receiver, not
+        # the 28-byte vector subobject. The source function internally
+        # accesses that vector. Record a bounded instruction snapshot
+        # on failure rather than patching imported libc/C++ aborts.
+        writer_return=vm.call(original_point_writer,pair_records,row_input)
+    except Exception:
+        for label,entry,count in [
+            ("source AddImage original row caller",0x11df00,12),
+            ("source original 0x122384 helper entry",0x122384,22)
+        ]:
+            print("CHECKPOINT370_DIAGNOSTIC_BEGIN",label,flush=True)
+            code=bytes(vm.uc.mem_read(entry,count*4))
+            for ins in Cs(CS_ARCH_ARM64,CS_MODE_ARM).disasm(code,entry):
+                print("CHECKPOINT370_SOURCE_INST",hex(ins.address),
+                    ins.mnemonic,ins.op_str,flush=True)
+        print("CHECKPOINT370_TRACE_TAIL",
+            [hex(pc) for pc in source_append_trace[-25:]],flush=True)
+        raise
     finally:
         source_append_active[0]=False
     begin,end,capacity_bytes=struct.unpack(
