@@ -874,9 +874,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 begin,end,capacity=struct.unpack(
                     "<3Q",bytes(uc.mem_read(sp+offset,24)))
                 assert begin and end>begin and end<=capacity and end-begin<131072
+                source_raw=bytes(uc.mem_read(begin,end-begin))
                 return {"native_source_begin":hex(begin),
                     "original_native_ray_bytes":end-begin,
-                    "source_native_vector_capacity_bytes":capacity-begin}
+                    "source_native_vector_capacity_bytes":capacity-begin,
+                    "original_native_source_ray_bytes_hex":source_raw.hex(),
+                    "original_ray_count":(end-begin)//12}
             v1=src_vector(0x1c0)
             v2=src_vector(0x1a8)
             third_probe["original_third_native_ray_preparation"]={
