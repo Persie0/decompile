@@ -2499,22 +2499,26 @@ def execute(name, fov, decoded_size, index, matcher_width):
             uc.reg_write(arm.UC_ARM64_REG_X0,owner)
             eligibility_trace=[]
             def watch_original_pair_status_predicate(native_vm,pc,sz,_):
-                if 0x31701c<=pc<0x317034:eligibility_trace.append(hex(pc))
+                if 0x31701c<=pc<=0x317034:
+                    eligibility_trace.append(hex(pc))
+                if pc==0x317034:
+                    # Explicitly stop BEFORE source RET instruction,
+                    # after all six original predicate arithmetic ops.
+                    native_vm.emu_stop()
             predicate_hook=uc.hook_add(UC_HOOK_CODE,watch_original_pair_status_predicate)
             try:
-                uc.emu_start(0x31701c,0x317034,count=12)
-                assert uc.reg_read(UC_ARM64_REG_PC)==0x317034
+                uc.emu_start(0x31701c,vm.ns["RET"],count=24)
                 assert uc.reg_read(arm.UC_ARM64_REG_W0)==1
                 assert eligibility_trace==[
                     "0x31701c","0x317020","0x317024",
-                    "0x317028","0x31702c","0x317030"
+                    "0x317028","0x31702c","0x317030","0x317034"
                 ],eligibility_trace
                 source_original_25_row_solver_probe.update({
                     "original_native_status_eligibility_predicate_executed":True,
                     "original_native_predicate_pc":"0x31701c",
                     "original_native_predicate_return_w0":
                         uc.reg_read(arm.UC_ARM64_REG_W0),
-                    "original_native_predicate_pc_trace":eligibility_trace+["0x317034"],
+                    "original_native_predicate_pc_trace":eligibility_trace,
                     "original_source_status0_is_solver_eligible":status==0,
                 })
             finally:
@@ -2527,13 +2531,16 @@ def execute(name, fov, decoded_size, index, matcher_width):
             def watch_original_solver_dispatch(native_vm,pc,sz,_):
                 if 0x128d84<=pc<=0x128da8:
                     trace.append(hex(pc))
+                if pc==0x128da8:
+                    # Stop BEFORE nonempty numeric residual body.
+                    native_vm.emu_stop()
             hook=uc.hook_add(UC_HOOK_CODE,watch_original_solver_dispatch)
             try:
-                uc.emu_start(0x128d84,0x128da8,count=32)
-                assert uc.reg_read(UC_ARM64_REG_PC)==0x128da8
+                uc.emu_start(0x128d84,vm.ns["RET"],count=40)
                 assert trace==[
                     "0x128d84","0x128d88","0x128d8c","0x128d90",
-                    "0x128d94","0x128d98","0x128d9c","0x128da0","0x128da4"
+                    "0x128d94","0x128d98","0x128d9c","0x128da0",
+                    "0x128da4","0x128da8"
                 ],("original native 25-row solver branch",trace)
                 assert bytes(uc.mem_read(row_b,25*28)).hex()==(
                     original_matcher_owned_25_row_snapshot["native_row_content_all_25_hex"])
@@ -2541,7 +2548,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "original_nonempty_28_solver_dispatch_executed":True,
                     "original_original_pair_status_unmodified":True,
                     "original_solver_source_branch_target_pc":"0x128da8",
-                    "original_exact_source_solver_dispatch_pc_trace":trace+["0x128da8"],
+                    "original_exact_source_solver_dispatch_pc_trace":trace,
                     "original_solver_input_25_rows_created_by_real_matcher":True,
                     "original_solver_branch_manually_initiated_not_natural_ceres":True,
                 })
