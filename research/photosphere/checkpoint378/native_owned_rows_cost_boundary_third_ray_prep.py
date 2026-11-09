@@ -477,6 +477,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
     original_matcher_owned_25_row_snapshot={}
     source_original_25_row_solver_probe={}
     checkpoint378_third_ray_preprocessor={}
+    checkpoint379_original_first_cost_boundary={}
 
     source_pair_provenance={"postlink_exit_seen":False,
         "pair_matrix_abi_reached":False,
@@ -2570,19 +2571,51 @@ def execute(name, fov, decoded_size, index, matcher_width):
             uc.reg_write(arm.UC_ARM64_REG_X28,0)
             original_solver_dispatch_pcs=[]
             def watch_original_solver_dispatch(native_vm,pc,sz,_):
-                if 0x128d84<=pc<=0x128da8:
-                    original_solver_dispatch_pcs.append(hex(pc))
-                if pc==0x128da8:
-                    # Stop BEFORE nonempty numeric residual body.
+                if (0x128d84<=pc<=0x128da8 or
+                    0x128e20<=pc<=0x128e40 or
+                    pc in (0x128db0,0x128e38)):
+                    if len(original_solver_dispatch_pcs)<90:
+                        original_solver_dispatch_pcs.append(hex(pc))
+                if pc==0x128e40:
+                    import unicorn.arm64_const as arm
+                    checkpoint379_original_first_cost_boundary.update({
+                        "original_native_cost_constructor_callsite":hex(pc),
+                        "original_native_cost_constructor_callee":"0x129e80",
+                        "original_cost_function_body_executed":False,
+                        "original_28row_iteration_preparation_executed":True,
+                        "original_matcher_owned_status_u32":status,
+                        "original_matcher_owned_row_count":25,
+                        "original_first_row_28_hex":
+                            bytes(native_vm.mem_read(row_b,28)).hex(),
+                        "original_loop_iteration_x24":
+                            native_vm.reg_read(arm.UC_ARM64_REG_X24),
+                        "original_loop_row_offset_x25":
+                            native_vm.reg_read(arm.UC_ARM64_REG_X25),
+                        "original_x28_points_to_first_row":
+                            native_vm.reg_read(arm.UC_ARM64_REG_X28)==row_b,
+                        "original_source_25_row_vector_unmodified":True,
+                        "cost_constructor_abi":{
+                            "x0":native_vm.reg_read(arm.UC_ARM64_REG_X0),
+                            "x1":native_vm.reg_read(arm.UC_ARM64_REG_X1),
+                            "x2":native_vm.reg_read(arm.UC_ARM64_REG_X2),
+                        },
+                    })
                     native_vm.emu_stop()
             hook=uc.hook_add(UC_HOOK_CODE,watch_original_solver_dispatch)
             try:
-                uc.emu_start(0x128d84,vm.ns["RET"],count=40)
-                assert original_solver_dispatch_pcs==[
+                uc.emu_start(0x128d84,vm.ns["RET"],count=120)
+                assert original_solver_dispatch_pcs[:10]==[
                     "0x128d84","0x128d88","0x128d8c","0x128d90",
                     "0x128d94","0x128d98","0x128d9c","0x128da0",
                     "0x128da4","0x128da8"
                 ],("original native 25-row solver branch",original_solver_dispatch_pcs)
+                assert checkpoint379_original_first_cost_boundary,(
+                    "first native cost callsite not reached",
+                    original_solver_dispatch_pcs)
+                assert checkpoint379_original_first_cost_boundary[
+                    "original_loop_iteration_x24"]==0
+                assert checkpoint379_original_first_cost_boundary[
+                    "original_loop_row_offset_x25"]==0
                 assert bytes(uc.mem_read(row_b,25*28)).hex()==(
                     original_matcher_owned_25_row_snapshot["native_row_content_all_25_hex"])
                 source_original_25_row_solver_probe.update({
@@ -2591,6 +2624,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "original_solver_source_branch_target_pc":"0x128da8",
                     "original_exact_source_solver_dispatch_pc_trace":
                         list(original_solver_dispatch_pcs),
+                    "checkpoint379_original_cost_callsite":
+                        dict(checkpoint379_original_first_cost_boundary),
                     "original_solver_input_25_rows_created_by_real_matcher":True,
                     "original_solver_branch_manually_initiated_not_natural_ceres":True,
                 })
@@ -2606,6 +2641,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 uc.reg_write(arm.UC_ARM64_REG_X29,saved["x29"])
                 uc.reg_write(arm.UC_ARM64_REG_NZCV,saved["nzcv"])
                 uc.reg_write(UC_ARM64_REG_PC,saved["pc"])
+    observed["checkpoint379_original_first_cost_boundary"]=checkpoint379_original_first_cost_boundary
     observed["checkpoint378_third_ray_preprocessor"]=checkpoint378_third_ray_preprocessor
     observed["source_original_25_row_solver_probe"]=source_original_25_row_solver_probe
     observed["original_matcher_owned_25_row_snapshot"]=original_matcher_owned_25_row_snapshot
@@ -2709,6 +2745,8 @@ result={
         case.get("source_original_25_row_solver_probe",{}),
     "checkpoint378_third_ray_preprocessor":
         case.get("checkpoint378_third_ray_preprocessor",{}),
+    "checkpoint379_original_first_cost_boundary":
+        case.get("checkpoint379_original_first_cost_boundary",{}),
     "source_original_second_matcher_weight_pc_events":
         case.get("original_second_matcher_weight_pcs",[]),
     "original_full_solver_ceres_executed":False,
@@ -2724,3 +2762,8 @@ print("CHECKPOINT378_THIRD_MATCHER_THRESHOLD="+json.dumps(
     result["source_original_third_image_callsite"],sort_keys=True))
 print("CHECKPOINT378_SECOND_MATCHER_SOURCE_POINT_ROWS="+json.dumps(
     result["source_original_second_matcher_point_rows"],sort_keys=True))
+
+print("CHECKPOINT378_THIRD_NATIVE_RAY_PREPROCESSOR="+json.dumps(
+    result["checkpoint378_third_ray_preprocessor"],sort_keys=True))
+print("CHECKPOINT379_FIRST_COST_CALLSITE="+json.dumps(
+    result["checkpoint379_original_first_cost_boundary"],sort_keys=True))
