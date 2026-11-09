@@ -23,3 +23,23 @@ This is a **bounded third-image extractor/owner append probe**. The source proce
 One combined public **Persie0/Playground** workflow: exact source-SHA read-only private checkout with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`, original APK/ELF checksum validation, bounded original native runs, then a single Rust library/integration batch on exact app SHA. Proprietary binary files are deleted before artifacts, and outputs contain only synthetic numeric data and PC observations. **No private repository GitHub Actions**.
 
 Other remaining gaps include natural continuous matcher→provider pose update, real captured-frame pixel-center conventions, native model-created point/line residual content and Ceres, Bionic RNG/libm, seam provenance and device pixel equality.
+
+## Verified source-original results
+
+[Combined public Playground run #42611379414](https://github.com/Persie0/Playground/actions/runs/42611379414) **PASSED both original-native research stages** (the Rust stage is separately checked below). This replaced the initial bounded ABI mistake that passed `pair+0x50` as the receiver to `0x122384`: the original method actually expects **the complete 128-byte pair receiver X0** and a pointer X1 to the packed 28-byte observation. Passing the nested vector member itself entered an original C++ error path; no exception was bypassed or imported abort stub forged.
+
+**370 native source:**
+
+- Original source-produced pair record remained status 5 with image endpoints (0,1).
+- Original native `0x122384` executed **61 original opcode hooks**, appended **one exactly 28-byte allocation** and wrote the original C++ begin/end/cap vector header.
+- The bytes of that native-allocated row were precisely `000054410000dc4100008e410000f94100000000010000000000803e`, encoding 13.25, 27.5, 17.75, 31.125, first index 0, second index 1 and scalar f32 0.25. The coordinates and weight were **TEST-SUPPLIED**; the append/allocator were source-native.
+- The subsequent original status5 solver executed `0x128d84 → ... → 0x128da8` using **the native-written vector header**, rather than an injected header; stops BEFORE the original nonempty residual body. The original pair header/record is restored before the previously verified FOV-finalizer copy.
+
+**371 native source:**
+
+- Reused the SAME VM after the first and second original AddImage operations, including the 25-match / 550-trial / refit / postlink path on the accepted second synthetic image.
+- A third descriptor with a distinct native image allocation (but pixel bytes copied from the second synthetic image) entered the original AddImage `0x11d570`, cloned/retained its original feature model and advanced **both** original provider counts from 2 to 3 without host branch overrides.
+- Reached the ORIGINAL feature-wrapper return **`0x11d9cc`**, with an original third feature-owner vector length 3 and **three cameras and three poses in each of the two original rosettes**.
+- The hook stops at the third wrapper return and does not execute the third high-level matcher, RANSAC/refit, reciprocal graph insertion, or pair construction. **No natural index-2 pair status is asserted.** This is a proven session cardinality/owner handoff, not an end-to-end third AddImage.
+
+The Rust production panorama renderer remains unchanged. Real device metadata/pixels, original Bionic RNG, real matcher-produced 28-byte observation weights, nonempty residual numeric body and Ceres remain open.
