@@ -2571,11 +2571,16 @@ def execute(name, fov, decoded_size, index, matcher_width):
             uc.reg_write(arm.UC_ARM64_REG_X29,owner+0x68)
             uc.reg_write(arm.UC_ARM64_REG_X28,0)
             original_solver_dispatch_pcs=[]
+            dispatch_capture_active=[True]
             def watch_original_solver_dispatch(native_vm,pc,sz,_):
+                if not dispatch_capture_active[0]:
+                    return
                 if 0x128d84<=pc<=0x128da8:
                     original_solver_dispatch_pcs.append(hex(pc))
                 if pc==0x128da8:
-                    # Stop BEFORE nonempty numeric residual body.
+                    # Stop BEFORE nonempty numeric residual body on
+                    # the FIRST bounded stage ONLY. Deactivate for
+                    # the subsequent source first-point setup.
                     native_vm.emu_stop()
             hook=uc.hook_add(UC_HOOK_CODE,watch_original_solver_dispatch)
             try:
@@ -2596,6 +2601,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "original_solver_input_25_rows_created_by_real_matcher":True,
                     "original_solver_branch_manually_initiated_not_natural_ceres":True,
                 })
+                dispatch_capture_active[0]=False
                 # The source 0x128da8 setup is three opcodes:
                 #   MOV X25,XZR; MOV X24,XZR; B #0x128e38
                 # The target starts first point row's input handling.
