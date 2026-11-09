@@ -37,3 +37,16 @@ Public [Playground run #42692078801](https://github.com/Persie0/Playground/actio
 - Original third AddImage executed its low-level 0x1263f0 matcher, producing **25 real 20-byte raw descriptor matches**, and reached original at/above-minimum-7 branch 0x1208a0. Original third-image 550-trial RANSAC and the full third AddImage return were intentionally not executed.
 
 Production stitching is unchanged. The bounded source predicate/branch is manually invoked within the retained original VM; it is not evidence that Android naturally completes the entire nonempty optimizer.
+
+## Final verified source-native result: original status0 matcher pair → solver branch
+
+**[Public Playground run #42694767226](https://github.com/Persie0/Playground/actions/runs/42694767226) PASSED original ARM64 source execution.**
+
+- The original second AddImage matcher generated 25 complete 28-byte point rows with original 0x122384 C++ writer and original x/y coordinates, frame indices and binary32 sqrt(25/35) weights. The rows remained in the FIRST original estimator+0xf8 128-byte pair record. Native vector final capacity was 32 records; 25 native rows existed; nested 36-byte vector was empty. No test-supplied point data or vector headers.
+- The actual original record status was **0**, not status5. Native original solver eligibility function **0x31701c..0x317034** executed unchanged on that same status0 record and returned **W0=1**, as the previously recovered 0x6a1 eligibility bitmask predicts. The record status, ownership and all 25 rows remained unmodified.
+- From this real source-native record the original **0x128d84..0x128da8** branch dispatcher reached the 28-byte-nonempty case, with exact PC sequence **0x128d84, 0x128d88, 0x128d8c, 0x128d90, 0x128d94, 0x128d98, 0x128d9c, 0x128da0, 0x128da4, 0x128da8 (STOP)**. Native solver entry was **manually initiated in the bounded test**, not called by GCam as a full automatic registration; native nonempty residual calculation and Ceres were NOT executed.
+- Third AddImage (index2 and candidate0) executed original low-level 0x1263f0 descriptor matching with **25 original 20-byte raw matches**, reached original 0x1206e4 match-vector return and the at/above-7 branch **0x1208a0**. It did not invoke the third 550-trial robust estimator or complete the full AddImage.
+
+This is the first same-VM verified chain from original matcher-generated 25 point rows, through native pair ownership, original status0 eligibility and original nonempty solver dispatch. All source inputs are still controlled synthetic frames and RNG; real device calibration, numerical Ceres, seam and rendered-pixel parity are not established.
+
+Companion Rust app PR #188 adds atomic ownership-safe transfer of exact 28-byte rows, checks the source-native status0 predicate/PC trace, and leaves production alignment/rendering unchanged.
