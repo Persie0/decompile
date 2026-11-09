@@ -23,3 +23,11 @@ An isolated Rust `native_huber_loss` value type recognizes *only* selector1 and 
 ## CI/scope
 
 One consolidated public `Persie0/Playground` workflow checks out exact-SHA private source/app code read-only with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`, validates the ephemeral proprietary original APK/ELF checksums and deletes binaries before uploading **only synthetic numerical observation reports**. Never run private GitHub Actions. Real camera metadata, Bionic RNG seed, full third RANSAC, original residual/Ceres evaluation and panorama seam/device pixel parity remain unverified.
+
+## Verified original-native result
+
+[Public Playground run #42705288202](https://github.com/Persie0/Playground/actions/runs/42705288202) **passed the original ARM64 source stage** with exact ELF/APK checksum pins, the independent source opcode scan and the same-VM native execution. The original `0x129e80` factory with explicitly test-selected option 1 returned a native allocated loss object with nonzero vtable and binary64 parameter exactly `35.0` (`0x4041800000000000`). This is a concrete native object measurement, not just a Ceres documentation inference.
+
+The third source image's original `0x30f860` robust sampler executed its initial source-native pair-selection instructions using only two separately declared test `rand()` results `[0,24]`, and stopped at original `0x30fde8` with selected indices `(0,24)`. The third matcher-projected ray arrays remained source-created. No original third SVD, candidate scoring, all-550-trial loop or final refit was executed.
+
+Source numeric logs contain only test-derived images/point rows, not proprietary APK or ELF bytes. Rust differential status is validated separately by the second job in that SAME public workflow.
