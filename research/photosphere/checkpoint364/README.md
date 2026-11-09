@@ -29,3 +29,13 @@ Use one combined public `Persie0/Playground` workflow for both research scripts 
 ## Remaining after this batch
 
 Actual model callback residual creation, nonempty solver numeric evaluation, real Bionic RNG/libm, device calibration/correction, native seam/pixel comparison and end-to-end panorama output remain open until independently verified.
+
+## Source-run results (public Playground #42544474023)
+
+The original 128x96 synthetic-image experiment passed all source-matcher/refit/graph controls but **did not reach** AddImage pair ABI `0x11de1c`. Original postlink execution reached `0x11dccc`, and there were no observed matrix-region writes after that branch on this fixture. This is not proof that the real Android app never creates source pairs; the native input and owner state are controlled and the relevant postlink branch can skip the constructor.
+
+Original solver disassembly validated **867 instructions**, eight exact branch pins, 82 direct/indirect calls and 38 pair-related operand references. The nonempty 28-byte path at `0x128da8` enters residual-construction instructions; the nonempty 36-byte path at `0x129a64` includes reporting/diagnostic calls. Neither numerical path was executed with genuine model-generated rows.
+
+### New static matrix provenance from prior checkpoint362 source pins
+
+Original pair creator matrices are **not** directly read from native RANSAC output. At `0x11ddd4..0x11de18` the ARM64 caller zero-initializes two stack 3×3 buffers and calls the concrete provider object at estimator`+0x68`, vtable slot `+0x30`, for each image index. The destinations are `SP+0x1a0` and `SP+0x170` via the original indirect-return-register `X8`. Thus the next source gap is provider pose-matrix getter execution, not another RANSAC oracle replay. Checkpoint366 investigates that native join separately, without confusing it with fully natural AddImage control flow.
