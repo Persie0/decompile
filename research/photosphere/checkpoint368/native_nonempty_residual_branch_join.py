@@ -674,7 +674,7 @@ def run() -> dict:
         })
 
     return {
-        "checkpoint":366,
+        "checkpoint":368,
         "original_addimage_native_pose_getters_executed":True,
         "original_pair_matrices_test_supplied":False,
         "original_pose_metadata_test_supplied":True,
