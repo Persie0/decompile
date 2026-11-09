@@ -2358,7 +2358,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
 case=execute("noise_128x96_first",62.,(128,96),0,128)
 native=case["native_second_actual_addimage"]
 result={
-    "checkpoint":367,
+    "checkpoint":371,
     "original_elf_sha256":SHA,
     "source":"original ARM64 AddImage continuous postlink execution",
     "original_550_trial_ransac_executed":bool(native.get("native_original_post_loop_entry")),
