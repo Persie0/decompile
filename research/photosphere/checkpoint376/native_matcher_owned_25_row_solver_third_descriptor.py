@@ -2473,12 +2473,22 @@ def execute(name, fov, decoded_size, index, matcher_width):
             "native_row_25_content_still_present": bool(
                 n28==25 and bytes(uc.mem_read(row_b,25*28)).hex()==
                 original_matcher_owned_25_row_snapshot["native_row_content_all_25_hex"]),
-            "original_native_source_pair_eligible_status5":status==5,
+            "original_native_source_pair_eligible_by_original_predicate":
+                status<=10 and ((0x6a1>>status)&1)!=0,
         })
-        if status==5 and n28==25 and n36==0 and source_original_25_row_solver_probe[
+        if status in (0,5,7,10) and n28==25 and n36==0 and source_original_25_row_solver_probe[
                 "native_row_25_content_still_present"]:
+            # The original 0x31701c predicate allows statuses
+            # 0/5/7/9/10 (source 0x6a1 mask), not only status5.
+            # Status9 has a different 0x128b90 branch and is omitted.
+            # Execute the ORIGINAL six-opcode native pair eligibility
+            # predicate with X0=the ACTUAL matcher-owned 128-byte pair.
             import unicorn.arm64_const as arm
             saved={
+                "x0":uc.reg_read(arm.UC_ARM64_REG_X0),
+                "x8":uc.reg_read(arm.UC_ARM64_REG_X8),
+                "x9":uc.reg_read(arm.UC_ARM64_REG_X9),
+                "x10":uc.reg_read(arm.UC_ARM64_REG_X10),
                 "x19":uc.reg_read(arm.UC_ARM64_REG_X19),
                 "x21":uc.reg_read(arm.UC_ARM64_REG_X21),
                 "x28":uc.reg_read(arm.UC_ARM64_REG_X28),
@@ -2486,6 +2496,29 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "nzcv":uc.reg_read(arm.UC_ARM64_REG_NZCV),
                 "pc":uc.reg_read(UC_ARM64_REG_PC),
             }
+            uc.reg_write(arm.UC_ARM64_REG_X0,owner)
+            eligibility_trace=[]
+            def watch_original_pair_status_predicate(native_vm,pc,sz,_):
+                if 0x31701c<=pc<0x317034:eligibility_trace.append(hex(pc))
+            predicate_hook=uc.hook_add(UC_HOOK_CODE,watch_original_pair_status_predicate)
+            try:
+                uc.emu_start(0x31701c,0x317034,count=12)
+                assert uc.reg_read(UC_ARM64_REG_PC)==0x317034
+                assert uc.reg_read(arm.UC_ARM64_REG_W0)==1
+                assert eligibility_trace==[
+                    "0x31701c","0x317020","0x317024",
+                    "0x317028","0x31702c","0x317030"
+                ],eligibility_trace
+                source_original_25_row_solver_probe.update({
+                    "original_native_status_eligibility_predicate_executed":True,
+                    "original_native_predicate_pc":"0x31701c",
+                    "original_native_predicate_return_w0":
+                        uc.reg_read(arm.UC_ARM64_REG_W0),
+                    "original_native_predicate_pc_trace":eligibility_trace+["0x317034"],
+                    "original_source_status0_is_solver_eligible":status==0,
+                })
+            finally:
+                uc.hook_del(predicate_hook)
             uc.reg_write(arm.UC_ARM64_REG_X19,owner+0x50)
             uc.reg_write(arm.UC_ARM64_REG_X21,owner)
             uc.reg_write(arm.UC_ARM64_REG_X29,owner+0x68)
@@ -2506,6 +2539,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     original_matcher_owned_25_row_snapshot["native_row_content_all_25_hex"])
                 source_original_25_row_solver_probe.update({
                     "original_nonempty_28_solver_dispatch_executed":True,
+                    "original_original_pair_status_unmodified":True,
                     "original_solver_source_branch_target_pc":"0x128da8",
                     "original_exact_source_solver_dispatch_pc_trace":trace+["0x128da8"],
                     "original_solver_input_25_rows_created_by_real_matcher":True,
@@ -2513,6 +2547,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 })
             finally:
                 uc.hook_del(hook)
+                uc.reg_write(arm.UC_ARM64_REG_X0,saved["x0"])
+                uc.reg_write(arm.UC_ARM64_REG_X8,saved["x8"])
+                uc.reg_write(arm.UC_ARM64_REG_X9,saved["x9"])
+                uc.reg_write(arm.UC_ARM64_REG_X10,saved["x10"])
                 uc.reg_write(arm.UC_ARM64_REG_X19,saved["x19"])
                 uc.reg_write(arm.UC_ARM64_REG_X21,saved["x21"])
                 uc.reg_write(arm.UC_ARM64_REG_X28,saved["x28"])
