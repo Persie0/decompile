@@ -22,3 +22,11 @@ For each pair the native source must prove the returned 36-byte matrices equal t
 This remains a bounded manually initiated original-ARM64 call window, not a full natural Android AddImage entry-to-return flow. In particular, 36-byte camera orientation metadata and FOVs are controlled inputs, not real sensor/pose results. The real matcher/RANSAC is not executed in this checkpoint366 VM; checkpoint364's attempt to naturally cross the postlink boundary ended without pair creation under its synthetic inputs. Bionic math, real device calibration, nonempty residual rows/Ceres, seam provenance and device pixel parity are unverified.
 
 Validation is grouped with the Rust source-model check and original residual branch classifier in one public `Persie0/Playground` workflow using exact-SHA read-only private checkout and ephemeral original ELF.
+
+## Verified public ARM64 result
+
+[Playground run #42545761846](https://github.com/Persie0/Playground/actions/runs/42545761846) **passed the original-native stage**: 48 pinned original ARM64 instructions, five prior verified vtable slots and the additional **exact original ELF R_AARCH64_RELATIVE** provider vtable slot at `0x40dc40`, whose actual native method address is **`0x344978`**.
+
+All four camera children were original-created/cloned and appended with test-supplied proper 36-byte poses. For all five image pairs the *original AddImage* vtable getter at `0x344978` executed **twice**, wrote the complete two 36-byte stack matrix buffers (initially poisoned, not populated by the test), and the original pair constructor consumed those results. All five original status5 records then followed the previously verified original solver empty-residual and FOV-copy path unchanged.
+
+This establishes the source-generated provider metadata → getter → original pair constructor link, **not** the natural original matcher→pose dataflow or Bionic/device parity. The Rust differential and full regression status are checked separately in the same grouped public workflow.
