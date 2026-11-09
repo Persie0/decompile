@@ -2527,28 +2527,29 @@ def execute(name, fov, decoded_size, index, matcher_width):
             uc.reg_write(arm.UC_ARM64_REG_X21,owner)
             uc.reg_write(arm.UC_ARM64_REG_X29,owner+0x68)
             uc.reg_write(arm.UC_ARM64_REG_X28,0)
-            trace=[]
+            original_solver_dispatch_pcs=[]
             def watch_original_solver_dispatch(native_vm,pc,sz,_):
                 if 0x128d84<=pc<=0x128da8:
-                    trace.append(hex(pc))
+                    original_solver_dispatch_pcs.append(hex(pc))
                 if pc==0x128da8:
                     # Stop BEFORE nonempty numeric residual body.
                     native_vm.emu_stop()
             hook=uc.hook_add(UC_HOOK_CODE,watch_original_solver_dispatch)
             try:
                 uc.emu_start(0x128d84,vm.ns["RET"],count=40)
-                assert trace==[
+                assert original_solver_dispatch_pcs==[
                     "0x128d84","0x128d88","0x128d8c","0x128d90",
                     "0x128d94","0x128d98","0x128d9c","0x128da0",
                     "0x128da4","0x128da8"
-                ],("original native 25-row solver branch",trace)
+                ],("original native 25-row solver branch",original_solver_dispatch_pcs)
                 assert bytes(uc.mem_read(row_b,25*28)).hex()==(
                     original_matcher_owned_25_row_snapshot["native_row_content_all_25_hex"])
                 source_original_25_row_solver_probe.update({
                     "original_nonempty_28_solver_dispatch_executed":True,
                     "original_original_pair_status_unmodified":True,
                     "original_solver_source_branch_target_pc":"0x128da8",
-                    "original_exact_source_solver_dispatch_pc_trace":trace,
+                    "original_exact_source_solver_dispatch_pc_trace":
+                        list(original_solver_dispatch_pcs),
                     "original_solver_input_25_rows_created_by_real_matcher":True,
                     "original_solver_branch_manually_initiated_not_natural_ceres":True,
                 })
