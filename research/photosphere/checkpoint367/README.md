@@ -33,3 +33,28 @@ The isolated `native_solver_empty_residual.rs` model already classifies the empt
 ## Next meaningful evidence
 
 The specific original postlink branch decision, then the real 28-byte row producer and actual original model callbacks. Once a native source-generated nonempty residual is available, continue the original numeric registration/Ceres stages. Real sensor FOV/orientation correction, seam provenance, and device pixel-level output remain unverified.
+
+## Verified public native execution
+
+The consolidated public [Playground run #42550818258](https://github.com/Persie0/Playground/actions/runs/42550818258) passed the original ARM64 source job (the predecessor run #42550590875 also passed the source-native branch probes but had a **report-version** assertion error, corrected before rerun).
+
+**367 — original full two-frame AddImage:** The original-native executed postlink PC order was exactly:
+
+```text
+0x11dccc → 0x11dcd0 → 0x11dce4 → 0x11dcf0 → 0x11dd40 → 0x11e014
+```
+
+At `0x11dd40`, the untouched registers had **W21=1**, **W26=0**, **X19=1** and the source bit-mask **X9=0x2**. Since `0x11dd40 B.EQ #0x11dd68` was *not* taken, `TST X11,X9` had reported a nonzero membership bit. The original `0x11dd44 CMP W21,#2; 0x11dd48 B.LO #0x11e014` therefore **skipped the pair-constructor path intentionally for this accepted index-1 fixture**. The source estimator pair header at this point already spans one 128-byte record; this experiment does not establish that record's earlier constructor provenance. The 3×3 pair input ABI at `0x11de1c` was not reached on this fixture.
+
+The static pinned scan decoded **85 original ARM64 instructions** and verified 10 exact opcode pins in the postlink decision region, finding 15 branch/call instructions and 25 relevant X8 references. The dynamic trace proves the W21/index-1 + nonzero bit gate, not the meaning of every other skip or the correct handling of three or more images.
+
+**368 — actual native nested-vector branch precedence:** In the same original-ELF VM that created five native status5 pairs with original pose getters, test-supplied 28-byte-only rows reached exact original branch PC trace:
+
+```text
+0x128d84 → 0x128d88 → 0x128d8c → 0x128d90 → 0x128d94
+→ 0x128d98 → 0x128d9c → 0x128da0 → 0x128da4 → 0x128da8 (STOP)
+```
+
+With both 28 and 36 rows present, the original took `0x128d84 → 0x128d88 → 0x128d8c → 0x128d90 → 0x129a64 (STOP)`. All supplied row contents survived unchanged and the original 128-byte pair was restored before finalizer FOV copy. These are **branch-entry** traces, not execution of real model residual producers, Ceres, or either nonempty branch body.
+
+The Rust differential compares these exact original PC sequences and the status5 source outcome. Production camera/renderer code remains unchanged.
