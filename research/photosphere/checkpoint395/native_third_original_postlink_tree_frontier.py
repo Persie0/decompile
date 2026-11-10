@@ -190,7 +190,9 @@ def capture_original_caller_output(vm, output_address, expected_converter_featur
 
 def execute(name, fov, decoded_size, index, matcher_width):
     # Keep checkpoint395's bounded callsite behavior as the default.
-    extend_second_matcher = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1"
+    extend_second_robust = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_ROBUST") == "1"
+    extend_second_matcher = (extend_second_robust or
+        os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1")
     vm = mod.VM()
     if decoded_size[0]*decoded_size[1] >= 128*96:
         vm.uc.mem_map(vm.ns["ARENA"]+0x200000,0x1000000)
@@ -486,6 +488,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
     checkpoint382_huber_factory={}
     checkpoint383_third_original_sampler={}
     checkpoint385_third_original_svd={}
+    checkpoint399_second_robust={
+        "active":False,
+        "source_native_ransac_trial_count":0,
+        "source_native_rand_draws":[],
+        "source_native_svd_call_count":0,
+        "original_full_second_ceres_executed":False,
+    }
     checkpoint395_third_postlink={
         "native_original_postlink_instruction_trace":[],
         "original_native_both_reciprocal_links_earlier":False,
@@ -543,6 +552,138 @@ def execute(name, fov, decoded_size, index, matcher_width):
     native_first_output={"ptr":None}
 
     def native_hook(uc, pc, size, _):
+        # Checkpoint399: the second 1->2 highlevel matcher and its
+        # robust estimator run on the SAME original VM after the verified
+        # first 0->2 graph links. Keep second sampling/refit observations
+        # strictly separate from checkpoint388's first-candidate counters.
+        if third_probe["active"] and extend_second_robust:
+            post=checkpoint395_third_postlink
+            second=checkpoint399_second_robust
+            if (pc==0x1208a0 and
+                post["original_source_endpoint"]=="second_matcher_robust_pending"):
+                raw=post["source_original_second_matcher_descriptor"]
+                assert raw["source_native_raw_match_count"]>=7
+                second["native_source_threshold_pc"]="0x1208a0"
+                second["native_match_count"]=raw["source_native_raw_match_count"]
+                second["native_minimum_raw_match_count"]=7
+                second["source_threshold_passed"]=True
+                return
+            if (pc==0x120914 and
+                post["original_source_endpoint"]=="second_matcher_robust_pending"):
+                sp=uc.reg_read(UC_ARM64_REG_SP)
+                vectors=[]
+                for offset in (0x1c0,0x1a8):
+                    b,e,c=struct.unpack("<3Q",bytes(uc.mem_read(sp+offset,24)))
+                    assert b and b<=e<=c and (e-b)%12==0 and e-b<=131072, (
+                        "source second robust input ray vector",hex(sp+offset),b,e,c)
+                    vectors.append({
+                        "source_native_ray_count":(e-b)//12,
+                        "source_native_ray_bytes_hex":bytes(uc.mem_read(b,e-b)).hex(),
+                        "source_native_capacity_bytes":c-b,
+                    })
+                assert all(x["source_native_ray_count"]==second["native_match_count"]
+                    for x in vectors),("second matcher original ray count mismatch",
+                    [x["source_native_ray_count"] for x in vectors],
+                    second["native_match_count"])
+                second["source_original_ray_preparation_pc"]="0x120914"
+                second["original_preprocessor_pc"]="0x127bac"
+                second["original_source_ray_vectors"]=vectors
+                return
+            if (pc==0x30f860 and
+                post["original_source_endpoint"]=="second_matcher_robust_pending"):
+                import unicorn.arm64_const as arm
+                assert second["source_original_ray_preparation_pc"]=="0x120914"
+                assert uc.reg_read(arm.UC_ARM64_REG_X30)==0x120918
+                second["active"]=True
+                second["original_native_robust_entry_pc"]="0x30f860"
+                second["original_native_robust_caller_pc"]="0x120914"
+                second["source_native_robust_w3"]=uc.reg_read(arm.UC_ARM64_REG_W3)
+                second["source_native_robust_config_x2"]=hex(uc.reg_read(arm.UC_ARM64_REG_X2))
+                return
+            if second["active"] and pc==0x3fbf30:
+                import unicorn.arm64_const as arm
+                samples=second["source_native_rand_draws"]
+                assert len(samples)<1100,("second original RANSAC sampler overflow",len(samples))
+                value=(0,24)[len(samples)%2]
+                samples.append(value)
+                # This is a test-controlled imported Bionic rand() ABI,
+                # not a substitute for native 0x30f860 sampler or solver.
+                uc.reg_write(arm.UC_ARM64_REG_W0,value)
+                uc.reg_write(UC_ARM64_REG_PC,uc.reg_read(arm.UC_ARM64_REG_X30))
+                return
+            if second["active"] and pc==0x30fde8:
+                import unicorn.arm64_const as arm
+                if "native_original_first_pair_indices" not in second:
+                    pair=[uc.reg_read(arm.UC_ARM64_REG_W23),
+                          uc.reg_read(arm.UC_ARM64_REG_W8)]
+                    assert pair==[0,24],("second original sample source indices",pair)
+                    second["native_original_first_pair_indices"]=pair
+                    second["source_first_pair_gate_pc"]="0x30fde8"
+                return
+            if second["active"] and pc==0x31082c:
+                import unicorn.arm64_const as arm
+                second["source_native_svd_call_count"]+=1
+                if second["source_native_svd_call_count"]==1:
+                    second["source_native_first_svd_covariance_9_u32"]=list(
+                        struct.unpack("<9I",bytes(uc.mem_read(
+                            uc.reg_read(arm.UC_ARM64_REG_X1),36))))
+                if second.get("original_native_refit_entry_pc"):
+                    second["native_refit_svd_reached"]=True
+                return
+            if second["active"] and pc==0x3103d8:
+                import unicorn.arm64_const as arm
+                trial=uc.reg_read(arm.UC_ARM64_REG_W21)
+                assert trial==second["source_native_ransac_trial_count"], (
+                    "second source RANSAC trial index",trial,
+                    second["source_native_ransac_trial_count"])
+                second["source_native_ransac_trial_count"]+=1
+                second["native_best_support_w28"]=uc.reg_read(arm.UC_ARM64_REG_W28)
+                return
+            if second["active"] and pc==0x310418:
+                import unicorn.arm64_const as arm
+                second["source_original_postloop_pc"]="0x310418"
+                second["source_native_completed_trial_count_w21"]=uc.reg_read(
+                    arm.UC_ARM64_REG_W21)
+                second["source_native_full_550_trials_executed"]=(
+                    second["source_native_ransac_trial_count"]==550
+                    and len(second["source_native_rand_draws"])==1100
+                    and second["source_native_completed_trial_count_w21"]==550)
+                assert second["source_native_full_550_trials_executed"], (
+                    "second source native robust RANSAC not complete",second)
+                return
+            if second["active"] and pc==0x30f588:
+                import unicorn.arm64_const as arm
+                assert second.get("source_native_full_550_trials_executed"), (
+                    "original refit before successful full RANSAC",second)
+                second["original_native_refit_entry_pc"]="0x30f588"
+                second["_native_refit_return_pc"]=uc.reg_read(arm.UC_ARM64_REG_X30)
+                second["_native_refit_output_ptr"]=uc.reg_read(arm.UC_ARM64_REG_X2)
+                return
+            if (second["active"] and second.get("_native_refit_return_pc") is not None
+                and pc==second["_native_refit_return_pc"]):
+                import unicorn.arm64_const as arm
+                ptr=second.pop("_native_refit_output_ptr")
+                second.pop("_native_refit_return_pc")
+                second["source_native_refit_return_w0"]=uc.reg_read(arm.UC_ARM64_REG_W0)
+                second["source_native_refit_rotation_9_f32_u32"]=list(
+                    struct.unpack("<9I",bytes(uc.mem_read(ptr,36))))
+                second["source_native_refit_executed"]=True
+                return
+            if second["active"] and pc==0x120918:
+                import unicorn.arm64_const as arm
+                assert second["source_native_full_550_trials_executed"]
+                second["source_native_robust_return_pc"]="0x120918"
+                second["source_native_robust_return_w0"]=uc.reg_read(arm.UC_ARM64_REG_W0)
+                second["source_native_refit_executed"]=bool(
+                    second.get("source_native_refit_executed"))
+                second["active"]=False
+                second["source_original_stop_before_second_point_rows"]=True
+                post["original_source_endpoint"]="second_matcher_robust_return"
+                # Research stop immediately AFTER original robust return,
+                # before second highlevel point rows, next graph links or
+                # any invented triangle/completion status.
+                uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                return
         # The second image already exhausted its test-only 1,100 RNG
         # draws. A DIFFERENT explicit two-draw stream is declared for
         # third-frame native robust-estimator sampler prelude. The
@@ -1196,8 +1337,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "source_native_descriptor_rows_not_host_injected":True,
             }
             checkpoint395_third_postlink["source_original_second_matcher_descriptor"]=next_descriptor
-            checkpoint395_third_postlink["original_source_endpoint"]="second_matcher_descriptor_boundary"
-            uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+            if extend_second_robust:
+                checkpoint395_third_postlink["original_source_endpoint"]="second_matcher_robust_pending"
+                # Let original 47-row threshold and ray preparation execute.
+            else:
+                checkpoint395_third_postlink["original_source_endpoint"]="second_matcher_descriptor_boundary"
+                uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
             return
         if third_probe["active"] and pc==0x1206e4:
             sp=uc.reg_read(UC_ARM64_REG_SP)
@@ -3392,16 +3537,24 @@ def execute(name, fov, decoded_size, index, matcher_width):
         assert not third_probe.get("original_third_execution_error"), (
             "original source second matcher execution failed",third_probe.get(
                 "original_third_execution_error"))
-        assert (checkpoint395_third_postlink["original_source_endpoint"]
-            == "second_matcher_descriptor_boundary"), (
-            "source-original second descriptor frontier not reached",
-            checkpoint395_third_postlink["original_source_endpoint"])
+        expected_second_endpoint=("second_matcher_robust_return" if extend_second_robust
+            else "second_matcher_descriptor_boundary")
+        assert checkpoint395_third_postlink["original_source_endpoint"]==expected_second_endpoint, (
+            "source-original second frontier not reached",
+            checkpoint395_third_postlink["original_source_endpoint"],expected_second_endpoint)
+        if extend_second_robust:
+            assert checkpoint399_second_robust["source_native_full_550_trials_executed"]
+            assert checkpoint399_second_robust["source_native_robust_return_pc"]=="0x120918"
+            assert checkpoint399_second_robust["source_original_stop_before_second_point_rows"]
+            assert not checkpoint399_second_robust["active"]
         assert checkpoint395_third_postlink[
             "source_original_next_highlevel_matcher_call"]["source_next_matcher_body_executed"]
         assert not checkpoint395_third_postlink["original_native_next_matcher_not_executed"]
     observed["checkpoint395_third_postlink"]=checkpoint395_third_postlink
     observed["checkpoint397_second_matcher_descriptor"]=(
         checkpoint395_third_postlink.get("source_original_second_matcher_descriptor",{}))
+    if extend_second_robust:
+        observed["checkpoint399_second_robust"]=dict(checkpoint399_second_robust)
     third_probe["original_third_source_index2_input_no_host_branch_patches"]=True
     third_probe["original_third_matcher_body_or_ransac_executed"]=bool(
         third_probe.get("original_third_descriptor_matcher_executed",False))
@@ -3471,6 +3624,8 @@ result={
         case.get("checkpoint395_third_postlink",{}),
     "checkpoint397_second_matcher_descriptor":
         case.get("checkpoint397_second_matcher_descriptor",{}),
+    "checkpoint399_second_robust":
+        case.get("checkpoint399_second_robust",{}),
     "checkpoint385_huber_evaluate":
         case.get("checkpoint385_huber_evaluate",{}),
     "source_original_second_matcher_weight_pc_events":
@@ -3483,6 +3638,11 @@ print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(r
 if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1":
     print("CHECKPOINT397_SECOND_NATIVE_DESCRIPTOR_BOUNDARY="+json.dumps(
         result["checkpoint397_second_matcher_descriptor"],sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_ROBUST") == "1":
+    print("CHECKPOINT399_SECOND_NATIVE_ROBUST_RETURN="+json.dumps({
+        k:v for k,v in result["checkpoint399_second_robust"].items()
+        if k not in ("source_native_rand_draws","original_source_ray_vectors")
+    },sort_keys=True,separators=(",",":")))
 print("CHECKPOINT395_NATIVE_PAIR_MATRIX_BOUNDARY_REACHED="+str(bool(
     result["natural_pair_matrix_provenance"]["pair_matrix_abi_reached"])).lower())
 print("CHECKPOINT395_NATURAL_POSTLINK_CONTROL_PCS="+json.dumps(
