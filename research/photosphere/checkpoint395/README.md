@@ -28,3 +28,17 @@ Differential tests inspect the independent original native report, confirm earli
 ## Validation
 
 Use one grouped GitHub Actions workflow **only in public `Persie0/Playground`**, with exact-SHA **read-only** private source/app checkouts and token fallback `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. SHA-check original APK and extracted ELF, and delete the proprietary binaries before numerical synthetic source artifacts. Run the entire Rust library and integration suites once from the same native oracle. Never run private repo Actions.
+
+## Verified checkpoint395 outcome — third image chooses its second candidate
+
+[Public Playground original ARM64 run #42736968489](https://github.com/Persie0/Playground/actions/runs/42736968489) passed with the actual GCam 8.8.225 ELF and original synthetic 3-frame VM. Following the already verified original image-0↔image-2 status0 match, 550-trial refit and **both real 0x122dbc reciprocal graph links**, unchanged native AddImage:
+
+- visits the source postlink loop at **`0x11dc18`** with current image `w21=2`, previous candidate `w25=0` and native tree counter at `estimator+0xf0 = 3`;
+- advances through its native image-selection gate and selects **candidate `w25=1` for current `w21=2`**;
+- reaches the genuine high-level matcher **`BL 0x120600` at `0x11db88`** with `w28=1` and the original `x0..x7` arguments (including `x2=1`, `x4=2`), before the research stop.
+
+The exact bounded PC trace after reciprocal links is **`[0x11dc18, 0x11db88]`**. Source postlink tree dereference `0x11dc84`, later candidate tree `0x11dccc`, pose-constructor `0x11de1c` and numerical Ceres are **not executed on this first postlink transition**. Original graph tree pointers at `+0xe0`/`+0xe8` were observed but not interpreted as a complete tree algorithm.
+
+This directly proves the natural **original three-image matching order** of successful image **0↔2** followed by selected **1↔2** second high-level matcher; it does **not** prove the second matcher succeeds, adds another pair, or completes a triangle. Source pixels for image2 are deliberately copied from image1 and the original RNG draws are test controlled, so no live camera/frame diversity is claimed.
+
+The initial research run used an overly narrow watcher range, missed the backwards `0x11db88` BL and inadvertently entered `0x120600`, where an unrelated one-match-only assertion halted the bounded test. That was an **instrumentation bug**. The corrected watcher records the original callsite before the BL, without patching the source branch or attempting the next 550 RANSAC cycle.
