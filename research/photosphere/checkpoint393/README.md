@@ -24,3 +24,9 @@ Isolated Rust `native_graph_link_receipt` validates source-observed opaque 8-byt
 ## Validation
 
 One **public `Persie0/Playground` grouped workflow** with exact-SHA, read-only checkouts of PRIVATE decompile and PhotosphereCleanroom, using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Download the original APK from private release only in the public CI runner; checksum both APK and extracted ELF and delete them before archiving **only synthetic numeric/source trace output**. Original native step must actually return successful links or CI fails. Then validate all Rust library + integration tests with native oracle in the same workflow. Never trigger GitHub Actions in private repos.
+
+## Runtime native owner-pointer provenance established
+
+The successful original numeric [Playground #42734360315](https://github.com/Persie0/Playground/actions/runs/42734360315) source oracle shows graph owner **A** started with degree **0**, graph owner **B** with degree **1**; after both native `0x122dbc` calls they had **1** and **2** elements, respectively. The original first new 8-byte element is precisely the original B graph owner's 64-bit little-endian native address, and the second new element is precisely original A's native address. Prior B neighbor content is unchanged.
+
+Thus **for this source-verified third-image case**, the eight-byte element is a native pointer to the adjacent original graph owner — an observation that extends beyond the earlier opaque-byte-only ABI guarantee. The Rust companion verifies the original A→B and B→A exact address equations and normalizes the result to two directed edges plus **initial/final degrees**, without retaining emulator/native addresses in the safe normalized result. It still does not infer whether this native structure has additional tags or lifetime semantics for other camera/graph fixtures; no full postlink tree or pair-selection parity is claimed.
