@@ -19,3 +19,13 @@ No native Ceres solver, full third AddImage graph return, pair matrix update, re
 ## Validation
 
 Use one **public** `Persie0/Playground` run with exact read-only SHAs of private source/app repositories, and `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. The original APK and ELF are checked by SHA, used ephemerally and deleted before archiving only synthetic source observations. No private-repository GitHub Actions.
+
+## Verified original ARM64 result — public checkpoint391 run
+
+[Public Playground run #42724896924](https://github.com/Persie0/Playground/actions/runs/42724896924) **passed the native-source stage** after the original third-image 550-trial estimator and refit. Native `0x122384` was called **25 times** from the original third `0x120600` matcher; all 25 actual 28-byte arguments matched the cumulative native C++ vector `pair+0x50` at every original `0x120ee0` return. Original vector capacity rows were **1,2,4,8,16,32**, with the expected powers-of-two growth.
+
+At the **natural original `0x11db8c` return** the source record had **full status0, first/second image indices (0,2), 25×28-byte source-owned point rows**, and the highlevel native returned **W0=1**. These are source-observed values, not injected index or status fields. No graph-link updates occurred in this bounded third-image continuation.
+
+Comparison of the archived original-source numeric reports with the earlier independent native second-image 25 rows shows: **all 25 four-coordinate f32 values and all 25 f32 weights are bitwise identical**; source original image endpoints changed from **(0,1) to (0,2)**. All 25 weight words were `0x3f585c08` (source `sqrt(25/35)` rounding to binary32) and the C++ vector growth was genuine. The identical numeric geometry is expected because the third test frame deliberately duplicates the shifted second synthetic image; it is **not independent camera-motion evidence**.
+
+The paired Rust companion checks all 700 original raw row bytes, image endpoints, source producer PCs, vector capacities and original highlevel success using safe owned data. Actual numerical Ceres registration, graph creation and live-device output are still open.
