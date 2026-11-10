@@ -908,8 +908,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 import unicorn.arm64_const as arm
                 samples=second["source_native_rand_draws"]
                 assert len(samples)<1100,("second original RANSAC sampler overflow",len(samples))
-                value=(0,24)[len(samples)%2]
+                max_index=(min(24,second["native_match_count"]-1)
+                    if checkpoint407_alternate_mode else 24)
+                assert second["native_match_count"]>=7
+                value=(0,max_index)[len(samples)%2]
                 samples.append(value)
+                second["test_controlled_sampler_pair_indices"]=[0,max_index]
                 # This is a test-controlled imported Bionic rand() ABI,
                 # not a substitute for native 0x30f860 sampler or solver.
                 uc.reg_write(arm.UC_ARM64_REG_W0,value)
@@ -920,7 +924,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 if "native_original_first_pair_indices" not in second:
                     pair=[uc.reg_read(arm.UC_ARM64_REG_W23),
                           uc.reg_read(arm.UC_ARM64_REG_W8)]
-                    assert pair==[0,24],("second original sample source indices",pair)
+                    expected=second.get("test_controlled_sampler_pair_indices",[0,24])
+                    assert pair==expected,("second original source sampler",pair,expected,
+                        second.get("native_match_count"))
                     second["native_original_first_pair_indices"]=pair
                     second["source_first_pair_gate_pc"]="0x30fde8"
                 return
@@ -1004,8 +1010,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
             samples=checkpoint383_third_original_sampler.setdefault(
                 "original_test_rand_draws",[])
             assert len(samples)<1100,("third native sampler over 550 pairs",len(samples))
-            value=(0,24)[len(samples)%2]
+            native_count=third_probe.get(
+                "original_third_descriptor_matcher_result",{}).get(
+                    "native_original_raw_row_count")
+            assert native_count is not None and native_count>=7, (
+                "third original descriptor count unavailable for native RANSAC",native_count)
+            max_index=(min(24,native_count-1)
+                if checkpoint407_alternate_mode else 24)
+            value=(0,max_index)[len(samples)%2]
             samples.append(value)
+            checkpoint383_third_original_sampler[
+                "source_test_controlled_first_sample_pair"]=[0,max_index]
+            checkpoint383_third_original_sampler[
+                "source_native_descriptor_match_count"]=native_count
             uc.reg_write(arm.UC_ARM64_REG_W0,value)
             uc.reg_write(UC_ARM64_REG_PC,uc.reg_read(arm.UC_ARM64_REG_X30))
             return
@@ -1014,8 +1031,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
             samples=checkpoint383_third_original_sampler.get(
                 "original_test_rand_draws",[])
             assert len(samples)<=1100 and len(samples)%2==0
-            assert uc.reg_read(arm.UC_ARM64_REG_W23)==0
-            assert uc.reg_read(arm.UC_ARM64_REG_W8)==24
+            selected=[uc.reg_read(arm.UC_ARM64_REG_W23),
+                      uc.reg_read(arm.UC_ARM64_REG_W8)]
+            expected=checkpoint383_third_original_sampler.get(
+                "source_test_controlled_first_sample_pair",[0,24])
+            assert selected==expected, (
+                "native first estimator sampled invalid pair",
+                selected,expected,
+                checkpoint383_third_original_sampler.get(
+                    "source_native_descriptor_match_count"))
             checkpoint388_third_native_full["original_native_sampler_pairs"]=len(samples)//2
             if len(samples)==2:
                 checkpoint383_third_original_sampler.update({
@@ -1054,7 +1078,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 # Other 549 source-original candidate SVDs run untouched.
                 return
             assert checkpoint383_third_original_sampler.get(
-                "original_test_rand_draws")==[0,24]
+                "original_test_rand_draws")==checkpoint383_third_original_sampler.get(
+                    "source_test_controlled_first_sample_pair",[0,24])
             assert "_native_svd_return_pc" not in checkpoint385_third_original_svd
             ptrs={f"x{i}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{i}"))
                   for i in range(3)}
