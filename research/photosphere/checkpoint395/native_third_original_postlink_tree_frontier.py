@@ -190,7 +190,9 @@ def capture_original_caller_output(vm, output_address, expected_converter_featur
 
 def execute(name, fov, decoded_size, index, matcher_width):
     # Keep checkpoint395's bounded callsite behavior as the default.
-    extend_second_robust = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_ROBUST") == "1"
+    extend_second_graph = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_GRAPH") == "1"
+    extend_second_robust = (extend_second_graph or
+        os.environ.get("PHOTOSPHERE_EXTEND_SECOND_ROBUST") == "1")
     extend_second_matcher = (extend_second_robust or
         os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1")
     vm = mod.VM()
@@ -488,6 +490,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
     checkpoint382_huber_factory={}
     checkpoint383_third_original_sampler={}
     checkpoint385_third_original_svd={}
+    checkpoint401_second_source_graph={
+        "native_original_second_point_writer_pc":"0x122384",
+        "native_original_second_link_callee_pc":"0x122dbc",
+        "native_source_point_row_calls":[],
+        "native_source_point_vector_growth":[],
+        "second_native_highlevel_return_reached":False,
+        "original_second_first_link_executed":False,
+        "original_second_second_link_executed":False,
+        "source_second_reciprocal_delta_verified":False,
+        "source_original_second_pair_constructor_executed":False,
+        "source_original_ceres_or_device_pixels_executed":False,
+    }
     checkpoint399_second_robust={
         "active":False,
         "source_native_ransac_trial_count":0,
@@ -559,6 +573,158 @@ def execute(name, fov, decoded_size, index, matcher_width):
         if third_probe["active"] and extend_second_robust:
             post=checkpoint395_third_postlink
             second=checkpoint399_second_robust
+            if (extend_second_graph and second.get("graph_pending")):
+                graph=checkpoint401_second_source_graph
+                import unicorn.arm64_const as arm
+
+                def source_graph_owner(owner):
+                    assert owner>0
+                    begin,end,cap=struct.unpack("<3Q",bytes(uc.mem_read(owner+0x10,24)))
+                    assert ((begin==end==cap==0) or
+                            (begin>0 and begin<=end<=cap and
+                             (end-begin)%8==0 and (cap-begin)%8==0 and
+                             end-begin<=4096)),("second source adjacency vector",
+                             hex(owner),begin,end,cap)
+                    raw=bytes(uc.mem_read(begin,end-begin)) if end>begin else b""
+                    return {"native_owner_ptr":hex(owner),
+                        "source_native_element_count":len(raw)//8,
+                        "source_native_elements_8_hex":[raw[i:i+8].hex()
+                            for i in range(0,len(raw),8)],
+                        "source_native_begin_end_capacity_u64":list(map(hex,(begin,end,cap))),
+                        "native_original_8_byte_vector_not_host_created":True}
+
+                if pc==0x122384:
+                    calls=graph["native_source_point_row_calls"]
+                    assert len(calls)<100,("second native highlevel point-row bound",len(calls))
+                    owner=uc.reg_read(arm.UC_ARM64_REG_X0)
+                    ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
+                    assert owner and ptr
+                    raw=bytes(uc.mem_read(ptr,28))
+                    calls.append({
+                        "original_writer_pc":"0x122384",
+                        "original_source_return_pc":hex(uc.reg_read(arm.UC_ARM64_REG_X30)),
+                        "original_source_owner":hex(owner),
+                        "native_point_28_bytes_hex":raw.hex(),
+                        "source_native_xy_4_f32_u32":list(struct.unpack_from("<4I",raw,0)),
+                        "source_native_image_index_pair_i32":list(struct.unpack_from("<2i",raw,16)),
+                        "source_native_weight_f32_u32":struct.unpack_from("<I",raw,24)[0],
+                        "native_original_writer_body_will_execute":True,
+                    })
+                    return
+
+                if pc==0x120ee0 and graph["native_source_point_row_calls"]:
+                    calls=graph["native_source_point_row_calls"]
+                    owner=int(calls[-1]["original_source_owner"],16)
+                    begin,end,cap=struct.unpack("<3Q",bytes(uc.mem_read(owner+0x50,24)))
+                    assert begin>0 and begin<=end<=cap and end-begin==28*len(calls), (
+                        "second original native owned points",len(calls),begin,end,cap)
+                    expected=b"".join(bytes.fromhex(
+                        x["native_point_28_bytes_hex"]) for x in calls)
+                    assert bytes(uc.mem_read(begin,end-begin))==expected
+                    graph["native_source_point_vector_growth"].append({
+                        "native_source_row_count":len(calls),
+                        "native_source_capacity_rows":(cap-begin)//28,
+                        "original_native_owned_28byte_rows_verified":True,
+                    })
+                    return
+
+                if pc==0x11db8c:
+                    assert second["source_native_robust_return_w0"]==1
+                    calls=graph["native_source_point_row_calls"]
+                    assert 0<len(calls)<=100,("second native point rows missing",len(calls))
+                    owners={r["original_source_owner"] for r in calls}
+                    assert len(owners)==1,("second native point ownership mismatch",owners)
+                    owner=int(calls[-1]["original_source_owner"],16)
+                    pair_bytes=bytes(uc.mem_read(owner,128))
+                    begin,end,cap=struct.unpack_from("<3Q",pair_bytes,0x50)
+                    assert begin>0 and begin<=end<=cap and end-begin==28*len(calls)
+                    rows=bytes(uc.mem_read(begin,end-begin))
+                    assert rows==b"".join(bytes.fromhex(
+                        x["native_point_28_bytes_hex"]) for x in calls)
+                    pair_indices=list(struct.unpack_from("<2i",pair_bytes,0x44))
+                    assert pair_indices==[1,2],("second source pair metadata",pair_indices)
+                    success=uc.reg_read(arm.UC_ARM64_REG_W0)
+                    assert success==1,("second original highlevel return",success)
+                    graph.update({
+                        "native_original_second_highlevel_return_pc":"0x11db8c",
+                        "native_original_second_highlevel_return_w0":success,
+                        "second_native_highlevel_return_reached":True,
+                        "native_original_pair_status_u32":struct.unpack_from("<I",pair_bytes,0x40)[0],
+                        "native_second_pair_image_indices_i32":pair_indices,
+                        "native_second_point_row_count":len(calls),
+                        "native_original_point_rows_28_hex":rows.hex(),
+                        "native_original_pair_128_byte_hex":pair_bytes.hex(),
+                        "native_original_point_rows_unchanged_from_writer":True,
+                    })
+                    return
+
+                if pc==0x11dba4:
+                    assert graph["second_native_highlevel_return_reached"]
+                    a=uc.reg_read(arm.UC_ARM64_REG_X0)
+                    b=uc.reg_read(arm.UC_ARM64_REG_X1)
+                    assert a and b and a!=b
+                    graph.update({
+                        "original_source_second_first_link_callsite":"0x11dba4",
+                        "original_source_second_owner_a_before":source_graph_owner(a),
+                        "original_source_second_owner_b_before":source_graph_owner(b),
+                        "source_second_owner_a_ptr":hex(a),
+                        "source_second_owner_b_ptr":hex(b),
+                        "source_native_original_second_first_call_returned":False,
+                    })
+                    return
+
+                if pc==0x11dbb0:
+                    assert "source_second_owner_a_ptr" in graph
+                    a=int(graph["source_second_owner_a_ptr"],16)
+                    b=int(graph["source_second_owner_b_ptr"],16)
+                    assert uc.reg_read(arm.UC_ARM64_REG_X0)==b
+                    assert uc.reg_read(arm.UC_ARM64_REG_X1)==a
+                    mid_a=source_graph_owner(a)
+                    mid_b=source_graph_owner(b)
+                    before_a=graph["original_source_second_owner_a_before"][
+                        "source_native_elements_8_hex"]
+                    before_b=graph["original_source_second_owner_b_before"][
+                        "source_native_elements_8_hex"]
+                    assert mid_a["source_native_elements_8_hex"][:-1]==before_a
+                    assert len(mid_a["source_native_elements_8_hex"])==len(before_a)+1
+                    assert mid_b["source_native_elements_8_hex"]==before_b
+                    graph["original_source_second_owner_a_after_first"]=mid_a
+                    graph["original_source_second_owner_b_after_first"]=mid_b
+                    graph["original_second_first_link_executed"]=True
+                    graph["source_original_first_directed_link_return_pc"]="0x11dbb0"
+                    return
+
+                if pc==0x11dbb8:
+                    assert graph["original_second_first_link_executed"]
+                    a=int(graph["source_second_owner_a_ptr"],16)
+                    b=int(graph["source_second_owner_b_ptr"],16)
+                    after_a=source_graph_owner(a)
+                    after_b=source_graph_owner(b)
+                    mid_a=graph["original_source_second_owner_a_after_first"][
+                        "source_native_elements_8_hex"]
+                    mid_b=graph["original_source_second_owner_b_after_first"][
+                        "source_native_elements_8_hex"]
+                    assert after_a["source_native_elements_8_hex"]==mid_a
+                    assert after_b["source_native_elements_8_hex"][:-1]==mid_b
+                    assert len(after_b["source_native_elements_8_hex"])==len(mid_b)+1
+                    assert uc.reg_read(arm.UC_ARM64_REG_W28)==1, (
+                        "second source original AddImage success flag",
+                        uc.reg_read(arm.UC_ARM64_REG_W28))
+                    graph["original_source_second_owner_a_after_both"]=after_a
+                    graph["original_source_second_owner_b_after_both"]=after_b
+                    graph["source_original_second_owner_a_new_element_8_hex"]=mid_a[-1]
+                    graph["source_original_second_owner_b_new_element_8_hex"]=(
+                        after_b["source_native_elements_8_hex"][-1])
+                    graph["source_original_second_second_call_return_pc"]="0x11dbb8"
+                    graph["original_second_second_link_executed"]=True
+                    graph["source_second_reciprocal_delta_verified"]=True
+                    graph["native_original_second_addimage_w28"]=1
+                    graph["second_original_graph_link_end_boundary"]="0x11dbb8"
+                    post["original_source_endpoint"]="second_matcher_reciprocal_links"
+                    # Stop after BOTH source-original directed calls and before
+                    # the next tree mutation, pair constructor or Ceres.
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
             if (pc==0x1208a0 and
                 post["original_source_endpoint"]=="second_matcher_robust_pending"):
                 raw=post["source_original_second_matcher_descriptor"]
@@ -677,12 +843,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 second["source_native_refit_executed"]=bool(
                     second.get("source_native_refit_executed"))
                 second["active"]=False
-                second["source_original_stop_before_second_point_rows"]=True
-                post["original_source_endpoint"]="second_matcher_robust_return"
-                # Research stop immediately AFTER original robust return,
-                # before second highlevel point rows, next graph links or
-                # any invented triangle/completion status.
-                uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                if extend_second_graph:
+                    assert second["source_native_robust_return_w0"]==1, (
+                        "second native estimator refused pair; no graph allowed",
+                        second["source_native_robust_return_w0"])
+                    second["source_original_stop_before_second_point_rows"]=False
+                    second["graph_pending"]=True
+                    post["original_source_endpoint"]="second_matcher_rows_pending"
+                    # Execute original highlevel point writer and BOTH original
+                    # AddImage adjacency appends in the same VM.
+                else:
+                    second["source_original_stop_before_second_point_rows"]=True
+                    post["original_source_endpoint"]="second_matcher_robust_return"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                 return
         # The second image already exhausted its test-only 1,100 RNG
         # draws. A DIFFERENT explicit two-draw stream is declared for
@@ -3537,16 +3710,24 @@ def execute(name, fov, decoded_size, index, matcher_width):
         assert not third_probe.get("original_third_execution_error"), (
             "original source second matcher execution failed",third_probe.get(
                 "original_third_execution_error"))
-        expected_second_endpoint=("second_matcher_robust_return" if extend_second_robust
-            else "second_matcher_descriptor_boundary")
+        expected_second_endpoint=("second_matcher_reciprocal_links" if extend_second_graph
+            else ("second_matcher_robust_return" if extend_second_robust
+                  else "second_matcher_descriptor_boundary"))
         assert checkpoint395_third_postlink["original_source_endpoint"]==expected_second_endpoint, (
             "source-original second frontier not reached",
             checkpoint395_third_postlink["original_source_endpoint"],expected_second_endpoint)
         if extend_second_robust:
             assert checkpoint399_second_robust["source_native_full_550_trials_executed"]
             assert checkpoint399_second_robust["source_native_robust_return_pc"]=="0x120918"
-            assert checkpoint399_second_robust["source_original_stop_before_second_point_rows"]
+            assert checkpoint399_second_robust["source_original_stop_before_second_point_rows"] == (not extend_second_graph)
             assert not checkpoint399_second_robust["active"]
+            if extend_second_graph:
+                g=checkpoint401_second_source_graph
+                assert g["second_native_highlevel_return_reached"]
+                assert g["original_second_first_link_executed"]
+                assert g["original_second_second_link_executed"]
+                assert g["source_second_reciprocal_delta_verified"]
+                assert g["native_second_pair_image_indices_i32"]==[1,2]
         assert checkpoint395_third_postlink[
             "source_original_next_highlevel_matcher_call"]["source_next_matcher_body_executed"]
         assert not checkpoint395_third_postlink["original_native_next_matcher_not_executed"]
@@ -3555,6 +3736,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint395_third_postlink.get("source_original_second_matcher_descriptor",{}))
     if extend_second_robust:
         observed["checkpoint399_second_robust"]=dict(checkpoint399_second_robust)
+    if extend_second_graph:
+        observed["checkpoint401_second_source_graph"]=dict(checkpoint401_second_source_graph)
     third_probe["original_third_source_index2_input_no_host_branch_patches"]=True
     third_probe["original_third_matcher_body_or_ransac_executed"]=bool(
         third_probe.get("original_third_descriptor_matcher_executed",False))
@@ -3626,6 +3809,8 @@ result={
         case.get("checkpoint397_second_matcher_descriptor",{}),
     "checkpoint399_second_robust":
         case.get("checkpoint399_second_robust",{}),
+    "checkpoint401_second_source_graph":
+        case.get("checkpoint401_second_source_graph",{}),
     "checkpoint385_huber_evaluate":
         case.get("checkpoint385_huber_evaluate",{}),
     "source_original_second_matcher_weight_pc_events":
@@ -3638,6 +3823,13 @@ print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(r
 if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1":
     print("CHECKPOINT397_SECOND_NATIVE_DESCRIPTOR_BOUNDARY="+json.dumps(
         result["checkpoint397_second_matcher_descriptor"],sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_GRAPH") == "1":
+    g=result["checkpoint401_second_source_graph"]
+    print("CHECKPOINT401_NATIVE_SECOND_PAIR_GRAPH="+json.dumps({
+        k:v for k,v in g.items()
+        if k not in ("native_source_point_row_calls","native_source_point_vector_growth",
+                     "native_original_point_rows_28_hex","native_original_pair_128_byte_hex")
+    },sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_ROBUST") == "1":
     print("CHECKPOINT399_SECOND_NATIVE_ROBUST_RETURN="+json.dumps({
         k:v for k,v in result["checkpoint399_second_robust"].items()
