@@ -621,6 +621,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     }
                 if pc==0x11dccc:
                     post2["source_original_second_tree_candidate_stage_reached"]=True
+                if pc==0x11e014:
+                    post2["source_original_native_exit_branch_pc"]="0x11e014"
+                    post2["source_original_exit_branch_visited_unmodified"]=True
                 if pc==0x11dd64:
                     post2["source_original_second_postlink_guard_reached"]=True
                     post2["source_original_postlink_guard_x8"]=hex(
@@ -3817,6 +3820,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
             third_probe["native_original_third_chunks"]=chunk+1
             break
     third_probe["active"]=False
+    if extend_second_postlink:
+        post2=checkpoint403_second_postlink
+        # The actual original three-image fixture TAKES the original
+        # 0x11e014 terminal path after 0x11dd64, not 0x11de1c.
+        # Inspect this genuine source return instead of forcing a
+        # relative-pair constructor that the binary did NOT call.
+        if (uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]
+                and not third_probe.get("original_third_execution_error")
+                and post2.get("source_original_native_exit_branch_pc")=="0x11e014"):
+            post2["source_original_endpoint"]="native_original_third_addimage_return"
+            post2["source_native_return_sentinel_pc"]=hex(
+                uc.reg_read(UC_ARM64_REG_PC))
+            post2["source_original_natural_return_verified"]=True
+            post2["source_original_pair_constructor_callsite_reached"]=bool(
+                post2.get("source_original_pair_constructor_call"))
+            checkpoint395_third_postlink["original_source_endpoint"]=(
+                "second_postlink_native_return")
     if checkpoint395_third_postlink["original_native_both_reciprocal_links_earlier"] and (
         checkpoint395_third_postlink["original_source_endpoint"] is None
     ):
@@ -3830,7 +3850,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
     checkpoint395_third_postlink["native_original_postlink_end_pc"]=hex(
         uc.reg_read(UC_ARM64_REG_PC))
     third_probe["reached_full_original_third_addimage"]=(
-        checkpoint395_third_postlink["original_source_endpoint"]=="native_original_return")
+        checkpoint395_third_postlink["original_source_endpoint"] in (
+            "native_original_return","second_postlink_native_return"))
     if extend_second_matcher:
         assert not third_probe.get("original_third_execution_error"), (
             "original source second matcher execution failed",third_probe.get(
@@ -3850,15 +3871,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
             assert post2["source_native_all_three_graph_pair_links_executed"]
             assert post2["native_source_postlink_trace"], (
                 "source second postlink did not execute any selected PCs")
-            assert post2["source_original_endpoint"]=="pair_constructor_callsite", (
-                "second source postlink relative-pair constructor not reached",
+            assert post2["source_original_endpoint"]==(
+                "native_original_third_addimage_return"), (
+                "source native postlink did not finish through 0x11e014",
                 post2["source_original_endpoint"],post2["native_source_postlink_trace"])
             assert (checkpoint395_third_postlink["original_source_endpoint"]
-                =="second_postlink_pair_constructor_callsite")
-            assert post2["source_original_pair_constructor_call"][
-                "source_native_pose_arrays_from_original_stack"]
-            assert not post2["source_original_pair_constructor_call"][
-                "source_original_pair_constructor_executed"]
+                =="second_postlink_native_return")
+            assert post2["source_original_native_exit_branch_pc"]=="0x11e014"
+            assert post2["source_original_natural_return_verified"]
+            assert post2["source_original_second_tree_candidate_stage_reached"]
+            assert post2["source_original_second_postlink_guard_reached"]
+            assert post2["source_original_pair_constructor_callsite_reached"]==False
+            assert not post2.get("source_original_pair_constructor_call")
+            assert post2["native_source_postlink_trace"][-1]["source_pc"]=="0x11e014"
 
         if extend_second_robust:
             assert checkpoint399_second_robust["source_native_full_550_trials_executed"]
