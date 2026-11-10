@@ -190,7 +190,9 @@ def capture_original_caller_output(vm, output_address, expected_converter_featur
 
 def execute(name, fov, decoded_size, index, matcher_width):
     # Keep checkpoint395's bounded callsite behavior as the default.
-    extend_second_graph = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_GRAPH") == "1"
+    extend_second_postlink = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_POSTLINK") == "1"
+    extend_second_graph = (extend_second_postlink or
+        os.environ.get("PHOTOSPHERE_EXTEND_SECOND_GRAPH") == "1")
     extend_second_robust = (extend_second_graph or
         os.environ.get("PHOTOSPHERE_EXTEND_SECOND_ROBUST") == "1")
     extend_second_matcher = (extend_second_robust or
@@ -490,6 +492,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
     checkpoint382_huber_factory={}
     checkpoint383_third_original_sampler={}
     checkpoint385_third_original_svd={}
+    checkpoint403_second_postlink={
+        "source_original_second_postlink_active":False,
+        "native_source_postlink_trace":[],
+        "source_original_second_pair_constructor_body_executed":False,
+        "native_original_full_solver_executed":False,
+        "native_android_bionic_rand_reproduced":False,
+        "source_original_endpoint":None,
+    }
     checkpoint401_second_source_graph={
         "native_original_second_point_writer_pc":"0x122384",
         "native_original_second_link_callee_pc":"0x122dbc",
@@ -566,6 +576,91 @@ def execute(name, fov, decoded_size, index, matcher_width):
     native_first_output={"ptr":None}
 
     def native_hook(uc, pc, size, _):
+        # Checkpoint403 uses the SAME original native third-image execution
+        # after BOTH original second 1-to-2 adjacency appends. Original
+        # second and first pair receipts are never re-used as tree evidence.
+        if (third_probe["active"] and extend_second_postlink and
+            checkpoint403_second_postlink["source_original_second_postlink_active"]):
+            from unicorn import arm64_const as arm
+            post2=checkpoint403_second_postlink
+            g1=checkpoint393_third_source_graph
+            g2=checkpoint401_second_source_graph
+            assert g1["original_source_graph_link_delta_verified"]
+            assert g2["source_second_reciprocal_delta_verified"]
+            watched={
+                0x11dbb8,0x11dbc0,0x11dc18,0x11dc6c,0x11dc84,
+                0x11dcb8,0x11dcc4,0x11dcc8,0x11dccc,0x11dcd0,
+                0x11dce4,0x11dcf0,0x11dd00,0x11dd40,0x11dd58,
+                0x11dd60,0x11dd64,0x11dd68,0x11dd90,0x11e014,
+                0x11db88,0x11de1c,
+            }
+            if pc in watched:
+                trace=post2["native_source_postlink_trace"]
+                assert len(trace)<192,("second source postlink trace bound",
+                    len(trace),hex(pc))
+                row={
+                    "source_pc":hex(pc),
+                    "source_current_image_index_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                    "source_candidate_image_index_w25":uc.reg_read(arm.UC_ARM64_REG_W25),
+                    "source_last_match_success_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
+                    "source_native_tree_head_e0":hex(vm.u64(estimator+0xe0)),
+                    "source_native_tree_root_e8":hex(vm.u64(estimator+0xe8)),
+                    "source_native_tree_counter_f0":vm.u64(estimator+0xf0),
+                    "source_native_component_cache_b0_3_u64":list(struct.unpack(
+                        "<3Q",bytes(uc.mem_read(estimator+0xb0,24)))),
+                }
+                trace.append(row)
+                if pc==0x11dc84:
+                    head=vm.u64(estimator+0xe0)
+                    post2["source_original_second_tree_head_deref"]={
+                        "source_pc":hex(pc),
+                        "native_source_tree_head_nonzero":bool(head),
+                        "source_native_tree_head_matches_root":head==vm.u64(estimator+0xe8),
+                        "source_native_tree_head_first_8_hex":
+                            bytes(uc.mem_read(head,8)).hex() if head else None,
+                    }
+                if pc==0x11dccc:
+                    post2["source_original_second_tree_candidate_stage_reached"]=True
+                if pc==0x11e014:
+                    post2["source_original_native_exit_branch_pc"]="0x11e014"
+                    post2["source_original_exit_branch_visited_unmodified"]=True
+                if pc==0x11dd64:
+                    post2["source_original_second_postlink_guard_reached"]=True
+                    post2["source_original_postlink_guard_x8"]=hex(
+                        uc.reg_read(arm.UC_ARM64_REG_X8))
+                    post2["source_original_postlink_guard_x9"]=hex(
+                        uc.reg_read(arm.UC_ARM64_REG_X9))
+                if pc==0x11db88:
+                    post2["source_original_endpoint"]="unexpected_third_matcher_callsite"
+                    post2["source_native_unexpected_matcher_index_w25"]=uc.reg_read(
+                        arm.UC_ARM64_REG_W25)
+                    checkpoint395_third_postlink["original_source_endpoint"]=(
+                        "second_postlink_unexpected_matcher_callsite")
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11de1c:
+                    sp=uc.reg_read(UC_ARM64_REG_SP)
+                    pose_a=list(struct.unpack("<9I",bytes(
+                        uc.mem_read(sp+0x1a0,36))))
+                    pose_b=list(struct.unpack("<9I",bytes(
+                        uc.mem_read(sp+0x170,36))))
+                    post2["source_original_pair_constructor_call"]={
+                        "source_callsite_pc":"0x11de1c",
+                        "source_constructor_callee_pc":"0x316e24",
+                        "original_native_pose_a_9_f32_u32":pose_a,
+                        "original_native_pose_b_9_f32_u32":pose_b,
+                        "source_native_sp":hex(sp),
+                        "original_native_return_address_expected":"0x11de20",
+                        "source_original_pair_constructor_executed":False,
+                        "source_native_pose_arrays_from_original_stack":True,
+                    }
+                    post2["source_original_endpoint"]="pair_constructor_callsite"
+                    checkpoint395_third_postlink["original_source_endpoint"]=(
+                        "second_postlink_pair_constructor_callsite")
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+            # Return to original ARM64 unmodified. A natural AddImage
+            # return is separately detected after Unicorn stops.
         # Checkpoint399: the second 1->2 highlevel matcher and its
         # robust estimator run on the SAME original VM after the verified
         # first 0->2 graph links. Keep second sampling/refit observations
@@ -721,9 +816,42 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     graph["native_original_second_addimage_w28"]=1
                     graph["second_original_graph_link_end_boundary"]="0x11dbb8"
                     post["original_source_endpoint"]="second_matcher_reciprocal_links"
-                    # Stop after BOTH source-original directed calls and before
-                    # the next tree mutation, pair constructor or Ceres.
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    if extend_second_postlink:
+                        post2=checkpoint403_second_postlink
+                        first_a=g1a=int(checkpoint393_third_source_graph[
+                            "source_owner_a_ptr"],16)
+                        first_b=g1b=int(checkpoint393_third_source_graph[
+                            "source_owner_b_ptr"],16)
+                        second_a=a
+                        second_b=b
+                        distinct=len({first_a,first_b,second_a,second_b})
+                        post2.update({
+                            "source_original_second_postlink_active":True,
+                            "source_original_post_second_graph_entry_pc":"0x11dbb8",
+                            "source_native_first_0_2_owner_a":hex(first_a),
+                            "source_native_first_0_2_owner_b":hex(first_b),
+                            "source_native_second_1_2_owner_a":hex(second_a),
+                            "source_native_second_1_2_owner_b":hex(second_b),
+                            "source_native_unique_owner_count":distinct,
+                            "source_original_second_graph_owner_indices_pair":[1,2],
+                            "source_original_first_graph_owner_indices_pair":[0,2],
+                            "source_native_all_three_graph_pair_links_executed":
+                                (checkpoint393_third_source_graph[
+                                    "original_source_graph_link_delta_verified"]
+                                 and graph["source_second_reciprocal_delta_verified"]),
+                        })
+                        # Do not infer which native pointer denotes a specific
+                        # image from addresses alone: document equality classes.
+                        post2["source_native_owner_pairwise_equality"]={
+                            "first_a_equals_second_a":first_a==second_a,
+                            "first_a_equals_second_b":first_a==second_b,
+                            "first_b_equals_second_a":first_b==second_a,
+                            "first_b_equals_second_b":first_b==second_b,
+                        }
+                        # Continue original AddImage into the second
+                        # candidate tree / relative-pose constructor gate.
+                    else:
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
             if (pc==0x1208a0 and
                 post["original_source_endpoint"]=="second_matcher_robust_pending"):
@@ -3692,6 +3820,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
             third_probe["native_original_third_chunks"]=chunk+1
             break
     third_probe["active"]=False
+    if extend_second_postlink:
+        post2=checkpoint403_second_postlink
+        # The actual original three-image fixture TAKES the original
+        # 0x11e014 terminal path after 0x11dd64, not 0x11de1c.
+        # Inspect this genuine source return instead of forcing a
+        # relative-pair constructor that the binary did NOT call.
+        if (uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]
+                and not third_probe.get("original_third_execution_error")
+                and post2.get("source_original_native_exit_branch_pc")=="0x11e014"):
+            post2["source_original_endpoint"]="native_original_third_addimage_return"
+            post2["source_native_return_sentinel_pc"]=hex(
+                uc.reg_read(UC_ARM64_REG_PC))
+            post2["source_original_natural_return_verified"]=True
+            post2["source_original_pair_constructor_callsite_reached"]=bool(
+                post2.get("source_original_pair_constructor_call"))
+            checkpoint395_third_postlink["original_source_endpoint"]=(
+                "second_postlink_native_return")
     if checkpoint395_third_postlink["original_native_both_reciprocal_links_earlier"] and (
         checkpoint395_third_postlink["original_source_endpoint"] is None
     ):
@@ -3705,17 +3850,41 @@ def execute(name, fov, decoded_size, index, matcher_width):
     checkpoint395_third_postlink["native_original_postlink_end_pc"]=hex(
         uc.reg_read(UC_ARM64_REG_PC))
     third_probe["reached_full_original_third_addimage"]=(
-        checkpoint395_third_postlink["original_source_endpoint"]=="native_original_return")
+        checkpoint395_third_postlink["original_source_endpoint"] in (
+            "native_original_return","second_postlink_native_return"))
     if extend_second_matcher:
         assert not third_probe.get("original_third_execution_error"), (
             "original source second matcher execution failed",third_probe.get(
                 "original_third_execution_error"))
-        expected_second_endpoint=("second_matcher_reciprocal_links" if extend_second_graph
-            else ("second_matcher_robust_return" if extend_second_robust
-                  else "second_matcher_descriptor_boundary"))
+        expected_second_endpoint=(
+            checkpoint395_third_postlink["original_source_endpoint"]
+            if extend_second_postlink
+            else ("second_matcher_reciprocal_links" if extend_second_graph
+                else ("second_matcher_robust_return" if extend_second_robust
+                      else "second_matcher_descriptor_boundary")))
         assert checkpoint395_third_postlink["original_source_endpoint"]==expected_second_endpoint, (
             "source-original second frontier not reached",
             checkpoint395_third_postlink["original_source_endpoint"],expected_second_endpoint)
+        if extend_second_postlink:
+            post2=checkpoint403_second_postlink
+            assert post2["source_original_second_postlink_active"]
+            assert post2["source_native_all_three_graph_pair_links_executed"]
+            assert post2["native_source_postlink_trace"], (
+                "source second postlink did not execute any selected PCs")
+            assert post2["source_original_endpoint"]==(
+                "native_original_third_addimage_return"), (
+                "source native postlink did not finish through 0x11e014",
+                post2["source_original_endpoint"],post2["native_source_postlink_trace"])
+            assert (checkpoint395_third_postlink["original_source_endpoint"]
+                =="second_postlink_native_return")
+            assert post2["source_original_native_exit_branch_pc"]=="0x11e014"
+            assert post2["source_original_natural_return_verified"]
+            assert post2["source_original_second_tree_candidate_stage_reached"]
+            assert post2["source_original_second_postlink_guard_reached"]
+            assert post2["source_original_pair_constructor_callsite_reached"]==False
+            assert not post2.get("source_original_pair_constructor_call")
+            assert post2["native_source_postlink_trace"][-1]["source_pc"]=="0x11e014"
+
         if extend_second_robust:
             assert checkpoint399_second_robust["source_native_full_550_trials_executed"]
             assert checkpoint399_second_robust["source_native_robust_return_pc"]=="0x120918"
@@ -3738,6 +3907,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
         observed["checkpoint399_second_robust"]=dict(checkpoint399_second_robust)
     if extend_second_graph:
         observed["checkpoint401_second_source_graph"]=dict(checkpoint401_second_source_graph)
+    if extend_second_postlink:
+        observed["checkpoint403_second_postlink"]=dict(checkpoint403_second_postlink)
     third_probe["original_third_source_index2_input_no_host_branch_patches"]=True
     third_probe["original_third_matcher_body_or_ransac_executed"]=bool(
         third_probe.get("original_third_descriptor_matcher_executed",False))
@@ -3811,6 +3982,8 @@ result={
         case.get("checkpoint399_second_robust",{}),
     "checkpoint401_second_source_graph":
         case.get("checkpoint401_second_source_graph",{}),
+    "checkpoint403_second_postlink":
+        case.get("checkpoint403_second_postlink",{}),
     "checkpoint385_huber_evaluate":
         case.get("checkpoint385_huber_evaluate",{}),
     "source_original_second_matcher_weight_pc_events":
@@ -3823,6 +3996,11 @@ print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(r
 if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1":
     print("CHECKPOINT397_SECOND_NATIVE_DESCRIPTOR_BOUNDARY="+json.dumps(
         result["checkpoint397_second_matcher_descriptor"],sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_POSTLINK") == "1":
+    p=result["checkpoint403_second_postlink"]
+    print("CHECKPOINT403_SOURCE_SECOND_POSTLINK="+json.dumps({
+        k:v for k,v in p.items() if k!="native_source_postlink_trace"
+    },sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_GRAPH") == "1":
     g=result["checkpoint401_second_source_graph"]
     print("CHECKPOINT401_NATIVE_SECOND_PAIR_GRAPH="+json.dumps({
