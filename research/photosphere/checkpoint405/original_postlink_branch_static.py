@@ -45,6 +45,18 @@ def inspect(original_elf, prior_source_json):
     known={i.address:i for i in insns}
     assert all(pc in known for pc in
         (0x11dccc,0x11dd40,0x11dd58,0x11dd60,0x11dd64,0x11de1c,0x11e014))
+    # The original CALLSITE is 0x11de34, NOT the pose-setup instruction
+    # 0x11de1c that earlier research mislabeled as the constructor call.
+    def is_insn(pc,mnemonic,operand_contains):
+        i=known[pc]
+        assert i.mnemonic==mnemonic and operand_contains in i.op_str, (
+            "source original branch/callsite ABI mismatch",hex(pc),i.mnemonic,i.op_str)
+    is_insn(0x11dd58,"mov","w9, #1")
+    is_insn(0x11dd5c,"lsl","x9, x9, x26")
+    is_insn(0x11dd60,"and","x8, x8, x9")
+    is_insn(0x11dd64,"cbnz","x8, #0x11e014")
+    is_insn(0x11de1c,"movi","d0,")
+    is_insn(0x11de34,"bl","#0x316e24")
     # Source comparison uses the REAL already collected original ARM64
     # three-frame VM receipt; no synthetic invented branch paths.
     prior=json.loads(pathlib.Path(prior_source_json).read_text())
@@ -70,7 +82,31 @@ def inspect(original_elf, prior_source_json):
         "source_tree_counter_f0":r["source_native_tree_counter_f0"],
         "source_component_cache_b0_3_u64":r["source_native_component_cache_b0_3_u64"]
     } for r in b["native_source_postlink_trace"]]
+    third_guard_x8=int(b["source_original_postlink_guard_x8"],16)
+    third_guard_x9=int(b["source_original_postlink_guard_x9"],16)
+    assert third_guard_x8==third_guard_x9==2, (
+        "native fixture source bitset-bit check",third_guard_x8,third_guard_x9)
+    assert any(row["source_pc"]=="0x11dd64" for row in third), (
+        "native fixture must reach real branch instruction")
+    assert any(row["source_pc"]=="0x11e014" for row in third), (
+        "native fixture must take original exit branch")
     report={
+        "original_postlink_guard":{
+            "source_original_word_load_pc":"0x11dd54",
+            "source_original_one_bit_shift_pc":"0x11dd5c",
+            "source_original_bitwise_and_pc":"0x11dd60",
+            "source_original_cbnz_pc":"0x11dd64",
+            "original_cbnz_destination_pc":"0x11e014",
+            "source_original_constructor_setup_pc":"0x11de1c",
+            "source_original_actual_constructor_bl_pc":"0x11de34",
+            "source_original_actual_constructor_callee_pc":"0x316e24",
+            "native_original_third_source_x8_at_cbnz_hex":hex(third_guard_x8),
+            "native_original_third_source_x9_at_cbnz_hex":hex(third_guard_x9),
+            "source_original_third_bit_test_nonzero":True,
+            "source_original_third_exit_taken":True,
+            "source_original_relative_constructor_not_executed":True,
+            "source_native_static_code_bytes_sha256":hashlib.sha256(native_code).hexdigest(),
+        },
         "checkpoint":405,
         "source_original_elf_sha256":sha,
         "source_original_pt_load_offset":hex(segment_offset),
@@ -103,7 +139,9 @@ if __name__=="__main__":
         "branch_instructions":len(r["original_branch_instructions"]),
         "focused_instructions":len(r["original_focus_instructions"]),
         "second_constructor_gate_reached":r["source_second_addimage_constructor_gate_reached"],
-        "third_constructor_gate_reached":r["source_third_addimage_constructor_gate_reached"]
+        "third_constructor_gate_reached":r["source_third_addimage_constructor_gate_reached"],
+        "native_cbnz_source_mask":r["original_postlink_guard"]["native_original_third_source_x8_at_cbnz_hex"],
+        "actual_constructor_callsite":r["original_postlink_guard"]["source_original_actual_constructor_bl_pc"]
     },sort_keys=True))
     for x in r["original_focus_instructions"]:
         print(x["pc"],x["native_4_bytes_hex"],x["mnemonic"],x["operands"])
