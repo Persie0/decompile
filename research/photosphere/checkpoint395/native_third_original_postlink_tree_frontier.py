@@ -8,7 +8,8 @@ No host patches or invented original Ceres/pair-selection results.
 Reuse the original 2-frame descriptor matcher, 550 native RANSAC trials and
 refit, reciprocal adjacency and original dynamic candidate tree. Continue
 past original 0x11dccc without overwriting the native registers or stack.
-STOP before the original pair constructor at 0x11de1c, and observe the two
+STOP at the original BL pair-constructor callsite 0x11de34 (actual
+0x316e24 callee), after the setup instruction at 0x11de1c, and observe the two
 source-produced 3x3 matrix inputs and any original stack writers.
 
 This is an instrumented source-native execution, NOT native Android RNG or
@@ -592,7 +593,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 0x11dcb8,0x11dcc4,0x11dcc8,0x11dccc,0x11dcd0,
                 0x11dce4,0x11dcf0,0x11dd00,0x11dd40,0x11dd58,
                 0x11dd60,0x11dd64,0x11dd68,0x11dd90,0x11e014,
-                0x11db88,0x11de1c,
+                0x11db88,0x11de34,
             }
             if pc in watched:
                 trace=post2["native_source_postlink_trace"]
@@ -638,14 +639,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "second_postlink_unexpected_matcher_callsite")
                     uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
-                if pc==0x11de1c:
+                if pc==0x11de34:
                     sp=uc.reg_read(UC_ARM64_REG_SP)
                     pose_a=list(struct.unpack("<9I",bytes(
                         uc.mem_read(sp+0x1a0,36))))
                     pose_b=list(struct.unpack("<9I",bytes(
                         uc.mem_read(sp+0x170,36))))
                     post2["source_original_pair_constructor_call"]={
-                        "source_callsite_pc":"0x11de1c",
+                        "source_callsite_pc":"0x11de34",
                         "source_constructor_callee_pc":"0x316e24",
                         "original_native_pose_a_9_f32_u32":pose_a,
                         "original_native_pose_b_9_f32_u32":pose_b,
@@ -1409,7 +1410,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 0x11dcb8,0x11dcc4,0x11dcc8,0x11dccc,0x11dcd0,
                 0x11dce4,0x11dcf0,0x11dd00,0x11dd40,0x11dd58,
                 0x11dd60,0x11dd64,0x11dd68,0x11dd90,0x11e014,
-                0x11db88,0x11de1c,
+                0x11db88,0x11de34,
             }
             if pc in selected:
                 trace=post["native_original_postlink_instruction_trace"]
@@ -1470,11 +1471,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         third_probe["checkpoint395_original_native_postlink"]=dict(post)
                         uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
-                if pc==0x11de1c:
+                if pc==0x11de34:
                     stack=uc.reg_read(UC_ARM64_REG_SP)
                     post["source_original_native_pair_constructor_call"]={
                         **row,
-                        "source_callsite_pc":"0x11de1c",
+                        "source_callsite_pc":"0x11de34",
                         "source_constructor_target_pc":"0x316e24",
                         "native_original_first_pose_9_f32_bits":list(struct.unpack(
                             "<9I",bytes(uc.mem_read(stack+0x1a0,36)))),
@@ -2653,7 +2654,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "sp_0x1a0_36_hex":bytes(uc.mem_read(sp+0x1a0,36)).hex(),
                 })
                 return
-            elif pc == 0x11de1c:
+            elif pc == 0x11de34:
                 import unicorn.arm64_const as arm
                 current_sp=uc.reg_read(UC_ARM64_REG_SP)
                 first=bytes(uc.mem_read(current_sp+0x1a0,36))
@@ -3823,7 +3824,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
     if extend_second_postlink:
         post2=checkpoint403_second_postlink
         # The actual original three-image fixture TAKES the original
-        # 0x11e014 terminal path after 0x11dd64, not 0x11de1c.
+        # The bitset-nonzero branch at original 0x11dd64 targets
+        # 0x11e014. The genuine constructor BL is 0x11de34 and
+        # is not reached for the 3-frame fixture.
         # Inspect this genuine source return instead of forcing a
         # relative-pair constructor that the binary did NOT call.
         if (uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]
