@@ -1,17 +1,19 @@
-# Photo Sphere checkpoint403: second-pair source postlink → relative-pair callsite
+# Photo Sphere checkpoint403 — actual second-pair native postlink tree exit
 
-## Basis
+## Previously verified original source
 
-Google Camera 8.8.225 original ARM64 `liblightcycle.so` SHA256: `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. [Public Playground 401–402](https://github.com/Persie0/Playground/actions/runs/42913866196) verified the *same original three-image VM*: original 0↔2 RANSAC/reciprocal graph, second 1↔2 47 native descriptor matches, 550 native RANSAC trials, 551 native SVD calls, successful full refit, 35 native highlevel 28-byte point rows, and both original 1↔2 directed adjacency appends at source `0x122dbc` with 1→2 native adjacency-vector deltas. All grouped Rust tests passed.
+Google Camera 8.8.225 original ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. [Public Playground #42913866196](https://github.com/Persie0/Playground/actions/runs/42913866196) verified the same three-image VM's source-first 0↔2 match, native 550-trial/551-SVD second 1↔2 robust fit, 35 original 28-byte point rows and **both original reciprocal 1↔2 graph appends**.
 
-## New opt-in source boundary
+## Checkpoint403 — actual native behavior, not predicted control flow
 
-Use `PHOTOSPHERE_EXTEND_SECOND_POSTLINK=1` to imply the earlier second matcher, robust and graph modes while preserving the old default and previous explicit stop modes. Continue the same VM **after** second `0x11dbb8` original graph-link return without host patching tree state, image candidate indices or native pose stack values.
+Use `PHOTOSPHERE_EXTEND_SECOND_POSTLINK=1` to imply the second descriptor, robust and graph modes and continue the original third-image VM after original directed-append return `0x11dbb8`. The original native candidate/tree path records original `estimator+0xe0` head / `+0xe8` root / `+0xf0` counter, component cache `+0xb0`, source candidate index and source branch PCs.
 
-Checkpoint403 records original postlink PCs, `estimator+0xe0` tree head / `+0xe8` root / `+0xf0` counter and `+0xb0` cache snapshots, selected original tree candidate / guard stages where hit, and first-/second-pair original C++ owner identities. It verifies original source first graph and second graph independently and records all four native graph owner roles without inventing their class/semantic meaning. It is bounded at original `0x11de1c` **relative-pair constructor callsite**, capturing two source-native 9×f32 bit-pattern matrices from its original SP offsets `+0x1a0` and `+0x170` before invoking `0x316e24`. An unexpected third matcher, a different original branch, a missing constructor callsite or a truncated native control path is a fail-closed research result, not a parity success.
+**Source discovery:** The original fixture **does not** call the anticipated relative-pair constructor at `0x11de1c`. The first source probe failed closed because it asserted that unobserved path. The [public diagnostic run #42919868942](https://github.com/Persie0/Playground/actions/runs/42919868942) captured native postlink PCs `0x11dc18 → 0x11dccc → 0x11dcd0 → 0x11dce4 → 0x11dcf0 → 0x11dd40 → 0x11dd58 → 0x11dd60 → 0x11dd64 → 0x11e014`, with native `w25=2`, `w21=2` at the candidate/terminal stages, native tree counter **3**, native component cache **[0,0,0]**, and no `0x11de1c`. The new checkpoint403 expectation therefore accepts ONLY an actual source-native return through `0x11e014` after the original guard and VM return sentinel, **not** an invented constructor call.
 
-The constructor, native pose solver, global graph optimizer, full Ceres, camera/photometric correction, seam selection and device pixels are **not executed or implemented** here. The seeded source sampler still uses a controlled imported `rand()=[0,24]×550`, not Android Bionic PRNG parity.
+The source probe still fails closed if it sees a third matcher, any error, no natural return, missing source tree candidate/guard, or a forged graph/owner count. Default checkpoint395, standalone descriptor/robust/graph options and old results remain unchanged.
 
-## Validation
+Checkpoint403 does **not** execute native `0x316e24` pair construction, a new relative-pose solver, Ceres, hardware photo exposure calibration, seam/pixel processing or the original Bionic RNG. The native tree exit is fixture-specific, not proof of general graph optimization behavior.
 
-Validate the pinned research SHA, original APK+ELF checksums, original ARM64 source control path and one Rust `cargo test --locked --all-targets` differential in the public `Persie0/Playground` repository. Use private read-only checkouts with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`; delete original APK/ELF before archiving source-only JSON evidence. No Actions in private repositories. **Unverified until this public run passes.**
+## Public validation
+
+Run exactly the pinned new source and Rust receipts in **public Persie0/Playground** with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`, pinned original APK/ELF SHA256 and a grouped Rust differential. Original proprietary binaries must be deleted before archiving. No private Actions. The corrected source-return expectation remains **pending successful public validation**.
