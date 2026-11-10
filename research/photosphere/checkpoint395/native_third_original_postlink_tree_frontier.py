@@ -15,6 +15,7 @@ This is an instrumented source-native execution, NOT native Android RNG or
 captured-device image output. A nonreached boundary remains unproven.
 """
 import importlib.util
+import os
 import json
 import math
 import struct
@@ -188,6 +189,8 @@ def capture_original_caller_output(vm, output_address, expected_converter_featur
             "temporary_latitude_keys_vector":vector(processor+0x158,64*50000)}
 
 def execute(name, fov, decoded_size, index, matcher_width):
+    # Keep checkpoint395's bounded callsite behavior as the default.
+    extend_second_matcher = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1"
     vm = mod.VM()
     if decoded_size[0]*decoded_size[1] >= 128*96:
         vm.uc.mem_map(vm.ns["ARENA"]+0x200000,0x1000000)
@@ -1015,9 +1018,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "original_x0_through_x7":args,
                         "source_next_matcher_body_executed":False,
                     }
-                    post["original_source_endpoint"]="next_matcher_callsite"
-                    third_probe["checkpoint395_original_native_postlink"]=dict(post)
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    if extend_second_matcher:
+                        assert row["source_current_image_index_w21"]==2
+                        assert row["source_candidate_image_index_w25"]==1
+                        post["original_source_endpoint"]="second_matcher_descriptor_pending"
+                        # The real BL at 0x11db88 is allowed to execute.
+                    else:
+                        post["original_source_endpoint"]="next_matcher_callsite"
+                        third_probe["checkpoint395_original_native_postlink"]=dict(post)
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
                 if pc==0x11de1c:
                     stack=uc.reg_read(UC_ARM64_REG_SP)
@@ -1109,6 +1118,29 @@ def execute(name, fov, decoded_size, index, matcher_width):
             if pc==0x11db38:third_probe["original_third_gate_entries"].append(regs)
             if pc==0x11db4c:third_probe["original_third_gate_results"].append(regs)
             return
+        if (third_probe["active"] and extend_second_matcher and pc==0x120600
+                and checkpoint395_third_postlink["original_source_endpoint"]
+                    == "second_matcher_descriptor_pending"):
+            import unicorn.arm64_const as arm
+            next_call=checkpoint395_third_postlink[
+                "source_original_next_highlevel_matcher_call"]
+            assert uc.reg_read(arm.UC_ARM64_REG_X30)==0x11db8c
+            assert uc.reg_read(arm.UC_ARM64_REG_W21)==2
+            assert uc.reg_read(arm.UC_ARM64_REG_W25)==1
+            original_args={f"x{i}":hex(uc.reg_read(
+                getattr(arm,f"UC_ARM64_REG_X{i}"))) for i in range(8)}
+            assert original_args==next_call["original_x0_through_x7"], (
+                "second candidate native caller-to-callee ABI mismatch",
+                original_args,next_call["original_x0_through_x7"])
+            next_call["source_next_matcher_body_executed"]=True
+            checkpoint395_third_postlink["original_native_next_matcher_not_executed"]=False
+            checkpoint395_third_postlink["source_original_second_matcher_entry"]={
+                "source_pc":hex(pc),"original_native_return_lr":"0x11db8c",
+                "candidate_image_index_w25":1,"current_image_index_w21":2,
+                "native_original_arguments_x0_to_x7":original_args,
+                "original_source_native_entry_executed":True,
+            }
+            return
         if third_probe["active"] and pc==0x120600:
             import unicorn.arm64_const as arm
             assert not third_probe["original_third_matcher_entry_reached"]
@@ -1136,6 +1168,36 @@ def execute(name, fov, decoded_size, index, matcher_width):
             # descriptor matcher 0x1263f0, but STOP at the original
             # count-threshold branch before any third RANSAC.
             third_probe["original_third_descriptor_stage_will_execute"]=True
+            return
+        if (third_probe["active"] and extend_second_matcher and pc==0x1206e4
+                and checkpoint395_third_postlink["original_source_endpoint"]
+                    == "second_matcher_descriptor_pending"):
+            # Native 0x1263f0 returned into its actual second 0x120600
+            # caller. Capture its original 20-byte records BEFORE any
+            # threshold branch, ray preprocessing, or new RANSAC.
+            sp=uc.reg_read(UC_ARM64_REG_SP)
+            b,e,c=struct.unpack("<3Q",bytes(uc.mem_read(sp+0x1d8,24)))
+            assert (b==e==c==0) or (
+                b>0 and b<=e<=c and e-b<=65536 and (e-b)%20==0), (
+                "second candidate original descriptor vector",b,e,c)
+            raw=bytes(uc.mem_read(b,e-b)) if e>b else b""
+            next_descriptor={
+                "source_second_native_descriptor_result_pc":"0x1206e4",
+                "original_native_low_level_matcher_pc":"0x1263f0",
+                "native_original_candidate_image_index":1,
+                "native_original_current_image_index":2,
+                "source_native_raw_match_count":len(raw)//20,
+                "source_native_raw_match_records_20_byte_hex":raw.hex(),
+                "source_native_vector_bounds_valid":True,
+                "native_second_highlevel_body_executed":True,
+                "native_second_ransac_or_refit_executed":False,
+                "native_second_graph_pair_or_link_executed":False,
+                "original_native_Bionic_rand_reproduced":False,
+                "source_native_descriptor_rows_not_host_injected":True,
+            }
+            checkpoint395_third_postlink["source_original_second_matcher_descriptor"]=next_descriptor
+            checkpoint395_third_postlink["original_source_endpoint"]="second_matcher_descriptor_boundary"
+            uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
             return
         if third_probe["active"] and pc==0x1206e4:
             sp=uc.reg_read(UC_ARM64_REG_SP)
@@ -3326,7 +3388,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
         uc.reg_read(UC_ARM64_REG_PC))
     third_probe["reached_full_original_third_addimage"]=(
         checkpoint395_third_postlink["original_source_endpoint"]=="native_original_return")
+    if extend_second_matcher:
+        assert not third_probe.get("original_third_execution_error"), (
+            "original source second matcher execution failed",third_probe.get(
+                "original_third_execution_error"))
+        assert (checkpoint395_third_postlink["original_source_endpoint"]
+            == "second_matcher_descriptor_boundary"), (
+            "source-original second descriptor frontier not reached",
+            checkpoint395_third_postlink["original_source_endpoint"])
+        assert checkpoint395_third_postlink[
+            "source_original_next_highlevel_matcher_call"]["source_next_matcher_body_executed"]
+        assert not checkpoint395_third_postlink["original_native_next_matcher_not_executed"]
     observed["checkpoint395_third_postlink"]=checkpoint395_third_postlink
+    observed["checkpoint397_second_matcher_descriptor"]=(
+        checkpoint395_third_postlink.get("source_original_second_matcher_descriptor",{}))
     third_probe["original_third_source_index2_input_no_host_branch_patches"]=True
     third_probe["original_third_matcher_body_or_ransac_executed"]=bool(
         third_probe.get("original_third_descriptor_matcher_executed",False))
@@ -3394,6 +3469,8 @@ result={
         case.get("checkpoint393_third_source_graph",{}),
     "checkpoint395_third_postlink":
         case.get("checkpoint395_third_postlink",{}),
+    "checkpoint397_second_matcher_descriptor":
+        case.get("checkpoint397_second_matcher_descriptor",{}),
     "checkpoint385_huber_evaluate":
         case.get("checkpoint385_huber_evaluate",{}),
     "source_original_second_matcher_weight_pc_events":
@@ -3403,6 +3480,9 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1":
+    print("CHECKPOINT397_SECOND_NATIVE_DESCRIPTOR_BOUNDARY="+json.dumps(
+        result["checkpoint397_second_matcher_descriptor"],sort_keys=True,separators=(",",":")))
 print("CHECKPOINT395_NATIVE_PAIR_MATRIX_BOUNDARY_REACHED="+str(bool(
     result["natural_pair_matrix_provenance"]["pair_matrix_abi_reached"])).lower())
 print("CHECKPOINT395_NATURAL_POSTLINK_CONTROL_PCS="+json.dumps(
