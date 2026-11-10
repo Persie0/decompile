@@ -956,7 +956,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
             return
         if (third_probe["active"] and
             checkpoint395_third_postlink["original_native_both_reciprocal_links_earlier"] and
-            (0x11dba8<=pc<=0x11e040)):
+            (pc==0x11db88 or 0x11dba8<=pc<=0x11e040)):
             import unicorn.arm64_const as arm
             post=checkpoint395_third_postlink
             selected={
