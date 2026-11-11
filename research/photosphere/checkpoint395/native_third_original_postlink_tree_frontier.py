@@ -883,6 +883,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert not item.get("source_original_highlevel_entry_reached")
                 item["source_original_highlevel_entry_reached"]=True
                 item["source_original_highlevel_entry_pc"]="0x120600"
+                if checkpoint423_third_descriptor and len(
+                    fourth["original_native_descriptor_calls"])==3:
+                    third=fourth["original_native_fourth_third_descriptor"]
+                    assert third["native_selected_candidate_image"]==2
+                    assert item["native_candidate_index_w25"]==2
+                    third["source_original_third_matcher_entered"]=True
+                    third["source_original_third_matcher_entry_pc"]="0x120600"
+                    fourth["original_native_fourth_postreject"][
+                        "source_following_matcher_entered"]=True
                 if checkpoint418_second_descriptor and len(
                     fourth["original_native_descriptor_calls"])==2:
                     post416=fourth["original_native_fourth_postgraph"]
@@ -969,6 +978,33 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         fourth["source_original_stop_pc"]=hex(pc)
                         uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                         return
+                if checkpoint423_third_descriptor and len(
+                    fourth["original_native_descriptor_calls"])==3:
+                    third=fourth["original_native_fourth_third_descriptor"]
+                    assert third["source_original_third_matcher_entered"]
+                    assert item["native_candidate_index_w25"]==2
+                    assert matches>=0
+                    third.update({
+                        "source_original_third_matcher_threshold_reached":True,
+                        "source_original_threshold_pc":hex(pc),
+                        "source_original_native_raw_matches":matches,
+                        "source_original_native_20byte_match_vector_hex":
+                            item["source_original_match_vector_20byte_hex"],
+                        "source_original_threshold_qualifies_robust":qualified,
+                        "source_original_lowlevel_matcher_status_w0":
+                            item["native_source_matcher_status_w0"],
+                        "source_original_endpoint":"third_descriptor_native_threshold",
+                    })
+                    fourth["original_native_fourth_postreject"][
+                        "source_original_endpoint"]="third_descriptor_native_threshold"
+                    fourth["original_native_fourth_postgraph"][
+                        "source_original_endpoint"]="third_descriptor_native_threshold"
+                    fourth["source_original_endpoint"]="third_descriptor_native_threshold"
+                    fourth["source_original_stop_pc"]=hex(pc)
+                    # Stop before any third native RANSAC, new point
+                    # rows, reciprocal links, constructor or Ceres.
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
                 if qualified and not (checkpoint419_second_robust and len(
                     fourth["original_native_descriptor_calls"])==2):
                     if checkpoint411_fourth_robust:
