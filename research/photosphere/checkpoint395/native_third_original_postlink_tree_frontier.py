@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint432_status_writes = os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1"
+    checkpoint434_constructor = os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1"
+    checkpoint432_status_writes = (checkpoint434_constructor or
+        os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1")
     checkpoint426_postgraph = (checkpoint432_status_writes or
         os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1")
     checkpoint425_third_graph = (checkpoint426_postgraph or
@@ -527,6 +529,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_pair_constructor_provenance":{
+            "source_original_temporary_pair_construction_events":[],
+            "source_original_ctor_status_write_events":[],
+            "source_original_appended_pair_status_write_events":[],
+            "source_original_real_native_pair_owner_verified":False,
+            "source_original_status_write_observer_did_not_modify_memory":True,
+            "source_original_full_ceres_executed":False,
+        },
         "original_native_fourth_pair_status_provenance":{
             "source_original_pair_status_owner_first_seen":[],
             "source_original_status_field_writes":[],
@@ -761,6 +771,66 @@ def execute(name, fov, decoded_size, index, matcher_width):
         uc.hook_add(UC_HOOK_MEM_WRITE,observe_original_pair_status_write,
                     begin=native_owner+0x40,end=native_owner+0x43)
 
+    source_ctor_status_watch_addresses=set()
+
+    def observe_source_native_constructor_status_write(uc, access, address, size,
+                                                        value, _):
+        # Actual ARM64 write to source 128-byte *temporary* pair.status,
+        # watched only during the original 0x316d94 constructor call.
+        if not (checkpoint434_constructor and
+                checkpoint409_fourth_probe["active"]):
+            return
+        provenance=checkpoint409_fourth_probe[
+            "original_native_fourth_pair_constructor_provenance"]
+        events=provenance["source_original_temporary_pair_construction_events"]
+        if not events or not events[-1].get("_source_constructor_call_active"):
+            return
+        current=events[-1]
+        status_ptr=int(current["original_temporary_status_ptr"],16)
+        if address>status_ptr+3 or address+size<=status_ptr:
+            return
+        pc=uc.reg_read(UC_ARM64_REG_PC)
+        writes=provenance["source_original_ctor_status_write_events"]
+        assert len(writes)<48,("original constructor status writer overflow",len(writes))
+        writes.append({
+            "source_pc":hex(pc),
+            "native_candidate_index":current["source_candidate_index"],
+            "source_write_address":hex(address),
+            "source_original_write_size":size,
+            "source_original_write_value_u64":hex(int(value)&((1<<64)-1)),
+            "source_original_status_before_u32":struct.unpack(
+                "<I",bytes(uc.mem_read(status_ptr,4)))[0],
+        })
+
+    source_appended_pair_watch_addresses=set()
+
+    def observe_original_appended_pair_status_write(uc,access,address,size,value,_):
+        # Only source-native writes to a *real* 128-byte pair vector element
+        # whose owner address was observed immediately after 0x3171cc return.
+        if not (checkpoint434_constructor and checkpoint409_fourth_probe["active"]):
+            return
+        proof=checkpoint409_fourth_probe[
+            "original_native_fourth_pair_constructor_provenance"]
+        events=proof["source_original_temporary_pair_construction_events"]
+        current=next((row for row in reversed(events)
+            if row.get("source_original_appended_pair_owner")
+            and int(row["source_original_appended_pair_owner"],16)+0x40
+                <=address<
+                int(row["source_original_appended_pair_owner"],16)+0x44),None)
+        if current is None:return
+        writes=proof["source_original_appended_pair_status_write_events"]
+        assert len(writes)<96,("source original appended status write budget",len(writes))
+        writes.append({
+            "source_pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+            "source_candidate_index":current["source_candidate_index"],
+            "source_write_address":hex(address),
+            "source_original_write_size":size,
+            "source_original_write_value_u64":hex(int(value)&((1<<64)-1)),
+            "source_original_status_before_u32":struct.unpack(
+                "<I",bytes(uc.mem_read(
+                    int(current["source_original_appended_pair_owner"],16)+0x40,4)))[0],
+        })
+
     def native_hook(uc, pc, size, _):
         # Checkpoint409 is a FOURTH real original AddImage, with a new
         # x+3 image buffer and the source-created three-image graph.
@@ -770,6 +840,141 @@ def execute(name, fov, decoded_size, index, matcher_width):
         if checkpoint409_fourth_probe["active"]:
             import unicorn.arm64_const as arm
             fourth=checkpoint409_fourth_probe
+            if checkpoint434_constructor and pc in (
+                    0x120998,0x12099c,0x1209a4,0x1209a8,0x120eb8,0x120edc):
+                proof=fourth["original_native_fourth_pair_constructor_provenance"]
+                entries=proof["source_original_temporary_pair_construction_events"]
+                calls=fourth["original_native_descriptor_calls"]
+                assert calls,("original native temporary-pair probe without matcher")
+                candidate=calls[-1]["native_candidate_index_w25"]
+                if pc==0x120998:
+                    assert len(entries)<3,("more than three original fourth pair constructors")
+                    sp=uc.reg_read(UC_ARM64_REG_SP)
+                    temp=sp+0xe0
+                    vector=uc.reg_read(arm.UC_ARM64_REG_X23)
+                    assert vector==int(calls[-1][
+                        "source_64bit_native_args_x0_x7"][7],16),(
+                        "original X7 to X23 pair vector ABI",candidate,hex(vector))
+                    begin,end,cap=struct.unpack("<3Q",bytes(
+                        uc.mem_read(vector,24)))
+                    # This vector may already contain records from earlier
+                    # AddImage candidates. Do not impose a fabricated four-
+                    # element ceiling. Retain the original raw header even
+                    # if its count is not yet provably 128-byte aligned.
+                    before_valid=(begin==end==cap==0) or (
+                        begin>0 and begin<=end<=cap and
+                        (end-begin)%128==0)
+                    entries.append({
+                        "source_candidate_index":candidate,
+                        "source_current_index":uc.reg_read(arm.UC_ARM64_REG_W27),
+                        "source_original_robust_w24":uc.reg_read(
+                            arm.UC_ARM64_REG_W24),
+                        "source_native_constructor_call_pc":"0x120998",
+                        "source_original_constructor_callee_pc":"0x316d94",
+                        "source_original_vector_x23":hex(vector),
+                        "original_temporary_record_ptr":hex(temp),
+                        "original_temporary_status_ptr":hex(temp+0x40),
+                        "source_original_temp_status_before_ctor":struct.unpack(
+                            "<I",bytes(uc.mem_read(temp+0x40,4)))[0],
+                        "source_original_vector_before":[
+                            hex(begin),hex(end),hex(cap)],
+                        "source_original_vector_header_before_canonical":
+                            bool(before_valid),
+                        "source_original_vector_count_before":
+                            (end-begin)//128 if before_valid and begin else (
+                                0 if before_valid else None),
+                        "_source_constructor_call_active":True,
+                    })
+                    if temp+0x40 not in source_ctor_status_watch_addresses:
+                        uc.hook_add(UC_HOOK_MEM_WRITE,
+                            observe_source_native_constructor_status_write,
+                            begin=temp+0x40,end=temp+0x43)
+                        source_ctor_status_watch_addresses.add(temp+0x40)
+                else:
+                    assert entries and entries[-1][
+                        "source_candidate_index"]==candidate,(
+                        "native fourth pair constructor candidate changed",
+                        candidate,entries[-1])
+                    row=entries[-1]
+                    temp=int(row["original_temporary_record_ptr"],16)
+                    vector=int(row["source_original_vector_x23"],16)
+                    if pc==0x12099c:
+                        row["_source_constructor_call_active"]=False
+                        row["source_native_temp_status_after_constructor_u32"]=(
+                            struct.unpack("<I",bytes(
+                                uc.mem_read(temp+0x40,4)))[0])
+                        row["source_native_temp_endpoints_after_constructor_i32"]=list(
+                            struct.unpack("<2i",bytes(uc.mem_read(temp+0x44,8))))
+                        row["source_original_temp_constructor_return_pc"]="0x12099c"
+                    elif pc==0x1209a4:
+                        assert not row["_source_constructor_call_active"]
+                        assert uc.reg_read(arm.UC_ARM64_REG_X0)==vector
+                        assert uc.reg_read(arm.UC_ARM64_REG_X1)==temp
+                        row["source_original_vector_append_call_pc"]="0x1209a4"
+                        row["source_original_append_callee_pc"]="0x3171cc"
+                    elif pc==0x1209a8:
+                        assert row.get("source_original_vector_append_call_pc")
+                        begin,end,cap=struct.unpack("<3Q",bytes(
+                            uc.mem_read(vector,24)))
+                        assert begin and begin+128<=end<=cap
+                        assert (end-begin)%128==0 and (cap-begin)%128==0
+                        count=(end-begin)//128
+                        if row["source_original_vector_count_before"] is not None:
+                            assert count==row["source_original_vector_count_before"]+1,(
+                                "native pair-vector append count",candidate,count,
+                                row["source_original_vector_before"])
+                        new_owner=end-128
+                        native_status=struct.unpack("<I",bytes(
+                            uc.mem_read(new_owner+0x40,4)))[0]
+                        pair_indices=list(struct.unpack("<2i",bytes(
+                            uc.mem_read(new_owner+0x44,8))))
+                        assert pair_indices==[candidate,3],(
+                            "original native output pair indices",candidate,
+                            pair_indices)
+                        # Source copy/move semantics are an object of study,
+                        # not an assumed invariant. A transition during the
+                        # original append helper must remain observable.
+                        copied_unchanged=(native_status==row[
+                            "source_native_temp_status_after_constructor_u32"])
+                        row.update({
+                            "source_original_vector_append_return_pc":"0x1209a8",
+                            "source_original_vector_after":[
+                                hex(begin),hex(end),hex(cap)],
+                            "source_original_vector_count_after":count,
+                            "source_original_appended_pair_owner":hex(new_owner),
+                            "source_original_appended_pair_status_u32":native_status,
+                            "source_original_appended_pair_indices_i32":pair_indices,
+                            "source_original_temp_status_copied_exactly":
+                                copied_unchanged,
+                        })
+                        target_status=new_owner+0x40
+                        if target_status not in source_appended_pair_watch_addresses:
+                            uc.hook_add(UC_HOOK_MEM_WRITE,
+                                observe_original_appended_pair_status_write,
+                                begin=target_status,end=target_status+3)
+                            source_appended_pair_watch_addresses.add(target_status)
+                    elif pc==0x120eb8:
+                        if candidate in (0,2):
+                            begin,end,cap=struct.unpack("<3Q",bytes(
+                                uc.mem_read(uc.reg_read(arm.UC_ARM64_REG_X23),24)))
+                            assert end-128==int(row[
+                                "source_original_appended_pair_owner"],16)
+                            row["source_native_last_pair_end_minus_128_verified"]=True
+                            if "source_original_status_before_first_point_append_u32" not in row:
+                                row["source_original_status_before_first_point_append_u32"]=(
+                                    struct.unpack("<I",bytes(uc.mem_read(end-128+0x40,4)))[0])
+                    elif pc==0x120edc:
+                        if candidate in (0,2):
+                            assert uc.reg_read(arm.UC_ARM64_REG_X0)==int(row[
+                                "source_original_appended_pair_owner"],16)
+                            row["source_original_point_append_owner_same_as_ctor"]=True
+                            if "source_original_status_at_first_0x120edc_u32" not in row:
+                                row["source_original_status_at_first_0x120edc_u32"]=(
+                                    struct.unpack("<I",bytes(uc.mem_read(
+                                        uc.reg_read(arm.UC_ARM64_REG_X0)+0x40,4)))[0])
+                            row["source_original_point_append_call_count"]=(
+                                row.get("source_original_point_append_call_count",0)+1)
+                            assert row["source_original_point_append_call_count"]<=35
             # Checkpoint416 starts ONLY after the first original
             # native 0↔3 reciprocal adjacency links are complete.
             # Trace actual source ARM64 decisions without changing the
@@ -5483,6 +5688,43 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert not third["source_original_third_graph_appended"]
             assert not third["source_original_constructor_executed"]
             assert not third["native_source_graph_host_patched"]
+        if checkpoint434_constructor:
+            ctor=checkpoint409_fourth_probe[
+                "original_native_fourth_pair_constructor_provenance"]
+            events=ctor["source_original_temporary_pair_construction_events"]
+            assert len(events)>=2 and len(events)<=3
+            assert len({e["source_candidate_index"] for e in events})==len(events)
+            by_candidate={e["source_candidate_index"]:e for e in events}
+            assert 0 in by_candidate and 2 in by_candidate,by_candidate
+            previous=checkpoint409_fourth_probe[
+                "original_native_fourth_pair_status_provenance"][
+                "source_original_pair_status_owner_first_seen"]
+            for candidate,n in ((0,11),(2,19)):
+                row=by_candidate[candidate]
+                assert row["source_current_index"]==3
+                assert row["source_original_robust_w24"]==1
+                assert row["source_native_temp_status_after_constructor_u32"]==10
+                assert row["source_native_temp_endpoints_after_constructor_i32"]==[
+                    candidate,3]
+                assert row["source_original_appended_pair_indices_i32"]==[
+                    candidate,3]
+                assert row["source_original_appended_pair_status_u32"] in (0,10)
+                assert row["source_original_status_before_first_point_append_u32"]==0
+                assert row["source_original_status_at_first_0x120edc_u32"]==0
+                assert row["source_original_temp_status_copied_exactly"]==(
+                    row["source_original_appended_pair_status_u32"]==10)
+                assert row.get("source_native_last_pair_end_minus_128_verified")
+                assert row.get("source_original_point_append_owner_same_as_ctor")
+                assert row.get("source_original_point_append_call_count")==n
+                observed_owner=next((e["source_original_pair_owner"] for e in previous
+                    if e["source_original_pair_indices_i32"]==[candidate,3]),None)
+                assert row["source_original_appended_pair_owner"]==observed_owner
+                assert not row["_source_constructor_call_active"]
+            ctor["source_original_real_native_pair_owner_verified"]=True
+            ctor["source_original_native_constructor_and_append_execution_verified"]=True
+            for row in events:
+                assert not row["_source_constructor_call_active"]
+                row.pop("_source_constructor_call_active")
         if checkpoint432_status_writes:
             provenance=checkpoint409_fourth_probe[
                 "original_native_fourth_pair_status_provenance"]
@@ -5613,6 +5855,9 @@ result={
     "checkpoint432_fourth_pair_status_provenance":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_pair_status_provenance",{}),
+    "checkpoint434_fourth_pair_constructor_provenance":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_pair_constructor_provenance",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5662,6 +5907,10 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1":
+    proof=result["checkpoint434_fourth_pair_constructor_provenance"]
+    print("CHECKPOINT434_ORIGINAL_TEMP_PAIR_CONSTRUCTOR="+json.dumps(
+        proof,sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1":
     proof=result["checkpoint432_fourth_pair_status_provenance"]
     print("CHECKPOINT432_NATIVE_PAIR_STATUS_WRITES="+json.dumps(
