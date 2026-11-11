@@ -5771,7 +5771,6 @@ def execute(name, fov, decoded_size, index, matcher_width):
             # source fourth AddImage has returned and the actual six native
             # source-produced pair records still live at estimator+0xf8.
             import unicorn.arm64_const as arm
-            from unicorn import UC_HOOK_CODE
             graph=checkpoint409_fourth_probe[
                 "original_native_fourth_finalizer_graph436"]
             assert checkpoint409_fourth_probe[
