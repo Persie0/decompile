@@ -1065,8 +1065,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
             if pc==0x11e014:
                 fourth["source_original_natural_exit_pc"]="0x11e014"
             def active_fourth_robust():
-                # Exact source-selected candidate 1 only after the first
-                # image0↔3 robust estimator and verified native graph finish.
+                # The third [2,3] estimator is selected only after the
+                # native second [1,3] rejection and 19-match threshold.
+                if checkpoint424_third_robust and fourth[
+                    "original_native_fourth_third_descriptor"].get(
+                        "source_original_third_matcher_threshold_reached"):
+                    assert fourth["original_native_fourth_second_robust"].get(
+                        "source_native_robust_return_w0")==0
+                    return fourth["original_native_fourth_third_robust"]
+                # Earlier first and second native estimators remain isolated.
                 if checkpoint419_second_robust and fourth[
                     "original_native_fourth_second_descriptor"].get(
                         "original_native_second_descriptor_threshold_reached"):
@@ -1079,6 +1086,16 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "fourth original RANSAC entered without explicit opt-in")
                 assert fourth.get("source_native_qualified_candidate") is not None
                 robust=active_fourth_robust()
+                if checkpoint424_third_robust and robust is fourth[
+                    "original_native_fourth_third_robust"]:
+                    third=fourth["original_native_fourth_third_descriptor"]
+                    assert third["source_original_third_matcher_threshold_reached"]
+                    assert third["source_original_native_raw_matches"]==19
+                    assert fourth["original_native_fourth_second_robust"][
+                        "native_original_trial_count"]==5000
+                    assert fourth["original_native_fourth_second_robust"][
+                        "source_native_robust_return_w0"]==0
+                    third["source_original_third_robust_executed"]=True
                 if checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"]:
                     desc418=fourth["original_native_fourth_second_descriptor"]
@@ -1103,7 +1120,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 # pair can enter original hard-case 5000-trial policy.
                 hard_second=(checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"])
-                maximum=5000 if hard_second else 550
+                hard_third=(checkpoint424_third_robust and robust is fourth[
+                    "original_native_fourth_third_robust"])
+                maximum=5000 if hard_second or hard_third else 550
                 assert len(samples)<2*maximum,(
                     "source-native fourth trial safety cap",maximum,len(samples))
                 match_count=robust["source_native_raw_descriptor_matches"]
@@ -1140,10 +1159,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 trial=uc.reg_read(arm.UC_ARM64_REG_W21)
                 hard_second=(checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"])
-                maximum=5000 if hard_second else 550
+                hard_third=(checkpoint424_third_robust and robust is fourth[
+                    "original_native_fourth_third_robust"])
+                maximum=5000 if hard_second or hard_third else 550
                 assert trial==n and n<maximum,(
                     "fourth source-native trial loop beyond bound",trial,n,maximum)
-                if hard_second and n>=550:
+                if (hard_second or hard_third) and n>=550:
                     robust["source_native_entered_extended_trial_budget"]=True
                 robust["native_original_trial_count"]=n+1
                 robust["source_native_last_best_support_w28"]=uc.reg_read(
@@ -1157,10 +1178,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 robust["source_native_postloop_pc"]="0x310418"
                 hard_second=(checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"])
+                hard_third=(checkpoint424_third_robust and robust is fourth[
+                    "original_native_fourth_third_robust"])
                 robust["native_original_550_trials_verified"]=(
                     count==550 and draws==1100 and w21==550)
                 robust["native_original_trial_budget_verified"]=(
-                    ((count in (550,5000)) if hard_second else count==550)
+                    ((count in (550,5000)) if hard_second or hard_third else count==550)
                     and draws==2*count and w21==count)
                 assert robust["native_original_trial_budget_verified"],(
                     "fourth source native trial budget proof failed",
