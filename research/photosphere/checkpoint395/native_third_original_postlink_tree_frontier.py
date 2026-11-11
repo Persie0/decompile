@@ -945,11 +945,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 robust=active_fourth_robust()
                 assert robust["native_original_robust_calls"]==1
                 samples=robust["test_controlled_imported_rand_values"]
-                # 550 native RANSAC trials. If native continues toward
-                # its alternative 5000-trial path, fail closed rather
-                # than inventing successful refit or exhausting Actions.
-                assert len(samples)<1100,(
-                    "native fourth exceeded 550-trial fixture bound",len(samples))
+                # First fourth pair uses 550 trials. A genuine second
+                # pair can enter original hard-case 5000-trial policy.
+                hard_second=(checkpoint419_second_robust and robust is fourth[
+                    "original_native_fourth_second_robust"])
+                maximum=5000 if hard_second else 550
+                assert len(samples)<2*maximum,(
+                    "source-native fourth trial safety cap",maximum,len(samples))
                 match_count=robust["source_native_raw_descriptor_matches"]
                 assert match_count>=7
                 value=(0,min(24,match_count-1))[len(samples)%2]
@@ -982,8 +984,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 robust=active_fourth_robust()
                 n=robust["native_original_trial_count"]
                 trial=uc.reg_read(arm.UC_ARM64_REG_W21)
-                assert trial==n and n<550,(
-                    "fourth source-native trial loop beyond bound",trial,n)
+                hard_second=(checkpoint419_second_robust and robust is fourth[
+                    "original_native_fourth_second_robust"])
+                maximum=5000 if hard_second else 550
+                assert trial==n and n<maximum,(
+                    "fourth source-native trial loop beyond bound",trial,n,maximum)
+                if hard_second and n>=550:
+                    robust["source_native_entered_extended_trial_budget"]=True
                 robust["native_original_trial_count"]=n+1
                 robust["source_native_last_best_support_w28"]=uc.reg_read(
                     arm.UC_ARM64_REG_W28)
@@ -994,13 +1001,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 w21=uc.reg_read(arm.UC_ARM64_REG_W21)
                 robust["source_native_postloop_trial_count_w21"]=w21
                 robust["source_native_postloop_pc"]="0x310418"
+                hard_second=(checkpoint419_second_robust and robust is fourth[
+                    "original_native_fourth_second_robust"])
                 robust["native_original_550_trials_verified"]=(
                     count==550 and draws==1100 and w21==550)
-                assert robust["native_original_550_trials_verified"],(
-                    "fourth source native 550-trial proof failed",count,draws,w21)
+                robust["native_original_trial_budget_verified"]=(
+                    ((count in (550,5000)) if hard_second else count==550)
+                    and draws==2*count and w21==count)
+                assert robust["native_original_trial_budget_verified"],(
+                    "fourth source native trial budget proof failed",
+                    count,draws,w21,hard_second)
             if pc==0x30f588:
                 robust=active_fourth_robust()
-                assert robust.get("native_original_550_trials_verified"),(
+                assert robust.get("native_original_trial_budget_verified"),(
                     "source fourth refit before full native RANSAC",robust)
                 robust["source_original_refit_entry_pc"]="0x30f588"
                 robust["_refit_return_pc"]=uc.reg_read(arm.UC_ARM64_REG_X30)
@@ -1016,7 +1029,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 robust["source_native_refit_executed"]=True
             if pc==0x120918 and checkpoint411_fourth_robust:
                 robust=active_fourth_robust()
-                assert robust["native_original_550_trials_verified"]
+                assert robust["native_original_trial_budget_verified"]
                 robust["source_native_robust_return_pc"]="0x120918"
                 robust["source_native_robust_return_w0"]=uc.reg_read(
                     arm.UC_ARM64_REG_W0)
@@ -4792,10 +4805,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "original_native_fourth_second_robust"]
                 assert desc418["original_native_second_robust_executed"]
                 assert second_robust["native_original_robust_calls"]==1
-                assert second_robust["native_original_550_trials_verified"]
-                assert second_robust["native_original_trial_count"]==550
-                assert len(second_robust["test_controlled_imported_rand_values"])==1100
-                assert second_robust["native_original_svd_call_count"]>=550
+                assert second_robust["native_original_trial_budget_verified"]
+                assert second_robust["native_original_trial_count"] in (550,5000)
+                assert len(second_robust["test_controlled_imported_rand_values"])==(
+                    2*second_robust["native_original_trial_count"])
+                assert second_robust["native_original_svd_call_count"]>=(
+                    second_robust["native_original_trial_count"])
                 assert second_robust["native_original_first_sample_indices"]==[0,10]
                 assert second_robust["source_native_robust_return_pc"]=="0x120918"
                 assert desc418["source_original_second_robust_return_w0"] in (0,1)
