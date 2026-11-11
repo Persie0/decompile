@@ -945,6 +945,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                             "source_original_appended_pair_indices_i32":pair_indices,
                             "source_original_temp_status_copied_exactly":True,
                         })
+                        target_status=new_owner+0x40
+                        if target_status not in source_appended_pair_watch_addresses:
+                            uc.hook_add(UC_HOOK_MEM_WRITE,
+                                observe_original_appended_pair_status_write,
+                                begin=target_status,end=target_status+3)
+                            source_appended_pair_watch_addresses.add(target_status)
                     elif pc==0x120eb8:
                         if candidate in (0,2):
                             begin,end,cap=struct.unpack("<3Q",bytes(
@@ -952,11 +958,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
                             assert end-128==int(row[
                                 "source_original_appended_pair_owner"],16)
                             row["source_native_last_pair_end_minus_128_verified"]=True
+                            if "source_original_status_before_first_point_append_u32" not in row:
+                                row["source_original_status_before_first_point_append_u32"]=(
+                                    struct.unpack("<I",bytes(uc.mem_read(end-128+0x40,4)))[0])
                     elif pc==0x120edc:
                         if candidate in (0,2):
                             assert uc.reg_read(arm.UC_ARM64_REG_X0)==int(row[
                                 "source_original_appended_pair_owner"],16)
                             row["source_original_point_append_owner_same_as_ctor"]=True
+                            if "source_original_status_at_first_0x120edc_u32" not in row:
+                                row["source_original_status_at_first_0x120edc_u32"]=(
+                                    struct.unpack("<I",bytes(uc.mem_read(
+                                        uc.reg_read(arm.UC_ARM64_REG_X0)+0x40,4)))[0])
                             row["source_original_point_append_call_count"]=(
                                 row.get("source_original_point_append_call_count",0)+1)
                             assert row["source_original_point_append_call_count"]<=35
@@ -5688,12 +5701,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 row=by_candidate[candidate]
                 assert row["source_current_index"]==3
                 assert row["source_original_robust_w24"]==1
-                assert row["source_native_temp_status_after_constructor_u32"]==0
+                assert row["source_native_temp_status_after_constructor_u32"]==10
                 assert row["source_native_temp_endpoints_after_constructor_i32"]==[
                     candidate,3]
                 assert row["source_original_appended_pair_indices_i32"]==[
                     candidate,3]
-                assert row["source_original_appended_pair_status_u32"]==0
+                assert row["source_original_appended_pair_status_u32"]==10
+                assert row["source_original_status_before_first_point_append_u32"]==0
+                assert row["source_original_status_at_first_0x120edc_u32"]==0
                 assert row["source_original_temp_status_copied_exactly"]
                 assert row.get("source_native_last_pair_end_minus_128_verified")
                 assert row.get("source_original_point_append_owner_same_as_ctor")
