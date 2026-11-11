@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint423_third_descriptor = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_MATCH423") == "1"
+    checkpoint424_third_robust = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1"
+    checkpoint423_third_descriptor = (checkpoint424_third_robust or
+        os.environ.get("PHOTOSPHERE_FOURTH_THIRD_MATCH423") == "1")
     checkpoint421_postreject = (checkpoint423_third_descriptor or
         os.environ.get("PHOTOSPHERE_FOURTH_POSTREJECT421") == "1")
     checkpoint419_second_robust = (checkpoint421_postreject or
@@ -519,6 +521,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_third_robust":{
+            "native_original_robust_calls":0,
+            "native_original_trial_count":0,
+            "native_original_svd_call_count":0,
+            "test_controlled_imported_rand_values":[],
+            "native_android_bionic_rand_reproduced":False,
+            "source_original_refit_executed":False,
+        },
         "original_native_fourth_third_descriptor":{
             "native_selected_candidate_image":None,
             "source_original_third_matcher_entered":False,
@@ -995,18 +1005,29 @@ def execute(name, fov, decoded_size, index, matcher_width):
                             item["native_source_matcher_status_w0"],
                         "source_original_endpoint":"third_descriptor_native_threshold",
                     })
-                    fourth["original_native_fourth_postreject"][
-                        "source_original_endpoint"]="third_descriptor_native_threshold"
-                    fourth["original_native_fourth_postgraph"][
-                        "source_original_endpoint"]="third_descriptor_native_threshold"
-                    fourth["source_original_endpoint"]="third_descriptor_native_threshold"
-                    fourth["source_original_stop_pc"]=hex(pc)
-                    # Stop before any third native RANSAC, new point
-                    # rows, reciprocal links, constructor or Ceres.
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
-                    return
-                if qualified and not (checkpoint419_second_robust and len(
-                    fourth["original_native_descriptor_calls"])==2):
+                    if checkpoint424_third_robust:
+                        assert qualified and matches==19,(
+                            "source third robust requires native [2,3] 19-match gate",
+                            matches,hex(pc))
+                        fourth["source_native_qualified_candidate"]=2
+                        fourth["original_native_fourth_third_robust"][
+                            "source_native_raw_descriptor_matches"]=matches
+                        # Continue original native third RANSAC and refit;
+                        # stop before highlevel graph row/link decisions.
+                    else:
+                        fourth["original_native_fourth_postreject"][
+                            "source_original_endpoint"]="third_descriptor_native_threshold"
+                        fourth["original_native_fourth_postgraph"][
+                            "source_original_endpoint"]="third_descriptor_native_threshold"
+                        fourth["source_original_endpoint"]="third_descriptor_native_threshold"
+                        fourth["source_original_stop_pc"]=hex(pc)
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                        return
+                if qualified and not (
+                    (checkpoint419_second_robust and len(
+                        fourth["original_native_descriptor_calls"])==2)
+                    or (checkpoint424_third_robust and len(
+                        fourth["original_native_descriptor_calls"])==3)):
                     if checkpoint411_fourth_robust:
                         fourth["source_native_qualified_candidate"]=(
                             item["native_candidate_index_w25"])
