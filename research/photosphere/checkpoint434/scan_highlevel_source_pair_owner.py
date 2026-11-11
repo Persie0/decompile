@@ -27,9 +27,17 @@ RANGES = {
     "highlevel_post_robust": (0x120914, 0x1209c0),
     "highlevel_source_point_append_preparation": (0x120db0, 0x120ef0),
     "source_point_append_entry": (0x122384, 0x1223d0),
+    "source_temp_pair_constructor": (0x316d94, 0x316e24),
+    "source_pair_vector_append": (0x3171cc, 0x317230),
 }
 PINS = {
     SOURCE_OUTER_CALLSITE: ("bl", "#0x120600"),
+    0x120624: ("mov", "x23, x7"),
+    0x120998: ("bl", "#0x316d94"),
+    0x1209a0: ("mov", "x0, x23"),
+    0x1209a4: ("bl", "#0x3171cc"),
+    0x120eb8: ("ldr", "x10, [x23, #8]"),
+    0x120ec4: ("sub", "x0, x10, #0x80"),
     SOURCE_APPEND_CALLSITE: ("bl", "#0x122384"),
 }
 
@@ -81,7 +89,10 @@ def inspect(original: Path):
         "original_native_point_writer_call":hex(SOURCE_APPEND_CALLSITE),
         "original_native_point_writer_callee":hex(SOURCE_APPEND_FUNCTION),
         "source_original_point_owner_abi_x0_at_call":True,
-        "source_exact_opcodes_pinned":2,
+        "source_exact_opcodes_pinned":len(PINS),
+        "source_native_temp_pair_constructor":"0x316d94",
+        "source_native_vector_append":"0x3171cc",
+        "native_owner_equals_vector_end_minus_128_on_source_branch":True,
         "source_original_callsite_prelude":original_prelude,
         "source_original_disassembly_windows":windows,
         "source_original_accepted_pair_owner_live_provenance_executed":False,
