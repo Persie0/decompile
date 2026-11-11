@@ -1212,6 +1212,28 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     arm.UC_ARM64_REG_W0)
                 robust["source_native_refit_executed"]=bool(
                     robust.get("source_native_refit_executed"))
+                if checkpoint424_third_robust and robust is fourth[
+                    "original_native_fourth_third_robust"]:
+                    third=fourth["original_native_fourth_third_descriptor"]
+                    assert third["source_original_third_robust_executed"]
+                    assert robust["native_original_trial_budget_verified"]
+                    third.update({
+                        "source_original_third_robust_return_pc":"0x120918",
+                        "source_original_third_robust_return_w0":robust[
+                            "source_native_robust_return_w0"],
+                        "source_original_third_refit_executed":robust[
+                            "source_native_refit_executed"],
+                        "source_original_endpoint":"third_native_robust_return",
+                    })
+                    fourth["original_native_fourth_postreject"][
+                        "source_original_endpoint"]="third_native_robust_return"
+                    fourth["original_native_fourth_postgraph"][
+                        "source_original_endpoint"]="third_native_robust_return"
+                    fourth["source_original_endpoint"]="third_native_robust_return"
+                    fourth["source_original_stop_pc"]="0x120918"
+                    # Stop BEFORE any third source point writer or graph link.
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
                 if checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"]:
                     desc418=fourth["original_native_fourth_second_descriptor"]
