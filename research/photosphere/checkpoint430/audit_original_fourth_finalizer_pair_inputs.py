@@ -48,8 +48,8 @@ def inspect(receipt:dict)->dict:
        "source_original_third_point_row_count"),
     ]
     rows=[]
-    for label,origin,expected_pair,pair_key,status_key,points_key,
-            vector_key,count_key in source_rows:
+    for (label,origin,expected_pair,pair_key,status_key,points_key,
+         vector_key,count_key) in source_rows:
         pair=bytes.fromhex(origin[pair_key])
         assert len(pair)==PAIR_STRIDE,(label,len(pair))
         src_status=struct.unpack_from("<I",pair,0x40)[0]
