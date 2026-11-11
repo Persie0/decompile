@@ -197,7 +197,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert checkpoint407_third_shift in (0,2),(
         "unsupported source-original fixture pixel shift",
         checkpoint407_third_shift)
-    checkpoint414_fourth_graph = os.environ.get("PHOTOSPHERE_FOURTH_GRAPH414") == "1"
+    checkpoint416_fourth_postgraph = os.environ.get("PHOTOSPHERE_FOURTH_POSTGRAPH416") == "1"
+    checkpoint414_fourth_graph = (checkpoint416_fourth_postgraph or
+        os.environ.get("PHOTOSPHERE_FOURTH_GRAPH414") == "1")
     checkpoint411_fourth_robust = (checkpoint414_fourth_graph or
         os.environ.get("PHOTOSPHERE_FOURTH_ROBUST411") == "1")
     checkpoint409_fourth_mode = (checkpoint411_fourth_robust or
@@ -507,6 +509,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_postgraph":{
+            "source_original_postgraph_active":False,
+            "source_original_postgraph_observed_pcs":[],
+            "source_original_next_candidate_matcher_executed":False,
+            "source_original_relative_pair_constructor_executed":False,
+            "source_original_full_ceres_executed":False,
+            "native_graph_memory_host_patched":False,
+        },
         "original_native_fourth_graph":{
             "source_fourth_original_point_writer_pc":"0x122384",
             "source_original_reciprocal_link_callee_pc":"0x122dbc",
@@ -636,6 +646,88 @@ def execute(name, fov, decoded_size, index, matcher_width):
         if checkpoint409_fourth_probe["active"]:
             import unicorn.arm64_const as arm
             fourth=checkpoint409_fourth_probe
+            # Checkpoint416 starts ONLY after the first original
+            # native 0↔3 reciprocal adjacency links are complete.
+            # Trace actual source ARM64 decisions without changing the
+            # graph mask, registers, C++ owner vectors, or branch targets.
+            graph416=fourth["original_native_fourth_graph"]
+            post416=fourth["original_native_fourth_postgraph"]
+            if checkpoint416_fourth_postgraph and graph416[
+                "source_original_reciprocal_graph_verified"]:
+                watched={
+                    0x11dbb8,0x11dbc0,0x11dc18,0x11dc6c,0x11dc84,
+                    0x11dcb8,0x11dcc4,0x11dcc8,0x11dccc,0x11dcd0,
+                    0x11dce4,0x11dcf0,0x11dd00,0x11dd40,0x11dd44,
+                    0x11dd48,0x11dd54,0x11dd58,0x11dd5c,0x11dd60,
+                    0x11dd64,0x11dd68,0x11dd90,0x11e014,0x11db88,
+                    0x11de1c,0x11de34,
+                }
+                if pc in watched:
+                    trace=post416["source_original_postgraph_observed_pcs"]
+                    assert len(trace)<192,(
+                        "fourth original native postgraph trace bound",len(trace))
+                    trace.append({
+                        "source_pc":hex(pc),
+                        "native_current_image_w21":uc.reg_read(
+                            arm.UC_ARM64_REG_W21),
+                        "native_candidate_image_w25":uc.reg_read(
+                            arm.UC_ARM64_REG_W25),
+                        "native_w28_last_match_success":uc.reg_read(
+                            arm.UC_ARM64_REG_W28),
+                        "source_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "source_graph_tree_head_e0":hex(vm.u64(estimator+0xe0)),
+                        "source_graph_tree_root_e8":hex(vm.u64(estimator+0xe8)),
+                        "source_component_cache_b0_3_u64":list(
+                            struct.unpack("<3Q",bytes(
+                                uc.mem_read(estimator+0xb0,24)))),
+                    })
+                if pc==0x11dd64:
+                    post416["source_original_postgraph_bitset_guard"]={
+                        "pc":"0x11dd64",
+                        "native_source_x8":hex(uc.reg_read(arm.UC_ARM64_REG_X8)),
+                        "native_source_x9":hex(uc.reg_read(arm.UC_ARM64_REG_X9)),
+                        "native_source_candidate_w26":uc.reg_read(
+                            arm.UC_ARM64_REG_W26),
+                        "source_original_branch_not_host_forced":True,
+                    }
+                if pc==0x11db88:
+                    candidate=uc.reg_read(arm.UC_ARM64_REG_W25)
+                    current=uc.reg_read(arm.UC_ARM64_REG_W21)
+                    assert current==3 and 0<=candidate<3
+                    post416["source_original_next_matcher_boundary"]={
+                        "original_native_callsite_pc":"0x11db88",
+                        "original_native_matcher_callee_pc":"0x120600",
+                        "native_current_image_w21":current,
+                        "native_next_candidate_w25":candidate,
+                        "source_original_next_matcher_body_executed":False,
+                        "source_first_0_to_3_graph_w28":uc.reg_read(
+                            arm.UC_ARM64_REG_W28),
+                    }
+                    post416["source_original_endpoint"]=(
+                        "fourth_postgraph_next_matcher_callsite")
+                    fourth["source_original_endpoint"]=(
+                        "fourth_postgraph_next_matcher_callsite")
+                    fourth["source_original_stop_pc"]="0x11db88"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11de34:
+                    post416["source_original_constructor_boundary"]={
+                        "original_bl_callsite_pc":"0x11de34",
+                        "original_callee_pc":"0x316e24",
+                        "native_constructor_not_executed":True,
+                    }
+                    post416["source_original_endpoint"]=(
+                        "fourth_postgraph_constructor_callsite")
+                    fourth["source_original_endpoint"]=(
+                        "fourth_postgraph_constructor_callsite")
+                    fourth["source_original_stop_pc"]="0x11de34"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11e014:
+                    post416["source_original_native_exit_pc"]="0x11e014"
+                    post416["source_original_exit_branch_visited"]=True
+                # Do not intercept or re-enter earlier fourth hooks here.
+
             if pc==0x11d9cc:
                 fourth["source_original_fourth_feature_wrapper_returned"]=True
                 fourth["source_original_fourth_wrapper_return_w0"]=uc.reg_read(
@@ -971,10 +1063,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["source_original_graph_pair_created_for_fourth"]=True
                     fourth["original_native_fourth_robust"][
                         "original_native_graph_adjacency_not_run"]=False
-                    fourth["source_original_endpoint"]=(
-                        "fourth_original_first_reciprocal_graph_boundary")
-                    fourth["source_original_stop_pc"]="0x11dbb8"
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    if checkpoint416_fourth_postgraph:
+                        post416=fourth["original_native_fourth_postgraph"]
+                        post416["source_original_postgraph_active"]=True
+                        post416["source_original_postgraph_start_pc"]="0x11dbb8"
+                        post416["source_original_first_0_to_3_reciprocal_graph_verified"]=True
+                        # Execute original source graph-tree and branch.
+                    else:
+                        fourth["source_original_endpoint"]=(
+                            "fourth_original_first_reciprocal_graph_boundary")
+                        fourth["source_original_stop_pc"]="0x11dbb8"
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
             return
         # Checkpoint403 uses the SAME original native third-image execution
@@ -4452,6 +4551,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 checkpoint409_fourth_probe["source_original_fourth_chunks"]=chunk+1
                 break
         checkpoint409_fourth_probe["active"]=False
+        if checkpoint416_fourth_postgraph:
+            post416=checkpoint409_fourth_probe["original_native_fourth_postgraph"]
+            if (uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"] and
+                "source_original_endpoint" not in post416 and
+                post416.get("source_original_native_exit_pc")=="0x11e014"):
+                post416["source_original_endpoint"]=(
+                    "fourth_postgraph_native_return")
+                post416["source_native_original_return_verified"]=True
+                checkpoint409_fourth_probe["source_original_endpoint"]=(
+                    "fourth_postgraph_native_return")
+                checkpoint409_fourth_probe["source_original_stop_pc"]=hex(
+                    uc.reg_read(UC_ARM64_REG_PC))
+            post416["source_original_postgraph_active"]=False
         checkpoint409_fourth_probe["source_original_fourth_stop_pc"]=hex(
             uc.reg_read(UC_ARM64_REG_PC))
         assert not checkpoint409_fourth_probe.get("source_original_fourth_execution_error"),(
@@ -4469,7 +4581,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
             "fourth_matcher_qualified_pre_ransac",
             "fourth_native_pair_constructor_callsite",
             "fourth_original_robust_return",
-            "fourth_original_first_reciprocal_graph_boundary"),(
+            "fourth_original_first_reciprocal_graph_boundary",
+            "fourth_postgraph_next_matcher_callsite",
+            "fourth_postgraph_constructor_callsite",
+            "fourth_postgraph_native_return"),(
             "fourth source did not reach bounded frontier",
             checkpoint409_fourth_probe)
         if checkpoint409_fourth_probe["source_original_endpoint"]==(
@@ -4478,9 +4593,16 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "original_native_fourth_matcher_threshold_events"][-1][
                     "source_qualified_for_native_robust_estimator"]
         if checkpoint411_fourth_robust:
-            expected=("fourth_original_first_reciprocal_graph_boundary"
-                if checkpoint414_fourth_graph else "fourth_original_robust_return")
-            assert checkpoint409_fourth_probe["source_original_endpoint"]==expected, (
+            expected=((
+                "fourth_postgraph_next_matcher_callsite",
+                "fourth_postgraph_constructor_callsite",
+                "fourth_postgraph_native_return")
+                if checkpoint416_fourth_postgraph else
+                ("fourth_original_first_reciprocal_graph_boundary"
+                 if checkpoint414_fourth_graph else "fourth_original_robust_return"))
+            assert (checkpoint409_fourth_probe["source_original_endpoint"] in expected
+                    if isinstance(expected,tuple) else
+                    checkpoint409_fourth_probe["source_original_endpoint"]==expected), (
                 "fourth original native requested frontier not reached",
                 checkpoint409_fourth_probe["source_original_endpoint"],expected)
             robust=checkpoint409_fourth_probe["original_native_fourth_robust"]
@@ -4504,6 +4626,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
             assert g["source_original_reciprocal_graph_verified"]
             assert g["original_native_fourth_graph_boundary_pc"]=="0x11dbb8"
             assert checkpoint409_fourth_probe["source_fourth_original_graph_mutated_here"]
+        if checkpoint416_fourth_postgraph:
+            post416=checkpoint409_fourth_probe["original_native_fourth_postgraph"]
+            assert post416["source_original_postgraph_start_pc"]=="0x11dbb8"
+            assert post416["source_original_first_0_to_3_reciprocal_graph_verified"]
+            assert post416["source_original_postgraph_observed_pcs"]
+            assert post416["source_original_postgraph_observed_pcs"][0][
+                "source_pc"]=="0x11dbb8"
+            assert post416["source_original_endpoint"] in (
+                "fourth_postgraph_next_matcher_callsite",
+                "fourth_postgraph_constructor_callsite",
+                "fourth_postgraph_native_return")
+            assert post416["native_graph_memory_host_patched"]==False
+            assert post416["source_original_relative_pair_constructor_executed"]==False
+            assert post416["source_original_full_ceres_executed"]==False
         observed["checkpoint409_fourth_source_descriptor"]={
             k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
 
@@ -4577,6 +4713,9 @@ result={
     "checkpoint414_fourth_native_graph":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_graph",{}),
+    "checkpoint416_fourth_native_postgraph":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_postgraph",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -4626,6 +4765,12 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_POSTGRAPH416") == "1":
+    post=result["checkpoint416_fourth_native_postgraph"]
+    print("CHECKPOINT416_FOURTH_SOURCE_POSTGRAPH="+json.dumps({
+        k:v for k,v in post.items()
+        if k!="source_original_postgraph_observed_pcs"
+    },sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_GRAPH414") == "1":
     graph=result["checkpoint414_fourth_native_graph"]
     print("CHECKPOINT414_SOURCE_FOURTH_GRAPH="+json.dumps({
