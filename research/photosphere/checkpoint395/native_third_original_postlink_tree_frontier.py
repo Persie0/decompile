@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint436_graph = os.environ.get("PHOTOSPHERE_FOURTH_NATIVE_GRAPH436") == "1"
+    checkpoint437_postgraph = os.environ.get("PHOTOSPHERE_FOURTH_POSTGRAPH437") == "1"
+    checkpoint436_graph = (checkpoint437_postgraph or
+        os.environ.get("PHOTOSPHERE_FOURTH_NATIVE_GRAPH436") == "1")
     checkpoint434_constructor = (checkpoint436_graph or
         os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1")
     checkpoint432_status_writes = (checkpoint434_constructor or
@@ -5867,6 +5869,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "source_original_graph_aux_headers_after":graph_headers(),
                 "source_original_solver_not_entered_verified":True,
             })
+        if checkpoint437_postgraph:
+            # Continue on exactly the same original four-image native estimator.
+            # The new module is an opt-in fail-closed observer: no graph,
+            # source pair, model callback or imported libm code is host-patched.
+            from importlib.util import spec_from_file_location, module_from_spec
+            postgraph_path = ROOT / (
+                "research/photosphere/checkpoint437/"
+                "live_fourth_original_postgraph.py")
+            postgraph_spec = spec_from_file_location(
+                "checkpoint437_live_original_postgraph", postgraph_path)
+            postgraph_module = module_from_spec(postgraph_spec)
+            postgraph_spec.loader.exec_module(postgraph_module)
+            checkpoint409_fourth_probe["original_native_fourth_postgraph437"] = (
+                postgraph_module.inspect_original_postgraph(
+                    vm, estimator,
+                    checkpoint409_fourth_probe[
+                        "original_native_fourth_finalizer_graph436"]))
         observed["checkpoint409_fourth_source_descriptor"]={
             k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
 
@@ -5973,6 +5992,9 @@ result={
     "checkpoint436_fourth_original_finalizer_graph":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_finalizer_graph436",{}),
+    "checkpoint437_fourth_original_postgraph":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_postgraph437",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
