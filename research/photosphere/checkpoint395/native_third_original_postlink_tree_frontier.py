@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint424_third_robust = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1"
+    checkpoint425_third_graph = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1"
+    checkpoint424_third_robust = (checkpoint425_third_graph or
+        os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1")
     checkpoint423_third_descriptor = (checkpoint424_third_robust or
         os.environ.get("PHOTOSPHERE_FOURTH_THIRD_MATCH423") == "1")
     checkpoint421_postreject = (checkpoint423_third_descriptor or
@@ -521,6 +523,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_third_graph":{
+            "active":False,
+            "source_native_third_point_rows_28_hex":[],
+            "source_original_third_point_vector_progression":[],
+            "source_original_third_first_directed_link":False,
+            "source_original_third_second_directed_link":False,
+            "source_original_third_reciprocal_graph_verified":False,
+            "source_native_original_graph_host_patched":False,
+            "source_original_constructor_executed":False,
+            "source_original_ceres_executed":False,
+        },
         "original_native_fourth_third_robust":{
             "native_original_robust_calls":0,
             "native_original_trial_count":0,
@@ -724,7 +737,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "native_status_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
                         "native_tree_counter_f0":vm.u64(estimator+0xf0),
                     })
-                if pc==0x11db8c:
+                if pc==0x11db8c and not (
+                    checkpoint425_third_graph and fourth[
+                        "original_native_fourth_third_graph"]["active"]):
                     assert uc.reg_read(arm.UC_ARM64_REG_W25)==1
                     assert uc.reg_read(arm.UC_ARM64_REG_W0)==0,(
                         "original second highlevel must reject 1-to-3")
@@ -1230,9 +1245,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["original_native_fourth_postgraph"][
                         "source_original_endpoint"]="third_native_robust_return"
                     fourth["source_original_endpoint"]="third_native_robust_return"
-                    fourth["source_original_stop_pc"]="0x120918"
-                    # Stop BEFORE any third source point writer or graph link.
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    if checkpoint425_third_graph:
+                        assert robust["source_native_robust_return_w0"]==1
+                        assert robust["native_original_trial_count"]==550
+                        assert robust["native_original_svd_call_count"]>=551
+                        assert robust["source_native_refit_executed"]
+                        fourth["original_native_fourth_third_graph"][
+                            "active"]=True
+                        # Leave original native PC/W0 untouched. Continue
+                        # source C++ point rows and reciprocal graph appends.
+                    else:
+                        fourth["source_original_stop_pc"]="0x120918"
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
                 if checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"]:
@@ -1275,7 +1299,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["source_original_endpoint"]="fourth_original_robust_return"
                     uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                 return
-            if checkpoint414_fourth_graph:
+            if checkpoint414_fourth_graph and not (
+                checkpoint425_third_graph and fourth[
+                    "original_native_fourth_third_graph"]["active"]):
                 graph=fourth["original_native_fourth_graph"]
                 def owner_edges(owner):
                     assert owner and owner%8==0
