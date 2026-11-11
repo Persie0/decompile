@@ -732,6 +732,74 @@ def execute(name, fov, decoded_size, index, matcher_width):
             # graph mask, registers, C++ owner vectors, or branch targets.
             graph416=fourth["original_native_fourth_graph"]
             post416=fourth["original_native_fourth_postgraph"]
+            if checkpoint426_postgraph and fourth[
+                "original_native_fourth_postthird_graph"][
+                    "source_original_entered_postgraph"]:
+                post426=fourth["original_native_fourth_postthird_graph"]
+                graph3=fourth["original_native_fourth_third_graph"]
+                assert graph3["source_original_third_reciprocal_graph_verified"]
+                if pc in (0x11dbc0,0x11dc18,0x11dc6c,0x11dd64,
+                          0x11de1c,0x11de34,0x11db88,0x11e014):
+                    observed=post426["source_original_decision_pcs"]
+                    assert len(observed)<128,(
+                        "original fourth post-third graph observer bound",len(observed))
+                    observed.append({
+                        "source_pc":hex(pc),
+                        "source_current_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                        "source_candidate_w25":uc.reg_read(arm.UC_ARM64_REG_W25),
+                        "source_status_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
+                        "source_graph_tree_counter_f0":vm.u64(estimator+0xf0),
+                        "source_graph_tree_head_e0":hex(vm.u64(estimator+0xe0)),
+                        "source_graph_tree_root_e8":hex(vm.u64(estimator+0xe8)),
+                    })
+                if pc in (0x11de34,0x11db88,0x11e014):
+                    for side in ("a","b"):
+                        owner=int(graph3["source_original_third_link_owner_"+side],16)
+                        expected=graph3["source_original_third_owner_"+side+
+                            "_after_both"]["source_original_8_byte_elements_hex"]
+                        begin,end,cap=struct.unpack("<3Q",bytes(
+                            uc.mem_read(owner+0x10,24)))
+                        assert begin>0 and begin<=end<=cap and (end-begin)%8==0
+                        raw=bytes(uc.mem_read(begin,end-begin))
+                        actual=[raw[k:k+8].hex() for k in range(0,len(raw),8)]
+                        assert actual==expected,(
+                            "original fourth third accepted C++ graph not retained",
+                            side,actual,expected)
+                    assert graph416["source_original_reciprocal_graph_verified"]
+                    post426["source_native_first_and_third_pairs_verified"]=True
+                    post426["source_native_first_pair_0_to_3_retained"]=True
+                    post426["source_native_third_pair_2_to_3_retained"]=True
+                if pc==0x11de34:
+                    post426.update({
+                        "source_original_endpoint":"postthird_constructor_callsite",
+                        "source_original_relative_constructor_callsite_pc":"0x11de34",
+                        "source_original_relative_constructor_callee_pc":"0x316e24",
+                        "source_original_constructor_x0_x7":[hex(uc.reg_read(
+                            getattr(arm,f"UC_ARM64_REG_X{i}"))) for i in range(8)],
+                    })
+                    for target in (fourth,post416,
+                                   fourth["original_native_fourth_postreject"]):
+                        target["source_original_endpoint"]=post426[
+                            "source_original_endpoint"]
+                    fourth["source_original_stop_pc"]="0x11de34"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11db88:
+                    post426.update({
+                        "source_original_endpoint":"postthird_next_matcher_callsite",
+                        "source_original_unexpected_next_candidate_w25":
+                            uc.reg_read(arm.UC_ARM64_REG_W25),
+                        "source_original_matcher_not_entered":True,
+                    })
+                    for target in (fourth,post416,
+                                   fourth["original_native_fourth_postreject"]):
+                        target["source_original_endpoint"]=post426[
+                            "source_original_endpoint"]
+                    fourth["source_original_stop_pc"]="0x11db88"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11e014:
+                    post426["source_native_original_exit_pc"]="0x11e014"
             if checkpoint421_postreject and fourth[
                 "original_native_fourth_postreject"]["source_second_original_robust_rejected"]:
                 post421=fourth["original_native_fourth_postreject"]
@@ -1441,12 +1509,21 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["source_original_endpoint"]=(
                         "third_original_reciprocal_graph_boundary")
                     fourth["source_original_stop_pc"]="0x11dbb8"
-                    # Stop before postlink or later native constructor.
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
-                    return
+                    if checkpoint426_postgraph:
+                        post426=fourth["original_native_fourth_postthird_graph"]
+                        assert graph3["source_original_third_reciprocal_graph_verified"]
+                        post426["source_original_entered_postgraph"]=True
+                        graph3["active"]=False
+                        # Allow the original ARM64 instruction stream to
+                        # continue after 0x11dbb8 with graph data untouched.
+                    else:
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                        return
             if checkpoint414_fourth_graph and not (
-                checkpoint425_third_graph and fourth[
-                    "original_native_fourth_third_graph"]["active"]):
+                checkpoint425_third_graph and (
+                    fourth["original_native_fourth_third_graph"]["active"]
+                    or fourth["original_native_fourth_third_graph"][
+                        "source_original_third_reciprocal_graph_verified"])):
                 graph=fourth["original_native_fourth_graph"]
                 def owner_edges(owner):
                     assert owner and owner%8==0
