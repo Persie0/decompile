@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint437_postgraph = os.environ.get("PHOTOSPHERE_FOURTH_POSTGRAPH437") == "1"
+    checkpoint439_postgraph_libm = os.environ.get("PHOTOSPHERE_FOURTH_LIBM439") == "1"
+    checkpoint437_postgraph = (checkpoint439_postgraph_libm or
+        os.environ.get("PHOTOSPHERE_FOURTH_POSTGRAPH437") == "1")
     checkpoint436_graph = (checkpoint437_postgraph or
         os.environ.get("PHOTOSPHERE_FOURTH_NATIVE_GRAPH436") == "1")
     checkpoint434_constructor = (checkpoint436_graph or
@@ -5885,7 +5887,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 postgraph_module.inspect_original_postgraph(
                     vm, estimator,
                     checkpoint409_fourth_probe[
-                        "original_native_fourth_finalizer_graph436"]))
+                        "original_native_fourth_finalizer_graph436"],
+                    host_math_439=checkpoint439_postgraph_libm))
         observed["checkpoint409_fourth_source_descriptor"]={
             k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
 
