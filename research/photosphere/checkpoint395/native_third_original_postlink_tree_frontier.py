@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint421_postreject = os.environ.get("PHOTOSPHERE_FOURTH_POSTREJECT421") == "1"
+    checkpoint423_third_descriptor = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_MATCH423") == "1"
+    checkpoint421_postreject = (checkpoint423_third_descriptor or
+        os.environ.get("PHOTOSPHERE_FOURTH_POSTREJECT421") == "1")
     checkpoint419_second_robust = (checkpoint421_postreject or
         os.environ.get("PHOTOSPHERE_FOURTH_SECOND_ROBUST419") == "1")
     checkpoint418_second_descriptor = (checkpoint419_second_robust or
@@ -517,6 +519,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_third_descriptor":{
+            "native_selected_candidate_image":None,
+            "source_original_third_matcher_entered":False,
+            "source_original_third_matcher_threshold_reached":False,
+            "source_original_third_robust_executed":False,
+            "source_original_third_graph_appended":False,
+            "source_original_constructor_executed":False,
+            "native_source_graph_host_patched":False,
+        },
         "original_native_fourth_postreject":{
             "source_second_original_robust_rejected":False,
             "source_second_original_highlevel_return_seen":False,
