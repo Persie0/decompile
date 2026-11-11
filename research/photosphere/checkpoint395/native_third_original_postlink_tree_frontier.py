@@ -810,6 +810,116 @@ def execute(name, fov, decoded_size, index, matcher_width):
         if checkpoint409_fourth_probe["active"]:
             import unicorn.arm64_const as arm
             fourth=checkpoint409_fourth_probe
+            if checkpoint434_constructor and pc in (
+                    0x120998,0x12099c,0x1209a4,0x1209a8,0x120eb8,0x120edc):
+                proof=fourth["original_native_fourth_pair_constructor_provenance"]
+                entries=proof["source_original_temporary_pair_construction_events"]
+                calls=fourth["original_native_descriptor_calls"]
+                assert calls,("original native temporary-pair probe without matcher")
+                candidate=calls[-1]["native_candidate_index_w25"]
+                if pc==0x120998:
+                    assert len(entries)<3,("more than three original fourth pair constructors")
+                    sp=uc.reg_read(UC_ARM64_REG_SP)
+                    temp=sp+0xe0
+                    vector=uc.reg_read(arm.UC_ARM64_REG_X23)
+                    assert vector==int(calls[-1][
+                        "source_64bit_native_args_x0_x7"][7],16),(
+                        "original X7 to X23 pair vector ABI",candidate,hex(vector))
+                    begin,end,cap=struct.unpack("<3Q",bytes(
+                        uc.mem_read(vector,24)))
+                    assert (begin==end==cap==0) or (
+                        begin and begin<=end<=cap and
+                        (end-begin)%128==0 and end-begin<=128*4)
+                    entries.append({
+                        "source_candidate_index":candidate,
+                        "source_current_index":uc.reg_read(arm.UC_ARM64_REG_W27),
+                        "source_original_robust_w24":uc.reg_read(
+                            arm.UC_ARM64_REG_W24),
+                        "source_native_constructor_call_pc":"0x120998",
+                        "source_original_constructor_callee_pc":"0x316d94",
+                        "source_original_vector_x23":hex(vector),
+                        "original_temporary_record_ptr":hex(temp),
+                        "original_temporary_status_ptr":hex(temp+0x40),
+                        "source_original_temp_status_before_ctor":struct.unpack(
+                            "<I",bytes(uc.mem_read(temp+0x40,4)))[0],
+                        "source_original_vector_before":[
+                            hex(begin),hex(end),hex(cap)],
+                        "source_original_vector_count_before":
+                            (end-begin)//128 if begin else 0,
+                        "_source_constructor_call_active":True,
+                    })
+                    if temp+0x40 not in source_ctor_status_watch_addresses:
+                        uc.hook_add(UC_HOOK_MEM_WRITE,
+                            observe_source_native_constructor_status_write,
+                            begin=temp+0x40,end=temp+0x43)
+                        source_ctor_status_watch_addresses.add(temp+0x40)
+                else:
+                    assert entries and entries[-1][
+                        "source_candidate_index"]==candidate,(
+                        "native fourth pair constructor candidate changed",
+                        candidate,entries[-1])
+                    row=entries[-1]
+                    temp=int(row["original_temporary_record_ptr"],16)
+                    vector=int(row["source_original_vector_x23"],16)
+                    if pc==0x12099c:
+                        row["_source_constructor_call_active"]=False
+                        row["source_native_temp_status_after_constructor_u32"]=(
+                            struct.unpack("<I",bytes(
+                                uc.mem_read(temp+0x40,4)))[0])
+                        row["source_native_temp_endpoints_after_constructor_i32"]=list(
+                            struct.unpack("<2i",bytes(uc.mem_read(temp+0x44,8))))
+                        row["source_original_temp_constructor_return_pc"]="0x12099c"
+                    elif pc==0x1209a4:
+                        assert not row["_source_constructor_call_active"]
+                        assert uc.reg_read(arm.UC_ARM64_REG_X0)==vector
+                        assert uc.reg_read(arm.UC_ARM64_REG_X1)==temp
+                        row["source_original_vector_append_call_pc"]="0x1209a4"
+                        row["source_original_append_callee_pc"]="0x3171cc"
+                    elif pc==0x1209a8:
+                        assert row.get("source_original_vector_append_call_pc")
+                        begin,end,cap=struct.unpack("<3Q",bytes(
+                            uc.mem_read(vector,24)))
+                        assert begin and begin+128<=end<=cap
+                        assert (end-begin)%128==0 and (cap-begin)%128==0
+                        count=(end-begin)//128
+                        assert count==row["source_original_vector_count_before"]+1
+                        new_owner=end-128
+                        native_status=struct.unpack("<I",bytes(
+                            uc.mem_read(new_owner+0x40,4)))[0]
+                        pair_indices=list(struct.unpack("<2i",bytes(
+                            uc.mem_read(new_owner+0x44,8))))
+                        assert pair_indices==[candidate,3],(
+                            "original native output pair indices",candidate,
+                            pair_indices)
+                        assert native_status==row[
+                            "source_native_temp_status_after_constructor_u32"],(
+                            "source constructor status not retained in copied record",
+                            candidate,native_status,row)
+                        row.update({
+                            "source_original_vector_append_return_pc":"0x1209a8",
+                            "source_original_vector_after":[
+                                hex(begin),hex(end),hex(cap)],
+                            "source_original_vector_count_after":count,
+                            "source_original_appended_pair_owner":hex(new_owner),
+                            "source_original_appended_pair_status_u32":native_status,
+                            "source_original_appended_pair_indices_i32":pair_indices,
+                            "source_original_temp_status_copied_exactly":True,
+                        })
+                    elif pc==0x120eb8:
+                        if candidate in (0,2):
+                            begin,end,cap=struct.unpack("<3Q",bytes(
+                                uc.mem_read(uc.reg_read(arm.UC_ARM64_REG_X23),24)))
+                            assert end-128==int(row[
+                                "source_original_appended_pair_owner"],16)
+                            row["source_native_last_pair_end_minus_128_verified"]=True
+                    elif pc==0x120edc:
+                        if candidate in (0,2):
+                            assert uc.reg_read(arm.UC_ARM64_REG_X0)==int(row[
+                                "source_original_appended_pair_owner"],16)
+                            row["source_original_point_append_owner_same_as_ctor"]=True
+                            row["source_original_point_append_call_count"]=(
+                                row.get("source_original_point_append_call_count",0)+1)
+                            assert row["source_original_point_append_call_count"]<=35
             # Checkpoint416 starts ONLY after the first original
             # native 0↔3 reciprocal adjacency links are complete.
             # Trace actual source ARM64 decisions without changing the
