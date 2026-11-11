@@ -190,8 +190,17 @@ def capture_original_caller_output(vm, output_address, expected_converter_featur
             "temporary_latitude_keys_vector":vector(processor+0x158,64*50000)}
 
 def execute(name, fov, decoded_size, index, matcher_width):
-    # Keep checkpoint395's bounded callsite behavior as the default.
-    extend_second_postlink = os.environ.get("PHOTOSPHERE_EXTEND_SECOND_POSTLINK") == "1"
+    # Original GCam synthetic fixture variant: ONLY source input pixel bytes
+    # differ, with untouched original native graph/feature/matcher/solver.
+    # Default (0) preserves exact prior checkpoint395-406 behavior.
+    checkpoint407_third_shift = int(os.environ.get("PHOTOSPHERE_THIRD_SHIFT407", "0"))
+    assert checkpoint407_third_shift in (0,2),(
+        "unsupported source-original fixture pixel shift",
+        checkpoint407_third_shift)
+    checkpoint407_alternate_mode = checkpoint407_third_shift == 2
+    # Shift407 implies the same original full second postlink execution.
+    extend_second_postlink = (checkpoint407_alternate_mode or
+        os.environ.get("PHOTOSPHERE_EXTEND_SECOND_POSTLINK") == "1")
     extend_second_graph = (extend_second_postlink or
         os.environ.get("PHOTOSPHERE_EXTEND_SECOND_GRAPH") == "1")
     extend_second_robust = (extend_second_graph or
@@ -899,8 +908,12 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 import unicorn.arm64_const as arm
                 samples=second["source_native_rand_draws"]
                 assert len(samples)<1100,("second original RANSAC sampler overflow",len(samples))
-                value=(0,24)[len(samples)%2]
+                max_index=(min(24,second["native_match_count"]-1)
+                    if checkpoint407_alternate_mode else 24)
+                assert second["native_match_count"]>=7
+                value=(0,max_index)[len(samples)%2]
                 samples.append(value)
+                second["test_controlled_sampler_pair_indices"]=[0,max_index]
                 # This is a test-controlled imported Bionic rand() ABI,
                 # not a substitute for native 0x30f860 sampler or solver.
                 uc.reg_write(arm.UC_ARM64_REG_W0,value)
@@ -911,7 +924,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 if "native_original_first_pair_indices" not in second:
                     pair=[uc.reg_read(arm.UC_ARM64_REG_W23),
                           uc.reg_read(arm.UC_ARM64_REG_W8)]
-                    assert pair==[0,24],("second original sample source indices",pair)
+                    expected=second.get("test_controlled_sampler_pair_indices",[0,24])
+                    assert pair==expected,("second original source sampler",pair,expected,
+                        second.get("native_match_count"))
                     second["native_original_first_pair_indices"]=pair
                     second["source_first_pair_gate_pc"]="0x30fde8"
                 return
@@ -995,8 +1010,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
             samples=checkpoint383_third_original_sampler.setdefault(
                 "original_test_rand_draws",[])
             assert len(samples)<1100,("third native sampler over 550 pairs",len(samples))
-            value=(0,24)[len(samples)%2]
+            native_count=third_probe.get(
+                "original_third_descriptor_matcher_result",{}).get(
+                    "native_original_raw_row_count")
+            assert native_count is not None and native_count>=7, (
+                "third original descriptor count unavailable for native RANSAC",native_count)
+            max_index=(min(24,native_count-1)
+                if checkpoint407_alternate_mode else 24)
+            value=(0,max_index)[len(samples)%2]
             samples.append(value)
+            checkpoint383_third_original_sampler[
+                "source_test_controlled_first_sample_pair"]=[0,max_index]
+            checkpoint383_third_original_sampler[
+                "source_native_descriptor_match_count"]=native_count
             uc.reg_write(arm.UC_ARM64_REG_W0,value)
             uc.reg_write(UC_ARM64_REG_PC,uc.reg_read(arm.UC_ARM64_REG_X30))
             return
@@ -1005,8 +1031,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
             samples=checkpoint383_third_original_sampler.get(
                 "original_test_rand_draws",[])
             assert len(samples)<=1100 and len(samples)%2==0
-            assert uc.reg_read(arm.UC_ARM64_REG_W23)==0
-            assert uc.reg_read(arm.UC_ARM64_REG_W8)==24
+            selected=[uc.reg_read(arm.UC_ARM64_REG_W23),
+                      uc.reg_read(arm.UC_ARM64_REG_W8)]
+            expected=checkpoint383_third_original_sampler.get(
+                "source_test_controlled_first_sample_pair",[0,24])
+            assert selected==expected, (
+                "native first estimator sampled invalid pair",
+                selected,expected,
+                checkpoint383_third_original_sampler.get(
+                    "source_native_descriptor_match_count"))
             checkpoint388_third_native_full["original_native_sampler_pairs"]=len(samples)//2
             if len(samples)==2:
                 checkpoint383_third_original_sampler.update({
@@ -1045,7 +1078,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 # Other 549 source-original candidate SVDs run untouched.
                 return
             assert checkpoint383_third_original_sampler.get(
-                "original_test_rand_draws")==[0,24]
+                "original_test_rand_draws")==checkpoint383_third_original_sampler.get(
+                    "source_test_controlled_first_sample_pair",[0,24])
             assert "_native_svd_return_pc" not in checkpoint385_third_original_svd
             ptrs={f"x{i}":uc.reg_read(getattr(arm,f"UC_ARM64_REG_X{i}"))
                   for i in range(3)}
@@ -3779,7 +3813,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
     # estimator and BOTH source-populated rosette providers. The new input
     # has a third independent buffer but repeats the shifted synthetic
     # image pixels. This is not a third unique real camera capture.
-    third_src=bytes(vm.uc.mem_read(second_pixel_buffer,len(second_pixels)))
+    if checkpoint407_alternate_mode:
+        # Source-owned byte-backed independent THIRD synthetic image.
+        # Same native 128x96 image descriptor, no native memory/branch
+        # modification: pixels generated by the established pixel_at
+        # function with x+2 instead of prior x+1.
+        third_pixels=bytearray([0xee]*(stride*h))
+        for py in range(h):
+            for px in range(w):
+                third_pixels[py*stride+px]=pixel_at(px+2,py)
+        third_src=bytes(third_pixels)
+        assert third_src!=bytes(second_pixels)
+        assert third_src!=bytes(pixels)
+    else:
+        third_src=bytes(vm.uc.mem_read(second_pixel_buffer,len(second_pixels)))
     third_pixel_buffer=vm.alloc(len(third_src))
     vm.uc.mem_write(third_pixel_buffer,third_src)
     third_desc=vm.alloc(0x50)
@@ -3795,7 +3842,22 @@ def execute(name, fov, decoded_size, index, matcher_width):
         first_count["value"],second_count["value"]]
     third_probe["original_distinct_third_image_buffer"]=third_pixel_buffer not in (
         image_buffer,second_pixel_buffer)
-    third_probe["third_pixel_buffer_source"]="copy of shifted second-frame synthetic bytes"
+    third_probe["third_pixel_buffer_source"]=(
+        "original pixel_at(x+2,y), independent native decoded third image"
+        if checkpoint407_alternate_mode else
+        "copy of shifted second-frame synthetic bytes")
+    third_probe["source_independent_alternate_third_pixel_content"]=(
+        checkpoint407_alternate_mode)
+    third_probe["source_third_pixel_sha256"]=__import__("hashlib").sha256(
+        third_src).hexdigest()
+    third_probe["source_second_pixel_sha256"]=__import__("hashlib").sha256(
+        bytes(second_pixels)).hexdigest()
+    third_probe["source_first_pixel_sha256"]=__import__("hashlib").sha256(
+        bytes(pixels)).hexdigest()
+    third_probe["source_native_second_pixel_x_offset"]=1
+    third_probe["source_native_third_pixel_x_offset"]=(
+        2 if checkpoint407_alternate_mode else 1)
+    third_probe["source_actual_original_addimage_no_native_branch_patch"]=True
     third_probe["active"]=True
     uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
     uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
@@ -3987,6 +4049,46 @@ result={
         case.get("checkpoint401_second_source_graph",{}),
     "checkpoint403_second_postlink":
         case.get("checkpoint403_second_postlink",{}),
+    "checkpoint407_alternate_original_pixels":{
+        "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
+        "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
+        "source_original_third_pixel_sha256":case.get(
+            "native_third_actual_addimage_bounded",{}).get("source_third_pixel_sha256"),
+        "source_original_second_pixel_sha256":case.get(
+            "native_third_actual_addimage_bounded",{}).get("source_second_pixel_sha256"),
+        "source_original_first_pixel_sha256":case.get(
+            "native_third_actual_addimage_bounded",{}).get("source_first_pixel_sha256"),
+        "native_original_0_to_2_raw_matches":case.get(
+            "native_third_actual_addimage_bounded",{}).get(
+                "original_third_descriptor_matcher_result",{}).get(
+                    "native_original_raw_row_count"),
+        "native_original_1_to_2_raw_matches":case.get(
+            "checkpoint395_third_postlink",{}).get(
+                "source_original_second_matcher_descriptor",{}).get(
+                    "source_native_raw_match_count"),
+        "source_native_0_to_2_inlier_rows":case.get(
+            "checkpoint391_third_matcher_owned",{}).get("source_native_row_count"),
+        "source_native_1_to_2_inlier_rows":case.get(
+            "checkpoint401_second_source_graph",{}).get("native_second_point_row_count"),
+        "source_original_third_native_execution_error":case.get(
+            "native_third_actual_addimage_bounded",{}).get("original_third_execution_error"),
+        "source_original_third_postlink_endpoint":case.get(
+            "checkpoint395_third_postlink",{}).get("original_source_endpoint"),
+        "source_original_native_guard_x8":case.get(
+            "checkpoint403_second_postlink",{}).get("source_original_postlink_guard_x8"),
+        "source_original_native_guard_x9":case.get(
+            "checkpoint403_second_postlink",{}).get("source_original_postlink_guard_x9"),
+        "source_original_native_exit_pc":case.get(
+            "checkpoint403_second_postlink",{}).get("source_original_native_exit_branch_pc"),
+        "source_native_graph_pair_0_to_2_executed":case.get(
+            "checkpoint393_third_source_graph",{}).get(
+                "original_source_graph_link_delta_verified",False),
+        "source_native_graph_pair_1_to_2_executed":case.get(
+            "checkpoint401_second_source_graph",{}).get(
+                "source_second_reciprocal_delta_verified",False),
+        "original_bionic_rand_reproduced":False,
+        "native_graph_memory_and_branch_patched":False,
+    },
     "checkpoint385_huber_evaluate":
         case.get("checkpoint385_huber_evaluate",{}),
     "source_original_second_matcher_weight_pc_events":
@@ -3996,6 +4098,9 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407") == "2":
+    print("CHECKPOINT407_ALTERNATE_THIRD_SOURCE="+json.dumps(
+        result["checkpoint407_alternate_original_pixels"],sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_EXTEND_SECOND_MATCHER") == "1":
     print("CHECKPOINT397_SECOND_NATIVE_DESCRIPTOR_BOUNDARY="+json.dumps(
         result["checkpoint397_second_matcher_descriptor"],sort_keys=True,separators=(",",":")))
