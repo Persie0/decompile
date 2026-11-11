@@ -745,12 +745,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "source_next_candidate_w25":idx,
                         "source_current_image_w21":current,
                     })
-                    fourth["source_original_endpoint"]=post421["source_original_endpoint"]
-                    fourth["original_native_fourth_postgraph"][
-                        "source_original_endpoint"]=post421["source_original_endpoint"]
-                    fourth["source_original_stop_pc"]="0x11db88"
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
-                    return
+                    if checkpoint423_third_descriptor:
+                        assert idx==2,(
+                            "source original fourth next candidate not 2",idx)
+                        fourth["original_native_fourth_third_descriptor"][
+                            "native_selected_candidate_image"]=idx
+                        # Continue real source matcher at original 0x120600.
+                    else:
+                        fourth["source_original_endpoint"]=post421["source_original_endpoint"]
+                        fourth["original_native_fourth_postgraph"][
+                            "source_original_endpoint"]=post421["source_original_endpoint"]
+                        fourth["source_original_stop_pc"]="0x11db88"
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                        return
                 if pc==0x11de34:
                     assert post421["source_second_original_highlevel_return_seen"]
                     post421["source_original_endpoint"]="postreject_constructor_callsite"
@@ -814,11 +821,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "source_first_0_to_3_graph_w28":uc.reg_read(
                             arm.UC_ARM64_REG_W28),
                     }
-                    if checkpoint418_second_descriptor:
-                        # The original PC is left untouched: enter the
-                        # original 0x120600 matcher instead of stopping at BL.
+                    if (checkpoint423_third_descriptor and
+                        fourth["original_native_fourth_third_descriptor"][
+                            "native_selected_candidate_image"]==2):
+                        assert candidate==2
+                    elif checkpoint418_second_descriptor:
+                        # Existing second fourth candidate [1,3] mode.
                         assert candidate==1,(
-                            "original source selected unexpected next fourth candidate",candidate)
+                            "original source selected unexpected second fourth candidate",candidate)
                         fourth["original_native_fourth_second_descriptor"][
                             "original_source_selected_second_candidate"]=candidate
                     else:
