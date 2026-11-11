@@ -197,6 +197,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
     assert checkpoint407_third_shift in (0,2),(
         "unsupported source-original fixture pixel shift",
         checkpoint407_third_shift)
+    checkpoint409_fourth_mode = os.environ.get("PHOTOSPHERE_FOURTH409") == "1"
+    if checkpoint409_fourth_mode:
+        assert checkpoint407_third_shift == 2, (
+            "fourth native x+3 requires original x+0/x+1/x+2 sources",
+            checkpoint407_third_shift)
     checkpoint407_alternate_mode = checkpoint407_third_shift == 2
     # Shift407 implies the same original full second postlink execution.
     extend_second_postlink = (checkpoint407_alternate_mode or
@@ -491,6 +496,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
     controlled_rand_draws=[0,24]*550
     controlled_rand_calls=[]
     second_addimage={"active":False,"reached_second_wrapper_return":False}
+    checkpoint409_fourth_probe={
+        "active":False,
+        "source_original_addimage_entry":"0x11d570",
+        "original_fourth_native_image_index":3,
+        "source_original_no_feature_matcher_or_graph_patches":True,
+        "source_original_imported_bionic_rand_not_called_for_fourth":True,
+        "original_native_descriptor_calls":[],
+        "original_native_highlevel_return_observations":[],
+        "original_native_fourth_matcher_threshold_events":[],
+        "source_original_graph_pair_created_for_fourth":False,
+        "source_original_relative_pair_constructor_executed":False,
+        "source_original_full_solver_ceres_executed":False,
+    }
     third_probe={"active":False,"original_third_wrapper_return_seen":False,
         "original_third_matcher_entry_reached":False,"original_third_gate_entries":[],
         "original_third_gate_results":[],"original_third_registration_pcs":[]}
@@ -586,6 +604,113 @@ def execute(name, fov, decoded_size, index, matcher_width):
     native_first_output={"ptr":None}
 
     def native_hook(uc, pc, size, _):
+        # Checkpoint409 is a FOURTH real original AddImage, with a new
+        # x+3 image buffer and the source-created three-image graph.
+        # This observer is deliberately entirely separate from all earlier
+        # first/second/third hook receipts and stops BEFORE original RANSAC
+        # (not by emulating, patching, or skipping any native algorithm).
+        if checkpoint409_fourth_probe["active"]:
+            import unicorn.arm64_const as arm
+            fourth=checkpoint409_fourth_probe
+            if pc==0x11d9cc:
+                fourth["source_original_fourth_feature_wrapper_returned"]=True
+                fourth["source_original_fourth_wrapper_return_w0"]=uc.reg_read(
+                    arm.UC_ARM64_REG_W0)
+            if pc==0x11db88:
+                candidate=uc.reg_read(arm.UC_ARM64_REG_W25)
+                current=uc.reg_read(arm.UC_ARM64_REG_W21)
+                assert current==3 and 0<=candidate<3,(
+                    "fourth original source image/candidate indices",current,candidate)
+                fourth["original_native_descriptor_calls"].append({
+                    "source_callsite_pc":"0x11db88",
+                    "original_highlevel_matcher_pc":"0x120600",
+                    "native_candidate_index_w25":candidate,
+                    "native_current_image_index_w21":current,
+                    "source_64bit_native_args_x0_x7":[hex(uc.reg_read(
+                        getattr(arm,f"UC_ARM64_REG_X{i}"))) for i in range(8)],
+                    "source_lowlevel_descriptor_rows_not_yet_observed":True,
+                })
+                assert len(fourth["original_native_descriptor_calls"])<=3
+            if pc==0x120600:
+                assert uc.reg_read(arm.UC_ARM64_REG_X30)==0x11db8c
+                assert fourth["original_native_descriptor_calls"]
+                item=fourth["original_native_descriptor_calls"][-1]
+                assert not item.get("source_original_highlevel_entry_reached")
+                item["source_original_highlevel_entry_reached"]=True
+                item["source_original_highlevel_entry_pc"]="0x120600"
+            if pc==0x1206e4:
+                items=fourth["original_native_descriptor_calls"]
+                assert items
+                item=items[-1]
+                assert item.get("source_original_highlevel_entry_reached")
+                assert "native_original_source_match_count" not in item
+                sp=uc.reg_read(UC_ARM64_REG_SP)
+                b,e,c=struct.unpack("<3Q",bytes(uc.mem_read(sp+0x1d8,24)))
+                assert (b==e==c==0) or (
+                    b>0 and b<=e<=c and e-b<=65536 and (e-b)%20==0),(
+                    "fourth original descriptor-owned match vector",b,e,c)
+                raw=bytes(uc.mem_read(b,e-b)) if e>b else b""
+                item.update({
+                    "native_original_source_match_count":len(raw)//20,
+                    "source_original_match_vector_20byte_hex":raw.hex(),
+                    "source_native_vector_capacity_bytes":c-b if b else 0,
+                    "original_lowlevel_matcher_callee_pc":"0x1263f0",
+                    "source_original_lowlevel_matcher_return_pc":"0x1206e4",
+                    "native_source_matches_not_test_injected":True,
+                    "native_source_matcher_status_w0":uc.reg_read(arm.UC_ARM64_REG_W0),
+                })
+            if pc in (0x12070c,0x1208a0):
+                item=checkpoint409_fourth_probe["original_native_descriptor_calls"][-1]
+                matches=item.get("native_original_source_match_count")
+                assert matches is not None
+                qualified=(pc==0x1208a0)
+                assert (matches>=7)==qualified,(
+                    "source native fourth >=7 threshold",matches,hex(pc))
+                stage={
+                    "source_pc":hex(pc),
+                    "native_candidate_index_w25":item["native_candidate_index_w25"],
+                    "native_current_image_index_w21":3,
+                    "original_source_native_match_count":matches,
+                    "source_qualified_for_native_robust_estimator":qualified,
+                    "native_source_robust_not_started":True,
+                }
+                fourth["original_native_fourth_matcher_threshold_events"].append(stage)
+                if qualified:
+                    # Source original descriptor and threshold executed.
+                    # Stop before the original fourth ray preprocessor,
+                    # RANSAC, point writer or graph mutation.
+                    fourth["source_original_stop_pc"]=hex(pc)
+                    fourth["source_original_endpoint"]="fourth_matcher_qualified_pre_ransac"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+            if pc==0x11db8c:
+                if fourth["original_native_descriptor_calls"]:
+                    fourth["original_native_highlevel_return_observations"].append({
+                        "source_original_return_pc":"0x11db8c",
+                        "native_return_w0":uc.reg_read(arm.UC_ARM64_REG_W0),
+                        "source_original_last_candidate_index_w25":uc.reg_read(
+                            arm.UC_ARM64_REG_W25),
+                    })
+            if pc==0x11de34:
+                fourth["source_original_endpoint"]="fourth_native_pair_constructor_callsite"
+                fourth["source_original_stop_pc"]="0x11de34"
+                fourth["source_original_pair_constructor_would_execute"]=True
+                uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                return
+            if pc==0x11dd64:
+                fourth["source_original_original_bitset_guard"]={
+                    "source_pc":"0x11dd64",
+                    "native_x8":hex(uc.reg_read(arm.UC_ARM64_REG_X8)),
+                    "native_x9":hex(uc.reg_read(arm.UC_ARM64_REG_X9)),
+                    "native_source_candidate_w26":uc.reg_read(arm.UC_ARM64_REG_W26),
+                }
+            if pc==0x11e014:
+                fourth["source_original_natural_exit_pc"]="0x11e014"
+            if pc==0x30f860:
+                # The original threshold must have been observed first.
+                # If source changes the branch unexpectedly, fail closed.
+                assert False,"unbounded fourth native RANSAC unexpectedly entered"
+            return
         # Checkpoint403 uses the SAME original native third-image execution
         # after BOTH original second 1-to-2 adjacency appends. Original
         # second and first pair receipts are never re-used as tree evidence.
@@ -3987,6 +4112,107 @@ def execute(name, fov, decoded_size, index, matcher_width):
     observed["original_second_matcher_point_row_calls"]=original_second_point_row_calls
     observed["original_second_matcher_weight_pcs"]=original_second_weight_pcs
 
+    if checkpoint409_fourth_mode:
+        assert third_probe["reached_full_original_third_addimage"]
+        assert checkpoint393_third_source_graph["original_source_graph_link_delta_verified"]
+        assert checkpoint401_second_source_graph["source_second_reciprocal_delta_verified"]
+        assert checkpoint403_second_postlink["source_original_natural_return_verified"]
+        assert third_probe["source_independent_alternate_third_pixel_content"]
+        assert not checkpoint409_fourth_probe["active"]
+
+        # Native-owned source record vector has three entries already.
+        owner_begin,owner_end,owner_cap=struct.unpack(
+            "<3Q",bytes(uc.mem_read(estimator+0x98,24)))
+        assert owner_begin and owner_end==owner_begin+3*8 and owner_cap>=owner_end,(
+            "fourth source native pre-image owner count",
+            owner_begin,owner_end,owner_cap)
+        existing_owners=[vm.u64(owner_begin+i*8) for i in range(3)]
+        assert len(set(existing_owners))==3 and all(existing_owners)
+        assert first_count["value"]==second_count["value"]==3,(
+            "fourth native prior provider state",
+            first_count["value"],second_count["value"])
+        fourth_pixels=bytearray([0xee]*(stride*h))
+        for py in range(h):
+            for px in range(w):
+                fourth_pixels[py*stride+px]=pixel_at(px+3,py)
+        fourth_src=bytes(fourth_pixels)
+        known_pixel_hashes=[
+            third_probe["source_first_pixel_sha256"],
+            third_probe["source_second_pixel_sha256"],
+            third_probe["source_third_pixel_sha256"]]
+        import hashlib
+        fourth_sha=hashlib.sha256(fourth_src).hexdigest()
+        assert len(set(known_pixel_hashes+[fourth_sha]))==4
+        fourth_pixel_buffer=vm.alloc(len(fourth_src))
+        vm.uc.mem_write(fourth_pixel_buffer,fourth_src)
+        fourth_desc=vm.alloc(0x50)
+        vm.uc.mem_write(fourth_desc,vm.ns["desc"](
+            fourth_pixel_buffer,w,h,stride,1))
+        vm.uc.mem_write(fourth_desc+0x10,struct.pack("<I",1))
+        vm.uc.mem_write(fourth_desc+0x18,struct.pack("<I",8))
+        fourth_image=vm.alloc(0x30)
+        vm.uc.mem_write(fourth_image+8,struct.pack("<Q",fourth_desc))
+        checkpoint409_fourth_probe.update({
+            "original_distinct_pixel_offsets":[0,1,2,3],
+            "original_all_four_source_pixel_sha256":known_pixel_hashes+[fourth_sha],
+            "original_native_fourth_input_desc_ptr":hex(fourth_desc),
+            "source_original_fourth_image_buffer_is_new":fourth_pixel_buffer not in (
+                image_buffer,second_pixel_buffer,third_pixel_buffer),
+            "source_original_pre_fourth_feature_owner_count":3,
+            "source_original_pre_fourth_native_owner_pointers":[
+                hex(x) for x in existing_owners],
+            "source_original_pre_fourth_provider_counts":[
+                first_count["value"],second_count["value"]],
+            "source_original_original_pre_fourth_bitset_state_not_modified":True,
+            "active":True,
+        })
+        uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
+        uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
+        for reg,arg in zip((UC_ARM64_REG_X0,UC_ARM64_REG_X1,
+                UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X4),
+                (estimator,fourth_image,0,camera,pose)):
+            uc.reg_write(reg,arg)
+        for chunk in range(16):
+            pc=0x11d570 if chunk==0 else uc.reg_read(UC_ARM64_REG_PC)
+            try:
+                uc.emu_start(pc,vm.ns["RET"],count=10_000_000)
+            except Exception as exc:
+                checkpoint409_fourth_probe["source_original_fourth_execution_error"]={
+                    "type":type(exc).__name__,"message":str(exc)[:450],
+                    "source_current_pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+                }
+                break
+            if uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"]:
+                checkpoint409_fourth_probe["source_original_fourth_chunks"]=chunk+1
+                break
+        checkpoint409_fourth_probe["active"]=False
+        checkpoint409_fourth_probe["source_original_fourth_stop_pc"]=hex(
+            uc.reg_read(UC_ARM64_REG_PC))
+        assert not checkpoint409_fourth_probe.get("source_original_fourth_execution_error"),(
+            "native fourth-source AddImage failed",
+            checkpoint409_fourth_probe.get("source_original_fourth_execution_error"))
+        assert checkpoint409_fourth_probe.get(
+            "source_original_fourth_feature_wrapper_returned")
+        assert checkpoint409_fourth_probe["original_native_descriptor_calls"],(
+            "fourth native source highlevel candidate not reached",
+            checkpoint409_fourth_probe)
+        assert checkpoint409_fourth_probe["original_native_fourth_matcher_threshold_events"],(
+            "fourth native source descriptor threshold not reached",
+            checkpoint409_fourth_probe)
+        assert checkpoint409_fourth_probe.get("source_original_endpoint") in (
+            "fourth_matcher_qualified_pre_ransac",
+            "fourth_native_pair_constructor_callsite"),(
+            "fourth source did not reach bounded frontier",
+            checkpoint409_fourth_probe)
+        if checkpoint409_fourth_probe["source_original_endpoint"]==(
+            "fourth_matcher_qualified_pre_ransac"):
+            assert checkpoint409_fourth_probe[
+                "original_native_fourth_matcher_threshold_events"][-1][
+                    "source_qualified_for_native_robust_estimator"]
+        checkpoint409_fourth_probe["source_fourth_original_graph_mutated_here"]=False
+        observed["checkpoint409_fourth_source_descriptor"]={
+            k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
+
     observed["native_second_actual_addimage"]=second_addimage
     for key, value in first_observations.items():
         observed[key]=value
@@ -4049,6 +4275,8 @@ result={
         case.get("checkpoint401_second_source_graph",{}),
     "checkpoint403_second_postlink":
         case.get("checkpoint403_second_postlink",{}),
+    "checkpoint409_fourth_source_descriptor":
+        case.get("checkpoint409_fourth_source_descriptor",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -4098,6 +4326,26 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH409") == "1":
+    fourth=result["checkpoint409_fourth_source_descriptor"]
+    print("CHECKPOINT409_NATIVE_FOURTH_MATCHER_BOUNDARY="+json.dumps({
+        "native_offsets":fourth.get("original_distinct_pixel_offsets"),
+        "original_native_prior_feature_owner_count":
+            fourth.get("source_original_pre_fourth_feature_owner_count"),
+        "source_original_fourth_wrapper_returned":
+            fourth.get("source_original_fourth_feature_wrapper_returned"),
+        "original_native_descriptor_calls":[{
+            "candidate":r.get("native_candidate_index_w25"),
+            "current":r.get("native_current_image_index_w21"),
+            "native_raw_matches":r.get("native_original_source_match_count"),
+        } for r in fourth.get("original_native_descriptor_calls",[])],
+        "original_native_fourth_matcher_threshold_events":
+            fourth.get("original_native_fourth_matcher_threshold_events"),
+        "source_original_endpoint":fourth.get("source_original_endpoint"),
+        "source_original_execution_error":fourth.get(
+            "source_original_fourth_execution_error"),
+        "source_original_graph_pair_created_for_fourth":False,
+    },sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407") == "2":
     print("CHECKPOINT407_ALTERNATE_THIRD_SOURCE="+json.dumps(
         result["checkpoint407_alternate_original_pixels"],sort_keys=True,separators=(",",":")))
