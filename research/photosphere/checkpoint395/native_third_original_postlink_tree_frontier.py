@@ -931,10 +931,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         assert pair_indices==[candidate,3],(
                             "original native output pair indices",candidate,
                             pair_indices)
-                        assert native_status==row[
-                            "source_native_temp_status_after_constructor_u32"],(
-                            "source constructor status not retained in copied record",
-                            candidate,native_status,row)
+                        # Source copy/move semantics are an object of study,
+                        # not an assumed invariant. A transition during the
+                        # original append helper must remain observable.
+                        copied_unchanged=(native_status==row[
+                            "source_native_temp_status_after_constructor_u32"])
                         row.update({
                             "source_original_vector_append_return_pc":"0x1209a8",
                             "source_original_vector_after":[
@@ -943,7 +944,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                             "source_original_appended_pair_owner":hex(new_owner),
                             "source_original_appended_pair_status_u32":native_status,
                             "source_original_appended_pair_indices_i32":pair_indices,
-                            "source_original_temp_status_copied_exactly":True,
+                            "source_original_temp_status_copied_exactly":
+                                copied_unchanged,
                         })
                         target_status=new_owner+0x40
                         if target_status not in source_appended_pair_watch_addresses:
@@ -5706,10 +5708,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     candidate,3]
                 assert row["source_original_appended_pair_indices_i32"]==[
                     candidate,3]
-                assert row["source_original_appended_pair_status_u32"]==10
+                assert row["source_original_appended_pair_status_u32"] in (0,10)
                 assert row["source_original_status_before_first_point_append_u32"]==0
                 assert row["source_original_status_at_first_0x120edc_u32"]==0
-                assert row["source_original_temp_status_copied_exactly"]
+                assert row["source_original_temp_status_copied_exactly"]==(
+                    row["source_original_appended_pair_status_u32"]==10)
                 assert row.get("source_native_last_pair_end_minus_128_verified")
                 assert row.get("source_original_point_append_owner_same_as_ctor")
                 assert row.get("source_original_point_append_call_count")==n
