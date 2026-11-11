@@ -62,7 +62,7 @@ def inspect_original_postgraph(vm, estimator, graph):
         "source_original_postgraph_return_pc":hex(FINALIZER_END),
         "source_original_call_boundary_join_not_natural_flush":True,
         "source_original_upstream_virtual_w0_still_test_supplied":True,
-        "source_original_callback_results_not_host_supplied":True,
+        "source_checkpoint437_installs_no_model_callback_override":True,
         "source_original_imported_postgraph_libm_not_host_supplied":True,
         "source_original_ceres_not_executed":True,
         "source_original_postgraph_completed":False,
@@ -94,7 +94,7 @@ def inspect_original_postgraph(vm, estimator, graph):
                 "model_pointer":hex(model),
                 "vtable_pointer":hex(vptr),
                 "callback_pointer":hex(callback),
-                "callback_executed_in_native":True,
+                "native_callback_target_observed_at_callsite":True,
                 "callback_not_overridden_by_checkpoint437":True,
             }
         if pc==STATUS_LOAD:
