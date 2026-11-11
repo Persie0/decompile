@@ -23,4 +23,21 @@ The hook records native code PCs at graph caller, native graph builder/preparati
 
 Use only public `Persie0/Playground` workflow `.github/workflows/photosphere-436-live-fourth-finalizer-graph.yml`. It checks out private `decompile` SHA-pinned and read-only using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`, checks original APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`, and deletes both proprietary files before uploading source-only diagnostics.
 
-Original graph validation is associated with [public Playground #43081500315](https://github.com/Persie0/Playground/actions/runs/43081500315). Interpret graph results only after the job succeeds and its `CHECKPOINT436_ORIGINAL_LIVE_FINALIZER_GRAPH_PASS` receipt is inspected. The initial #43081327410 runner failed before original native execution due a Python hook-name import collision; the research branch fixes that import shadowing. No private-repository Actions and no production Rust edits.
+Original graph validation succeeded at [public Playground #43081500315](https://github.com/Persie0/Playground/actions/runs/43081500315); verified native results follow. The initial #43081327410 runner failed before original native execution due a Python hook-name import collision; the research branch fixes that import shadowing. No private-repository Actions and no production Rust edits.
+
+## Verified checkpoint436 native result
+
+[Public Playground run #43081500315](https://github.com/Persie0/Playground/actions/runs/43081500315) **PASSED** with source commit `9340127bd470eed1e44bfd7d0ae5bd7016266b20`. The earlier #43081327410 failed before original execution due a Python hook import shadowing an existing constant; that was fixed before the successful run.
+
+After the genuine original four-image AddImage returned, the controlled native finalizer call `0x11e920 → 0x11e930 BL 0x3172a4` ran on all six actual original matcher-produced pair records and returned at `0x11e934`. The verified original PC trace includes prep `0x317b28`, builder `0x318354` and two scorer calls `0x318084`.
+
+| Original estimator member | Before graph | After original native graph |
+| --- | --- | --- |
+| `+0xf8` 128-byte pair vector | Six records | Six records |
+| `+0x110` 24-byte node vector | Empty | **Four elements (96 bytes)** |
+| `+0x128` 12-byte pair-triangle vector | Empty | **Two elements (24 bytes)** |
+| `+0x140` 12-byte image-triangle vector | Empty | **Two elements (24 bytes)** |
+
+The six pair endpoints, in source-owned vector order, were `(0,1)`, `(0,2)`, `(1,2)`, `(0,3)`, `(1,3)`, `(2,3)`. Their status words remained **`[0,0,0,0,2,0]`** before and after the native graph. All six captured float32 score words also remained unchanged. Thus the original graph did not mark a status6 pair in this particular fixture, despite generating two triangles and running two native scorer calls. That conclusion is fixture-specific.
+
+This is an original native graph execution on real four-image matcher-owned records, **not** a full `SessionImpl` flush. The preceding finalizer virtual result `W0=1` remains test-supplied, and full original finalizer, postgraph helper `0x11ccfc`, Ceres optimizer, Android Bionic PRNG, exposure matching, and stitched pixels remain unverified in this four-image session. No private GitHub Actions or production Rust changes.
