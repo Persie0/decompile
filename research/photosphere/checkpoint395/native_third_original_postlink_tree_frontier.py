@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint419_second_robust = os.environ.get("PHOTOSPHERE_FOURTH_SECOND_ROBUST419") == "1"
+    checkpoint421_postreject = os.environ.get("PHOTOSPHERE_FOURTH_POSTREJECT421") == "1"
+    checkpoint419_second_robust = (checkpoint421_postreject or
+        os.environ.get("PHOTOSPHERE_FOURTH_SECOND_ROBUST419") == "1")
     checkpoint418_second_descriptor = (checkpoint419_second_robust or
         os.environ.get("PHOTOSPHERE_FOURTH_SECOND_MATCH418") == "1")
     checkpoint416_fourth_postgraph = (checkpoint418_second_descriptor or
@@ -515,6 +517,16 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_postreject":{
+            "source_second_original_robust_rejected":False,
+            "source_second_original_highlevel_return_seen":False,
+            "source_postreject_pcs":[],
+            "source_first_pair_graph_preserved":False,
+            "source_following_matcher_entered":False,
+            "source_relative_constructor_executed":False,
+            "source_ceres_executed":False,
+            "source_graph_host_patched":False,
+        },
         "original_native_fourth_second_robust":{
             "native_original_robust_calls":0,
             "native_original_trial_count":0,
@@ -1048,11 +1060,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["original_native_fourth_postgraph"][
                         "source_original_endpoint"]="fourth_second_native_robust_return"
                     fourth["source_original_endpoint"]="fourth_second_native_robust_return"
-                    fourth["source_original_stop_pc"]="0x120918"
-                    # Do not execute original second 1↔3 point-row writer
-                    # or adjacency calls at this checkpoint.
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
-                    return
+                    if checkpoint421_postreject:
+                        assert robust["source_native_robust_return_w0"]==0
+                        assert robust["native_original_trial_count"]==5000
+                        assert not robust["source_native_refit_executed"]
+                        fourth["original_native_fourth_postreject"][
+                            "source_second_original_robust_rejected"]=True
+                        # Resume the real highlevel and graph selection.
+                    else:
+                        fourth["source_original_stop_pc"]="0x120918"
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                        return
                 if checkpoint414_fourth_graph:
                     assert robust["source_native_robust_return_w0"]==1,(
                         "fourth original robust did not accept pair; cannot append graph",
@@ -1114,7 +1132,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "source_original_point_vector_retained":True,
                         "source_original_capacity_28byte_rows":(cap-begin)//28,
                     })
-                if pc==0x11db8c:
+                if pc==0x11db8c and not (
+                    checkpoint421_postreject and fourth[
+                        "original_native_fourth_postreject"][
+                            "source_second_original_highlevel_return_seen"]):
                     assert graph["source_original_point_rows_28_hex"],(
                         "native fourth highlevel returned without owned point rows")
                     owner=int(graph["source_original_point_writer_receiver"],16)
@@ -4902,6 +4923,9 @@ result={
     "checkpoint419_fourth_second_robust":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_second_robust",{}),
+    "checkpoint421_fourth_postreject":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_postreject",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
