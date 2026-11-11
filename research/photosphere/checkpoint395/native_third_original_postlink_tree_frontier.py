@@ -5633,6 +5633,40 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert not third["source_original_third_graph_appended"]
             assert not third["source_original_constructor_executed"]
             assert not third["native_source_graph_host_patched"]
+        if checkpoint434_constructor:
+            ctor=checkpoint409_fourth_probe[
+                "original_native_fourth_pair_constructor_provenance"]
+            events=ctor["source_original_temporary_pair_construction_events"]
+            assert len(events)>=2 and len(events)<=3
+            assert len({e["source_candidate_index"] for e in events})==len(events)
+            by_candidate={e["source_candidate_index"]:e for e in events}
+            assert 0 in by_candidate and 2 in by_candidate,by_candidate
+            previous=checkpoint409_fourth_probe[
+                "original_native_fourth_pair_status_provenance"][
+                "source_original_pair_status_owner_first_seen"]
+            for candidate,n in ((0,11),(2,19)):
+                row=by_candidate[candidate]
+                assert row["source_current_index"]==3
+                assert row["source_original_robust_w24"]==1
+                assert row["source_native_temp_status_after_constructor_u32"]==0
+                assert row["source_native_temp_endpoints_after_constructor_i32"]==[
+                    candidate,3]
+                assert row["source_original_appended_pair_indices_i32"]==[
+                    candidate,3]
+                assert row["source_original_appended_pair_status_u32"]==0
+                assert row["source_original_temp_status_copied_exactly"]
+                assert row.get("source_native_last_pair_end_minus_128_verified")
+                assert row.get("source_original_point_append_owner_same_as_ctor")
+                assert row.get("source_original_point_append_call_count")==n
+                observed_owner=next((e["source_original_pair_owner"] for e in previous
+                    if e["source_original_pair_indices_i32"]==[candidate,3]),None)
+                assert row["source_original_appended_pair_owner"]==observed_owner
+                assert not row["_source_constructor_call_active"]
+            ctor["source_original_real_native_pair_owner_verified"]=True
+            ctor["source_original_native_constructor_and_append_execution_verified"]=True
+            for row in events:
+                assert not row["_source_constructor_call_active"]
+                row.pop("_source_constructor_call_active")
         if checkpoint432_status_writes:
             provenance=checkpoint409_fourth_probe[
                 "original_native_fourth_pair_status_provenance"]
@@ -5763,6 +5797,9 @@ result={
     "checkpoint432_fourth_pair_status_provenance":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_pair_status_provenance",{}),
+    "checkpoint434_fourth_pair_constructor_provenance":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_pair_constructor_provenance",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5812,6 +5849,10 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1":
+    proof=result["checkpoint434_fourth_pair_constructor_provenance"]
+    print("CHECKPOINT434_ORIGINAL_TEMP_PAIR_CONSTRUCTOR="+json.dumps(
+        proof,sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1":
     proof=result["checkpoint432_fourth_pair_status_provenance"]
     print("CHECKPOINT432_NATIVE_PAIR_STATUS_WRITES="+json.dumps(
