@@ -1299,6 +1299,141 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["source_original_endpoint"]="fourth_original_robust_return"
                     uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                 return
+            if checkpoint425_third_graph and fourth[
+                "original_native_fourth_third_graph"]["active"]:
+                graph3=fourth["original_native_fourth_third_graph"]
+                def third_owner_edges(owner):
+                    assert owner and owner%8==0
+                    begin,end,cap=struct.unpack("<3Q",bytes(
+                        uc.mem_read(owner+0x10,24)))
+                    assert ((begin==end==cap==0) or
+                        (begin>0 and begin<=end<=cap and
+                         (end-begin)%8==0 and (cap-begin)%8==0 and
+                         end-begin<=4096)),(
+                        "third native source adjacency vector",hex(owner),
+                        begin,end,cap)
+                    raw=bytes(uc.mem_read(begin,end-begin)) if end>begin else b""
+                    return {
+                        "source_original_owner_ptr":hex(owner),
+                        "source_original_8_byte_elements_hex":[
+                            raw[k:k+8].hex() for k in range(0,len(raw),8)],
+                        "source_original_begin_end_cap_u64":
+                            list(map(hex,(begin,end,cap))),
+                    }
+                if pc==0x122384:
+                    calls=graph3["source_native_third_point_rows_28_hex"]
+                    assert len(calls)<35,("native third fourth point-row cap",len(calls))
+                    owner=uc.reg_read(arm.UC_ARM64_REG_X0)
+                    ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
+                    assert owner and ptr
+                    raw=bytes(uc.mem_read(ptr,28))
+                    indices=list(struct.unpack_from("<2i",raw,16))
+                    assert indices==[2,3],(
+                        "original native third pair point-row image indexes",indices)
+                    calls.append(raw.hex())
+                    graph3["source_original_third_point_writer_receiver"]=hex(owner)
+                    graph3["source_original_third_point_indices_i32"]=indices
+                if pc==0x120ee0 and graph3["source_native_third_point_rows_28_hex"]:
+                    calls=graph3["source_native_third_point_rows_28_hex"]
+                    owner=int(graph3[
+                        "source_original_third_point_writer_receiver"],16)
+                    begin,end,cap=struct.unpack("<3Q",bytes(
+                        uc.mem_read(owner+0x50,24)))
+                    assert begin>0 and end-begin==28*len(calls) and end<=cap
+                    original=bytes(uc.mem_read(begin,end-begin))
+                    assert original==b"".join(bytes.fromhex(c) for c in calls)
+                    graph3["source_original_third_point_vector_progression"].append({
+                        "source_original_row_count":len(calls),
+                        "source_original_capacity_28byte_rows":(cap-begin)//28,
+                        "source_native_owned_row_content_verified":True,
+                    })
+                if pc==0x11db8c:
+                    calls=graph3["source_native_third_point_rows_28_hex"]
+                    assert calls,("third source highlevel returned without native rows")
+                    owner=int(graph3["source_original_third_point_writer_receiver"],16)
+                    pair=bytes(uc.mem_read(owner,128))
+                    indices=list(struct.unpack_from("<2i",pair,0x44))
+                    assert indices==[2,3]
+                    assert uc.reg_read(arm.UC_ARM64_REG_W0)==1
+                    begin,end,cap=struct.unpack_from("<3Q",pair,0x50)
+                    assert begin and end>begin and end<=cap
+                    rows=bytes(uc.mem_read(begin,end-begin))
+                    assert rows==b"".join(bytes.fromhex(v) for v in calls)
+                    graph3.update({
+                        "source_original_third_highlevel_return_pc":"0x11db8c",
+                        "source_original_third_highlevel_return_w0":1,
+                        "source_original_third_pair_owner":hex(owner),
+                        "source_original_third_pair_indices_i32":indices,
+                        "source_original_third_pair_status_u32":
+                            struct.unpack_from("<I",pair,0x40)[0],
+                        "source_original_third_128byte_pair_hex":pair.hex(),
+                        "source_original_third_point_vector_28_hex":rows.hex(),
+                        "source_original_third_point_row_count":len(calls),
+                    })
+                if pc==0x11dba4:
+                    assert graph3.get("source_original_third_highlevel_return_w0")==1
+                    left=uc.reg_read(arm.UC_ARM64_REG_X0)
+                    right=uc.reg_read(arm.UC_ARM64_REG_X1)
+                    assert left and right and left!=right
+                    graph3.update({
+                        "source_original_third_first_link_callsite_pc":"0x11dba4",
+                        "source_original_third_link_owner_a":hex(left),
+                        "source_original_third_link_owner_b":hex(right),
+                        "source_original_third_owner_a_before":third_owner_edges(left),
+                        "source_original_third_owner_b_before":third_owner_edges(right),
+                    })
+                if pc==0x11dbb0:
+                    left=int(graph3["source_original_third_link_owner_a"],16)
+                    right=int(graph3["source_original_third_link_owner_b"],16)
+                    assert uc.reg_read(arm.UC_ARM64_REG_X0)==right
+                    assert uc.reg_read(arm.UC_ARM64_REG_X1)==left
+                    before_a=graph3["source_original_third_owner_a_before"][
+                        "source_original_8_byte_elements_hex"]
+                    before_b=graph3["source_original_third_owner_b_before"][
+                        "source_original_8_byte_elements_hex"]
+                    after_a=third_owner_edges(left)
+                    after_b=third_owner_edges(right)
+                    assert after_a["source_original_8_byte_elements_hex"][:-1]==before_a
+                    assert len(after_a["source_original_8_byte_elements_hex"])==len(before_a)+1
+                    assert after_b["source_original_8_byte_elements_hex"]==before_b
+                    graph3["source_original_third_owner_a_after_first"]=after_a
+                    graph3["source_original_third_owner_b_after_first"]=after_b
+                    graph3["source_original_third_first_directed_link"]=True
+                if pc==0x11dbb8:
+                    assert graph3["source_original_third_first_directed_link"]
+                    left=int(graph3["source_original_third_link_owner_a"],16)
+                    right=int(graph3["source_original_third_link_owner_b"],16)
+                    after_a=third_owner_edges(left)
+                    after_b=third_owner_edges(right)
+                    a1=graph3["source_original_third_owner_a_after_first"][
+                        "source_original_8_byte_elements_hex"]
+                    b1=graph3["source_original_third_owner_b_after_first"][
+                        "source_original_8_byte_elements_hex"]
+                    assert after_a["source_original_8_byte_elements_hex"]==a1
+                    assert after_b["source_original_8_byte_elements_hex"][:-1]==b1
+                    assert len(after_b["source_original_8_byte_elements_hex"])==len(b1)+1
+                    assert uc.reg_read(arm.UC_ARM64_REG_W28)==1
+                    graph3.update({
+                        "source_original_third_owner_a_after_both":after_a,
+                        "source_original_third_owner_b_after_both":after_b,
+                        "source_original_third_second_directed_link":True,
+                        "source_original_third_reciprocal_graph_verified":True,
+                        "source_original_third_graph_boundary_pc":"0x11dbb8",
+                        "source_original_third_addimage_success_w28":1,
+                    })
+                    fourth["original_native_fourth_third_descriptor"][
+                        "source_original_third_graph_appended"]=True
+                    for target in (
+                        fourth["original_native_fourth_postreject"],
+                        fourth["original_native_fourth_postgraph"]):
+                        target["source_original_endpoint"]=(
+                            "third_original_reciprocal_graph_boundary")
+                    fourth["source_original_endpoint"]=(
+                        "third_original_reciprocal_graph_boundary")
+                    fourth["source_original_stop_pc"]="0x11dbb8"
+                    # Stop before postlink or later native constructor.
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
             if checkpoint414_fourth_graph and not (
                 checkpoint425_third_graph and fourth[
                     "original_native_fourth_third_graph"]["active"]):
