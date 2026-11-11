@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint426_postgraph = os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1"
+    checkpoint432_status_writes = os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1"
+    checkpoint426_postgraph = (checkpoint432_status_writes or
+        os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1")
     checkpoint425_third_graph = (checkpoint426_postgraph or
         os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1")
     checkpoint424_third_robust = (checkpoint425_third_graph or
@@ -525,6 +527,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_pair_status_provenance":{
+            "source_original_pair_status_owner_first_seen":[],
+            "source_original_status_field_writes":[],
+            "source_original_highlevel_return_status":[],
+            "native_status_observer_did_not_write_source_memory":True,
+            "original_ceres_executed":False,
+            "original_bionic_rand_reproduced":False,
+        },
         "original_native_fourth_postthird_graph":{
             "source_original_entered_postgraph":False,
             "source_original_decision_pcs":[],
@@ -716,6 +726,40 @@ def execute(name, fov, decoded_size, index, matcher_width):
             })
 
     native_first_output={"ptr":None}
+
+    def observe_original_pair_status_write(uc, access, address, size, value, _):
+        # Native ARM64 writes only, filtered to source pair.owner+0x40.
+        if not (checkpoint432_status_writes and
+                checkpoint409_fourth_probe["active"]):
+            return
+        trace=checkpoint409_fourth_probe["original_native_fourth_pair_status_provenance"]
+        assert len(trace["source_original_status_field_writes"])<128,(
+            "native status write observer event overflow")
+        trace["source_original_status_field_writes"].append({
+            "source_original_pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+            "source_status_field_address":hex(address),
+            "source_write_size_bytes":size,
+            "source_write_value_u64":hex(int(value)&((1<<64)-1)),
+            "source_status_before_u32":struct.unpack("<I",bytes(
+                uc.mem_read(address,4)))[0],
+        })
+
+    def observe_initial_original_pair_status(uc, native_owner, indices):
+        record=checkpoint409_fourth_probe[
+            "original_native_fourth_pair_status_provenance"]
+        assert native_owner and native_owner%8==0
+        original_index=list(struct.unpack("<2i",bytes(
+            uc.mem_read(native_owner+0x44,8))))
+        assert original_index==indices
+        record["source_original_pair_status_owner_first_seen"].append({
+            "source_pc":"0x122384",
+            "source_original_pair_owner":hex(native_owner),
+            "source_original_pair_indices_i32":original_index,
+            "source_status_at_first_point_row_u32":struct.unpack(
+                "<I",bytes(uc.mem_read(native_owner+0x40,4)))[0],
+        })
+        uc.hook_add(UC_HOOK_MEM_WRITE,observe_original_pair_status_write,
+                    begin=native_owner+0x40,end=native_owner+0x43)
 
     def native_hook(uc, pc, size, _):
         # Checkpoint409 is a FOURTH real original AddImage, with a new
@@ -1136,6 +1180,27 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                         return
             if pc==0x11db8c:
+                if checkpoint432_status_writes and fourth[
+                    "original_native_descriptor_calls"]:
+                    candidate=fourth["original_native_descriptor_calls"][-1][
+                        "native_candidate_index_w25"]
+                    if candidate in (0,2):
+                        record=fourth["original_native_fourth_pair_status_provenance"]
+                        target=next((x for x in record[
+                            "source_original_pair_status_owner_first_seen"]
+                            if x["source_original_pair_indices_i32"]==[candidate,3]),None)
+                        assert target is not None,(
+                            "accepted original matcher had no pair owner",candidate)
+                        ptr=int(target["source_original_pair_owner"],16)
+                        record["source_original_highlevel_return_status"].append({
+                            "source_pc":"0x11db8c",
+                            "source_original_pair_indices_i32":[candidate,3],
+                            "source_original_highlevel_return_w0":uc.reg_read(
+                                arm.UC_ARM64_REG_W0),
+                            "source_original_pair_status_at_return_u32":
+                                struct.unpack("<I",bytes(uc.mem_read(
+                                    ptr+0x40,4)))[0],
+                        })
                 if fourth["original_native_descriptor_calls"]:
                     fourth["original_native_highlevel_return_observations"].append({
                         "source_original_return_pc":"0x11db8c",
@@ -1402,6 +1467,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 if pc==0x122384:
                     calls=graph3["source_native_third_point_rows_28_hex"]
                     assert len(calls)<35,("native third fourth point-row cap",len(calls))
+                    if checkpoint432_status_writes and not calls:
+                        observe_initial_original_pair_status(uc,
+                            uc.reg_read(arm.UC_ARM64_REG_X0),[2,3])
                     owner=uc.reg_read(arm.UC_ARM64_REG_X0)
                     ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
                     assert owner and ptr
@@ -1548,6 +1616,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 if pc==0x122384:
                     calls=graph["source_original_point_rows_28_hex"]
                     assert len(calls)<35,("fourth original point-row bound",len(calls))
+                    if checkpoint432_status_writes and not calls:
+                        observe_initial_original_pair_status(uc,
+                            uc.reg_read(arm.UC_ARM64_REG_X0),[0,3])
                     ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
                     owner=uc.reg_read(arm.UC_ARM64_REG_X0)
                     assert ptr and owner
@@ -5412,6 +5483,21 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert not third["source_original_third_graph_appended"]
             assert not third["source_original_constructor_executed"]
             assert not third["native_source_graph_host_patched"]
+        if checkpoint432_status_writes:
+            provenance=checkpoint409_fourth_probe[
+                "original_native_fourth_pair_status_provenance"]
+            original_first=provenance["source_original_pair_status_owner_first_seen"]
+            original_returns=provenance["source_original_highlevel_return_status"]
+            assert [x["source_original_pair_indices_i32"] for x in original_first]==[
+                [0,3],[2,3]],original_first
+            assert [x["source_status_at_first_point_row_u32"]
+                for x in original_first]==[0,0],original_first
+            assert [(x["source_original_pair_indices_i32"],
+                     x["source_original_highlevel_return_w0"],
+                     x["source_original_pair_status_at_return_u32"])
+                for x in original_returns]==[
+                ([0,3],1,0),([2,3],1,0)],original_returns
+            provenance["source_original_owner_and_return_status_verified"]=True
         if checkpoint426_postgraph:
             post426=checkpoint409_fourth_probe[
                 "original_native_fourth_postthird_graph"]
@@ -5524,6 +5610,9 @@ result={
     "checkpoint426_fourth_postthird_graph":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_postthird_graph",{}),
+    "checkpoint432_fourth_pair_status_provenance":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_pair_status_provenance",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5573,6 +5662,10 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1":
+    proof=result["checkpoint432_fourth_pair_status_provenance"]
+    print("CHECKPOINT432_NATIVE_PAIR_STATUS_WRITES="+json.dumps(
+        proof,sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1":
     post=result["checkpoint426_fourth_postthird_graph"]
     print("CHECKPOINT426_FOURTH_POSTTHIRD_GRAPH="+json.dumps(
