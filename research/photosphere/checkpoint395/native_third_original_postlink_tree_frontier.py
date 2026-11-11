@@ -532,6 +532,7 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "original_native_fourth_pair_constructor_provenance":{
             "source_original_temporary_pair_construction_events":[],
             "source_original_ctor_status_write_events":[],
+            "source_original_appended_pair_status_write_events":[],
             "source_original_real_native_pair_owner_verified":False,
             "source_original_status_write_observer_did_not_modify_memory":True,
             "source_original_full_ceres_executed":False,
@@ -799,6 +800,35 @@ def execute(name, fov, decoded_size, index, matcher_width):
             "source_original_write_value_u64":hex(int(value)&((1<<64)-1)),
             "source_original_status_before_u32":struct.unpack(
                 "<I",bytes(uc.mem_read(status_ptr,4)))[0],
+        })
+
+    source_appended_pair_watch_addresses=set()
+
+    def observe_original_appended_pair_status_write(uc,access,address,size,value,_):
+        # Only source-native writes to a *real* 128-byte pair vector element
+        # whose owner address was observed immediately after 0x3171cc return.
+        if not (checkpoint434_constructor and checkpoint409_fourth_probe["active"]):
+            return
+        proof=checkpoint409_fourth_probe[
+            "original_native_fourth_pair_constructor_provenance"]
+        events=proof["source_original_temporary_pair_construction_events"]
+        current=next((row for row in reversed(events)
+            if row.get("source_original_appended_pair_owner")
+            and int(row["source_original_appended_pair_owner"],16)+0x40
+                <=address<
+                int(row["source_original_appended_pair_owner"],16)+0x44),None)
+        if current is None:return
+        writes=proof["source_original_appended_pair_status_write_events"]
+        assert len(writes)<96,("source original appended status write budget",len(writes))
+        writes.append({
+            "source_pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+            "source_candidate_index":current["source_candidate_index"],
+            "source_write_address":hex(address),
+            "source_original_write_size":size,
+            "source_original_write_value_u64":hex(int(value)&((1<<64)-1)),
+            "source_original_status_before_u32":struct.unpack(
+                "<I",bytes(uc.mem_read(
+                    int(current["source_original_appended_pair_owner"],16)+0x40,4)))[0],
         })
 
     def native_hook(uc, pc, size, _):
