@@ -688,6 +688,70 @@ def execute(name, fov, decoded_size, index, matcher_width):
             # graph mask, registers, C++ owner vectors, or branch targets.
             graph416=fourth["original_native_fourth_graph"]
             post416=fourth["original_native_fourth_postgraph"]
+            if checkpoint421_postreject and fourth[
+                "original_native_fourth_postreject"]["source_second_original_robust_rejected"]:
+                post421=fourth["original_native_fourth_postreject"]
+                watched421={0x11db8c,0x11db88,0x11dc18,0x11dbb8,
+                            0x11dd64,0x11de34,0x11e014}
+                if pc in watched421:
+                    trace=post421["source_postreject_pcs"]
+                    assert len(trace)<96,("native fourth postreject trace cap",len(trace))
+                    trace.append({
+                        "source_pc":hex(pc),
+                        "current_image_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                        "candidate_w25":uc.reg_read(arm.UC_ARM64_REG_W25),
+                        "native_status_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
+                        "native_tree_counter_f0":vm.u64(estimator+0xf0),
+                    })
+                if pc==0x11db8c:
+                    assert uc.reg_read(arm.UC_ARM64_REG_W25)==1
+                    assert uc.reg_read(arm.UC_ARM64_REG_W0)==0,(
+                        "original second highlevel must reject 1-to-3")
+                    assert graph416["source_original_reciprocal_graph_verified"]
+                    for side in ("a","b"):
+                        owner=int(graph416["source_original_fourth_link_owner_"+side],16)
+                        expected=graph416["source_original_fourth_owner_"+side+
+                            "_after_both"]["source_original_8_byte_elements_hex"]
+                        begin,end,cap=struct.unpack("<3Q",bytes(
+                            uc.mem_read(owner+0x10,24)))
+                        assert begin>0 and begin<=end<=cap and (end-begin)%8==0
+                        raw=bytes(uc.mem_read(begin,end-begin))
+                        actual=[raw[k:k+8].hex() for k in range(0,len(raw),8)]
+                        assert actual==expected,(
+                            "original rejected 1-to-3 changed reciprocal adjacency",side)
+                    post421["source_second_original_highlevel_return_seen"]=True
+                    post421["source_first_pair_graph_preserved"]=True
+                    post421["source_second_highlevel_return_w0"]=0
+                if pc==0x11db88:
+                    assert post421["source_second_original_highlevel_return_seen"]
+                    idx=uc.reg_read(arm.UC_ARM64_REG_W25)
+                    current=uc.reg_read(arm.UC_ARM64_REG_W21)
+                    assert current==3 and 0<=idx<3
+                    post421.update({
+                        "source_original_endpoint":"postreject_next_matcher_callsite",
+                        "source_next_matcher_callsite_pc":"0x11db88",
+                        "source_next_matcher_callee_pc":"0x120600",
+                        "source_next_candidate_w25":idx,
+                        "source_current_image_w21":current,
+                    })
+                    fourth["source_original_endpoint"]=post421["source_original_endpoint"]
+                    fourth["original_native_fourth_postgraph"][
+                        "source_original_endpoint"]=post421["source_original_endpoint"]
+                    fourth["source_original_stop_pc"]="0x11db88"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11de34:
+                    assert post421["source_second_original_highlevel_return_seen"]
+                    post421["source_original_endpoint"]="postreject_constructor_callsite"
+                    post421["source_constructor_not_entered"]=True
+                    fourth["source_original_endpoint"]="postreject_constructor_callsite"
+                    fourth["original_native_fourth_postgraph"][
+                        "source_original_endpoint"]="postreject_constructor_callsite"
+                    fourth["source_original_stop_pc"]="0x11de34"
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+                if pc==0x11e014:
+                    post421["source_native_exit_pc"]="0x11e014"
             if checkpoint416_fourth_postgraph and graph416[
                 "source_original_reciprocal_graph_verified"]:
                 watched={
