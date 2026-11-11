@@ -25,4 +25,19 @@ The single public CI workflow for this checkpoint is `Persie0/Playground/.github
 
 ## Evidence
 
-Public validation: [Playground run #43054974183](https://github.com/Persie0/Playground/actions/runs/43054974183). Interpret this run's outcome only after the `CHECKPOINT432_ORIGINAL_FOURTH_POSTTHIRD_GRAPH_PASS` summary and the emitted `CHECKPOINT432_NATIVE_PAIR_STATUS_WRITES` data have been inspected.
+[Public Playground run #43054974183](https://github.com/Persie0/Playground/actions/runs/43054974183) **PASSED** the original ARM64 four-image native replay with source-original SHA-pinned APK and ELF. The saved `CHECKPOINT432_ORIGINAL_FOURTH_POSTTHIRD_GRAPH_PASS` log reports:
+
+```json
+{
+  "first_pair_retained": true,
+  "third_pair_retained": true,
+  "original_owner_statuses_at_first_row": [0, 0],
+  "native_status_field_writes": [],
+  "postgraph_pcs": ["0x11dc18", "0x11dd64", "0x11e014"],
+  "source_selected_endpoint": "postthird_native_return"
+}
+```
+
+At the **first** original per-pair `0x122384` point-row call, the source C++ owner already had original `status u32=0` for **both** [0,3] and [2,3]. Through the native high-level return `0x11db8c`, both original pair statuses remained zero; no source-original `owner+0x40` memory writes occurred after each owner became known. Original high-level returns were successful W0=1 and the original post-third native function exited normally with the reciprocal graph links retained.
+
+This establishes an earlier status0 creation boundary, **not** a status5→0 transition, universal status handling, or any global solver execution. The original pair owner's status initialization **before first row** is the next explicit unknown. No host modifications to original pair-status storage were performed.
