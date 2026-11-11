@@ -111,7 +111,18 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser()
     ap.add_argument("original_elf",type=Path)
     ap.add_argument("--out",type=Path,default=Path("checkpoint431-native-status-writer-map.json"))
+    ap.add_argument("--source-pairs",type=Path,required=True,
+                    help="verified original fourth-image status receipt from checkpoint430")
     a=ap.parse_args()
+    pairs=json.loads(a.source_pairs.read_text())
+    assert pairs["original_source_elf_sha256"]==SHA
+    assert pairs["source_previous_original_four_image_run"]==43046378909
+    assert [(p["original_source_pair_indices"],p["source_original_status_u32"],
+             p["source_original_point_row_count"]) for p in
+            pairs["original_accepted_pair_records"]]==[
+                ([0,3],0,11),([2,3],0,19)]
+    assert all(p["native_solver_original_predicate_eligible"]
+               for p in pairs["original_accepted_pair_records"])
     report=inspect(a.original_elf)
     a.out.write_text(json.dumps(report,sort_keys=True,indent=2)+"\n")
     print("CHECKPOINT431_ORIGINAL_NATIVE_STATUS_STORE_MAP_PASS",json.dumps({
