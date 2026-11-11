@@ -1131,6 +1131,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         fourth["original_native_fourth_postreject"][
                             "source_second_original_robust_rejected"]=True
                         # Resume the real highlevel and graph selection.
+                        # Return from observer only: leave native PC, W0
+                        # and all source graph memory untouched. Do NOT
+                        # apply the earlier successful-first-pair guard.
+                        return
                     else:
                         fourth["source_original_stop_pc"]="0x120918"
                         uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
