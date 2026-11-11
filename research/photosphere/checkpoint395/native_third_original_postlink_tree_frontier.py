@@ -5483,6 +5483,21 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert not third["source_original_third_graph_appended"]
             assert not third["source_original_constructor_executed"]
             assert not third["native_source_graph_host_patched"]
+        if checkpoint432_status_writes:
+            provenance=checkpoint409_fourth_probe[
+                "original_native_fourth_pair_status_provenance"]
+            original_first=provenance["source_original_pair_status_owner_first_seen"]
+            original_returns=provenance["source_original_highlevel_return_status"]
+            assert [x["source_original_pair_indices_i32"] for x in original_first]==[
+                [0,3],[2,3]],original_first
+            assert [x["source_status_at_first_point_row_u32"]
+                for x in original_first]==[0,0],original_first
+            assert [(x["source_original_pair_indices_i32"],
+                     x["source_original_highlevel_return_w0"],
+                     x["source_original_pair_status_at_return_u32"])
+                for x in original_returns]==[
+                ([0,3],1,0),([2,3],1,0)],original_returns
+            provenance["source_original_owner_and_return_status_verified"]=True
         if checkpoint426_postgraph:
             post426=checkpoint409_fourth_probe[
                 "original_native_fourth_postthird_graph"]
@@ -5595,6 +5610,9 @@ result={
     "checkpoint426_fourth_postthird_graph":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_postthird_graph",{}),
+    "checkpoint432_fourth_pair_status_provenance":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_pair_status_provenance",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5644,6 +5662,10 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1":
+    proof=result["checkpoint432_fourth_pair_status_provenance"]
+    print("CHECKPOINT432_NATIVE_PAIR_STATUS_WRITES="+json.dumps(
+        proof,sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1":
     post=result["checkpoint426_fourth_postthird_graph"]
     print("CHECKPOINT426_FOURTH_POSTTHIRD_GRAPH="+json.dumps(
