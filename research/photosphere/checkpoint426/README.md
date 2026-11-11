@@ -21,3 +21,7 @@ Require both original accepted [0,3] and [2,3] reciprocal graph pairs still pres
 Execute a single pinned public `Persie0/Playground` source-native run, checking original APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and original `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Use only `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN` for read-only private research checkout. Delete APK and ELF before uploading **source-only numeric JSON**. Never use private-repository Actions.
 
 No source-selected next boundary, constructor eligibility or pixel-level result should be claimed until the public original-native run succeeds.
+
+## Verified original ARM64 outcome
+
+[Public Playground #43046378909](https://github.com/Persie0/Playground/actions/runs/43046378909) passed against the pinned original GCam APK/ELF and source checkout. After the accepted [0,3] and [2,3] reciprocal links, the original decision trace was **`0x11dc18 → 0x11dd64 → 0x11e014`**, and the source-selected endpoint was **`postthird_native_return`**. Both accepted C++ adjacency vectors remained byte-identical to their verified postlink snapshots; the rejected [1,3] pair was not linked. The native AddImage function returned without entering another matcher, the relative-pose constructor at `0x316e24`, or global Ceres. The fixture still uses the controlled imported sampler and does not prove real-device RNG, capture exposure or final panorama pixels.
