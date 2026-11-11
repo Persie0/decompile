@@ -17,4 +17,4 @@ The probe does not inject feature matches, modify graph bits/owner vectors, forc
 
 Pinned original APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and original ARM64 ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Run one source-only, read-only checkout in public `Persie0/Playground`, using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Delete APK/ELF before uploading numeric JSON. **Do not run private repository Actions.**
 
-A successful native source run is required before treating the third match count/eligibility as verified.
+**Verified native source result:** [Public Playground #42961503734](https://github.com/Persie0/Playground/actions/runs/42961503734) passed the exact pinned original APK/ELF. The original high-level matcher [2,3] returned **19 source-owned 20-byte raw descriptor records** and visited the native accepted pre-RANSAC gate **`0x1208a0`**, so robust estimation is eligible. The previous [1,3] 5,000-trial rejection left the accepted [0,3] reciprocal graph unchanged. The probe stopped before [2,3] RANSAC or any new native graph edge.
