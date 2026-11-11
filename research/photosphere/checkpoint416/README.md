@@ -20,4 +20,4 @@ Pinned original GCam 8.8.225 ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4
 
 Checkpoint416 does not claim a new 1↔3 or 2↔3 graph link, constructor execution, full optimizer, photometric matching, seam/blending or output pixel parity.
 
-**Original source result pending public validation.**
+**Verified original-native result:** [public Playground #42952804229](https://github.com/Persie0/Playground/actions/runs/42952804229) passed the pinned original four-image ARM64 source. After the first fourth 0↔3 native reciprocal graph appends, the **actual source PCs were 0x11dbb8 → 0x11dc18 → 0x11db88**. GCam selected the next pair candidate **W21=3, W25=1**, with previous W28=1; the observed endpoint was `fourth_postgraph_next_matcher_callsite`. The original `0x120600` second fourth matcher was **not entered**; neither original bitset `0x11dd64` nor constructor `0x11de34` was reached. Original APK and ELF deleted before archiving. Rust differential is validated separately in public Playground, no private Actions.
