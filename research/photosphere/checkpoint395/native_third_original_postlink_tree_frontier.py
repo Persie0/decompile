@@ -4780,6 +4780,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint409_fourth_probe["active"]=False
         if checkpoint416_fourth_postgraph:
             post416=checkpoint409_fourth_probe["original_native_fourth_postgraph"]
+            if checkpoint421_postreject:
+                post421=checkpoint409_fourth_probe["original_native_fourth_postreject"]
+                if (uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"] and
+                    "source_original_endpoint" not in post421 and
+                    post421.get("source_native_exit_pc")=="0x11e014"):
+                    assert post421["source_second_original_highlevel_return_seen"]
+                    post421["source_original_endpoint"]="postreject_native_return"
+                    post421["source_original_natural_return_verified"]=True
+                    post416["source_original_endpoint"]="postreject_native_return"
+                    checkpoint409_fourth_probe["source_original_endpoint"]=(
+                        "postreject_native_return")
             if (uc.reg_read(UC_ARM64_REG_PC)==vm.ns["RET"] and
                 "source_original_endpoint" not in post416 and
                 post416.get("source_original_native_exit_pc")=="0x11e014"):
@@ -4813,7 +4824,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
             "fourth_postgraph_constructor_callsite",
             "fourth_postgraph_native_return",
             "fourth_second_descriptor_native_threshold",
-            "fourth_second_native_robust_return"),(
+            "fourth_second_native_robust_return",
+            "postreject_next_matcher_callsite",
+            "postreject_constructor_callsite",
+            "postreject_native_return"),(
             "fourth source did not reach bounded frontier",
             checkpoint409_fourth_probe)
         if checkpoint409_fourth_probe["source_original_endpoint"]==(
@@ -4823,6 +4837,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "source_qualified_for_native_robust_estimator"]
         if checkpoint411_fourth_robust:
             expected=((
+                "postreject_next_matcher_callsite",
+                "postreject_constructor_callsite",
+                "postreject_native_return")
+                if checkpoint421_postreject else (
                 "fourth_second_native_robust_return",)
                 if checkpoint419_second_robust else (
                 "fourth_second_descriptor_native_threshold",)
@@ -4871,7 +4889,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "fourth_postgraph_constructor_callsite",
                 "fourth_postgraph_native_return",
                 "fourth_second_descriptor_native_threshold",
-                "fourth_second_native_robust_return")
+                "fourth_second_native_robust_return",
+                "postreject_next_matcher_callsite",
+                "postreject_constructor_callsite",
+                "postreject_native_return")
             assert post416["native_graph_memory_host_patched"]==False
             assert post416["source_original_relative_pair_constructor_executed"]==False
             assert post416["source_original_full_ceres_executed"]==False
@@ -4905,6 +4926,20 @@ def execute(name, fov, decoded_size, index, matcher_width):
             assert not desc418["source_original_second_candidate_constructor_executed"]
             assert not desc418["source_original_full_ceres_executed"]
             assert not desc418["source_host_overrode_matcher_or_native_graph"]
+        if checkpoint421_postreject:
+            post421=checkpoint409_fourth_probe["original_native_fourth_postreject"]
+            assert post421["source_second_original_robust_rejected"]
+            assert post421["source_second_original_highlevel_return_seen"]
+            assert post421["source_first_pair_graph_preserved"]
+            assert post421["source_postreject_pcs"]
+            assert post421["source_original_endpoint"] in (
+                "postreject_next_matcher_callsite",
+                "postreject_constructor_callsite",
+                "postreject_native_return")
+            assert not post421["source_following_matcher_entered"]
+            assert not post421["source_relative_constructor_executed"]
+            assert not post421["source_ceres_executed"]
+            assert not post421["source_graph_host_patched"]
         observed["checkpoint409_fourth_source_descriptor"]={
             k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
 
@@ -5039,6 +5074,10 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_POSTREJECT421") == "1":
+    post=result["checkpoint421_fourth_postreject"]
+    print("CHECKPOINT421_NATIVE_FOURTH_POSTREJECT="+json.dumps(
+        post,sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_SECOND_ROBUST419") == "1":
     robust=result["checkpoint419_fourth_second_robust"]
     print("CHECKPOINT419_FOURTH_SECOND_ROBUST="+json.dumps({
