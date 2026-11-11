@@ -13,7 +13,7 @@ Set `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_SECOND_MATCH418=1`. This im
 
 The observer stops **before any subsequent RANSAC**, additional 1↔3 point-row/graph creation, relative pose constructor, Ceres or image rendering. It does not modify original source descriptors, candidate selection, bitsets, image points, graph memory or branching. The first 0↔3 source RANSAC imported-rand stream remains test-controlled; Android Bionic process-global PRNG parity is *not* claimed.
 
-This checkpoint is a research probe, not a production graph or renderer port. The actual native second matcher outcome remains **unverified until a pinned public workflow run passes**.
+This checkpoint is a research probe, not a production graph or renderer port. **Verified source outcome:** [Public Playground run #42954359532](https://github.com/Persie0/Playground/actions/runs/42954359532) passed exact private research SHA `719ff988a328b1b483f7461c59da7633a9942922` against the original pinned Google Camera APK and ELF. The original `1↔3` descriptor matcher generated **11 source-owned 20-byte raw match records**, visited native success threshold `0x1208a0`, and therefore qualified for original 550-trial RANSAC. The probe stops **before** this second robust estimator. The four source pixel buffers remained distinct; no second 1↔3 point rows, reciprocal links, relative-pose constructor, or Ceres were executed.
 
 ## Validation
 
