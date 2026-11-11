@@ -15,3 +15,7 @@ Prior opt-in mode boundaries remain unchanged. A third graph edge or device pixe
 ## Public validation
 
 Pin source SHA and original GCam APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and original ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Execute one source read-only checkout in **public** `Persie0/Playground` using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`, delete proprietary APK/ELF before archiving source-only numeric evidence, never run private Actions. Only after this pass may the third robust trial count and W0 be reported as verified.
+
+## Verified original-source outcome
+
+[Public Playground run #42962517887](https://github.com/Persie0/Playground/actions/runs/42962517887) passed against the pinned original ARM64 ELF and four distinct images. For original third fourth-image pair **[2,3]**, native 19 raw descriptor matches drove **550 original RANSAC trials**, **551 source SVD calls**, an executed native **refit**, and successful robust return **W0=1** at original `0x120918`. The source still stopped *before* any third 28-byte point record or reciprocal graph append. This result uses controlled imported `rand()` input and does not claim Android RNG parity or final pixel equivalence.
