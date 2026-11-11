@@ -770,6 +770,37 @@ def execute(name, fov, decoded_size, index, matcher_width):
         uc.hook_add(UC_HOOK_MEM_WRITE,observe_original_pair_status_write,
                     begin=native_owner+0x40,end=native_owner+0x43)
 
+    source_ctor_status_watch_addresses=set()
+
+    def observe_source_native_constructor_status_write(uc, access, address, size,
+                                                        value, _):
+        # Actual ARM64 write to source 128-byte *temporary* pair.status,
+        # watched only during the original 0x316d94 constructor call.
+        if not (checkpoint434_constructor and
+                checkpoint409_fourth_probe["active"]):
+            return
+        provenance=checkpoint409_fourth_probe[
+            "original_native_fourth_pair_constructor_provenance"]
+        events=provenance["source_original_temporary_pair_construction_events"]
+        if not events or not events[-1].get("_source_constructor_call_active"):
+            return
+        current=events[-1]
+        status_ptr=int(current["original_temporary_status_ptr"],16)
+        if address>status_ptr+3 or address+size<=status_ptr:
+            return
+        pc=uc.reg_read(UC_ARM64_REG_PC)
+        writes=provenance["source_original_ctor_status_write_events"]
+        assert len(writes)<48,("original constructor status writer overflow",len(writes))
+        writes.append({
+            "source_pc":hex(pc),
+            "native_candidate_index":current["source_candidate_index"],
+            "source_write_address":hex(address),
+            "source_original_write_size":size,
+            "source_original_write_value_u64":hex(int(value)&((1<<64)-1)),
+            "source_original_status_before_u32":struct.unpack(
+                "<I",bytes(uc.mem_read(status_ptr,4)))[0],
+        })
+
     def native_hook(uc, pc, size, _):
         # Checkpoint409 is a FOURTH real original AddImage, with a new
         # x+3 image buffer and the source-created three-image graph.
