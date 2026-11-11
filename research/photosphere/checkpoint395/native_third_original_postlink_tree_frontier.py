@@ -1340,8 +1340,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     begin,end,cap=struct.unpack("<3Q",bytes(
                         uc.mem_read(owner+0x50,24)))
                     assert begin>0 and end-begin==28*len(calls) and end<=cap
-                    original=bytes(uc.mem_read(begin,end-begin))
-                    assert original==b"".join(bytes.fromhex(c) for c in calls)
+                    retained_native_rows=bytes(uc.mem_read(begin,end-begin))
+                    assert retained_native_rows==b"".join(bytes.fromhex(c) for c in calls)
                     graph3["source_original_third_point_vector_progression"].append({
                         "source_original_row_count":len(calls),
                         "source_original_capacity_28byte_rows":(cap-begin)//28,
