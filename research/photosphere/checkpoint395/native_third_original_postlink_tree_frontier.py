@@ -5766,6 +5766,108 @@ def execute(name, fov, decoded_size, index, matcher_width):
             assert not post426["source_original_relative_constructor_entered"]
             assert not post426["source_original_global_ceres_executed"]
             assert not post426["source_native_graph_host_patched"]
+        if checkpoint436_graph:
+            # Controlled ABI join, NOT natural SessionImpl::Flush:
+            # source fourth AddImage has returned and the actual six native
+            # source-produced pair records still live at estimator+0xf8.
+            import unicorn.arm64_const as arm
+            from unicorn import UC_HOOK_CODE
+            graph=checkpoint409_fourth_probe[
+                "original_native_fourth_finalizer_graph436"]
+            assert checkpoint409_fourth_probe[
+                "source_original_endpoint"]=="postthird_native_return"
+            assert checkpoint409_fourth_probe[
+                "original_native_fourth_pair_constructor_provenance"][
+                    "source_original_real_native_pair_owner_verified"]
+            header=estimator+0xf8
+            b,e,c=struct.unpack("<3Q",bytes(uc.mem_read(header,24)))
+            assert b and b<=e<=c and e-b==6*128 and (c-b)%128==0,(
+                "original six source-owned pair records missing",hex(b),hex(e),hex(c))
+            def source_pairs():
+                start,stop,capacity=struct.unpack(
+                    "<3Q",bytes(uc.mem_read(header,24)))
+                assert start and stop-start==6*128 and stop<=capacity
+                rows=[]
+                for i in range(6):
+                    pair=bytes(uc.mem_read(start+i*128,128))
+                    rows.append({
+                        "source_pair_index":i,
+                        "source_original_pair_endpoints_i32":list(
+                            struct.unpack_from("<2i",pair,0x44)),
+                        "source_original_pair_status_u32":
+                            struct.unpack_from("<I",pair,0x40)[0],
+                        "source_original_pair_score_f32_u32":
+                            struct.unpack_from("<I",pair,0x24)[0],
+                    })
+                return rows
+            before=source_pairs()
+            assert [x["source_original_pair_endpoints_i32"]
+                for x in before[-3:]]==[[0,3],[1,3],[2,3]],before
+            assert [x["source_original_pair_status_u32"]
+                for x in before[-3:]]==[0,2,0],before
+            def graph_headers():
+                return {
+                    name:[hex(v) for v in struct.unpack(
+                        "<3Q",bytes(uc.mem_read(estimator+offset,24)))]
+                    for name,offset in (
+                        ("nodes_plus_0x110",0x110),
+                        ("pair_triangles_plus_0x128",0x128),
+                        ("image_triangles_plus_0x140",0x140))
+                }
+            graph.update({
+                "source_original_abi_join_active":True,
+                "source_original_pair_vector_owner":hex(header),
+                "source_original_pair_begin_end_cap":
+                    [hex(b),hex(e),hex(c)],
+                "source_original_pair_records_before_graph":before,
+                "source_original_graph_aux_headers_before":graph_headers(),
+                "source_original_graph_pc_trace":[],
+                "source_original_native_graph_caller_w0_test_supplied":1,
+                "source_original_graph_threshold_f32_from_original_caller":10.0,
+            })
+            watched_graph_pcs={0x11e920,0x11e928,0x11e930,0x3172a4,
+                0x317b28,0x318354,0x318084,0x3179d8,0x11e934,
+                0x11eaf4,0x122fcc,0x1287c0}
+            def watch_original_fourth_graph(uc,pc,size,_):
+                if pc in watched_graph_pcs:
+                    assert len(graph["source_original_graph_pc_trace"])<1024
+                    graph["source_original_graph_pc_trace"].append(hex(pc))
+                if pc in (0x11eaf4,0x122fcc,0x1287c0):
+                    raise AssertionError(
+                        "source original Ceres reached outside graph boundary "+hex(pc))
+            hook=uc.hook_add(UC_HOOK_CODE,watch_original_fourth_graph)
+            uc.reg_write(UC_ARM64_REG_SP,vm.ns["STACK"]+0xf000)
+            uc.reg_write(arm.UC_ARM64_REG_X19,estimator)
+            # The preceding finalizer virtual-result branch was NOT run;
+            # follow checkpoint345's test-controlled W0=1 ABI setup.
+            uc.reg_write(UC_ARM64_REG_X0,1)
+            uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
+            try:
+                uc.emu_start(0x11e920,0x11e934,
+                    timeout=30_000_000,count=1_000_000)
+            except Exception as error:
+                graph["source_original_graph_execution_error"]={
+                    "type":type(error).__name__,
+                    "message":str(error)[:400],
+                    "current_pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
+                    "source_original_recent_graph_pcs":
+                        graph["source_original_graph_pc_trace"][-25:],
+                }
+                raise
+            finally:
+                uc.hook_del(hook)
+                graph["source_original_abi_join_active"]=False
+            assert uc.reg_read(UC_ARM64_REG_PC)==0x11e934,(
+                "source original graph did not return to finalizer",
+                hex(uc.reg_read(UC_ARM64_REG_PC)),graph)
+            trace=graph["source_original_graph_pc_trace"]
+            assert "0x11e930" in trace and "0x3172a4" in trace,trace
+            graph.update({
+                "source_original_graph_entry_and_return_verified":True,
+                "source_original_pair_records_after_graph":source_pairs(),
+                "source_original_graph_aux_headers_after":graph_headers(),
+                "source_original_solver_not_entered_verified":True,
+            })
         observed["checkpoint409_fourth_source_descriptor"]={
             k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
 
