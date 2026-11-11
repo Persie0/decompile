@@ -1067,6 +1067,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         post416=fourth["original_native_fourth_postgraph"]
                         post416["source_original_postgraph_active"]=True
                         post416["source_original_postgraph_start_pc"]="0x11dbb8"
+                        post416["source_original_postgraph_observed_pcs"].append({
+                            "source_pc":"0x11dbb8",
+                            "native_current_image_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
+                            "native_candidate_image_w25":uc.reg_read(arm.UC_ARM64_REG_W25),
+                            "native_w28_last_match_success":uc.reg_read(arm.UC_ARM64_REG_W28),
+                            "source_tree_counter_f0":vm.u64(estimator+0xf0),
+                            "source_graph_tree_head_e0":hex(vm.u64(estimator+0xe0)),
+                            "source_graph_tree_root_e8":hex(vm.u64(estimator+0xe8)),
+                            "source_component_cache_b0_3_u64":list(struct.unpack(
+                                "<3Q",bytes(uc.mem_read(estimator+0xb0,24)))),
+                        })
                         post416["source_original_first_0_to_3_reciprocal_graph_verified"]=True
                         # Execute original source graph-tree and branch.
                     else:
