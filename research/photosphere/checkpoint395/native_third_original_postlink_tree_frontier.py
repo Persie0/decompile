@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint424_third_robust = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1"
+    checkpoint425_third_graph = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1"
+    checkpoint424_third_robust = (checkpoint425_third_graph or
+        os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1")
     checkpoint423_third_descriptor = (checkpoint424_third_robust or
         os.environ.get("PHOTOSPHERE_FOURTH_THIRD_MATCH423") == "1")
     checkpoint421_postreject = (checkpoint423_third_descriptor or
@@ -521,6 +523,17 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_third_graph":{
+            "active":False,
+            "source_native_third_point_rows_28_hex":[],
+            "source_original_third_point_vector_progression":[],
+            "source_original_third_first_directed_link":False,
+            "source_original_third_second_directed_link":False,
+            "source_original_third_reciprocal_graph_verified":False,
+            "source_native_original_graph_host_patched":False,
+            "source_original_constructor_executed":False,
+            "source_original_ceres_executed":False,
+        },
         "original_native_fourth_third_robust":{
             "native_original_robust_calls":0,
             "native_original_trial_count":0,
@@ -724,7 +737,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "native_status_w28":uc.reg_read(arm.UC_ARM64_REG_W28),
                         "native_tree_counter_f0":vm.u64(estimator+0xf0),
                     })
-                if pc==0x11db8c:
+                if pc==0x11db8c and not (
+                    checkpoint425_third_graph and fourth[
+                        "original_native_fourth_third_graph"]["active"]):
                     assert uc.reg_read(arm.UC_ARM64_REG_W25)==1
                     assert uc.reg_read(arm.UC_ARM64_REG_W0)==0,(
                         "original second highlevel must reject 1-to-3")
@@ -1230,9 +1245,18 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["original_native_fourth_postgraph"][
                         "source_original_endpoint"]="third_native_robust_return"
                     fourth["source_original_endpoint"]="third_native_robust_return"
-                    fourth["source_original_stop_pc"]="0x120918"
-                    # Stop BEFORE any third source point writer or graph link.
-                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    if checkpoint425_third_graph:
+                        assert robust["source_native_robust_return_w0"]==1
+                        assert robust["native_original_trial_count"]==550
+                        assert robust["native_original_svd_call_count"]>=551
+                        assert robust["source_native_refit_executed"]
+                        fourth["original_native_fourth_third_graph"][
+                            "active"]=True
+                        # Leave original native PC/W0 untouched. Continue
+                        # source C++ point rows and reciprocal graph appends.
+                    else:
+                        fourth["source_original_stop_pc"]="0x120918"
+                        uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                     return
                 if checkpoint419_second_robust and robust is fourth[
                     "original_native_fourth_second_robust"]:
@@ -1275,7 +1299,144 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     fourth["source_original_endpoint"]="fourth_original_robust_return"
                     uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                 return
-            if checkpoint414_fourth_graph:
+            if checkpoint425_third_graph and fourth[
+                "original_native_fourth_third_graph"]["active"]:
+                graph3=fourth["original_native_fourth_third_graph"]
+                def third_owner_edges(owner):
+                    assert owner and owner%8==0
+                    begin,end,cap=struct.unpack("<3Q",bytes(
+                        uc.mem_read(owner+0x10,24)))
+                    assert ((begin==end==cap==0) or
+                        (begin>0 and begin<=end<=cap and
+                         (end-begin)%8==0 and (cap-begin)%8==0 and
+                         end-begin<=4096)),(
+                        "third native source adjacency vector",hex(owner),
+                        begin,end,cap)
+                    raw=bytes(uc.mem_read(begin,end-begin)) if end>begin else b""
+                    return {
+                        "source_original_owner_ptr":hex(owner),
+                        "source_original_8_byte_elements_hex":[
+                            raw[k:k+8].hex() for k in range(0,len(raw),8)],
+                        "source_original_begin_end_cap_u64":
+                            list(map(hex,(begin,end,cap))),
+                    }
+                if pc==0x122384:
+                    calls=graph3["source_native_third_point_rows_28_hex"]
+                    assert len(calls)<35,("native third fourth point-row cap",len(calls))
+                    owner=uc.reg_read(arm.UC_ARM64_REG_X0)
+                    ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
+                    assert owner and ptr
+                    raw=bytes(uc.mem_read(ptr,28))
+                    indices=list(struct.unpack_from("<2i",raw,16))
+                    assert indices==[2,3],(
+                        "original native third pair point-row image indexes",indices)
+                    calls.append(raw.hex())
+                    graph3["source_original_third_point_writer_receiver"]=hex(owner)
+                    graph3["source_original_third_point_indices_i32"]=indices
+                if pc==0x120ee0 and graph3["source_native_third_point_rows_28_hex"]:
+                    calls=graph3["source_native_third_point_rows_28_hex"]
+                    owner=int(graph3[
+                        "source_original_third_point_writer_receiver"],16)
+                    begin,end,cap=struct.unpack("<3Q",bytes(
+                        uc.mem_read(owner+0x50,24)))
+                    assert begin>0 and end-begin==28*len(calls) and end<=cap
+                    retained_native_rows=bytes(uc.mem_read(begin,end-begin))
+                    assert retained_native_rows==b"".join(bytes.fromhex(c) for c in calls)
+                    graph3["source_original_third_point_vector_progression"].append({
+                        "source_original_row_count":len(calls),
+                        "source_original_capacity_28byte_rows":(cap-begin)//28,
+                        "source_native_owned_row_content_verified":True,
+                    })
+                if pc==0x11db8c:
+                    calls=graph3["source_native_third_point_rows_28_hex"]
+                    assert calls,("third source highlevel returned without native rows")
+                    owner=int(graph3["source_original_third_point_writer_receiver"],16)
+                    pair=bytes(uc.mem_read(owner,128))
+                    indices=list(struct.unpack_from("<2i",pair,0x44))
+                    assert indices==[2,3]
+                    assert uc.reg_read(arm.UC_ARM64_REG_W0)==1
+                    begin,end,cap=struct.unpack_from("<3Q",pair,0x50)
+                    assert begin and end>begin and end<=cap
+                    rows=bytes(uc.mem_read(begin,end-begin))
+                    assert rows==b"".join(bytes.fromhex(v) for v in calls)
+                    graph3.update({
+                        "source_original_third_highlevel_return_pc":"0x11db8c",
+                        "source_original_third_highlevel_return_w0":1,
+                        "source_original_third_pair_owner":hex(owner),
+                        "source_original_third_pair_indices_i32":indices,
+                        "source_original_third_pair_status_u32":
+                            struct.unpack_from("<I",pair,0x40)[0],
+                        "source_original_third_128byte_pair_hex":pair.hex(),
+                        "source_original_third_point_vector_28_hex":rows.hex(),
+                        "source_original_third_point_row_count":len(calls),
+                    })
+                if pc==0x11dba4:
+                    assert graph3.get("source_original_third_highlevel_return_w0")==1
+                    left=uc.reg_read(arm.UC_ARM64_REG_X0)
+                    right=uc.reg_read(arm.UC_ARM64_REG_X1)
+                    assert left and right and left!=right
+                    graph3.update({
+                        "source_original_third_first_link_callsite_pc":"0x11dba4",
+                        "source_original_third_link_owner_a":hex(left),
+                        "source_original_third_link_owner_b":hex(right),
+                        "source_original_third_owner_a_before":third_owner_edges(left),
+                        "source_original_third_owner_b_before":third_owner_edges(right),
+                    })
+                if pc==0x11dbb0:
+                    left=int(graph3["source_original_third_link_owner_a"],16)
+                    right=int(graph3["source_original_third_link_owner_b"],16)
+                    assert uc.reg_read(arm.UC_ARM64_REG_X0)==right
+                    assert uc.reg_read(arm.UC_ARM64_REG_X1)==left
+                    before_a=graph3["source_original_third_owner_a_before"][
+                        "source_original_8_byte_elements_hex"]
+                    before_b=graph3["source_original_third_owner_b_before"][
+                        "source_original_8_byte_elements_hex"]
+                    after_a=third_owner_edges(left)
+                    after_b=third_owner_edges(right)
+                    assert after_a["source_original_8_byte_elements_hex"][:-1]==before_a
+                    assert len(after_a["source_original_8_byte_elements_hex"])==len(before_a)+1
+                    assert after_b["source_original_8_byte_elements_hex"]==before_b
+                    graph3["source_original_third_owner_a_after_first"]=after_a
+                    graph3["source_original_third_owner_b_after_first"]=after_b
+                    graph3["source_original_third_first_directed_link"]=True
+                if pc==0x11dbb8:
+                    assert graph3["source_original_third_first_directed_link"]
+                    left=int(graph3["source_original_third_link_owner_a"],16)
+                    right=int(graph3["source_original_third_link_owner_b"],16)
+                    after_a=third_owner_edges(left)
+                    after_b=third_owner_edges(right)
+                    a1=graph3["source_original_third_owner_a_after_first"][
+                        "source_original_8_byte_elements_hex"]
+                    b1=graph3["source_original_third_owner_b_after_first"][
+                        "source_original_8_byte_elements_hex"]
+                    assert after_a["source_original_8_byte_elements_hex"]==a1
+                    assert after_b["source_original_8_byte_elements_hex"][:-1]==b1
+                    assert len(after_b["source_original_8_byte_elements_hex"])==len(b1)+1
+                    assert uc.reg_read(arm.UC_ARM64_REG_W28)==1
+                    graph3.update({
+                        "source_original_third_owner_a_after_both":after_a,
+                        "source_original_third_owner_b_after_both":after_b,
+                        "source_original_third_second_directed_link":True,
+                        "source_original_third_reciprocal_graph_verified":True,
+                        "source_original_third_graph_boundary_pc":"0x11dbb8",
+                        "source_original_third_addimage_success_w28":1,
+                    })
+                    fourth["original_native_fourth_third_descriptor"][
+                        "source_original_third_graph_appended"]=True
+                    for target in (
+                        fourth["original_native_fourth_postreject"],
+                        fourth["original_native_fourth_postgraph"]):
+                        target["source_original_endpoint"]=(
+                            "third_original_reciprocal_graph_boundary")
+                    fourth["source_original_endpoint"]=(
+                        "third_original_reciprocal_graph_boundary")
+                    fourth["source_original_stop_pc"]="0x11dbb8"
+                    # Stop before postlink or later native constructor.
+                    uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
+                    return
+            if checkpoint414_fourth_graph and not (
+                checkpoint425_third_graph and fourth[
+                    "original_native_fourth_third_graph"]["active"]):
                 graph=fourth["original_native_fourth_graph"]
                 def owner_edges(owner):
                     assert owner and owner%8==0
@@ -4956,7 +5117,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
             "postreject_constructor_callsite",
             "postreject_native_return",
             "third_descriptor_native_threshold",
-            "third_native_robust_return"),(
+            "third_native_robust_return",
+            "third_original_reciprocal_graph_boundary"),(
             "fourth source did not reach bounded frontier",
             checkpoint409_fourth_probe)
         if checkpoint409_fourth_probe["source_original_endpoint"]==(
@@ -4966,6 +5128,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "source_qualified_for_native_robust_estimator"]
         if checkpoint411_fourth_robust:
             expected=((
+                "third_original_reciprocal_graph_boundary",)
+                if checkpoint425_third_graph else (
                 "third_native_robust_return",)
                 if checkpoint424_third_robust else (
                 "third_descriptor_native_threshold",)
@@ -5027,7 +5191,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "postreject_constructor_callsite",
                 "postreject_native_return",
                 "third_descriptor_native_threshold",
-                "third_native_robust_return")
+                "third_native_robust_return",
+                "third_original_reciprocal_graph_boundary")
             assert post416["native_graph_memory_host_patched"]==False
             assert post416["source_original_relative_pair_constructor_executed"]==False
             assert post416["source_original_full_ceres_executed"]==False
@@ -5072,7 +5237,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "postreject_constructor_callsite",
                 "postreject_native_return",
                 "third_descriptor_native_threshold",
-                "third_native_robust_return")
+                "third_native_robust_return",
+                "third_original_reciprocal_graph_boundary")
             assert post421["source_following_matcher_entered"]==bool(
                 checkpoint423_third_descriptor)
             assert not post421["source_relative_constructor_executed"]
@@ -5109,7 +5275,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     robust3["source_native_refit_executed"])
             else:
                 assert not third["source_original_third_robust_executed"]
-            assert not third["source_original_third_graph_appended"]
+            if checkpoint425_third_graph:
+                graph3=checkpoint409_fourth_probe["original_native_fourth_third_graph"]
+                assert third["source_original_third_graph_appended"]
+                assert graph3["source_original_third_pair_indices_i32"]==[2,3]
+                assert graph3["source_original_third_highlevel_return_w0"]==1
+                assert graph3["source_original_third_point_row_count"]>0
+                assert graph3["source_native_third_point_rows_28_hex"]
+                assert graph3["source_original_third_first_directed_link"]
+                assert graph3["source_original_third_second_directed_link"]
+                assert graph3["source_original_third_reciprocal_graph_verified"]
+                assert graph3["source_original_third_graph_boundary_pc"]=="0x11dbb8"
+                assert graph3["source_original_third_addimage_success_w28"]==1
+                assert not graph3["source_native_original_graph_host_patched"]
+                assert not graph3["source_original_constructor_executed"]
+                assert not graph3["source_original_ceres_executed"]
+            else:
+                assert not third["source_original_third_graph_appended"]
             assert not third["source_original_constructor_executed"]
             assert not third["native_source_graph_host_patched"]
         observed["checkpoint409_fourth_source_descriptor"]={
@@ -5203,6 +5385,9 @@ result={
     "checkpoint424_fourth_third_robust":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_third_robust",{}),
+    "checkpoint425_fourth_third_graph":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_third_graph",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5252,6 +5437,15 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1":
+    graph=result["checkpoint425_fourth_third_graph"]
+    print("CHECKPOINT425_FOURTH_THIRD_GRAPH="+json.dumps({
+        k:v for k,v in graph.items() if k not in (
+            "source_native_third_point_rows_28_hex",
+            "source_original_third_point_vector_progression",
+            "source_original_third_128byte_pair_hex",
+            "source_original_third_point_vector_28_hex")
+    },sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1":
     robust=result["checkpoint424_fourth_third_robust"]
     print("CHECKPOINT424_FOURTH_THIRD_NATIVE_ROBUST="+json.dumps({
