@@ -18,3 +18,7 @@ Then execute and observe **both** original `0x122dbc` C++ adjacency calls from c
 Only claim a new native [2,3] graph edge if the pinned source run confirms original native 28-byte rows, original high-level pair [2,3], and both reciprocal graph-link deltas. Use public `Persie0/Playground` with original APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Read-only private source via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Delete proprietary source APK/ELF before source-only JSON artifact upload. **No private-repository Actions.**
 
 Neither a global pose constructor, native Ceres, same-exposure device capture, seam blend, nor pixel parity is established by this graph experiment.
+
+## Verified native source outcome
+
+[Public Playground run #43043862752](https://github.com/Persie0/Playground/actions/runs/43043862752) passed the corrected source observer pinned to `5c2762735d6fe965e17d0f2444a5be48e0ffa3f2`. The original [2,3] high-level match returned **19 native 28-byte point rows**, and both original directed C++ adjacency calls executed and were verified through `0x11dbb8` with unchanged prefix and exactly one appended native 8-byte entry on each side. Both reciprocal links are verified. The previous accepted [0,3] graph remains present, while failed [1,3] did not append a link. Original relative pose constructor, Ceres and device pixel output remain unexecuted.
