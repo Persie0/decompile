@@ -5117,7 +5117,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
             "postreject_constructor_callsite",
             "postreject_native_return",
             "third_descriptor_native_threshold",
-            "third_native_robust_return"),(
+            "third_native_robust_return",
+            "third_original_reciprocal_graph_boundary"),(
             "fourth source did not reach bounded frontier",
             checkpoint409_fourth_probe)
         if checkpoint409_fourth_probe["source_original_endpoint"]==(
@@ -5127,6 +5128,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     "source_qualified_for_native_robust_estimator"]
         if checkpoint411_fourth_robust:
             expected=((
+                "third_original_reciprocal_graph_boundary",)
+                if checkpoint425_third_graph else (
                 "third_native_robust_return",)
                 if checkpoint424_third_robust else (
                 "third_descriptor_native_threshold",)
@@ -5188,7 +5191,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "postreject_constructor_callsite",
                 "postreject_native_return",
                 "third_descriptor_native_threshold",
-                "third_native_robust_return")
+                "third_native_robust_return",
+                "third_original_reciprocal_graph_boundary")
             assert post416["native_graph_memory_host_patched"]==False
             assert post416["source_original_relative_pair_constructor_executed"]==False
             assert post416["source_original_full_ceres_executed"]==False
@@ -5233,7 +5237,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 "postreject_constructor_callsite",
                 "postreject_native_return",
                 "third_descriptor_native_threshold",
-                "third_native_robust_return")
+                "third_native_robust_return",
+                "third_original_reciprocal_graph_boundary")
             assert post421["source_following_matcher_entered"]==bool(
                 checkpoint423_third_descriptor)
             assert not post421["source_relative_constructor_executed"]
@@ -5270,7 +5275,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     robust3["source_native_refit_executed"])
             else:
                 assert not third["source_original_third_robust_executed"]
-            assert not third["source_original_third_graph_appended"]
+            if checkpoint425_third_graph:
+                graph3=checkpoint409_fourth_probe["original_native_fourth_third_graph"]
+                assert third["source_original_third_graph_appended"]
+                assert graph3["source_original_third_pair_indices_i32"]==[2,3]
+                assert graph3["source_original_third_highlevel_return_w0"]==1
+                assert graph3["source_original_third_point_row_count"]>0
+                assert graph3["source_native_third_point_rows_28_hex"]
+                assert graph3["source_original_third_first_directed_link"]
+                assert graph3["source_original_third_second_directed_link"]
+                assert graph3["source_original_third_reciprocal_graph_verified"]
+                assert graph3["source_original_third_graph_boundary_pc"]=="0x11dbb8"
+                assert graph3["source_original_third_addimage_success_w28"]==1
+                assert not graph3["source_native_original_graph_host_patched"]
+                assert not graph3["source_original_constructor_executed"]
+                assert not graph3["source_original_ceres_executed"]
+            else:
+                assert not third["source_original_third_graph_appended"]
             assert not third["source_original_constructor_executed"]
             assert not third["native_source_graph_host_patched"]
         observed["checkpoint409_fourth_source_descriptor"]={
@@ -5364,6 +5385,9 @@ result={
     "checkpoint424_fourth_third_robust":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_third_robust",{}),
+    "checkpoint425_fourth_third_graph":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_third_graph",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5413,6 +5437,15 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1":
+    graph=result["checkpoint425_fourth_third_graph"]
+    print("CHECKPOINT425_FOURTH_THIRD_GRAPH="+json.dumps({
+        k:v for k,v in graph.items() if k not in (
+            "source_native_third_point_rows_28_hex",
+            "source_original_third_point_vector_progression",
+            "source_original_third_128byte_pair_hex",
+            "source_original_third_point_vector_28_hex")
+    },sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1":
     robust=result["checkpoint424_fourth_third_robust"]
     print("CHECKPOINT424_FOURTH_THIRD_NATIVE_ROBUST="+json.dumps({
