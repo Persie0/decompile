@@ -872,7 +872,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         fourth["source_original_stop_pc"]=hex(pc)
                         uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                         return
-                if qualified:
+                if qualified and not (checkpoint419_second_robust and len(
+                    fourth["original_native_descriptor_calls"])==2):
                     if checkpoint411_fourth_robust:
                         fourth["source_native_qualified_candidate"]=(
                             item["native_candidate_index_w25"])
