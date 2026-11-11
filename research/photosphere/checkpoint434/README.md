@@ -27,6 +27,27 @@ Google Camera 8.8.225 ARM64 native `liblightcycle.so`, SHA256 `878feb4ab3912bc0a
 
 This is a stronger original-source explanation than the checkpoint433 negative raw-register comparison. The later native accepted pair owner is **indirectly obtained from X7's output vector, via the last 128-byte element**. It is not expected to equal X7 itself. Note that the original second constructor at `0x316e24` (used in earlier synthetic registration pair records) is a **different** function and must not be conflated with `0x316d94`.
 
+### Original initial status is 10, not 0
+
+Source-original pinned `0x316d94` disassembly (archived in the public #43061234114 source-only static artifact) establishes the native temporary-pair constructor:
+
+```asm
+0x316da0  mov w8, #0xa
+0x316dc4  stp w8, w1, [x0, #0x40]  ; status=10, endpoint_a=w1
+0x316dc8  str w2, [x0, #0x48]      ; endpoint_b=w2
+0x316dcc  stp q0, q0, [x0, #0x50] ; zero-initialize point-row owner
+```
+
+The native `0x3171cc` vector append then advances its vector end by 128 bytes:
+
+```asm
+0x3171e8  ldp x20, x8, [x0, #8]
+0x317200  add x8, x20, #0x80
+0x317208  str x8, [x19, #8]
+```
+
+Both accepted original matcher-owned pair records are source-observed as status0 **before** their first 28-byte point row (checkpoint432). Therefore their status transitions **from constructor-assigned 10 to pre-first-row 0** somewhere after construction. Static source alone does not yet prove the mutation instruction, or whether the vector append copies status10 unchanged. The updated checkpoint434 dynamic probe separately watches the actual temporary and appended pair status words and their native write PCs; it does not assume constructor output status0.
+
 ## Native dynamic execution and boundary
 
 The companion opt-in original four-image native probe `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_CONSTRUCTOR434=1` continues all prior original fourth-image source execution, including checkpoint432 owner.status observation. It captures each source-native `0x316d94` constructor entry and return status, original native memory-write PCs to the *temporary* pair's `status+0x40`, original `0x3171cc` append return, and the exact vector-end-minus-128 owner later passed to `0x122384`.
