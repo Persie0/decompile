@@ -26,7 +26,7 @@ CUTOFFS={0x11eaf4,0x122fcc,0x1287c0,UNKNOWN_LIBM}
 PAIRS=6
 PAIR_STRIDE=128
 
-def inspect_original_postgraph(vm, estimator, graph):
+def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False):
     """Return a fail-closed receipt even if the native helper cannot finish."""
     uc=vm.uc
     assert graph["source_original_graph_entry_and_return_verified"]
@@ -64,6 +64,7 @@ def inspect_original_postgraph(vm, estimator, graph):
         "source_original_upstream_virtual_w0_still_test_supplied":True,
         "source_checkpoint437_installs_no_model_callback_override":True,
         "source_original_imported_postgraph_libm_not_host_supplied":True,
+        "source_original_postgraph_test_controlled_host_math":False,
         "source_original_ceres_not_executed":True,
         "source_original_postgraph_completed":False,
         "source_original_postgraph_pair_before":before,
@@ -74,6 +75,18 @@ def inspect_original_postgraph(vm, estimator, graph):
         "source_original_pair_buffer_writes":[],
         "source_original_pair_status_field_writes":[],
     }
+    math_import_installed=False
+    if host_math_439:
+        from importlib.util import spec_from_file_location, module_from_spec
+        from pathlib import Path
+        bridge_path=Path(__file__).resolve().parents[1] / (
+            "checkpoint439/host_math_import_join.py")
+        bridge_spec=spec_from_file_location("checkpoint439_host_math_import_join",bridge_path)
+        bridge=module_from_spec(bridge_spec)
+        bridge_spec.loader.exec_module(bridge)
+        bridge.install_host_approximation(vm,receipt)
+        math_import_installed=True
+    cutoffs=(CUTOFFS-{UNKNOWN_LIBM}) if host_math_439 else CUTOFFS
     trace=receipt["source_original_postgraph_pc_trace"]
     records=receipt["source_original_status_loads"]
     changed=receipt["source_original_pair_buffer_writes"]
@@ -84,7 +97,7 @@ def inspect_original_postgraph(vm, estimator, graph):
     def on_code(u,pc,size,_):
         if pc in watched and len(trace)<4096:
             trace.append(hex(pc))
-        if pc in CUTOFFS:
+        if pc in cutoffs:
             raise RuntimeError("stopped at unsupported original boundary "+hex(pc))
         if pc==COUNT_CALL:
             model=u.reg_read(UC_ARM64_REG_X0)
@@ -151,6 +164,8 @@ def inspect_original_postgraph(vm, estimator, graph):
     finally:
         uc.hook_del(write_hook)
         uc.hook_del(code_hook)
+        if math_import_installed:
+            del vm.overrides[UNKNOWN_LIBM]
     receipt["source_original_postgraph_pair_after"]=snapshot()
     receipt["source_original_status_load_count"]=len(records)
     receipt["source_original_pair_field_writes_count"]=len(statuses)
