@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint425_third_graph = os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1"
+    checkpoint426_postgraph = os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1"
+    checkpoint425_third_graph = (checkpoint426_postgraph or
+        os.environ.get("PHOTOSPHERE_FOURTH_THIRD_GRAPH425") == "1")
     checkpoint424_third_robust = (checkpoint425_third_graph or
         os.environ.get("PHOTOSPHERE_FOURTH_THIRD_ROBUST424") == "1")
     checkpoint423_third_descriptor = (checkpoint424_third_robust or
@@ -523,6 +525,14 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_postthird_graph":{
+            "source_original_entered_postgraph":False,
+            "source_original_decision_pcs":[],
+            "source_native_first_and_third_pairs_verified":False,
+            "source_original_relative_constructor_entered":False,
+            "source_original_global_ceres_executed":False,
+            "source_native_graph_host_patched":False,
+        },
         "original_native_fourth_third_graph":{
             "active":False,
             "source_native_third_point_rows_28_hex":[],
