@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint434_constructor = os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1"
+    checkpoint436_graph = os.environ.get("PHOTOSPHERE_FOURTH_NATIVE_GRAPH436") == "1"
+    checkpoint434_constructor = (checkpoint436_graph or
+        os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1")
     checkpoint432_status_writes = (checkpoint434_constructor or
         os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1")
     checkpoint426_postgraph = (checkpoint432_status_writes or
@@ -529,6 +531,15 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_finalizer_graph436":{
+            "source_original_abi_join_active":False,
+            "source_original_graph_branch_pc":"0x11e930",
+            "source_original_graph_callee_pc":"0x3172a4",
+            "source_original_graph_return_pc":"0x11e934",
+            "source_original_finalizer_full_function_not_executed":True,
+            "source_original_ceres_not_executed":True,
+            "source_graph_native_memory_not_host_patched":True,
+        },
         "original_native_fourth_pair_constructor_provenance":{
             "source_original_temporary_pair_construction_events":[],
             "source_original_ctor_status_write_events":[],
@@ -5858,6 +5869,9 @@ result={
     "checkpoint434_fourth_pair_constructor_provenance":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_pair_constructor_provenance",{}),
+    "checkpoint436_fourth_original_finalizer_graph":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_finalizer_graph436",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
@@ -5907,6 +5921,10 @@ result={
     "bionic_rand_stream_test_controlled":True,
 }
 print("CHECKPOINT395_NATIVE_POINT_SETUP_THIRD_ROBUST_ENTRY_REPORT="+json.dumps(result,sort_keys=True,separators=(",",":")))
+if os.environ.get("PHOTOSPHERE_FOURTH_NATIVE_GRAPH436") == "1":
+    proof=result["checkpoint436_fourth_original_finalizer_graph"]
+    print("CHECKPOINT436_NATIVE_FOURTH_FINALIZER_GRAPH="+json.dumps(
+        proof,sort_keys=True,separators=(",",":")))
 if os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1":
     proof=result["checkpoint434_fourth_pair_constructor_provenance"]
     print("CHECKPOINT434_ORIGINAL_TEMP_PAIR_CONSTRUCTOR="+json.dumps(
