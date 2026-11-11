@@ -54,7 +54,17 @@ The companion opt-in original four-image native probe `PHOTOSPHERE_THIRD_SHIFT40
 
 This is **real original ARM64 code executed in Unicorn** with test-controlled imported `rand()` values. No register, source graph memory, status or control-flow patch is introduced by checkpoint434. Imported Bionic services and native image input are synthetic; no original global Ceres optimization, production camera capture or final panorama pixels execute.
 
-[Public Playground native validation #43061234114](https://github.com/Persie0/Playground/actions/runs/43061234114) validates pinned original APK/ELF, static scanner, native fourth-image source path and source-only JSON receipt. Do not claim constructor status values or successful native dataflow until that run completes and is reviewed. Original APK/ELF are deleted before source-only artifacts are archived; private repo checkout is SHA-pinned read-only and all Actions run only in public `Persie0/Playground` with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
+The corrected [public Playground original native replay #43064077192](https://github.com/Persie0/Playground/actions/runs/43064077192) **PASSED** (earlier attempts #43061234114 and #43062975345 did not pass). It verified the pinned APK/ELF, static opcode scan, source-original three native matcher paths and the final fourth-image graph exit. Original native memory-write events in the successful run:
+
+| Fourth-image pair | Constructor writer PC | Temp status written | Appended-record writer PC | Appended status transition | Final result |
+| --- | --- | ---: | --- | --- | --- |
+| `0↔3` | `0x316dc4` | **10** | **`0x120bd4`** | **10 → 0** | original 11 point rows; accepted |
+| `1↔3` | `0x316dc4` | **10** | **`0x120b9c`** | **10 → 2** | robust rejection, no accepted graph edge |
+| `2↔3` | `0x316dc4` | **10** | **`0x120bd4`** | **10 → 0** | original 19 point rows; accepted |
+
+The temporary constructor's **actual native ARM64 `STP`** sets 10 before the native vector append, and each observed appended-record status write had **before-u32=10**. This proves that the append preserves the temporary status up to the native success/rejection status writer in this original four-image fixture. For accepted pairs, checkpoint432's subsequent first-point-row and high-level return status remained **0**, without any additional status writes. The original fourth AddImage retained both reciprocal native 0↔3 and 2↔3 graph links, traversed `0x11dc18 → 0x11dd64 → 0x11e014`, and returned without running the original relative constructor or global Ceres.
+
+The new status2 branch is evidence for the **source-original rejected 1↔3** pair record in this specific fixture; it is not a universal status taxonomy. Original APK/ELF are deleted before source-only artifacts are archived; private repo checkout is SHA-pinned read-only and all Actions run only in public `Persie0/Playground` with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
 
 ## Remaining parity boundaries
 
