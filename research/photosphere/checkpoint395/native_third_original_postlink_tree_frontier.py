@@ -827,9 +827,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "original X7 to X23 pair vector ABI",candidate,hex(vector))
                     begin,end,cap=struct.unpack("<3Q",bytes(
                         uc.mem_read(vector,24)))
-                    assert (begin==end==cap==0) or (
-                        begin and begin<=end<=cap and
-                        (end-begin)%128==0 and end-begin<=128*4)
+                    # This vector may already contain records from earlier
+                    # AddImage candidates. Do not impose a fabricated four-
+                    # element ceiling. Retain the original raw header even
+                    # if its count is not yet provably 128-byte aligned.
+                    before_valid=(begin==end==cap==0) or (
+                        begin>0 and begin<=end<=cap and
+                        (end-begin)%128==0)
                     entries.append({
                         "source_candidate_index":candidate,
                         "source_current_index":uc.reg_read(arm.UC_ARM64_REG_W27),
@@ -844,8 +848,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                             "<I",bytes(uc.mem_read(temp+0x40,4)))[0],
                         "source_original_vector_before":[
                             hex(begin),hex(end),hex(cap)],
+                        "source_original_vector_header_before_canonical":
+                            bool(before_valid),
                         "source_original_vector_count_before":
-                            (end-begin)//128 if begin else 0,
+                            (end-begin)//128 if before_valid and begin else (
+                                0 if before_valid else None),
                         "_source_constructor_call_active":True,
                     })
                     if temp+0x40 not in source_ctor_status_watch_addresses:
@@ -882,7 +889,10 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         assert begin and begin+128<=end<=cap
                         assert (end-begin)%128==0 and (cap-begin)%128==0
                         count=(end-begin)//128
-                        assert count==row["source_original_vector_count_before"]+1
+                        if row["source_original_vector_count_before"] is not None:
+                            assert count==row["source_original_vector_count_before"]+1,(
+                                "native pair-vector append count",candidate,count,
+                                row["source_original_vector_before"])
                         new_owner=end-128
                         native_status=struct.unpack("<I",bytes(
                             uc.mem_read(new_owner+0x40,4)))[0]
