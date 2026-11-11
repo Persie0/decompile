@@ -968,6 +968,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         "original_native_fourth_graph_boundary_pc":"0x11dbb8",
                         "original_native_fourth_addimage_success_w28":1,
                     })
+                    fourth["source_original_graph_pair_created_for_fourth"]=True
+                    fourth["original_native_fourth_robust"][
+                        "original_native_graph_adjacency_not_run"]=False
                     fourth["source_original_endpoint"]=(
                         "fourth_original_first_reciprocal_graph_boundary")
                     fourth["source_original_stop_pc"]="0x11dbb8"
