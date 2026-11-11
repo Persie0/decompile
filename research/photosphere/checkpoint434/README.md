@@ -1,0 +1,40 @@
+# Photo Sphere checkpoint434 — original high-level matcher temporary pair constructor
+
+## Source-original high-level matcher output-owner producer
+
+Google Camera 8.8.225 ARM64 native `liblightcycle.so`, SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`, APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47`.
+
+[Public Playground original static ELF scan #43059756862](https://github.com/Persie0/Playground/actions/runs/43059756862) passed the source-highlevel disassembly and recorded exact original ARM64 instructions and unwind-controlled source ranges. The original AddImage caller and high-level source matcher form a concrete pointer flow:
+
+```asm
+0x11db78  ldr x7, [sp, #0x28]  ; load AddImage caller's pair-output argument
+0x11db88  bl  0x120600        ; actual original high-level matcher
+0x120624  mov x23, x7         ; retain actual native output vector receiver
+...
+0x120984  add x0, sp, #0xe0   ; temporary native 128-byte pair record
+0x120988  add x3, sp, #0x160  ; native original rotation source
+0x12098c  mov w1, w28         ; previous candidate image index
+0x120990  mov w2, w27         ; current image index
+0x120998  bl  0x316d94       ; distinct native temporary-pair constructor
+0x12099c  add x1, sp, #0xe0  ; source temporary pair record
+0x1209a0  mov x0, x23         ; original vector owner
+0x1209a4  bl  0x3171cc       ; native 128-byte record vector append
+...
+0x120eb8  ldr x10, [x23, #8] ; original vector end
+0x120ec4  sub x0, x10, #0x80  ; owner of last appended 128-byte pair
+0x120edc  bl  0x122384       ; native 28-byte point-row append
+```
+
+This is a stronger original-source explanation than the checkpoint433 negative raw-register comparison. The later native accepted pair owner is **indirectly obtained from X7's output vector, via the last 128-byte element**. It is not expected to equal X7 itself. Note that the original second constructor at `0x316e24` (used in earlier synthetic registration pair records) is a **different** function and must not be conflated with `0x316d94`.
+
+## Native dynamic execution and boundary
+
+The companion opt-in original four-image native probe `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_CONSTRUCTOR434=1` continues all prior original fourth-image source execution, including checkpoint432 owner.status observation. It captures each source-native `0x316d94` constructor entry and return status, original native memory-write PCs to the *temporary* pair's `status+0x40`, original `0x3171cc` append return, and the exact vector-end-minus-128 owner later passed to `0x122384`.
+
+This is **real original ARM64 code executed in Unicorn** with test-controlled imported `rand()` values. No register, source graph memory, status or control-flow patch is introduced by checkpoint434. Imported Bionic services and native image input are synthetic; no original global Ceres optimization, production camera capture or final panorama pixels execute.
+
+[Public Playground native validation #43061234114](https://github.com/Persie0/Playground/actions/runs/43061234114) validates pinned original APK/ELF, static scanner, native fourth-image source path and source-only JSON receipt. Do not claim constructor status values or successful native dataflow until that run completes and is reviewed. Original APK/ELF are deleted before source-only artifacts are archived; private repo checkout is SHA-pinned read-only and all Actions run only in public `Persie0/Playground` with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`.
+
+## Remaining parity boundaries
+
+Source-native finalization `0x11e87c`, native graph `0x3172a4`, optimizer wrapper `0x122fcc`, global-focal adjuster `0x1287c0`, Android process-global RNG and pixel output are separate unverified runtime boundaries. The accepted matcher local output-vector record cannot be asserted to have already been copied to the global solver's estimator-owned `+0xf8` pair vector.
