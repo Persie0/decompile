@@ -1180,6 +1180,27 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         uc.reg_write(UC_ARM64_REG_PC,vm.ns["RET"])
                         return
             if pc==0x11db8c:
+                if checkpoint432_status_writes and fourth[
+                    "original_native_descriptor_calls"]:
+                    candidate=fourth["original_native_descriptor_calls"][-1][
+                        "native_candidate_index_w25"]
+                    if candidate in (0,2):
+                        record=fourth["original_native_fourth_pair_status_provenance"]
+                        target=next((x for x in record[
+                            "source_original_pair_status_owner_first_seen"]
+                            if x["source_original_pair_indices_i32"]==[candidate,3]),None)
+                        assert target is not None,(
+                            "accepted original matcher had no pair owner",candidate)
+                        ptr=int(target["source_original_pair_owner"],16)
+                        record["source_original_highlevel_return_status"].append({
+                            "source_pc":"0x11db8c",
+                            "source_original_pair_indices_i32":[candidate,3],
+                            "source_original_highlevel_return_w0":uc.reg_read(
+                                arm.UC_ARM64_REG_W0),
+                            "source_original_pair_status_at_return_u32":
+                                struct.unpack("<I",bytes(uc.mem_read(
+                                    ptr+0x40,4)))[0],
+                        })
                 if fourth["original_native_descriptor_calls"]:
                     fourth["original_native_highlevel_return_observations"].append({
                         "source_original_return_pc":"0x11db8c",
@@ -1446,6 +1467,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 if pc==0x122384:
                     calls=graph3["source_native_third_point_rows_28_hex"]
                     assert len(calls)<35,("native third fourth point-row cap",len(calls))
+                    if checkpoint432_status_writes and not calls:
+                        observe_initial_original_pair_status(uc,
+                            uc.reg_read(arm.UC_ARM64_REG_X0),[2,3])
                     owner=uc.reg_read(arm.UC_ARM64_REG_X0)
                     ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
                     assert owner and ptr
@@ -1592,6 +1616,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 if pc==0x122384:
                     calls=graph["source_original_point_rows_28_hex"]
                     assert len(calls)<35,("fourth original point-row bound",len(calls))
+                    if checkpoint432_status_writes and not calls:
+                        observe_initial_original_pair_status(uc,
+                            uc.reg_read(arm.UC_ARM64_REG_X0),[0,3])
                     ptr=uc.reg_read(arm.UC_ARM64_REG_X1)
                     owner=uc.reg_read(arm.UC_ARM64_REG_X0)
                     assert ptr and owner
