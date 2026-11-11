@@ -740,10 +740,11 @@ def execute(name, fov, decoded_size, index, matcher_width):
                 assert graph3["source_original_third_reciprocal_graph_verified"]
                 if pc in (0x11dbc0,0x11dc18,0x11dc6c,0x11dd64,
                           0x11de1c,0x11de34,0x11db88,0x11e014):
-                    observed=post426["source_original_decision_pcs"]
-                    assert len(observed)<128,(
-                        "original fourth post-third graph observer bound",len(observed))
-                    observed.append({
+                    posttrace426=post426["source_original_decision_pcs"]
+                    assert len(posttrace426)<128,(
+                        "original fourth post-third graph observer bound",
+                        len(posttrace426))
+                    posttrace426.append({
                         "source_pc":hex(pc),
                         "source_current_w21":uc.reg_read(arm.UC_ARM64_REG_W21),
                         "source_candidate_w25":uc.reg_read(arm.UC_ARM64_REG_W25),
