@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint432_status_writes = os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1"
+    checkpoint434_constructor = os.environ.get("PHOTOSPHERE_FOURTH_CONSTRUCTOR434") == "1"
+    checkpoint432_status_writes = (checkpoint434_constructor or
+        os.environ.get("PHOTOSPHERE_FOURTH_STATUS_WRITES432") == "1")
     checkpoint426_postgraph = (checkpoint432_status_writes or
         os.environ.get("PHOTOSPHERE_FOURTH_POSTTHIRD_GRAPH426") == "1")
     checkpoint425_third_graph = (checkpoint426_postgraph or
@@ -527,6 +529,13 @@ def execute(name, fov, decoded_size, index, matcher_width):
         "source_original_no_feature_matcher_or_graph_patches":True,
         "source_original_imported_bionic_rand_not_called_for_fourth":True,
         "original_native_descriptor_calls":[],
+        "original_native_fourth_pair_constructor_provenance":{
+            "source_original_temporary_pair_construction_events":[],
+            "source_original_ctor_status_write_events":[],
+            "source_original_real_native_pair_owner_verified":False,
+            "source_original_status_write_observer_did_not_modify_memory":True,
+            "source_original_full_ceres_executed":False,
+        },
         "original_native_fourth_pair_status_provenance":{
             "source_original_pair_status_owner_first_seen":[],
             "source_original_status_field_writes":[],
