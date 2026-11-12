@@ -22,3 +22,10 @@ Output adds `checkpoint437_fourth_original_postgraph` with: original imported sy
 Run source verification only via **public** `Persie0/Playground` with SHA-pinned read-only `Persie0/decompile` checkout and `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Verify APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Delete proprietary APK/ELF before uploading source-only receipts.
 
 No new production PhotosphereRust behavior or claim of numerical/pixel/device parity.
+
+
+## Verified public run
+
+[Public Playground run #43103348098](https://github.com/Persie0/Playground/actions/runs/43103348098) **succeeded**. The pinned source-original import at `0x3fbcb0` is `sin` (original native call `0x11cd4c` with scalar double input in `d0`). The explicit host approximation was called **once**; the unmodified original native postgraph helper returned successfully, performed **six original full-u32 status reads**, performed **zero writes to those fields**, and retained six original native pair statuses `[0,0,0,0,2,0]`. This is six actual native source-owned matcher records, not synthetic 5/6 statuses or a simulated status-zero transition. Finalizer ABI and imported Bionic `sin` remain test-controlled, and no full Ceres or device panorama is claimed.
+
+The next bounded [checkpoint440](../checkpoint440/README.md) observes the original zero/nonzero branch outcomes per pair and attempts the four-vector FOV ownership handoff after the skipped original solver phase.
