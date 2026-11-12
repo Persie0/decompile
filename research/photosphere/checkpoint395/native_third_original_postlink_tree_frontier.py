@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint441_solver_loop = os.environ.get("PHOTOSPHERE_FOURTH_SOLVER441") == "1"
+    checkpoint442_native_getters = os.environ.get("PHOTOSPHERE_FOURTH_GETTERS442") == "1"
+    checkpoint441_solver_loop = (checkpoint442_native_getters or
+        os.environ.get("PHOTOSPHERE_FOURTH_SOLVER441") == "1")
     checkpoint440_fov_copy = (checkpoint441_solver_loop or
         os.environ.get("PHOTOSPHERE_FOURTH_FOV440") == "1")
     checkpoint439_postgraph_libm = (checkpoint440_fov_copy or
@@ -5909,6 +5911,19 @@ def execute(name, fov, decoded_size, index, matcher_width):
                             "original_native_fourth_finalizer_graph436"],
                         checkpoint409_fourth_probe[
                             "original_native_fourth_postgraph437"]))
+            if checkpoint442_native_getters:
+                getter_path=ROOT / (
+                    "research/photosphere/checkpoint442/"
+                    "live_six_pair_native_camera_getters.py")
+                getter_spec=spec_from_file_location(
+                    "checkpoint442_live_six_pair_native_camera_getters",getter_path)
+                getter_module=module_from_spec(getter_spec)
+                getter_spec.loader.exec_module(getter_module)
+                checkpoint409_fourth_probe["original_native_fourth_getters442"]=(
+                    getter_module.inspect_live_original_getters(
+                        vm,estimator,camera,rosettes,
+                        checkpoint409_fourth_probe[
+                            "original_native_fourth_solver_gate441"]))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6039,6 +6054,9 @@ result={
     "checkpoint441_fourth_original_solver_gate":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_solver_gate441",{}),
+    "checkpoint442_fourth_original_native_getters":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
