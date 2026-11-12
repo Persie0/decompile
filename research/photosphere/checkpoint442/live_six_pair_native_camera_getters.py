@@ -61,21 +61,21 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
     provider_header=bytes(uc.mem_read(provider+0x28,24))
     # Public original source run #43155868134 confirmed this same live
     # model provider ALREADY has a four-pointer child vector after AddImage.
-    # Never replace it with synthetic clones; use original owner and data.
+    # Never replace it with synthetic children; use original owner and data.
     ptr_begin,ptr_end,ptr_cap=struct.unpack("<3Q",provider_header)
     assert ptr_begin and ptr_end-ptr_begin==CAMERA_COUNT*8 and (
         ptr_end==ptr_cap),(
         "expected four ORIGINAL source-owned camera child slots",
         [hex(v) for v in (ptr_begin,ptr_end,ptr_cap)])
-    clones=[vm.u64(ptr_begin+i*8) for i in range(CAMERA_COUNT)]
-    assert all(clones) and len(set(clones))==CAMERA_COUNT
-    for index,child in enumerate(clones):
+    children=[vm.u64(ptr_begin+i*8) for i in range(CAMERA_COUNT)]
+    assert all(children) and len(set(children))==CAMERA_COUNT
+    for index,child in enumerate(children):
         assert vm.u64(child)==CHILD_VPTR,(
             "source model child does not have original fresh LinearCamera vptr",
             index,hex(child),hex(vm.u64(child)))
         assert vm.u64(child+0x30)==0,(
             "source model child has unsupported correction object",index,hex(child))
-    camera_snapshots=[bytes(uc.mem_read(p,SOURCE_WORD_BYTES)) for p in clones]
+    camera_snapshots=[bytes(uc.mem_read(p,SOURCE_WORD_BYTES)) for p in children]
     receipt={
         "source_original_same_live_six_matcher_pair_records_verified":True,
         "source_original_callback_provider_from_estimator_plus70":hex(provider),
@@ -100,10 +100,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         "source_original_source_pairs_sha256_before":
             hashlib.sha256(raw_before).hexdigest(),
     }
-    # Read-only source-owned camera provenance (no synthetic clones and
+    # Read-only source-owned camera provenance (no synthetic children and
     # no child pointer header installation). The later virtual provider
     # getter must select precisely these native owner pointers.
-    receipt["source_original_provider_owned_child_addresses"]=[hex(p) for p in clones]
+    receipt["source_original_provider_owned_child_addresses"]=[hex(p) for p in children]
     receipt["source_original_provider_owned_child_camera_bytes_sha256"]=[
         hashlib.sha256(value).hexdigest() for value in camera_snapshots]
     receipt["source_original_source_camera_unchanged_at_join"]=(
@@ -171,7 +171,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
                 assert state["real_bodies"]==[hex(MODEL_GETTER),hex(CHILD_CENTER),
                                              hex(CHILD_FOCAL)],(
                     "missing original provider/child callee",i,state)
-                assert state["child_at_provider_return"]==hex(clones[a]),(
+                assert state["child_at_provider_return"]==hex(children[a]),(
                     "actual native provider getter selected wrong SOURCE-OWNED child",i,state)
                 native_child=camera_snapshots[a]
                 expect_center=list(struct.unpack_from("<2I",native_child,0x1c))
@@ -192,8 +192,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
                     "source_original_child_pointer":state["child_at_provider_return"],
                     "source_original_native_center_f32_bits":state["center_bits"],
                     "source_original_native_focal_f32_bits":state["focal_bits"],
-                    "source_original_center_matches_cloned_camera_bytes":True,
-                    "source_original_focal_matches_cloned_camera_bytes":True,
+                    "source_original_center_matches_source_child_bytes":True,
+                    "source_original_focal_matches_source_child_bytes":True,
                     "source_original_first_sample_offset_bytes":a*32,
                     "source_original_second_sample_offset_bytes":b*32,
                     "source_original_callback_segment_end_pc":hex(END),
@@ -218,7 +218,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))==initial_camera)
     receipt["source_original_provider_owned_children_unchanged"]=all(
         bytes(uc.mem_read(p,SOURCE_WORD_BYTES))==raw
-        for p,raw in zip(clones,camera_snapshots))
+        for p,raw in zip(children,camera_snapshots))
     receipt["source_original_provider_owner_header_unchanged"]=(
         bytes(uc.mem_read(provider+0x28,24))==provider_header)
     receipt["source_original_three_getter_bodies_native_executed"]=(
