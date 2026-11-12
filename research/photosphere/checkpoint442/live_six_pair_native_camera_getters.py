@@ -13,7 +13,7 @@ from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
     UC_ARM64_REG_PC, UC_ARM64_REG_SP, UC_ARM64_REG_X0,
-    UC_ARM64_REG_X20, UC_ARM64_REG_X21, UC_ARM64_REG_X22,
+    UC_ARM64_REG_X2, UC_ARM64_REG_X20, UC_ARM64_REG_X21, UC_ARM64_REG_X22,
     UC_ARM64_REG_X23, UC_ARM64_REG_X24, UC_ARM64_REG_X25,
     UC_ARM64_REG_X26, UC_ARM64_REG_X28,
     UC_ARM64_REG_X30, UC_ARM64_REG_W0, UC_ARM64_REG_S0, UC_ARM64_REG_S1,
@@ -43,11 +43,19 @@ POINT_HELPER_TARGET=0x129e80
 LOSS_FACTORY_RETURN=0x128e44
 HUBER_VPTR=0x3fe228
 ORIGINAL_OPTIONS_SELECTOR_RODATA=0x619f0
+ORIGINAL_OPTIONS_INIT_MOV_ONE=0x11ed50
+ORIGINAL_OPTIONS_INIT_BEGIN=0x11ed64
+ORIGINAL_OPTIONS_INIT_END=0x11ed90
+ORIGINAL_OPTIONS_SET_X2=0x1287e4
+ORIGINAL_OPTIONS_SET_X2_END=0x1287e8
+ORIGINAL_OPTIONS_WORDS=0x61b50
 HUBER_DELTA_BITS=struct.unpack("<Q",struct.pack("<d",35.0))[0]
 
 def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   residual_443=False,first_point_444=False,
-                                  loss_445=False):
+                                  loss_445=False,options_446=False):
+    assert not options_446 or loss_445,(
+        "source-original options init requires native original loss caller")
     assert not loss_445 or first_point_444,(
         "loss caller requires original first-point native setup")
     assert not first_point_444 or residual_443,(
@@ -153,6 +161,12 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_first_point_numeric_residual_executed_444":False,
         "source_original_loss_call_445_requested":loss_445,
         "source_original_loss_call_445_completed":False,
+        "source_original_options_init_446_requested":options_446,
+        "source_original_options_init_446_completed":False,
+        "source_original_options_prologue_handoff_446_completed":False,
+        "source_original_options_loss_selector_no_w0_substitution_446":False,
+        "source_original_loss_call_446_completed":False,
+        "source_original_options_native_owner_446":None,
         "source_original_loss_call_445_rows":[],
         "source_original_loss_factory_direct_vm_call_used_445":False,
         "source_original_ceres_cost_functor_executed_445":False,
@@ -188,7 +202,80 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     sp=vm.ns["STACK"]+0xf000
     original_sample_stack=bytes(uc.mem_read(sp+0x4c8,8))
     uc.mem_write(sp+0x4c8,struct.pack("<Q",samples))
-
+    old_options_ptr_stack=bytes(uc.mem_read(sp+0x4e8,8)) if options_446 else None
+    if options_446:
+        # Original source: 0x11ed50 MOV W20,#1 followed by
+        # 0x11ed64..0x11ed8c: ADRP rodata + STR/STP/STRB/FSIMD loads.
+        # We allocate only a fresh test stack frame and let original native
+        # instructions produce ALL options bytes. No source options word or
+        # W0 selector value is fabricated by the Python runner.
+        original_opts_area=vm.alloc(0x100)
+        init_sp=(original_opts_area+0x2f)&~0xf
+        assert init_sp%16==0 and init_sp+0x40<=original_opts_area+0x100
+        uc.reg_write(UC_ARM64_REG_SP,init_sp)
+        uc.emu_start(ORIGINAL_OPTIONS_INIT_MOV_ONE,
+                     ORIGINAL_OPTIONS_INIT_MOV_ONE+4,count=1)
+        assert uc.reg_read(UC_ARM64_REG_W20)==1
+        init_trace=[]
+        def watch_source_opts_init(u,pc,size,_):
+            init_trace.append(pc)
+        hh=uc.hook_add(UC_HOOK_CODE,watch_source_opts_init)
+        try:
+            uc.emu_start(ORIGINAL_OPTIONS_INIT_BEGIN,
+                         ORIGINAL_OPTIONS_INIT_END,count=32)
+        finally:
+            uc.hook_del(hh)
+        assert init_trace==list(range(ORIGINAL_OPTIONS_INIT_BEGIN,
+                                      ORIGINAL_OPTIONS_INIT_END,4)),(
+            "native source options initializers unexpectedly diverted",
+            [hex(pc) for pc in init_trace])
+        original_opts_ptr=init_sp+8
+        initialized_words={
+            "match_loss_selector":struct.unpack("<I",bytes(uc.mem_read(
+                original_opts_ptr+0x20,4)))[0],
+            "max_iterations":struct.unpack("<I",bytes(uc.mem_read(
+                original_opts_ptr+0x2c,4)))[0],
+            "sensor_prior_choice":struct.unpack("<I",bytes(uc.mem_read(
+                original_opts_ptr+0x30,4)))[0],
+            "allow_no_convergence":struct.unpack("<B",bytes(uc.mem_read(
+                original_opts_ptr+0x34,1)))[0],
+        }
+        assert initialized_words=={
+            "match_loss_selector":1,"max_iterations":50,
+            "sensor_prior_choice":1,"allow_no_convergence":1},(
+            "unexpected original native options initializer fields",
+            initialized_words)
+        assert initialized_words["match_loss_selector"]==struct.unpack(
+            "<I",bytes(uc.mem_read(ORIGINAL_OPTIONS_SELECTOR_RODATA,4)))[0]
+        assert struct.unpack("<2I",bytes(uc.mem_read(
+            ORIGINAL_OPTIONS_WORDS,8)))==(50,1)
+        native_opts_bytes=bytes(uc.mem_read(original_opts_ptr,0x38))
+        # Original GlobalFocalLength prologue +0x24 stores its X2 input
+        # pointer to [solver-SP+0x4e8]. The X2 source pointer is explicitly
+        # TEST-SUPPLIED as a join between the two bounded native windows;
+        # no full caller/session or entire optimizer prologue was executed.
+        uc.reg_write(UC_ARM64_REG_SP,sp)
+        uc.reg_write(UC_ARM64_REG_X2,original_opts_ptr)
+        uc.emu_start(ORIGINAL_OPTIONS_SET_X2,ORIGINAL_OPTIONS_SET_X2_END,
+                     count=1)
+        assert vm.u64(sp+0x4e8)==original_opts_ptr,(
+            "original solver prologue failed to store native options pointer")
+        receipt["source_original_options_init_446_completed"]=True
+        receipt["source_original_options_prologue_handoff_446_completed"]=True
+        receipt["source_original_options_native_owner_446"]={
+            "source_original_initialization_pcs":[hex(pc) for pc in init_trace],
+            "source_original_mov_w20_one_pc":hex(ORIGINAL_OPTIONS_INIT_MOV_ONE),
+            "source_original_solver_store_x2_pc":hex(ORIGINAL_OPTIONS_SET_X2),
+            "source_original_native_option_words":initialized_words,
+            "source_original_native_option_bytes_sha256":hashlib.sha256(
+                native_opts_bytes).hexdigest(),
+            "source_original_native_option_pointer":hex(original_opts_ptr),
+            "source_original_source_options_pointer_x2_test_supplied":True,
+            "source_original_original_full_prologue_not_executed":True,
+            "source_original_original_finalizer_full_call_not_executed":True,
+            "source_original_options_bytes_written_only_by_original_arm64":True,
+            "source_original_original_w0_register_override_used":False,
+        }
     state={}
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
@@ -384,10 +471,18 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                 ORIGINAL_OPTIONS_SELECTOR_RODATA,4)))[0]
                             assert rodata_selector==1
                             joined=(native_w0!=rodata_selector)
-                            if joined:
-                                # Explicit bounded ABI join, using the real
-                                # 0x619f0 word copied in source at 0x11ed64...
-                                # not an assumed hardcoded Ceres selector.
+                            if options_446:
+                                # No W0 mutation: native 0x128e38..0x128e3c
+                                # loads the selector from the SOURCE-EXECUTED
+                                # options object via SOURCE-EXECUTED prologue
+                                # pointer store; only X2 input was test-supplied.
+                                assert native_w0==rodata_selector and not joined,(
+                                    "source-native options did not reach W0",
+                                    i,native_w0,rodata_selector)
+                                assert vm.u64(sp+0x4e8)==original_opts_ptr
+                            elif joined:
+                                # Original checkpoint445 explicit bounded
+                                # W0 test ABI join remains available alone.
                                 uc.reg_write(UC_ARM64_REG_W0,rodata_selector)
                             state.update(loss_mode=True,loss_trace=[],
                                          loss_factory_entries=0,loss_return_pc=None)
@@ -423,7 +518,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                 "original_native_caller_w0_before_abi_join":native_w0,
                                 "source_original_selector_from_elf_rodata":rodata_selector,
                                 "source_original_selector_abi_join_test_controlled":joined,
-                                "source_original_source_options_stack_not_executed":True,
+                                "source_original_source_options_stack_not_executed":not options_446,
+                                "source_original_native_option_initializer_executed_446":options_446,
+                                "source_original_native_prologue_pointer_store_executed_446":options_446,
+                                "source_original_native_w0_no_register_patch_446":options_446 and not joined,
                                 "source_original_real_native_bl_entry_pc":hex(POINT_SETUP_STOP),
                                 "source_original_native_factory_method_pc":hex(POINT_HELPER_TARGET),
                                 "source_original_native_factory_return_pc":hex(LOSS_FACTORY_RETURN),
@@ -468,6 +566,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         uc.hook_del(wh)
         uc.hook_del(h)
         uc.mem_write(sp+0x4c8,original_sample_stack)
+        if options_446:
+            uc.mem_write(sp+0x4e8,old_options_ptr_stack)
     after=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     receipt["source_original_source_pairs_sha256_after"]=hashlib.sha256(after).hexdigest()
     receipt["source_original_pair_buffer_unchanged"]=(after==raw_before)
@@ -522,6 +622,23 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         and receipt["source_original_pair_buffer_unchanged"]
         and not writes and
         "source_original_callback_execution_error" not in receipt)
+    receipt["source_original_options_loss_selector_no_w0_substitution_446"]=(
+        options_446 and len(loss_rows)==6 and
+        all(r["native_solver_gate_skipped"] or (
+            r["original_native_caller_w0_before_abi_join"]==1 and
+            not r["source_original_selector_abi_join_test_controlled"] and
+            r["source_original_native_option_initializer_executed_446"] and
+            r["source_original_native_prologue_pointer_store_executed_446"] and
+            r["source_original_native_w0_no_register_patch_446"])
+            for r in loss_rows))
+    receipt["source_original_loss_call_446_completed"]=(
+        options_446 and receipt["source_original_loss_call_445_completed"]
+        and receipt["source_original_options_init_446_completed"]
+        and receipt["source_original_options_prologue_handoff_446_completed"]
+        and receipt["source_original_options_loss_selector_no_w0_substitution_446"]
+        and hashlib.sha256(bytes(uc.mem_read(
+            original_opts_ptr,0x38))).hexdigest()==hashlib.sha256(
+                native_opts_bytes).hexdigest())
     receipt["source_original_three_getter_bodies_native_executed"]=(
         len(rows)==6 and
         [r["source_original_callback_calls"] for r in rows]==[3,3,3,3,0,3] and
