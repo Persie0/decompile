@@ -36,3 +36,22 @@ Only `Persie0/Playground` public GitHub Actions, read-only checksum-pinned priva
 ## Further boundary
 
 From `0x128e44` original code moves the native loss pointer to X26 and requests a 40-byte Ceres cost-function allocation at `0x128e48..0x128e4c`. Further numerical `PointMatchResidual` construction, source-owned parameter-block wiring, and actual original Ceres Problem registration/solve have not yet been executed in the five-pair VM.
+
+
+## Verified public native result — 13 November 2026
+
+[Public Playground run #43330407859](https://github.com/Persie0/Playground/actions/runs/43330407859) **PASSED** all original source-native ARM64 execution and source-only receipt checks, including original APK and ELF hash pins, original Bionic `sin` import scan, original 4-image matcher + graph/postgraph, source-native 6-pair solver predicate, native camera/provider getter calls, original 28-byte residual point branch, native first point setup, original source-written options and five Huber loss factory returns, original FOV deep copy. The proprietary original ELF and APK were deleted before source-only receipt upload.
+
+**Observed original instruction setup:**
+- `source_original_initialization_pcs`: `0x11ed64, 0x11ed68, 0x11ed6c, 0x11ed70, 0x11ed74, 0x11ed78, 0x11ed7c, 0x11ed80, 0x11ed84, 0x11ed88, 0x11ed8c` (**all 11 exact original ARM64 source instructions in order**).
+- Original `0x11ed50` set `W20=1` before those native stores.
+- Native option owner fields, read from source-written object: `+0x20=1` (loss selector), `+0x2c=50` (max iterations), `+0x30=1` (sensor-prior selector), `+0x34=1` (nonconvergence acceptance).
+- Original `0x1287e4` prologue instruction saved the **explicitly supplied test-owned X2 options pointer** at the source solver stack slot `SP+0x4e8`. Original `0x128e38` and `0x128e3c` then naturally loaded **W0=1** from the *original source-created* option owner.
+- The five original native `0x128e40 BL 0x129e80` factory callsites returned exactly one native `HuberLoss(35)` object each with source vptr `0x3fe228`. Original per-pair W0 values `[1,1,1,1,null,1]`. **Direct `W0` test substitutions `[false,false,false,false,null,false]`**. The status2 pair remained skipped.
+- Original matcher point observation counts `[25,15,16,11,0,19]` (**86 total**), line counts all zero; source records, native cameras, point bytes, FOV source and output hashes remain validated unchanged. Native getter count **15**; six-pair native source status rows `[0,0,0,0,2,0]` unchanged.
+
+The initial [full public run #43329560116](https://github.com/Persie0/Playground/actions/runs/43329560116) reached the new source-native options assertions but failed **only** on a report checker typo that used a nonexistent top-level `checkpoint446_fourth_original_loss_caller` instead of retained `checkpoint445_fourth_original_loss_caller`. [Public Playground PR #37](https://github.com/Persie0/Playground/pull/37) corrected that exact field name; the new full public run #43330407859 passed. Both public workflows were reviewed and merged, with exact private-research checkout pins and **no private repository Actions**.
+
+**Limit:** The X2 input linking the independently source-created finalizer options record to the independently source-executed solver prologue is still a **test-supplied inter-window pointer**. Do not claim an end-to-end original SessionImpl::Flush/BundleAdjusterGlobalFocalLength call stack. Full original Ceres Problem/cost function/optimization, accurate Android Bionic `sin`, device camera metadata, seams and panorama pixels remain unresolved.
+
+**Next sensible checkpoint:** Bounded original `0x128e44` move of the native loss object and `0x128e48–0x128e4c` native 40-byte `PointMatchResidual` cost-object allocation; inspect source ownership/initialization and avoid falsely claiming the Ceres solver or numerical residuals were run. A separate deeper investigation can target the source natural external `X2` options pointer handoff via original `0x123020`.
