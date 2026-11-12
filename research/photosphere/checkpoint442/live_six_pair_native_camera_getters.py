@@ -33,8 +33,16 @@ CAMERA_COUNT=4
 RESIDUAL_START=0x128d84
 RESIDUAL_STOPS={0x128da8:"nonempty28",0x129a64:"nonempty36",
                 0x128b10:"empty"}
+POINT_SETUP_START=0x128da8
+POINT_SETUP_STOP=0x128e40
+POINT_SETUP_PCS=[0x128da8,0x128dac,0x128db0,
+                 0x128e38,0x128e3c,0x128e40]
+POINT_HELPER_TARGET=0x129e80
 
-def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual_443=False):
+def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
+                                  residual_443=False,first_point_444=False):
+    assert not first_point_444 or residual_443,(
+        "native first-point setup requires source-native residual branch")
     uc=vm.uc
     assert solver["source_original_solver_pair_loop_completed"]
     assert solver["source_original_source_pair_records_unchanged"]
@@ -121,6 +129,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual
         "source_original_residual_dispatch_443_completed":False,
         "source_original_residual_branch_rows_443":[],
         "source_original_residual_numeric_bodies_executed_443":False,
+        "source_original_first_point_setup_444_requested":first_point_444,
+        "source_original_first_point_setup_444_completed":False,
+        "source_original_first_point_setup_rows_444":[],
+        "source_original_point_setup_loss_factory_executed_444":False,
+        "source_original_first_point_numeric_residual_executed_444":False,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -144,6 +157,13 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("point_setup_mode"):
+            if len(state["point_setup_trace"])<24:
+                state["point_setup_trace"].append(pc)
+            if pc==POINT_SETUP_STOP:
+                state["point_setup_stop"]=pc
+                u.emu_stop()
+            return
         if state.get("residual_mode"):
             if len(state["residual_trace"])<48:
                 state["residual_trace"].append(hex(pc))
@@ -191,6 +211,12 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual
                         "point28_count":native_vectors[i]["point28"]["count"],
                         "line36_count":native_vectors[i]["line36"]["count"],
                         "native_residual_dispatch_executed":False})
+                if first_point_444:
+                    receipt["source_original_first_point_setup_rows_444"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "source_native_point_row_count":native_vectors[i]["point28"]["count"],
+                        "native_solver_gate_skipped":True,
+                        "source_original_first_point_setup_executed":False})
                 continue
             state.clear()
             state.update(pcs=[],call_sites=[],real_bodies=[],end=None)
@@ -249,6 +275,55 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual
                         "native_residual_dispatch_executed":True,
                     })
                     state["residual_mode"]=False
+                    if first_point_444:
+                        assert expected==POINT_SETUP_START,(
+                            "cannot execute point setup on non-point branch",
+                            i,hex(expected))
+                        # Exactly the CPU state after the original residual
+                        # dispatch: no restored registers and no fabricated
+                        # 28-byte matcher row. Stop before original BL loss
+                        # factory (0x128e40 -> 0x129e80).
+                        assert uc.reg_read(UC_ARM64_REG_PC)==POINT_SETUP_START
+                        point_begin=int(native_vectors[i]["point28"]["begin"],16)
+                        assert point_begin and point_count>0
+                        source_first_row=bytes(uc.mem_read(point_begin,28))
+                        original_full_points_sha=native_vectors[i]["point28"]["sha256"]
+                        state.update(point_setup_mode=True,point_setup_trace=[],
+                                     point_setup_stop=None)
+                        uc.emu_start(POINT_SETUP_START,vm.ns["RET"],
+                                     timeout=3_000_000,count=24)
+                        assert state["point_setup_stop"]==POINT_SETUP_STOP,(
+                            "native first-point setup did not stop at loss factory",
+                            i,state["point_setup_trace"])
+                        assert state["point_setup_trace"]==POINT_SETUP_PCS,(
+                            "original ARM64 point-setup PC trace mismatch",
+                            i,[hex(pc) for pc in state["point_setup_trace"]])
+                        assert uc.reg_read(UC_ARM64_REG_PC)==POINT_SETUP_STOP
+                        assert uc.reg_read(UC_ARM64_REG_X28)==point_begin,(
+                            "native X28 is not matcher-owned first 28-byte row",i)
+                        assert uc.reg_read(UC_ARM64_REG_X24)==0
+                        assert uc.reg_read(UC_ARM64_REG_X25)==0
+                        assert bytes(uc.mem_read(point_begin,28))==source_first_row
+                        point_raw=bytes(uc.mem_read(point_begin,point_count*28))
+                        assert hashlib.sha256(point_raw).hexdigest()==original_full_points_sha,(
+                            "source-native point observations modified by setup",i)
+                        receipt["source_original_first_point_setup_rows_444"].append({
+                            "pair_index":i,"status_u32":statuses[i],
+                            "native_solver_gate_skipped":False,
+                            "source_native_point_row_count":point_count,
+                            "source_original_first_point_setup_executed":True,
+                            "source_original_point_setup_pcs":[hex(pc) for pc in POINT_SETUP_PCS],
+                            "source_original_first_point_begin_x28":hex(
+                                uc.reg_read(UC_ARM64_REG_X28)),
+                            "source_original_first_point_source_28_bytes_hex":source_first_row.hex(),
+                            "source_original_point_iteration_x24":uc.reg_read(UC_ARM64_REG_X24),
+                            "source_original_point_offset_x25":uc.reg_read(UC_ARM64_REG_X25),
+                            "source_original_first_helper_call_pc":hex(POINT_SETUP_STOP),
+                            "source_original_first_helper_target_pc":hex(POINT_HELPER_TARGET),
+                            "source_original_first_helper_not_executed":True,
+                            "source_original_source_points_unchanged":True,
+                        })
+                        state["point_setup_mode"]=False
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -297,6 +372,22 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual
         residual_443 and len(receipt["source_original_residual_branch_rows_443"])==6
         and all(r["native_solver_gate_skipped"] or r["native_residual_dispatch_executed"]
                 for r in receipt["source_original_residual_branch_rows_443"])
+        and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and not writes and
+        "source_original_callback_execution_error" not in receipt)
+    point_rows=receipt["source_original_first_point_setup_rows_444"]
+    receipt["source_original_first_point_setup_444_completed"]=(
+        first_point_444 and receipt["source_original_residual_dispatch_443_completed"]
+        and len(point_rows)==6 and
+        [r["source_native_point_row_count"] for r in point_rows]==[25,15,16,11,0,19]
+        and [r["source_original_first_point_setup_executed"] for r in point_rows]
+            ==[True,True,True,True,False,True]
+        and all(r["native_solver_gate_skipped"] or (
+            r["source_original_first_helper_not_executed"] and
+            r["source_original_source_points_unchanged"] and
+            r["source_original_point_setup_pcs"]==[hex(pc) for pc in POINT_SETUP_PCS])
+            for r in point_rows)
+        and receipt["source_original_pair_buffer_unchanged"]
         and receipt["source_original_nested_vector_payloads_unchanged_443"]
         and not writes and
         "source_original_callback_execution_error" not in receipt)
