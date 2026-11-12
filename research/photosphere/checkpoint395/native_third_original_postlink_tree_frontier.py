@@ -6016,6 +6016,9 @@ result={
     "checkpoint437_fourth_original_postgraph":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_postgraph437",{}),
+    "checkpoint440_fourth_original_fov_copy":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_fov_copy440",{}),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
