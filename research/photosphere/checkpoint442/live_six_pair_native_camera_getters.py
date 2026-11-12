@@ -1,10 +1,9 @@
 """Photo Sphere checkpoint442: genuine camera getter bodies on live native pairs.
 
 Source-original four-image matcher/graph/postgraph have produced six real
-128-byte pair records, statuses [0,0,0,0,2,0]. This opt-in probe clones one
-original-natively constructed LinearCamera via native 0x3315f8, installs
-a DECLARED test-owned child pointer vector in the already-live native
-StandardRosette, and executes unmodified original solver 0x128b3c..128b90
+128-byte pair records, statuses [0,0,0,0,2,0]. This opt-in probe retains the ALREADY SOURCE-POPULATED four-child camera
+vector in the live StandardRosette, without cloning, rewriting, or replacing
+it, and executes unmodified original solver 0x128b3c..128b90
 plus real 0x3448d0/0x330ebc/0x330eb4 vtable method bodies for the five
 eligible pairs. No test RET callbacks; no real Ceres or residual evaluation.
 """
@@ -60,12 +59,23 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
     assert statuses==EXPECTED_STATUS and endpoints==EXPECTED_ENDPOINTS
     initial_camera=bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))
     provider_header=bytes(uc.mem_read(provider+0x28,24))
-    # The 395 fixture's two rosette objects were allocated with a
-    # source vtable but without original Init's owned camera vector.
-    # Do NOT replace a nonempty preexisting vector.
-    assert provider_header==bytes(24),(
-        "refusing to replace original-natively populated rosette child vector",
-        provider_header.hex())
+    # Public original source run #43155868134 confirmed this same live
+    # model provider ALREADY has a four-pointer child vector after AddImage.
+    # Never replace it with synthetic clones; use original owner and data.
+    ptr_begin,ptr_end,ptr_cap=struct.unpack("<3Q",provider_header)
+    assert ptr_begin and ptr_end-ptr_begin==CAMERA_COUNT*8 and (
+        ptr_end==ptr_cap),(
+        "expected four ORIGINAL source-owned camera child slots",
+        [hex(v) for v in (ptr_begin,ptr_end,ptr_cap)])
+    clones=[vm.u64(ptr_begin+i*8) for i in range(CAMERA_COUNT)]
+    assert all(clones) and len(set(clones))==CAMERA_COUNT
+    for index,child in enumerate(clones):
+        assert vm.u64(child)==CHILD_VPTR,(
+            "source model child does not have original fresh LinearCamera vptr",
+            index,hex(child),hex(vm.u64(child)))
+        assert vm.u64(child+0x30)==0,(
+            "source model child has unsupported correction object",index,hex(child))
+    camera_snapshots=[bytes(uc.mem_read(p,SOURCE_WORD_BYTES)) for p in clones]
     receipt={
         "source_original_same_live_six_matcher_pair_records_verified":True,
         "source_original_callback_provider_from_estimator_plus70":hex(provider),
@@ -74,9 +84,14 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         "source_original_provider_getter_target":hex(MODEL_GETTER),
         "source_original_center_getter_target":hex(CHILD_CENTER),
         "source_original_focal_getter_target":hex(CHILD_FOCAL),
-        "source_original_provider_child_vector_test_supplied":True,
+        "source_original_provider_child_vector_test_supplied":False,
+        "source_original_provider_child_vector_already_populated":True,
+        "source_original_provider_native_child_count":CAMERA_COUNT,
+        "source_original_provider_child_header_original_words":
+            [hex(v) for v in (ptr_begin,ptr_end,ptr_cap)],
         "source_original_sample_table_base_test_supplied":True,
-        "source_original_child_cameras_native_cloned":False,
+        "source_original_child_camera_cloning_not_reexecuted_at_this_join":True,
+        "source_original_child_cameras_original_provider_owned":True,
         "source_original_three_getter_bodies_native_executed":False,
         "source_original_full_solver_or_ceres_executed":False,
         "source_original_residual_construction_executed":False,
@@ -85,28 +100,14 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         "source_original_source_pairs_sha256_before":
             hashlib.sha256(raw_before).hexdigest(),
     }
-    clones=[]
-    # All children are ORIGINAL native clones, not host-fabricated 56-byte
-    # LinearCamera records. The parent camera was source-created earlier.
-    for i in range(CAMERA_COUNT):
-        clone=vm.call(0x3315f8,camera)
-        assert clone!=camera and clone not in clones and vm.u64(clone)==CHILD_VPTR
-        assert vm.u64(clone+0x30)==0
-        clones.append(clone)
-    assert bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))==initial_camera
-    receipt["source_original_child_cameras_native_cloned"]=True
-    receipt["source_original_native_clone_method_pc"]=hex(0x3315f8)
-    receipt["source_original_child_clone_addresses"]=[hex(p) for p in clones]
-    receipt["source_original_native_clone_camera_bytes_sha256"]=[
-        hashlib.sha256(bytes(uc.mem_read(p,SOURCE_WORD_BYTES))).hexdigest()
-        for p in clones]
-    camera_snapshots=[bytes(uc.mem_read(p,SOURCE_WORD_BYTES)) for p in clones]
-    ptrs=vm.alloc(8*CAMERA_COUNT)
-    uc.mem_write(ptrs,struct.pack("<4Q",*clones))
-    # Original 0x3448d0 expects a three-pointer vector object at +0x28.
-    # Installing this header is the ONLY owner-side test ABI substitute.
-    uc.mem_write(provider+0x28,struct.pack("<3Q",ptrs,ptrs+8*CAMERA_COUNT,
-                                         ptrs+8*CAMERA_COUNT))
+    # Read-only source-owned camera provenance (no synthetic clones and
+    # no child pointer header installation). The later virtual provider
+    # getter must select precisely these native owner pointers.
+    receipt["source_original_provider_owned_child_addresses"]=[hex(p) for p in clones]
+    receipt["source_original_provider_owned_child_camera_bytes_sha256"]=[
+        hashlib.sha256(value).hexdigest() for value in camera_snapshots]
+    receipt["source_original_source_camera_unchanged_at_join"]=(
+        bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))==initial_camera)
     samples=vm.alloc(CAMERA_COUNT*32)
     uc.mem_write(samples,bytes(CAMERA_COUNT*32))
     sp=vm.ns["STACK"]+0xf000
@@ -171,7 +172,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
                                              hex(CHILD_FOCAL)],(
                     "missing original provider/child callee",i,state)
                 assert state["child_at_provider_return"]==hex(clones[a]),(
-                    "actual provider indexed getter selected wrong native clone",i,state)
+                    "actual native provider getter selected wrong SOURCE-OWNED child",i,state)
                 native_child=camera_snapshots[a]
                 expect_center=list(struct.unpack_from("<2I",native_child,0x1c))
                 expect_focal=list(struct.unpack_from("<2I",native_child,0x0c))
@@ -209,17 +210,16 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
     finally:
         uc.hook_del(wh)
         uc.hook_del(h)
-        uc.mem_write(provider+0x28,provider_header)
         uc.mem_write(sp+0x4c8,original_sample_stack)
     after=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     receipt["source_original_source_pairs_sha256_after"]=hashlib.sha256(after).hexdigest()
     receipt["source_original_pair_buffer_unchanged"]=(after==raw_before)
     receipt["source_original_source_camera_unchanged"]=(
         bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))==initial_camera)
-    receipt["source_original_native_clone_cameras_unchanged"]=all(
+    receipt["source_original_provider_owned_children_unchanged"]=all(
         bytes(uc.mem_read(p,SOURCE_WORD_BYTES))==raw
         for p,raw in zip(clones,camera_snapshots))
-    receipt["source_original_provider_owner_header_restored"]=(
+    receipt["source_original_provider_owner_header_unchanged"]=(
         bytes(uc.mem_read(provider+0x28,24))==provider_header)
     receipt["source_original_three_getter_bodies_native_executed"]=(
         len(rows)==6 and
@@ -227,7 +227,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         not writes and
         receipt["source_original_pair_buffer_unchanged"] and
         receipt["source_original_source_camera_unchanged"] and
-        receipt["source_original_native_clone_cameras_unchanged"] and
-        receipt["source_original_provider_owner_header_restored"] and
+        receipt["source_original_provider_owned_children_unchanged"] and
+        receipt["source_original_provider_owner_header_unchanged"] and
         "source_original_callback_execution_error" not in receipt)
     return receipt
