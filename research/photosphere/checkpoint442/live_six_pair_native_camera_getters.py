@@ -30,8 +30,11 @@ EXPECTED_STATUS=[0,0,0,0,2,0]
 EXPECTED_ENDPOINTS=[(0,1),(0,2),(1,2),(0,3),(1,3),(2,3)]
 SOURCE_WORD_BYTES=56
 CAMERA_COUNT=4
+RESIDUAL_START=0x128d84
+RESIDUAL_STOPS={0x128da8:"nonempty28",0x129a64:"nonempty36",
+                0x128b10:"empty"}
 
-def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
+def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,residual_443=False):
     uc=vm.uc
     assert solver["source_original_solver_pair_loop_completed"]
     assert solver["source_original_source_pair_records_unchanged"]
@@ -57,6 +60,24 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
     endpoints=[struct.unpack_from("<ii",raw_before,i*128+0x44)
                for i in range(6)]
     assert statuses==EXPECTED_STATUS and endpoints==EXPECTED_ENDPOINTS
+    # Snapshot ORIGINAL matcher-owned 28/36-byte vectors before callbacks.
+    # This is a pure read of existing native pair headers and payloads.
+    def vector_row_receipt(pair,offset,stride):
+        b,e,c=struct.unpack("<3Q",bytes(uc.mem_read(pair+offset,24)))
+        assert (b==e==c==0) or (
+            b and b<=e<=c and (e-b)%stride==0 and
+            0<=e-b<=stride*4096 and c-b<=stride*8192),(
+            "invalid original nested vector header",hex(pair),hex(offset),
+            [hex(v) for v in (b,e,c)])
+        raw=bytes(uc.mem_read(b,e-b)) if e>b else b""
+        return {"stride":stride,"count":(e-b)//stride if b else 0,
+                "begin":hex(b),"end":hex(e),"capacity":hex(c),
+                "sha256":hashlib.sha256(raw).hexdigest()}
+    native_vectors=[{
+        "pair_index":i,
+        "point28":vector_row_receipt(begin+i*PAIR_STRIDE,0x50,28),
+        "line36":vector_row_receipt(begin+i*PAIR_STRIDE,0x68,36),
+    } for i in range(6)]
     initial_camera=bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))
     provider_header=bytes(uc.mem_read(provider+0x28,24))
     # Public original source run #43155868134 confirmed this same live
@@ -95,6 +116,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         "source_original_three_getter_bodies_native_executed":False,
         "source_original_full_solver_or_ceres_executed":False,
         "source_original_residual_construction_executed":False,
+        "source_original_matcher_owned_nested_vectors_443":native_vectors if residual_443 else [],
+        "source_original_residual_dispatch_443_requested":residual_443,
+        "source_original_residual_dispatch_443_completed":False,
+        "source_original_residual_branch_rows_443":[],
+        "source_original_residual_numeric_bodies_executed_443":False,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -118,6 +144,13 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("residual_mode"):
+            if len(state["residual_trace"])<48:
+                state["residual_trace"].append(hex(pc))
+            if pc in RESIDUAL_STOPS:
+                state["residual_stop"]=pc
+                u.emu_stop()
+            return
         if len(state["pcs"])<150:
             state["pcs"].append(hex(pc))
         if pc in CALLS:
@@ -151,6 +184,13 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
                 rows.append({"pair_index":i,"status_u32":statuses[i],
                              "pair_endpoints":[a,b],"native_solver_gate_skipped":True,
                              "source_original_callback_calls":0})
+                if residual_443:
+                    receipt["source_original_residual_branch_rows_443"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "native_solver_gate_skipped":True,
+                        "point28_count":native_vectors[i]["point28"]["count"],
+                        "line36_count":native_vectors[i]["line36"]["count"],
+                        "native_residual_dispatch_executed":False})
                 continue
             state.clear()
             state.update(pcs=[],call_sites=[],real_bodies=[],end=None)
@@ -182,6 +222,33 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
                 # arithmetic, not image indices. Do not interpret them as such.
                 assert uc.reg_read(UC_ARM64_REG_X23)==samples+a*32
                 assert uc.reg_read(UC_ARM64_REG_X22)==samples+b*32
+                if residual_443:
+                    # Continue from ORIGINAL residual-entry CPU registers
+                    # immediately after all three actual getter bodies.
+                    # No X19/X21/X29 repair, no status edits or fake row data.
+                    assert uc.reg_read(UC_ARM64_REG_PC)==RESIDUAL_START
+                    point_count=native_vectors[i]["point28"]["count"]
+                    line_count=native_vectors[i]["line36"]["count"]
+                    expected=(0x129a64 if line_count else
+                              0x128da8 if point_count else 0x128b10)
+                    state.update(residual_mode=True,residual_trace=[],residual_stop=None)
+                    uc.emu_start(RESIDUAL_START,vm.ns["RET"],
+                                 timeout=3_000_000,count=60)
+                    actual=state["residual_stop"]
+                    assert actual==expected and uc.reg_read(UC_ARM64_REG_PC)==expected,(
+                        "native residual branch disagrees with original row ownership",
+                        i,[point_count,line_count],hex(actual or 0),
+                        hex(expected),state["residual_trace"])
+                    receipt["source_original_residual_branch_rows_443"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "native_solver_gate_skipped":False,
+                        "point28_count":point_count,"line36_count":line_count,
+                        "source_original_native_expected_branch":RESIDUAL_STOPS[expected],
+                        "source_original_native_branch_stop":hex(actual),
+                        "source_original_native_branch_pcs":state["residual_trace"],
+                        "native_residual_dispatch_executed":True,
+                    })
+                    state["residual_mode"]=False
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -221,6 +288,18 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver):
         for p,raw in zip(children,camera_snapshots))
     receipt["source_original_provider_owner_header_unchanged"]=(
         bytes(uc.mem_read(provider+0x28,24))==provider_header)
+    receipt["source_original_nested_vector_payloads_unchanged_443"]=(
+        not residual_443 or all(
+            native_vectors[i]["point28"]==vector_row_receipt(begin+i*PAIR_STRIDE,0x50,28)
+            and native_vectors[i]["line36"]==vector_row_receipt(begin+i*PAIR_STRIDE,0x68,36)
+            for i in range(6)))
+    receipt["source_original_residual_dispatch_443_completed"]=(
+        residual_443 and len(receipt["source_original_residual_branch_rows_443"])==6
+        and all(r["native_solver_gate_skipped"] or r["native_residual_dispatch_executed"]
+                for r in receipt["source_original_residual_branch_rows_443"])
+        and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and not writes and
+        "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
         len(rows)==6 and
         [r["source_original_callback_calls"] for r in rows]==[3,3,3,3,0,3] and
