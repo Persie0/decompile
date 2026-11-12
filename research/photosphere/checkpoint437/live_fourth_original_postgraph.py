@@ -11,6 +11,7 @@ from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
     UC_ARM64_REG_PC, UC_ARM64_REG_SP, UC_ARM64_REG_X0,
     UC_ARM64_REG_X19, UC_ARM64_REG_X22, UC_ARM64_REG_X30,
+    UC_ARM64_REG_X10, UC_ARM64_REG_W11,
 )
 
 FINALIZER_START=0x11e934
@@ -26,7 +27,8 @@ CUTOFFS={0x11eaf4,0x122fcc,0x1287c0,UNKNOWN_LIBM}
 PAIRS=6
 PAIR_STRIDE=128
 
-def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False):
+def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False,
+                               branch_ledger_440=False):
     """Return a fail-closed receipt even if the native helper cannot finish."""
     uc=vm.uc
     assert graph["source_original_graph_entry_and_return_verified"]
@@ -71,6 +73,7 @@ def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False):
         "source_original_postgraph_pc_trace":[],
         "source_original_status_loads":[],
         "source_original_status_branches":[],
+        "source_original_status_gate_440":[],
         "source_original_weight_writes":[],
         "source_original_pair_buffer_writes":[],
         "source_original_pair_status_field_writes":[],
@@ -94,7 +97,14 @@ def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False):
     watched={FINALIZER_START,0x11e940,0x11e944,POSTGRAPH_CALL,
              POSTGRAPH_ENTRY,COUNT_CALL,STATUS_LOAD,STATUS_BRANCH,
              WEIGHT_WRITE,FINALIZER_END,*CUTOFFS}
+    pending_branch=None
     def on_code(u,pc,size,_):
+        nonlocal pending_branch
+        if pending_branch is not None and pc!=STATUS_BRANCH:
+            pending_branch["next_pc"]=hex(pc)
+            pending_branch["taken_to_nonzero_skip"]=(pc==0x11cefc)
+            pending_branch["fell_through_as_zero"]=(pc==0x11cf18)
+            pending_branch=None
         if pc in watched and len(trace)<4096:
             trace.append(hex(pc))
         if pc in cutoffs:
@@ -122,6 +132,22 @@ def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False):
                                 "value_u32":current})
         if pc==STATUS_BRANCH:
             receipt["source_original_status_branches"].append(hex(pc))
+            if branch_ledger_440:
+                address=u.reg_read(UC_ARM64_REG_X10)+0x40
+                assert begin<=address<end and (address-begin-0x40)%PAIR_STRIDE==0, (
+                    "status branch pointer not native matcher pair",hex(address))
+                index=(address-begin-0x40)//PAIR_STRIDE
+                actual=struct.unpack("<I",bytes(u.mem_read(address,4)))[0]
+                register_value=u.reg_read(UC_ARM64_REG_W11)&0xffffffff
+                assert actual==register_value, (
+                    "original LDR/CBNZ status value mismatch",index,actual,register_value)
+                item={"pair_index":index,"status_u32":actual,
+                      "status_register_w11":register_value,
+                      "branch_pc":hex(pc),"next_pc":None,
+                      "taken_to_nonzero_skip":None,
+                      "fell_through_as_zero":None}
+                receipt["source_original_status_gate_440"].append(item)
+                pending_branch=item
         if pc==WEIGHT_WRITE:
             receipt["source_original_weight_writes"].append(hex(pc))
     def on_write(u,access,address,size,value,_):
@@ -167,6 +193,13 @@ def inspect_original_postgraph(vm, estimator, graph, *, host_math_439=False):
         if math_import_installed:
             del vm.overrides[UNKNOWN_LIBM]
     receipt["source_original_postgraph_pair_after"]=snapshot()
+    if branch_ledger_440:
+        ledger=receipt["source_original_status_gate_440"]
+        receipt["source_original_440_status_gate_all_completed"]=(
+            len(ledger)==PAIRS and
+            all(r["next_pc"] is not None and
+                (r["taken_to_nonzero_skip"] or r["fell_through_as_zero"])
+                for r in ledger))
     receipt["source_original_status_load_count"]=len(records)
     receipt["source_original_pair_field_writes_count"]=len(statuses)
     receipt["source_original_postgraph_entry_reached"]=hex(POSTGRAPH_ENTRY) in trace
