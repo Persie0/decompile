@@ -31,3 +31,24 @@ Checkpoint349 source-executed this bounded loop on synthetic original AddImage s
 Run with `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_SOLVER441=1`. Public Playground only, pinned read-only checkout of private decompile using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`, original Google Camera 8.8.225 APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Delete both originals before uploading source-only JSON evidence.
 
 No production PhotosphereRust patch until actual original solver residual and status mutation behavior is established.
+
+
+## Verified result — 12 November 2026
+
+[Public Playground original source run #43151926250](https://github.com/Persie0/Playground/actions/runs/43151926250) **passed**. The public job verified the pinned original APK/ELF, executed all four native AddImage/matcher/graph/postgraph steps on one VM, and completed the **seven bounded original solver inner-loop visits** on the six original source-owned pair records. Original `[0x3fdfa0]` resolved to `0x1287c0`. The exact recorded native branch sequence was:
+
+```text
+pair 0, status 0, endpoints (0,1) -> eligible, predicate W0=1, endpoint load
+pair 1, status 0, endpoints (0,2) -> eligible, predicate W0=1, endpoint load
+pair 2, status 0, endpoints (1,2) -> eligible, predicate W0=1, endpoint load
+pair 3, status 0, endpoints (0,3) -> eligible, predicate W0=1, endpoint load
+pair 4, status 2, endpoints (1,3) -> skipped,  predicate W0=0, no endpoint load
+pair 5, status 0, endpoints (2,3) -> eligible, predicate W0=1, endpoint load
+cursor 6, exhausted              -> exhausted, no predicate/endpoint read
+```
+
+Every native source pair remains unchanged by the eligible-status cursor; the pre/post pair-buffer SHA256 hashes matched, and pair-buffer write hooks observed **zero writes**. The source-native postgraph separately completed, read all six full-u32 statuses, performed zero status writes, and retained `[0,0,0,0,2,0]`; original native four-vector FOV handoff completed and verified. Imported `sin` remains an explicitly host-supplied test approximation.
+
+**Scope limitation:** Original `0x1287c0` *pair-cursor fragment* and actual `0x31701c` predicate were executed; the original `0x123020` BLR, complete `0x1287c0` solver, nonempty model callback chain, Ceres and physical-device panorama were not. This does not prove production pixel parity or an automatic 5→0 status transition.
+
+**Next high-value step:** On these five real status-zero source pairs, preserve original provider provenance from `[estimator+0x70]` and observe (then source-run when possible) the original model +0x28 getter at `0x128b54` and child +0x30/+0x28 getters at `0x128b70`/`0x128b80`, before evaluating the 28/36-byte residual vectors. Checkpoints 357 and 376 separately validated native getters and a genuine single status-zero 25-row residual dispatch, but not this full same-VM six-pair sequence.
