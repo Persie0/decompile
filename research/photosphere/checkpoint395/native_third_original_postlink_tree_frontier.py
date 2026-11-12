@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint444_first_point = os.environ.get("PHOTOSPHERE_FOURTH_POINT444") == "1"
+    checkpoint445_loss_call = os.environ.get("PHOTOSPHERE_FOURTH_LOSS445") == "1"
+    checkpoint444_first_point = (checkpoint445_loss_call or
+        os.environ.get("PHOTOSPHERE_FOURTH_POINT444") == "1")
     checkpoint443_native_residual = (checkpoint444_first_point or
         os.environ.get("PHOTOSPHERE_FOURTH_RESIDUAL443") == "1")
     checkpoint442_native_getters = (checkpoint443_native_residual or
@@ -5929,7 +5931,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         checkpoint409_fourth_probe[
                             "original_native_fourth_solver_gate441"],
                         residual_443=checkpoint443_native_residual,
-                        first_point_444=checkpoint444_first_point))
+                        first_point_444=checkpoint444_first_point,
+                        loss_445=checkpoint445_loss_call))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6071,6 +6074,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_first_point_setup_rows_444",[]),
+    "checkpoint445_fourth_original_loss_caller":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_loss_call_445_rows",[]),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
