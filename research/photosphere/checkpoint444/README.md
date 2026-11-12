@@ -29,3 +29,23 @@ Use only **public** `Persie0/Playground` Actions, with read-only exact-SHA `Pers
 ## Next frontier
 
 At `0x128e40`, investigate how the genuine original native loss factory `0x129e80` (previously characterized as `HuberLoss(35)` for explicit options selector1) receives its options selector and how original 28-byte source rows flow into the later numerical cost functor and Ceres Problem. Full source-native residual and optimizer provenance are still open.
+
+
+## Source-original validation result — 12 November 2026
+
+[Public Playground original ELF run #43287924310](https://github.com/Persie0/Playground/actions/runs/43287924310) **PASSED**, including exact original APK/ELF hashes, Python syntax, original double-`sin` import ABI scan, full four-image native matcher/graph/postgraph replay, all five new original first-point native setup traces, and original FOV copy. It executed pinned private research SHA `1f96fd46d2e577a96e599027203675086d9a4abb` via read-only public Playground checkout and deleted original APK/ELF before source-only artifacts.
+
+Validated original ARM64 observations:
+
+| Pair endpoints | Full-u32 native status | Original 28-byte point-row count | Native first-point setup |
+| --- | ---: | ---: | --- |
+| `0→1` | 0 | 25 | six PCs to `0x128e40` |
+| `0→2` | 0 | 15 | six PCs to `0x128e40` |
+| `1→2` | 0 | 16 | six PCs to `0x128e40` |
+| `0→3` | 0 | 11 | six PCs to `0x128e40` |
+| `1→3` | 2 | 0 | skipped before getter/residual/point setup |
+| `2→3` | 0 | 19 | six PCs to `0x128e40` |
+
+The source-original first-point PC sequence for **all five** eligible pairs is exactly `[0x128da8, 0x128dac, 0x128db0, 0x128e38, 0x128e3c, 0x128e40]`. At the stop before the original `0x128e40` BL, **X28 addresses the correct source-owned 28-byte first row** and **X24=X25=0**, while each full original 28-byte row-vector SHA256 remains unchanged. No point-row, pair, or original camera object mutation occurred. The native residual branch points for the five eligible pairs remain `0x128da8`; all six 36-byte vectors remain empty. The same run independently revalidated six original pair status loads with zero writes, the real original solver status predicate, **15 source-native camera getter calls**, and all four original native FOV copy helpers. One imported double `sin` is still explicitly host substituted (not original Android Bionic libm parity).
+
+**No loss-factory body**, model numerical residual builder, Ceres optimization or complete original SessionImpl::Flush was executed. This is a bounded **source-native CPU-state continuation on test-controlled synthetic captured image pixels**, not device-level Photo Sphere equality. Next logical checkpoint: at `0x128e40`, record actual original **W0 loss selector provenance** from `0x128e3c` and, if supported by the source object stack, execute original `BL 0x129e80` before analyzing further cost-function construction. Existing checkpoint382 separately executed the native factory with **test-supplied** selector1, but did not invoke it through this six-pair native caller.
