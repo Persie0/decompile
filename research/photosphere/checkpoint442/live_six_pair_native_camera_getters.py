@@ -50,11 +50,23 @@ ORIGINAL_OPTIONS_INIT_END=0x11ed90
 ORIGINAL_OPTIONS_SET_X2=0x1287e4
 ORIGINAL_OPTIONS_SET_X2_END=0x1287e8
 ORIGINAL_OPTIONS_WORDS=0x61b50
+POINT_COST_START=0x128e44
+POINT_COST_STOP=0x128e80
+POINT_COST_MALLOC=0x3f19f4
+POINT_COST_DATA_SIZE=40
+POINT_COST_DATA_PREFIX=36
+POINT_COST_REQUIRED_PCS=[0x128e44,0x128e48,0x128e4c,
+    0x128e50,0x128e54,0x128e58,0x128e5c,0x128e60,
+    0x128e64,0x128e68,0x128e6c,0x128e70,0x128e74,
+    0x128e78,0x128e7c,0x128e80]
 HUBER_DELTA_BITS=struct.unpack("<Q",struct.pack("<d",35.0))[0]
 
 def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   residual_443=False,first_point_444=False,
-                                  loss_445=False,options_446=False):
+                                  loss_445=False,options_446=False,
+                                  point_cost_447=False):
+    assert not point_cost_447 or options_446,(
+        "native point cost payload requires original source-written options")
     assert not options_446 or loss_445,(
         "source-original options init requires native original loss caller")
     assert not loss_445 or first_point_444,(
@@ -82,6 +94,20 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     assert begin and end-begin==6*PAIR_STRIDE and end<=cap
     raw_before=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     # Pin source-original BL, not an independently invoked vm.call helper.
+    if point_cost_447:
+        cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        opcodes={x.address:(x.mnemonic,x.op_str) for x in cs.disasm(
+            bytes(uc.mem_read(POINT_COST_START,POINT_COST_STOP-POINT_COST_START)),
+            POINT_COST_START)}
+        assert opcodes[0x128e44]==("mov","x26, x0")
+        assert opcodes[0x128e48]==("mov","w0, #0x28")
+        assert opcodes[0x128e4c]==("bl","#0x3f19f4")
+        assert opcodes[0x128e5c]==("ldr","s0, [x8, #0x18]")
+        assert opcodes[0x128e68]==("fcvtl","v1.2d, v1.2s")
+        assert opcodes[0x128e6c]==("str","q1, [x0]")
+        assert opcodes[0x128e74]==("str","s0, [x0, #0x20]")
+        assert opcodes[0x128e78]==("fcvtl","v1.2d, v1.2s")
+        assert opcodes[0x128e7c]==("str","q1, [x0, #0x10]")
     if loss_445:
         md=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
         ins=list(md.disasm(bytes(uc.mem_read(POINT_SETUP_STOP,4)),POINT_SETUP_STOP))
@@ -172,6 +198,12 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_loss_factory_direct_vm_call_used_445":False,
         "source_original_ceres_cost_functor_executed_445":False,
         "source_original_full_solver_Ceres_executed_445":False,
+        "source_original_point_cost_447_requested":point_cost_447,
+        "source_original_point_cost_447_completed":False,
+        "source_original_point_cost_447_rows":[],
+        "source_original_point_cost_447_allocator_source_called":False,
+        "source_original_point_cost_447_functor_allocation_not_executed":True,
+        "source_original_point_cost_447_Ceres_problem_not_executed":True,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -281,6 +313,17 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("point_cost_mode"):
+            if len(state["point_cost_trace"])<140:
+                state["point_cost_trace"].append(pc)
+            if pc==POINT_COST_MALLOC:
+                state["point_cost_allocator_entries"]+=1
+            if pc==0x128e50:
+                state["point_cost_malloc_return_x0"]=u.reg_read(UC_ARM64_REG_X0)
+            if pc==POINT_COST_STOP:
+                state["point_cost_stop"]=pc
+                u.emu_stop()
+            return
         if state.get("loss_mode"):
             if len(state["loss_trace"])<280:
                 state["loss_trace"].append(hex(pc))
@@ -355,6 +398,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                         "pair_index":i,"status_u32":statuses[i],
                         "native_solver_gate_skipped":True,
                         "source_original_loss_factory_caller_executed":False})
+                if point_cost_447:
+                    receipt["source_original_point_cost_447_rows"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "native_solver_gate_skipped":True,
+                        "source_original_point_cost_payload_written":False})
                 continue
             state.clear()
             state.update(pcs=[],call_sites=[],real_bodies=[],end=None)
@@ -538,6 +586,75 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                             })
                             state["loss_mode"]=False
                             receipt["source_original_point_setup_loss_factory_executed_444"]=True
+                            if point_cost_447:
+                                # Uninterrupted original caller CPU state:
+                                # 0x128e44 MOV X26,X0 => original loss ptr;
+                                # 0x128e48 MOV W0,#40; original 0x128e4c BL
+                                # invokes this fixture's mapped allocator;
+                                # 0x128e50..7c widen 4 genuine original
+                                # matcher row F32s to F64, preserve F32 scale.
+                                assert uc.reg_read(UC_ARM64_REG_PC)==POINT_COST_START
+                                assert uc.reg_read(UC_ARM64_REG_X0)==loss_ptr
+                                assert uc.reg_read(UC_ARM64_REG_X28)==point_begin
+                                assert uc.reg_read(UC_ARM64_REG_X25)==0
+                                state.update(point_cost_mode=True,point_cost_trace=[],
+                                             point_cost_allocator_entries=0,
+                                             point_cost_stop=None,
+                                             point_cost_malloc_return_x0=None)
+                                uc.emu_start(POINT_COST_START,vm.ns["RET"],
+                                             timeout=5_000_000,count=600)
+                                assert state["point_cost_stop"]==POINT_COST_STOP,(
+                                    "source point cost initialization boundary absent",i,
+                                    state["point_cost_trace"][-30:])
+                                assert uc.reg_read(UC_ARM64_REG_PC)==POINT_COST_STOP
+                                visited=[pc for pc in state["point_cost_trace"]
+                                         if pc in POINT_COST_REQUIRED_PCS]
+                                assert visited==POINT_COST_REQUIRED_PCS,(
+                                    "source native point payload instruction sequence",i,
+                                    [hex(v) for v in visited])
+                                assert state["point_cost_allocator_entries"]==1,(
+                                    "source original 40-byte malloc count",i,
+                                    state["point_cost_allocator_entries"])
+                                cost_ptr=uc.reg_read(UC_ARM64_REG_X27)
+                                assert cost_ptr and cost_ptr%8==0,(
+                                    "original cost payload buffer pointer",i,hex(cost_ptr))
+                                assert state["point_cost_malloc_return_x0"]==cost_ptr,(
+                                    "native X27 does not own malloc return",i)
+                                assert uc.reg_read(UC_ARM64_REG_X26)==loss_ptr,(
+                                    "original native loss object ownership lost",i)
+                                actual_data=bytes(uc.mem_read(
+                                    cost_ptr,POINT_COST_DATA_PREFIX))
+                                source_coordinates=struct.unpack("<4f",source_first_row[:16])
+                                expected_data=(struct.pack("<4d",*source_coordinates)+
+                                               source_first_row[24:28])
+                                assert actual_data==expected_data,(
+                                    "native original point cost differs from F32→F64 source rows",
+                                    i,actual_data.hex(),expected_data.hex())
+                                assert bytes(uc.mem_read(point_begin,28))==source_first_row
+                                assert hashlib.sha256(bytes(uc.mem_read(
+                                    point_begin,point_count*28))).hexdigest()==original_full_points_sha
+                                receipt["source_original_point_cost_447_rows"].append({
+                                    "pair_index":i,"status_u32":statuses[i],
+                                    "native_solver_gate_skipped":False,
+                                    "source_original_point_cost_payload_written":True,
+                                    "source_original_native_cost_payload_allocation_bytes":POINT_COST_DATA_SIZE,
+                                    "source_original_native_cost_allocator_pc":hex(POINT_COST_MALLOC),
+                                    "source_original_native_cost_allocator_entry_count":1,
+                                    "source_original_cost_payload_owner_x27":hex(cost_ptr),
+                                    "source_original_loss_ptr_owner_x26":hex(loss_ptr),
+                                    "source_original_native_cost_payload_prefix_36_hex":actual_data.hex(),
+                                    "source_original_expected_source_28_row_widening_hex":expected_data.hex(),
+                                    "source_original_matcher_row_28_hex":source_first_row.hex(),
+                                    "source_original_native_4f32_to_4f64_verified":True,
+                                    "source_original_native_weight_scale_f32_preserved":True,
+                                    "source_original_original_source_rows_unchanged":True,
+                                    "source_original_native_cost_payload_source_pcs":[
+                                        hex(pc) for pc in visited],
+                                    "source_original_native_cost_payload_stop_pc":hex(POINT_COST_STOP),
+                                    "source_original_next_cost_functor_allocation_not_executed":True,
+                                })
+                                state["point_cost_mode"]=False
+                                receipt["source_original_point_cost_447_allocator_source_called"]=True
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -640,6 +757,28 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         and hashlib.sha256(bytes(uc.mem_read(
             original_opts_ptr,0x38))).hexdigest()==hashlib.sha256(
                 native_opts_bytes).hexdigest())
+    cost_rows=receipt["source_original_point_cost_447_rows"]
+    receipt["source_original_point_cost_447_completed"]=(
+        point_cost_447 and receipt["source_original_loss_call_446_completed"]
+        and len(cost_rows)==6 and
+        [r["source_original_point_cost_payload_written"] for r in cost_rows]
+            ==[True,True,True,True,False,True]
+        and all(r["native_solver_gate_skipped"] or (
+            r["source_original_native_cost_payload_allocation_bytes"]==40
+            and r["source_original_native_cost_allocator_entry_count"]==1
+            and r["source_original_native_4f32_to_4f64_verified"]
+            and r["source_original_native_weight_scale_f32_preserved"]
+            and r["source_original_original_source_rows_unchanged"]
+            and r["source_original_native_cost_payload_source_pcs"]==[
+                hex(pc) for pc in POINT_COST_REQUIRED_PCS]
+            and r["source_original_next_cost_functor_allocation_not_executed"])
+            for r in cost_rows)
+        and receipt["source_original_source_camera_unchanged"]
+        and receipt["source_original_provider_owned_children_unchanged"]
+        and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and receipt["source_original_pair_buffer_unchanged"]
+        and not writes and
+        "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
         len(rows)==6 and
         [r["source_original_callback_calls"] for r in rows]==[3,3,3,3,0,3] and
