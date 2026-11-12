@@ -35,3 +35,23 @@ PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_FOV440=1 \
 ```
 
 Validate only through **public** `Persie0/Playground` Actions using a read-only, exact-SHA private research checkout and `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Verify original APK `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ELF SHA256 before native execution. Never archive the proprietary APK or ELF; upload only text receipts. No private-repository Actions, no synthetic status transitions, and no production Rust changes without proven native semantics.
+
+
+## Verified original live-six-pair result
+
+[Public Playground source execution #43131916341](https://github.com/Persie0/Playground/actions/runs/43131916341) **passed** on November 12, 2026. The run checksum-validated both the original APK and ELF, resolved native `sin` through the pinned relocation, and source-ran the graph, postgraph and all four FOV helpers on the **same** six matcher-created pair records.
+
+Observed original ARM64 `CBNZ` next PCs, in native pair-vector order:
+
+| Pair | Native endpoints | Status u32 | Actual next PC | Native classification |
+| --- | --- | --- | --- | --- |
+| 0 | 0,1 | 0 | `0x11cf18` | enters status-zero body |
+| 1 | 0,2 | 0 | `0x11cf18` | enters status-zero body |
+| 2 | 1,2 | 0 | `0x11cf18` | enters status-zero body |
+| 3 | 0,3 | 0 | `0x11cf18` | enters status-zero body |
+| 4 | 1,3 | 2 | `0x11cefc` | bypasses status-zero body |
+| 5 | 2,3 | 0 | `0x11cf18` | enters status-zero body |
+
+Native postgraph returned, with six original full-u32 status reads, no status field writes, unchanged status values `[0,0,0,0,2,0]` and one explicitly host-supplied double-`sin` import call. Native four-vector FOV transfer **completed and verified**. The exact original copy helper entry trace was `0x124098 → 0x124880 → 0x12512c → 0x12512c`; no native execution error or owner validation error. Original source vector data stayed untouched, copied buffers were independent, pair matrix/score/status/endpoints matched, and 12-byte triangle payloads matched. Deep-copied opaque node pointers are deliberately not compared byte-for-byte.
+
+This source-native join is substantive new evidence beyond the earlier synthetic status5/6 tests, but **skips the solver between the postgraph helper and FOV transfer**, uses a test-supplied FOV owner and upstream success ABI, and still does not prove normal camera-session completion, Ceres, byte-identical Bionic math or device-level image parity. No production Rust status rewrite or faked model weight computation follows from this test.
