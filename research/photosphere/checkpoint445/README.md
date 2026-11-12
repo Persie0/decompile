@@ -26,3 +26,23 @@ Use only **public** `Persie0/Playground` Actions with read-only checkout of an e
 ## Next unknown
 
 Trace original `0x128e44` onward for native cost functor ownership, Ceres Problem residual registration and actual numerical residual evaluation. Independently resolve source original solver options stack from its actual prologue to eliminate this checkpoint's **documented W0 test ABI join** and establish naturally source-produced Huber-loss selection on the five original matcher-owned pairs.
+
+
+## Verified source-original execution — 12 November 2026
+
+[Public Playground source-native run #43308962919](https://github.com/Persie0/Playground/actions/runs/43308962919) **PASSED** the exact original APK/ELF integrity checks, original imported `sin` scanner, actual four-image 550-trial native matcher/graph/postgraph replay and **five genuine native ARM64 `BL 0x129e80` factory calls from caller PC `0x128e40`**. Original factory bodies returned to `0x128e44` in all five eligible cases.
+
+| Source matcher pair | 28-byte point rows | Source-original status | Unmodified bounded-caller `W0` | Explicit original-rodata selector ABI join | Native `HuberLoss(35)` |
+| --- | ---: | ---: | ---: | --- | --- |
+| `0→1` | 25 | 0 | **64** | yes, supplied original `0x619f0` value **1** | vptr `0x3fe228`, delta35.0 |
+| `0→2` | 15 | 0 | **64** | yes | vptr `0x3fe228`, delta35.0 |
+| `1→2` | 16 | 0 | **64** | yes | vptr `0x3fe228`, delta35.0 |
+| `0→3` | 11 | 0 | **64** | yes | vptr `0x3fe228`, delta35.0 |
+| `1→3` | 0 | 2 | no caller | no call | skipped |
+| `2→3` | 19 | 0 | **64** | yes | vptr `0x3fe228`, delta35.0 |
+
+The unmodified bounded-solver `W0=64` is **NOT the original intended production selector**. It is what the test-controlled per-pair ABI register/stack boundary yielded without naturally executing the original solver's options-frame construction. The test uses the verified original ELF `0x619f0` word `1` as the **explicit test-only register substitution** before each original BL. This must not be mistaken for natural `SessionImpl::Flush` / `0x123020` / `0x1287c0` optimization or its genuine options propagation. The native caller and native callee are both source-executed; the option input transfer is a documented test join.
+
+All five returned objects have original native `HuberLoss` vptr **`0x3fe228`** and exact binary64 parameter **`0x4041800000000000`** (35.0). The original graph's six pair records remain status `[0,0,0,0,2,0]`, with **86 original 28-byte point observations unchanged**, zero line rows, 15 native original camera getter calls, five original point-setup traces and all four original FOV vector-copy helper executions passing. The imported `sin` remains an explicit host-double approximation and the sample-table stack base remains test controlled.
+
+**Not executed:** Original native options-frame setup, naturally passing selector1 at the caller, Ceres cost-functor construction after `0x128e44`, any numerical residual evaluation, full Ceres Problem solver, final original SessionImpl flush, device camera calibration, seam or image output. Checkpoint446 should first recover the *natural source native options stack* for `W0` at `0x128e3c`, and then safely advance the first source-owned point `0x128e44..0x128e80` cost construction only where actual native memory/ABI supports it.
