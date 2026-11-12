@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint439_postgraph_libm = os.environ.get("PHOTOSPHERE_FOURTH_LIBM439") == "1"
+    checkpoint440_fov_copy = os.environ.get("PHOTOSPHERE_FOURTH_FOV440") == "1"
+    checkpoint439_postgraph_libm = (checkpoint440_fov_copy or
+        os.environ.get("PHOTOSPHERE_FOURTH_LIBM439") == "1")
     checkpoint437_postgraph = (checkpoint439_postgraph_libm or
         os.environ.get("PHOTOSPHERE_FOURTH_POSTGRAPH437") == "1")
     checkpoint436_graph = (checkpoint437_postgraph or
@@ -5888,7 +5890,23 @@ def execute(name, fov, decoded_size, index, matcher_width):
                     vm, estimator,
                     checkpoint409_fourth_probe[
                         "original_native_fourth_finalizer_graph436"],
-                    host_math_439=checkpoint439_postgraph_libm))
+                    host_math_439=checkpoint439_postgraph_libm,
+                    branch_ledger_440=checkpoint440_fov_copy))
+            if checkpoint440_fov_copy:
+                fov_copy_path=ROOT / (
+                    "research/photosphere/checkpoint440/"
+                    "live_four_pair_fov_copy.py")
+                fov_copy_spec=spec_from_file_location(
+                    "checkpoint440_live_four_pair_fov_copy",fov_copy_path)
+                fov_copy_module=module_from_spec(fov_copy_spec)
+                fov_copy_spec.loader.exec_module(fov_copy_module)
+                checkpoint409_fourth_probe["original_native_fourth_fov_copy440"]=(
+                    fov_copy_module.inspect_original_four_vector_copy(
+                        vm,estimator,
+                        checkpoint409_fourth_probe[
+                            "original_native_fourth_finalizer_graph436"],
+                        checkpoint409_fourth_probe[
+                            "original_native_fourth_postgraph437"]))
         observed["checkpoint409_fourth_source_descriptor"]={
             k:v for k,v in checkpoint409_fourth_probe.items() if k!="active"}
 
