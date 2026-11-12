@@ -9,13 +9,14 @@ eligible pairs. No test RET callbacks; no real Ceres or residual evaluation.
 """
 import hashlib
 import struct
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
     UC_ARM64_REG_PC, UC_ARM64_REG_SP, UC_ARM64_REG_X0,
     UC_ARM64_REG_X20, UC_ARM64_REG_X21, UC_ARM64_REG_X22,
     UC_ARM64_REG_X23, UC_ARM64_REG_X24, UC_ARM64_REG_X25,
     UC_ARM64_REG_X26, UC_ARM64_REG_X28,
-    UC_ARM64_REG_X30, UC_ARM64_REG_S0, UC_ARM64_REG_S1,
+    UC_ARM64_REG_X30, UC_ARM64_REG_W0, UC_ARM64_REG_S0, UC_ARM64_REG_S1,
 )
 
 SOURCE=0x128b3c
@@ -39,9 +40,16 @@ POINT_SETUP_STOP=0x128e40
 POINT_SETUP_PCS=[0x128da8,0x128dac,0x128db0,
                  0x128e38,0x128e3c,0x128e40]
 POINT_HELPER_TARGET=0x129e80
+LOSS_FACTORY_RETURN=0x128e44
+HUBER_VPTR=0x3fe228
+ORIGINAL_OPTIONS_SELECTOR_RODATA=0x619f0
+HUBER_DELTA_BITS=struct.unpack("<Q",struct.pack("<d",35.0))[0]
 
 def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
-                                  residual_443=False,first_point_444=False):
+                                  residual_443=False,first_point_444=False,
+                                  loss_445=False):
+    assert not loss_445 or first_point_444,(
+        "loss caller requires original first-point native setup")
     assert not first_point_444 or residual_443,(
         "native first-point setup requires source-native residual branch")
     uc=vm.uc
@@ -64,6 +72,14 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     begin,end,cap=struct.unpack("<3Q",bytes(uc.mem_read(owner,24)))
     assert begin and end-begin==6*PAIR_STRIDE and end<=cap
     raw_before=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
+    # Pin source-original BL, not an independently invoked vm.call helper.
+    if loss_445:
+        md=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        ins=list(md.disasm(bytes(uc.mem_read(POINT_SETUP_STOP,4)),POINT_SETUP_STOP))
+        assert len(ins)==1 and (ins[0].mnemonic,ins[0].op_str)==(
+            "bl","#0x129e80"),(
+            "original checkpoint445 loss-call opcode does not match original ELF",
+            [(x.mnemonic,x.op_str) for x in ins])
     statuses=[struct.unpack_from("<I",raw_before,i*128+0x40)[0]
               for i in range(6)]
     endpoints=[struct.unpack_from("<ii",raw_before,i*128+0x44)
@@ -135,6 +151,12 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_first_point_setup_rows_444":[],
         "source_original_point_setup_loss_factory_executed_444":False,
         "source_original_first_point_numeric_residual_executed_444":False,
+        "source_original_loss_call_445_requested":loss_445,
+        "source_original_loss_call_445_completed":False,
+        "source_original_loss_call_445_rows":[],
+        "source_original_loss_factory_direct_vm_call_used_445":False,
+        "source_original_ceres_cost_functor_executed_445":False,
+        "source_original_full_solver_Ceres_executed_445":False,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -146,6 +168,19 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     receipt["source_original_provider_owned_child_addresses"]=[hex(p) for p in children]
     receipt["source_original_provider_owned_child_camera_bytes_sha256"]=[
         hashlib.sha256(value).hexdigest() for value in camera_snapshots]
+    if loss_445:
+        selector_const=struct.unpack("<I",bytes(uc.mem_read(
+            ORIGINAL_OPTIONS_SELECTOR_RODATA,4)))[0]
+        assert selector_const==1,("GCam original rodata options loss selector",
+                                  selector_const)
+        receipt["source_original_elf_options_selector_rodata_445"]={
+            "word_pc":hex(ORIGINAL_OPTIONS_SELECTOR_RODATA),
+            "original_word_u32":selector_const,
+            "source_original_factory_caller_pc":hex(POINT_SETUP_STOP),
+            "source_original_factory_entry_pc":hex(POINT_HELPER_TARGET),
+            "source_original_factory_return_pc":hex(LOSS_FACTORY_RETURN),
+            "option_stack_frame_naturally_executed":False,
+        }
     receipt["source_original_source_camera_unchanged_at_join"]=(
         bytes(uc.mem_read(camera,SOURCE_WORD_BYTES))==initial_camera)
     samples=vm.alloc(CAMERA_COUNT*32)
@@ -158,6 +193,15 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("loss_mode"):
+            if len(state["loss_trace"])<280:
+                state["loss_trace"].append(hex(pc))
+            if pc==POINT_HELPER_TARGET:
+                state["loss_factory_entries"]+=1
+            if pc==LOSS_FACTORY_RETURN:
+                state["loss_return_pc"]=pc
+                u.emu_stop()
+            return
         if state.get("point_setup_mode"):
             if len(state["point_setup_trace"])<24:
                 state["point_setup_trace"].append(pc)
@@ -218,6 +262,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                         "source_native_point_row_count":native_vectors[i]["point28"]["count"],
                         "native_solver_gate_skipped":True,
                         "source_original_first_point_setup_executed":False})
+                if loss_445:
+                    receipt["source_original_loss_call_445_rows"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "native_solver_gate_skipped":True,
+                        "source_original_loss_factory_caller_executed":False})
                 continue
             state.clear()
             state.update(pcs=[],call_sites=[],real_bodies=[],end=None)
@@ -325,6 +374,71 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                             "source_original_source_points_unchanged":True,
                         })
                         state["point_setup_mode"]=False
+                        if loss_445:
+                            # W0 is the EXACT original native pre-BL result.
+                            # This bounded solver fragment skipped its original
+                            # options stack construction: do not mislabel the
+                            # reconstructed options value as a natural call.
+                            native_w0=uc.reg_read(UC_ARM64_REG_W0)&0xffffffff
+                            rodata_selector=struct.unpack("<I",bytes(uc.mem_read(
+                                ORIGINAL_OPTIONS_SELECTOR_RODATA,4)))[0]
+                            assert rodata_selector==1
+                            joined=(native_w0!=rodata_selector)
+                            if joined:
+                                # Explicit bounded ABI join, using the real
+                                # 0x619f0 word copied in source at 0x11ed64...
+                                # not an assumed hardcoded Ceres selector.
+                                uc.reg_write(UC_ARM64_REG_W0,rodata_selector)
+                            state.update(loss_mode=True,loss_trace=[],
+                                         loss_factory_entries=0,loss_return_pc=None)
+                            uc.emu_start(POINT_SETUP_STOP,vm.ns["RET"],
+                                         timeout=5_000_000,count=1800)
+                            assert state["loss_return_pc"]==LOSS_FACTORY_RETURN,(
+                                "original BL to loss factory did not return",i,
+                                hex(uc.reg_read(UC_ARM64_REG_PC)),
+                                state["loss_trace"][-28:])
+                            assert state["loss_factory_entries"]==1,(
+                                "source native loss factory entry count",i,
+                                state["loss_factory_entries"],
+                                state["loss_trace"][-28:])
+                            assert state["loss_trace"][0]==hex(POINT_SETUP_STOP)
+                            assert state["loss_trace"][-1]==hex(LOSS_FACTORY_RETURN)
+                            loss_ptr=uc.reg_read(UC_ARM64_REG_X0)
+                            assert loss_ptr and loss_ptr%8==0,(
+                                "invalid original HuberLoss returned object",i,hex(loss_ptr))
+                            native_loss=bytes(uc.mem_read(loss_ptr,16))
+                            loss_vptr,delta_bits=struct.unpack("<2Q",native_loss)
+                            assert loss_vptr==HUBER_VPTR,(
+                                "actual source-native loss vptr is not Huber",
+                                i,hex(loss_vptr))
+                            assert delta_bits==HUBER_DELTA_BITS,(
+                                "original native Huber delta not 35.0",
+                                i,hex(delta_bits))
+                            assert bytes(uc.mem_read(point_begin,28))==source_first_row
+                            assert hashlib.sha256(bytes(uc.mem_read(
+                                point_begin,point_count*28))).hexdigest()==original_full_points_sha
+                            receipt["source_original_loss_call_445_rows"].append({
+                                "pair_index":i,"status_u32":statuses[i],
+                                "native_solver_gate_skipped":False,
+                                "original_native_caller_w0_before_abi_join":native_w0,
+                                "source_original_selector_from_elf_rodata":rodata_selector,
+                                "source_original_selector_abi_join_test_controlled":joined,
+                                "source_original_source_options_stack_not_executed":True,
+                                "source_original_real_native_bl_entry_pc":hex(POINT_SETUP_STOP),
+                                "source_original_native_factory_method_pc":hex(POINT_HELPER_TARGET),
+                                "source_original_native_factory_return_pc":hex(LOSS_FACTORY_RETURN),
+                                "source_original_loss_factory_entry_count":state["loss_factory_entries"],
+                                "source_original_loss_factory_caller_executed":True,
+                                "original_returned_loss_object_ptr":hex(loss_ptr),
+                                "original_returned_loss_object_16_bytes_hex":native_loss.hex(),
+                                "source_original_loss_vtable_ptr":hex(loss_vptr),
+                                "source_original_huber_delta_f64_bits":delta_bits,
+                                "source_original_loss_object_matches_huber_delta35":True,
+                                "source_original_first_28_matcher_row_unchanged":True,
+                                "source_original_loss_code_trace_pcs":state["loss_trace"][-50:],
+                            })
+                            state["loss_mode"]=False
+                            receipt["source_original_point_setup_loss_factory_executed_444"]=True
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -390,6 +504,22 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             for r in point_rows)
         and receipt["source_original_pair_buffer_unchanged"]
         and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and not writes and
+        "source_original_callback_execution_error" not in receipt)
+    loss_rows=receipt["source_original_loss_call_445_rows"]
+    receipt["source_original_loss_call_445_completed"]=(
+        loss_445 and receipt["source_original_first_point_setup_444_completed"]
+        and len(loss_rows)==6
+        and [r["source_original_loss_factory_caller_executed"] for r in loss_rows]
+             ==[True,True,True,True,False,True]
+        and all(r["native_solver_gate_skipped"] or (
+            r["source_original_loss_factory_entry_count"]==1 and
+            r["source_original_loss_vtable_ptr"]==hex(HUBER_VPTR) and
+            r["source_original_huber_delta_f64_bits"]==HUBER_DELTA_BITS and
+            r["source_original_first_28_matcher_row_unchanged"])
+            for r in loss_rows)
+        and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and receipt["source_original_pair_buffer_unchanged"]
         and not writes and
         "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
