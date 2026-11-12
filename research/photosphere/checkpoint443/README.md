@@ -30,3 +30,23 @@ Pin private `decompile` research checkout by exact commit, use `secrets.PRIVATE_
 ## Next unknown
 
 The original **nonempty residual numerical builder** at `0x128da8` (and 36-byte line branch `0x129a64`) and true Ceres numerical behavior are still unexecuted. A validated branch-to-body transition is not evidence of optimizer parity or image output parity.
+
+
+## Verified original ARM64 result — 12 November 2026
+
+[Public Playground run #43158796309](https://github.com/Persie0/Playground/actions/runs/43158796309) **passed** with private source SHA `b8345dbceca7433c9a74d25018dea986e974df2f`, original checksum-verified GCam 8.8.225 APK/ELF, single live four-image source-native matcher VM and all six native pair records.
+
+| Original matcher pair | Source status | Source-owned 28B point rows | Source-owned 36B line rows | Actually executed original residual branch |
+| --- | ---: | ---: | ---: | --- |
+| `0→1` | 0 | 25 | 0 | `0x128da8` (stop before numerical body) |
+| `0→2` | 0 | 15 | 0 | `0x128da8` (stop before numerical body) |
+| `1→2` | 0 | 16 | 0 | `0x128da8` (stop before numerical body) |
+| `0→3` | 0 | 11 | 0 | `0x128da8` (stop before numerical body) |
+| `1→3` | 2 | 0 | 0 | **skipped** by original solver predicate |
+| `2→3` | 0 | 19 | 0 | `0x128da8` (stop before numerical body) |
+
+**Total source-created matcher point observations: 86** (25+15+16+11+19); zero source-created line residual observations. Five native source-owned status-zero pair vectors entered the original **nonempty** point residual dispatcher. All original record statuses, the exact native 28-byte/36-byte owned payloads and vectors, source-owned cameras, owner headers and four finalizer-owned FOV vectors remained unchanged. No source-native pair writes or residual numeric evaluation occurred in the bounded segment.
+
+The source replay additionally revalidated original postgraph (six full-u32 status reads, zero writes, imported `sin` explicitly host substituted), source-native GlobalFocalLength adjuster slot `0x3fdfa0→0x1287c0`, six original solver cursor/eligibility branches, **15 genuine original native camera getter calls**, four original native FOV deep-copy helpers and SHA256 equality of matcher-owned nested row buffers.
+
+**Next gap:** execute the original first point residual setup starting at `0x128da8` on this new **five-pair / 86-row live source** until the original loss-factory callsite at `0x128e40`. Checkpoint379 previously did this for just one 25-row original-native matcher pair. Then explore actual residual loss factory, numeric residual construction/gradient/Ceres and the native solver's model sample-table allocation instead of assuming completion or parity.
