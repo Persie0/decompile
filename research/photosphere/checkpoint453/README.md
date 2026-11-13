@@ -53,3 +53,29 @@ Original auxiliary initializer `0x1399c0`, its native tail `0x17f494`, subsequen
 **Next:** pin and execute the source `0x17f494` auxiliary continuation and finish the actual source 192-byte Problem constructor, then carry genuine PImpl ownership to `0x133ba0`. Only after all that should original native residual registration be attempted. Do not port speculative cost or solver state to PhotosphereRust.
 
 Run Actions **only public** `Persie0/Playground`, using read-only exact-SHA private `Persie0/decompile` checkout via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`; source APK and ELF are hash-checked and deleted before source-only artifacts.
+
+
+## Verified source-native checkpoint453 run — 13 November 2026
+
+[Public Playground run #43484003007](https://github.com/Persie0/Playground/actions/runs/43484003007) **PASSED** original APK and ELF SHA256 checks, previous 451 regression checks and the new native Ceres PImpl prefix test on the original four-image VM with exact private research checkout SHA `387f6985b1e8508a8d39804b9fcc8858a87a4b00`. The public workflow [PR #66](https://github.com/Persie0/Playground/pull/66) introduced this native check, and [public PR #67](https://github.com/Persie0/Playground/pull/67) corrected how the harness captures original allocation sizes. **No private Actions ran.**
+
+The original ARM64 requested allocations **[192, 56, 216]** were observed at the true source `BL` callsites `0x133b58`, `0x13433c`, `0x134378`, respectively, while actual allocator return pointers were captured separately at `0x133b5c`, `0x134340`, `0x13437c`. Original mapped heap alignment verified that the first two successive pointer gaps were 192 and 64 bytes. Source-native PImpl fields and original 56-byte all-zero auxiliary object passed byte-exact assertions. The original instruction `0x134380 BL 0x1399c0` executed and the code hook stopped before entering the auxiliary body at PC **`0x1399c0`**. Later native `0x134384` and `0x133b64` owner-pointer stores and all Ceres AddResidualBlock/numerical solver code remained unexecuted.
+
+The earlier [public first attempt #43482433282](https://github.com/Persie0/Playground/actions/runs/43482433282) was **not** a Ceres opcode/data mismatch: the harness recorded pointer returns `2016007968`, `2016008160`, `2016008224` at the allocator entry code hook after the VM's allocator had already changed `X0`. The incorrect test compared these heap addresses with request sizes. Capturing `W0` at the true original `BL` instructions corrected that observation error without altering or bypassing any original ARM64 code.
+
+All six source pair statuses remained `[0,0,0,0,2,0]`; genuine matcher-owned 28-byte point-row counts remained `[25,15,16,11,0,19]` (86 total); source pair buffer bytes unchanged; 15 original native camera getter calls, five original first-point Huber/cost-owner registration-call **handoffs**, source options and original four FOV copies all passed. The final public receipt confirmed:
+
+```text
+source_native_ceres_pimpl_453_verified: true
+source_native_ceres_pimpl_453_three_allocations: [192,56,216]
+source_native_ceres_pimpl_453_stop_pc: 0x1399c0
+source_native_ceres_pimpl_453_auxiliary_unexecuted: true
+source_native_ceres_pimpl_453_registration_unexecuted: true
+source_native_point_row_451_verified: true
+source_native_point_row_451_count: 5
+source_pair_buffer_unchanged: true
+```
+
+Original proprietary APK/ELF were deleted in the public job before source-only artifact upload.
+
+**Remaining boundary:** native auxiliary `0x1399c0` and downstream `0x17f494` body, native internal PImpl `+0x28` attachment at `0x134384`, native stack wrapper `SP+0x4a0` PImpl pointer attachment at `0x133b64`, full original `0x134720` residual registration with actual native PImpl, all 86 point residuals, original numerical optimization and device panorama output. The `SP+0x4a0` input remains a declared test-supplied ABI join; no production PhotosphereRust implementation change is supported at this boundary.
