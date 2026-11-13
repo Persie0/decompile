@@ -519,9 +519,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                 "original wrapper owner store must not execute before auxiliary initializer")
             assert vm.u64(pimpl)==0x100000001
             assert struct.unpack("<I",bytes(uc.mem_read(pimpl+8,4)))[0]==1
-            assert bytes(uc.mem_read(pimpl+0xd,1))==b"\\x00"
+            assert bytes(uc.mem_read(pimpl+0xd,1))==bytes([0])
             assert vm.u64(pimpl+0x18)==0
-            assert bytes(uc.mem_read(pimpl+0x20,1))==b"\\x01"
+            assert bytes(uc.mem_read(pimpl+0x20,1))==bytes([1])
             assert vm.u64(pimpl+0x30)==pimpl+0x38
             assert vm.u64(pimpl+0x38)==0
             assert vm.u64(pimpl+0x40)==0
