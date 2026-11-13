@@ -14,6 +14,7 @@ WINDOWS={
   "original_problem_wrapper_ctor":(0x133b48,0x133b74),
   "internal_problem_ctor":(0x1342ec,0x13459c),
   "residual_32byte_owner_ctor":(0x14d238,0x14d3d8),
+  "internal_216byte_initializer":(0x1399c0,0x139ad0),
   "native_pre_problem_call":(0x128a2c,0x128a5c),
   "original_registration_entry":(0x134720,0x13478c),
 }
@@ -70,6 +71,7 @@ def main():
    "native_pre_problem_call":windows["native_pre_problem_call"],
    "residual_owner_ctor":windows["residual_32byte_owner_ctor"],
    "residual_ctor_transfers":result["residual_owner_ctor_transfers"],
+   "internal_216byte_initializer":windows["internal_216byte_initializer"],
    "source_original_internal_problem_ctor_executed":False,
  },separators=(",",":")))
  if args.output:args.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
