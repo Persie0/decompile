@@ -16,6 +16,9 @@ WINDOWS={
   "callee_133ba0":(0x133ba0,0x133cc0),
   "adjacent_133ba8":(0x133ba8,0x133c28),
   "adjacent_133bc0":(0x133bc0,0x133ca8),
+  "stack_owner_native_init_133b48":(0x133b40,0x133ba0),
+  "forwarded_native_134720":(0x134720,0x134970),
+  "pre_call_stack_owner_128a00":(0x128a00,0x128ab8),
 }
 CALL=0x133ba0
 PIN_CALL=0x128e04
@@ -56,6 +59,9 @@ def main():
    "original_opcodes":windows,
    "source_early_solver_stack_4a0_related":touches,
    "original_callee_direct_branches":direct_branches,
+   "stack_owner_native_init_133b48":windows["stack_owner_native_init_133b48"],
+   "forwarded_native_134720":windows["forwarded_native_134720"],
+   "pre_call_stack_owner_128a00":windows["pre_call_stack_owner_128a00"],
    "first_callee_instruction":callee[0],
    "source_full_solver_entry_natural_not_executed":True
  }
@@ -65,6 +71,9 @@ def main():
    "callee_133ba0":callee,
    "early_solver_stack_owner_related":touches,
    "callee_direct_branches":direct_branches,
+   "stack_owner_native_init_133b48":windows["stack_owner_native_init_133b48"],
+   "forwarded_native_134720":windows["forwarded_native_134720"],
+   "pre_call_stack_owner_128a00":windows["pre_call_stack_owner_128a00"],
    "source_original_ceres_problem_registration_executed":False
  },separators=(",",":")))
  if args.output:
