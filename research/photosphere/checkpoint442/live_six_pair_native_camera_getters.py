@@ -55,6 +55,14 @@ POINT_COST_STOP=0x128e80
 POINT_COST_MALLOC=0x3f19f4
 POINT_COST_DATA_SIZE=40
 POINT_COST_DATA_PREFIX=36
+POINT_OWNER_START=0x128e80
+POINT_OWNER_STOP=0x128e90
+POINT_OWNER_MALLOC=0x3f19f4
+POINT_OWNER_CONSTRUCTOR=0x12e2fc
+POINT_OWNER_ALLOC_SIZE=56
+POINT_OWNER_VPTR=0x3fe1e0
+POINT_OWNER_CONSTRUCTOR_PCS=[0x12e2fc,0x12e300,0x12e304,
+                              0x12e308,0x12e30c,0x12e310,0x12e314]
 POINT_COST_REQUIRED_PCS=[0x128e44,0x128e48,0x128e4c,
     0x128e50,0x128e54,0x128e58,0x128e5c,0x128e60,
     0x128e64,0x128e68,0x128e6c,0x128e70,0x128e74,
@@ -64,7 +72,9 @@ HUBER_DELTA_BITS=struct.unpack("<Q",struct.pack("<d",35.0))[0]
 def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   residual_443=False,first_point_444=False,
                                   loss_445=False,options_446=False,
-                                  point_cost_447=False):
+                                  point_cost_447=False,point_owner_448=False):
+    assert not point_owner_448 or point_cost_447,(
+        "original point owner constructor requires native matcher point cost")
     assert not point_cost_447 or options_446,(
         "native point cost payload requires original source-written options")
     assert not options_446 or loss_445,(
@@ -94,6 +104,26 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     assert begin and end-begin==6*PAIR_STRIDE and end<=cap
     raw_before=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     # Pin source-original BL, not an independently invoked vm.call helper.
+    if point_owner_448:
+        cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        cost_owner_ins={x.address:(x.mnemonic,x.op_str) for x in cs.disasm(
+            bytes(uc.mem_read(POINT_OWNER_START,POINT_OWNER_STOP-POINT_OWNER_START)),
+            POINT_OWNER_START)}
+        assert cost_owner_ins=={
+            0x128e80:("mov","w0, #0x38"),
+            0x128e84:("bl","#0x3f19f4"),
+            0x128e88:("mov","x28, x0"),
+            0x128e8c:("bl","#0x12e2fc")},cost_owner_ins
+        ctor={x.address:(x.mnemonic,x.op_str) for x in cs.disasm(
+            bytes(uc.mem_read(POINT_OWNER_CONSTRUCTOR,0x18)),
+            POINT_OWNER_CONSTRUCTOR)}
+        assert ctor=={
+            0x12e2fc:("adrp","x8, #0x3fe000"),
+            0x12e300:("add","x8, x8, #0x1d0"),
+            0x12e304:("stp","xzr, xzr, [x0, #0x10]"),
+            0x12e308:("str","wzr, [x0, #0x20]"),
+            0x12e30c:("add","x8, x8, #0x10"),
+            0x12e310:("stp","x8, xzr, [x0]")},ctor
     if point_cost_447:
         cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
         opcodes={x.address:(x.mnemonic,x.op_str) for x in cs.disasm(
@@ -204,6 +234,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_point_cost_447_allocator_source_called":False,
         "source_original_point_cost_447_functor_allocation_not_executed":True,
         "source_original_point_cost_447_Ceres_problem_not_executed":True,
+        "source_original_cost_owner_448_requested":point_owner_448,
+        "source_original_cost_owner_448_completed":False,
+        "source_original_cost_owner_448_rows":[],
+        "source_original_cost_owner_448_next_ceres_registration_not_executed":True,
+        "source_original_cost_owner_448_numeric_residual_not_evaluated":True,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -313,6 +348,19 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("point_owner_mode"):
+            if len(state["point_owner_trace"])<500:
+                state["point_owner_trace"].append(pc)
+            if pc==POINT_OWNER_MALLOC:
+                state["point_owner_allocator_entries"]+=1
+            if pc==POINT_OWNER_CONSTRUCTOR:
+                state["point_owner_constructor_entries"]+=1
+            if pc==0x128e88:
+                state["point_owner_malloc_return_x0"]=u.reg_read(UC_ARM64_REG_X0)
+            if pc==POINT_OWNER_STOP:
+                state["point_owner_stop"]=pc
+                u.emu_stop()
+            return
         if state.get("point_cost_mode"):
             if len(state["point_cost_trace"])<140:
                 state["point_cost_trace"].append(pc)
@@ -403,6 +451,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                         "pair_index":i,"status_u32":statuses[i],
                         "native_solver_gate_skipped":True,
                         "source_original_point_cost_payload_written":False})
+                if point_owner_448:
+                    receipt["source_original_cost_owner_448_rows"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "native_solver_gate_skipped":True,
+                        "source_original_cost_owner_constructed":False})
                 continue
             state.clear()
             state.update(pcs=[],call_sites=[],real_bodies=[],end=None)
@@ -655,6 +708,70 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                 })
                                 state["point_cost_mode"]=False
                                 receipt["source_original_point_cost_447_allocator_source_called"]=True
+                                if point_owner_448:
+                                    # This continues the same GCam CPU state
+                                    # after its original 40-byte payload writes.
+                                    # It executes original 56-byte allocation,
+                                    # native constructor 0x12e2fc and RETURNS
+                                    # to 0x128e90; no later Ceres wiring.
+                                    assert uc.reg_read(UC_ARM64_REG_PC)==POINT_OWNER_START
+                                    cost_bytes_before=bytes(uc.mem_read(
+                                        cost_ptr,POINT_COST_DATA_PREFIX))
+                                    state.update(point_owner_mode=True,
+                                                 point_owner_trace=[],
+                                                 point_owner_allocator_entries=0,
+                                                 point_owner_constructor_entries=0,
+                                                 point_owner_malloc_return_x0=None,
+                                                 point_owner_stop=None)
+                                    uc.emu_start(POINT_OWNER_START,vm.ns["RET"],
+                                                 timeout=5_000_000,count=800)
+                                    assert state["point_owner_stop"]==POINT_OWNER_STOP,(
+                                        "original native cost owner ctor not returned",i,
+                                        [hex(pc) for pc in state["point_owner_trace"][-40:]])
+                                    assert uc.reg_read(UC_ARM64_REG_PC)==POINT_OWNER_STOP
+                                    assert state["point_owner_allocator_entries"]==1
+                                    assert state["point_owner_constructor_entries"]==1
+                                    assert [pc for pc in state["point_owner_trace"]
+                                            if pc in POINT_OWNER_CONSTRUCTOR_PCS]==POINT_OWNER_CONSTRUCTOR_PCS,(
+                                        "native point cost constructor seven original source PCs",i,
+                                        [hex(pc) for pc in state["point_owner_trace"][-35:]])
+                                    owner_ptr=uc.reg_read(UC_ARM64_REG_X28)
+                                    assert owner_ptr and owner_ptr%8==0
+                                    assert owner_ptr==state["point_owner_malloc_return_x0"]
+                                    expected_owner=struct.pack("<Q",POINT_OWNER_VPTR)+bytes(28)
+                                    actual_owner=bytes(uc.mem_read(owner_ptr,36))
+                                    assert actual_owner==expected_owner,(
+                                        "native source owner initializer bytes",i,
+                                        actual_owner.hex(),expected_owner.hex())
+                                    assert uc.reg_read(UC_ARM64_REG_X27)==cost_ptr
+                                    assert uc.reg_read(UC_ARM64_REG_X26)==loss_ptr
+                                    assert bytes(uc.mem_read(
+                                        cost_ptr,POINT_COST_DATA_PREFIX))==cost_bytes_before
+                                    assert bytes(uc.mem_read(point_begin,28))==source_first_row
+                                    assert hashlib.sha256(bytes(uc.mem_read(
+                                        point_begin,point_count*28))).hexdigest()==original_full_points_sha
+                                    receipt["source_original_cost_owner_448_rows"].append({
+                                        "pair_index":i,"status_u32":statuses[i],
+                                        "native_solver_gate_skipped":False,
+                                        "source_original_cost_owner_constructed":True,
+                                        "source_original_native_owner_allocation_bytes":POINT_OWNER_ALLOC_SIZE,
+                                        "source_original_native_owner_allocator_pc":hex(POINT_OWNER_MALLOC),
+                                        "source_original_native_owner_constructor_pc":hex(POINT_OWNER_CONSTRUCTOR),
+                                        "source_original_native_owner_allocator_entries":1,
+                                        "source_original_native_owner_constructor_entries":1,
+                                        "source_original_native_owner_address":hex(owner_ptr),
+                                        "source_original_native_owner_vtable":hex(POINT_OWNER_VPTR),
+                                        "source_original_native_owner_initial_36_hex":actual_owner.hex(),
+                                        "source_original_native_owner_initial_bytes_verified":True,
+                                        "source_original_native_owner_constructor_source_pcs":[
+                                            hex(pc) for pc in POINT_OWNER_CONSTRUCTOR_PCS],
+                                        "source_original_native_owner_stop_pc":hex(POINT_OWNER_STOP),
+                                        "source_original_previous_cost_data_x27":hex(cost_ptr),
+                                        "source_original_previous_loss_x26":hex(loss_ptr),
+                                        "source_original_cost_data_and_matcher_unchanged":True,
+                                        "source_original_cost_registration_not_executed":True,
+                                    })
+                                    state["point_owner_mode"]=False
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -777,6 +894,28 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         and receipt["source_original_provider_owned_children_unchanged"]
         and receipt["source_original_nested_vector_payloads_unchanged_443"]
         and receipt["source_original_pair_buffer_unchanged"]
+        and not writes and
+        "source_original_callback_execution_error" not in receipt)
+    owner_rows=receipt["source_original_cost_owner_448_rows"]
+    receipt["source_original_cost_owner_448_completed"]=(
+        point_owner_448 and receipt["source_original_point_cost_447_completed"]
+        and len(owner_rows)==6 and
+        [r["source_original_cost_owner_constructed"] for r in owner_rows]
+          ==[True,True,True,True,False,True]
+        and all(r["native_solver_gate_skipped"] or (
+            r["source_original_native_owner_allocation_bytes"]==56 and
+            r["source_original_native_owner_allocator_entries"]==1 and
+            r["source_original_native_owner_constructor_entries"]==1 and
+            r["source_original_native_owner_vtable"]==hex(POINT_OWNER_VPTR) and
+            r["source_original_native_owner_initial_bytes_verified"] and
+            r["source_original_cost_data_and_matcher_unchanged"] and
+            r["source_original_native_owner_constructor_source_pcs"]==[
+                hex(pc) for pc in POINT_OWNER_CONSTRUCTOR_PCS] and
+            r["source_original_cost_registration_not_executed"])
+            for r in owner_rows)
+        and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and receipt["source_original_pair_buffer_unchanged"]
+        and receipt["source_original_provider_owned_children_unchanged"]
         and not writes and
         "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
