@@ -63,7 +63,7 @@ POINT_OWNER_ALLOC_SIZE=56
 POINT_OWNER_VPTR=0x3fe1e0
 POINT_OWNER_CONSTRUCTOR_PCS=[0x12e2fc,0x12e300,0x12e304,
                               0x12e308,0x12e30c,0x12e310,0x12e314]
-POINT_VTABLE_SETUP_START=0x128ac8
+POINT_VTABLE_SETUP_START=0x128ab8
 POINT_VTABLE_SETUP_STOP=0x128b04
 POINT_VTABLE_SOURCE_GOT_A=0x412178
 POINT_VTABLE_SOURCE_GOT_B=0x412180
@@ -123,6 +123,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             bytes(uc.mem_read(POINT_VTABLE_SETUP_START,
                               POINT_VTABLE_SETUP_STOP-POINT_VTABLE_SETUP_START)),
             POINT_VTABLE_SETUP_START)}
+        assert setup[0x128ab8]==("ldp","x21, x8, [x25]")
+        assert setup[0x128ac0]==("cmp","x8, x21")
+        assert setup[0x128ac4]==("b.eq","#0x12920c")
         assert setup[0x128ac8]==("adrp","x8, #0x412000")
         assert setup[0x128acc]==("adrp","x10, #0x412000")
         assert setup[0x128ad0]==("adrp","x9, #0x62000")
@@ -397,7 +400,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     # original source snippet is another explicit test-owned ABI/control-flow
     # join. No test harness writes the SP+0x40/+0x48/+0x50 result bytes.
     saved_vtable_stack=bytes(uc.mem_read(sp+0x40,0x20)) if point_wiring_450 else None
-    saved_iterator_stack=bytes(uc.mem_read(sp+0x28,8)) if point_wiring_450 else None
+    saved_preloop_stack=bytes(uc.mem_read(sp+0x20,16)) if point_wiring_450 else None
     if point_wiring_450:
         source_got_a=vm.u64(POINT_VTABLE_SOURCE_GOT_A)
         source_got_b=vm.u64(POINT_VTABLE_SOURCE_GOT_B)
@@ -411,19 +414,32 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         uh=uc.hook_add(UC_HOOK_CODE,trace_original_vtable_setup)
         try:
             uc.reg_write(UC_ARM64_REG_SP,sp)
+            # ABI-controlled source pointers, but genuine source-owned
+            # six-pair vector and original provider object. The branch at
+            # 0x128ac4 is EXECUTED and must be naturally not taken.
+            uc.reg_write(UC_ARM64_REG_X25,owner)
+            uc.reg_write(UC_ARM64_REG_X24,provider)
             uc.emu_start(POINT_VTABLE_SETUP_START,POINT_VTABLE_SETUP_STOP,
                          timeout=3_000_000,count=50)
         finally:
             uc.hook_del(uh)
         assert native_setup_trace==POINT_VTABLE_SOURCE_PCS,(
-            "original GCam vtable setup instruction PC sequence",
+            "original GCam vtable setup instruction PC sequence and branch",
             [hex(pc) for pc in native_setup_trace])
+        assert uc.reg_read(UC_ARM64_REG_X21)==begin
+        assert vm.u64(sp+0x20)==provider
+        assert vm.u64(sp+0x28)==owner
         assert vm.u64(sp+0x40)==expected_x40
         assert vm.u64(sp+0x48)==expected_x48
         assert bytes(uc.mem_read(sp+0x50,16))==rodata_template
         receipt["source_original_point_wiring_450_stack_source_executed"]=True
         receipt["source_original_point_wiring_450_stack_owner"]={
             "source_original_pre_loop_entry_test_supplied":True,
+            "source_original_pre_loop_source_vector_owner_x25_test_supplied":hex(owner),
+            "source_original_pre_loop_provider_x24_test_supplied":hex(provider),
+            "source_original_source_pair_begin_retrieved_by_native_ldp":hex(begin),
+            "source_original_empty_pair_branch_pc":hex(0x128ac4),
+            "source_original_empty_pair_branch_executed_not_taken":True,
             "source_original_got_a_address":hex(POINT_VTABLE_SOURCE_GOT_A),
             "source_original_got_b_address":hex(POINT_VTABLE_SOURCE_GOT_B),
             "source_original_got_a_value":hex(source_got_a),
@@ -434,7 +450,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             "source_original_template_16_bytes_hex":rodata_template.hex(),
             "source_original_native_source_pcs":[hex(pc) for pc in native_setup_trace],
             "source_original_stack_writes_only_original_arm64":True,
-            "source_original_pre_loop_branch_unexecuted":True,
+            "source_original_pre_loop_branch_unexecuted":False,
             "source_original_solver_prologue_natural_path_unexecuted":True,
         }
     state={}
@@ -972,7 +988,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             uc.mem_write(sp+0x4e8,old_options_ptr_stack)
         if point_wiring_450:
             uc.mem_write(sp+0x40,saved_vtable_stack)
-            uc.mem_write(sp+0x28,saved_iterator_stack)
+            uc.mem_write(sp+0x20,saved_preloop_stack)
     after=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     receipt["source_original_source_pairs_sha256_after"]=hashlib.sha256(after).hexdigest()
     receipt["source_original_pair_buffer_unchanged"]=(after==raw_before)
