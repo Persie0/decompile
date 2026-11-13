@@ -49,3 +49,25 @@ For **each of the five real status-zero matcher pairs**, immediately after origi
 Only the public `Persie0/Playground` repository may run Actions, with exact-SHA private code checkout via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Check original APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1` before execution; delete both proprietary binary files before uploading source-only observations.
 
 **Next frontier:** After `0x128e80`, trace the 56-byte original cost-functor owner allocation at `0x128e84`, original constructor `0x12e2fc` and ownership/registration at `0x128e90..` without confusing registration with Ceres numerical evaluation. Continue source-native ABI evidence before proposing production PhotosphereRust changes.
+
+
+## Original source-native validation result — 13 November 2026
+
+[Public Playground run #43333587250](https://github.com/Persie0/Playground/actions/runs/43333587250) **PASSED** all source-native assertions with exact private research SHA `86eac3adf53f9164c91cf8eecbf6b03cc08784bf` and the checksum-pinned original GCam 8.8.225 ARM64 ELF/APK. Public workflow [PR #40](https://github.com/Persie0/Playground/pull/40) was merged to main; **no private repository Actions were run**. The GCam binary and APK were deleted before source-only receipt upload.
+
+Source-native point-cost allocation and initialization on the original fixture:
+
+| Source matcher pair | Native pair status | Original 28-byte rows | Original 40-byte native malloc + payload result |
+| --- | ---: | ---: | --- |
+| `0→1` | 0 | 25 | Executed; byte-perfect 36-byte payload |
+| `0→2` | 0 | 15 | Executed; byte-perfect 36-byte payload |
+| `1→2` | 0 | 16 | Executed; byte-perfect 36-byte payload |
+| `0→3` | 0 | 11 | Executed; byte-perfect 36-byte payload |
+| `1→3` | 2 | 0 | Skipped before original getter/cost |
+| `2→3` | 0 | 19 | Executed; byte-perfect 36-byte payload |
+
+Original ARM64 cost initialization ran exactly `0x128e44`, `0x128e48`, `0x128e4c`, `0x128e50`, `0x128e54`, `0x128e58`, `0x128e5c`, `0x128e60`, `0x128e64`, `0x128e68`, `0x128e6c`, `0x128e70`, `0x128e74`, `0x128e78`, `0x128e7c`; the code hook **stopped before executing** `0x128e80`. Original imported/mapped allocation call `0x3f19f4` was hit exactly once in each of the five eligible pair runs. The allocator's returned X0 equals original X27 point-data pointer; native X26 continues to own the source-created HuberLoss(35) pointer.
+
+The first **36 data bytes** of each 40-byte allocated native source record match a bytewise independent expected payload: four original binary32 matcher coordinates independently widened to four binary64 coordinates, plus the unaltered original binary32 scale from source row offset `+0x18`. These expectations were compared to actual native VM-memory bytes and **not written by Python**. The last four cost-data padding bytes are not asserted. All original 86 point rows, original pair statuses `[0,0,0,0,2,0]`, native provider/camera headers, native getter calls, original options selector `W0=1` without direct register substitution, five HuberLoss(35) constructors, and four native FOV copies remained intact.
+
+**Scope remains bounded:** Only first-point cost data were constructed for five original matcher-owned source pairs, not all 86 residuals. The next source cost-functor `0x128e80` 56-byte request/`0x128e84` BL, native `0x12e2fc` constructor, Ceres Problem registration, numerical residual evaluation, full optimizer, calibrated device imaging, seam blending and final sphere output were **not executed or validated**. The source's options-X2 and model sample-table inter-window ABI inputs remain test controlled; original imported `sin` remains host approximated.
