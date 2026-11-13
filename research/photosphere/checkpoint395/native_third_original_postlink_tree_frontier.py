@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint450_point_wiring = os.environ.get("PHOTOSPHERE_FOURTH_WIRING450") == "1"
+    checkpoint451_point_row = os.environ.get("PHOTOSPHERE_FOURTH_ROW451") == "1"
+    checkpoint450_point_wiring = (checkpoint451_point_row or
+        os.environ.get("PHOTOSPHERE_FOURTH_WIRING450") == "1")
     checkpoint448_cost_owner = (checkpoint450_point_wiring or
         os.environ.get("PHOTOSPHERE_FOURTH_OWNER448") == "1")
     checkpoint447_point_cost = (checkpoint448_cost_owner or
@@ -5944,7 +5946,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         options_446=checkpoint446_source_options,
                         point_cost_447=checkpoint447_point_cost,
                         point_owner_448=checkpoint448_cost_owner,
-                        point_wiring_450=checkpoint450_point_wiring))
+                        point_wiring_450=checkpoint450_point_wiring,
+                        point_row_451=checkpoint451_point_row))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6110,6 +6113,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_point_wiring_450_rows",[]),
+    "checkpoint451_fourth_original_point_row_handoff":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_point_row_451_rows",[]),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
