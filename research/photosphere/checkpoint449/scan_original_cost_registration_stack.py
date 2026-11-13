@@ -34,7 +34,7 @@ def main():
   assert (loc[pc].mnemonic,loc[pc].op_str)==expected,(hex(pc),loc[pc].mnemonic,loc[pc].op_str)
  rows=[]
  for i,v in enumerate(ins):
-  matches=list(re.finditer(r"\\[sp, #0x([0-9a-f]+)\\]",v.op_str))
+  matches=list(re.finditer(r"\[sp, #0x([0-9a-f]+)\]",v.op_str))
   for m in matches:
    disp=int(m.group(1),16)
    if not 0x20<=disp<=0x70:
