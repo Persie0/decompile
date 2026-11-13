@@ -38,3 +38,23 @@ Use **only public** `Persie0/Playground` GitHub Actions with exact-SHA read-only
 ## Next original frontier
 
 After `0x128e90`, the original code loads a stack pointer `[sp,#0x40]` to the owner vptr field at `0x128e98`, sets residual dimension `2` at `0x128ea0`, and allocates another 16-byte parameter-block owner at `0x128ea4`. This next stage needs careful native stack ownership, loss pointer lifetime, parameter-block wiring, and destructor/copy model before entering Ceres `Problem` or claiming numeric residuals.
+
+
+## Source-original validation result — 13 November 2026
+
+[Public Playground native run #43359764211](https://github.com/Persie0/Playground/actions/runs/43359764211) **PASSED** the exact original GCam APK/ELF hashes, original 4-image matcher/graph/postgraph/native solver status handling and residual row ownership, original options/HUBER, 5 original point-data records, 5 original 56-byte point-cost owner constructors, four original FOV deep-copy helper calls, 15 original native camera getter calls and native source-byte integrity. The original APK and ELF were deleted before source-only receipts were uploaded.
+
+| Source-owned matcher pair | Native pair status | Original 28-byte point rows | Native 56-byte original cost owner |
+| --- | ---: | ---: | --- |
+| `0→1` | 0 | 25 | source-native ctor executed; vptr `0x3fe1e0` |
+| `0→2` | 0 | 15 | source-native ctor executed; vptr `0x3fe1e0` |
+| `1→2` | 0 | 16 | source-native ctor executed; vptr `0x3fe1e0` |
+| `0→3` | 0 | 11 | source-native ctor executed; vptr `0x3fe1e0` |
+| `1→3` | 2 | 0 | solver status gate skipped before native owner |
+| `2→3` | 0 | 19 | source-native ctor executed; vptr `0x3fe1e0` |
+
+All five 56-byte allocations returned addresses held by original `X28`; original constructor `0x12e2fc..0x12e314` executed **seven original native ARM64 instructions**, returning to the actual original caller at `0x128e90`. At the stopped boundary the original 36-byte initialized prefix equals `struct.pack('<Q',0x3fe1e0) + bytes(28)`; native `X26` still contains the corresponding HuberLoss(35) pointer and `X27` still owns the original 40-byte point cost-data buffer, each point cost-data byte unchanged. No original matcher pair/28-byte point observation mutations occurred.
+
+The public native receipt confirmed `source_native_cost_owner_448_verified=true`, `source_native_cost_owner_448_count=5`, `source_native_cost_owner_448_size_bytes=56`, `source_native_cost_owner_448_original_constructor=0x12e2fc`, `source_native_cost_owner_448_native_stop=0x128e90` and `source_native_cost_owner_448_ceres_registration_not_executed=true`. The status2 pair was excluded. One imported `sin` remains host-substituted and the source solver options X2 input and model sample pointer remain test-controlled inter-window joins.
+
+**No numerical `PointMatchResidual`, Jacobians, Ceres Problem registration/optimization or device pixels were executed or verified**. The checkpoint447 per-stage receipt `source_native_point_cost_447_next_ceres_unexecuted` records where checkpoint447 stopped before checkpoint448 continued; it is not evidence that the 56-byte owner allocation remains unexecuted in this checkpoint.
