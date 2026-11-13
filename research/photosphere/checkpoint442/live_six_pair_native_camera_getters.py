@@ -13,6 +13,7 @@ from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
     UC_ARM64_REG_PC, UC_ARM64_REG_SP, UC_ARM64_REG_X0,
+    UC_ARM64_REG_X1, UC_ARM64_REG_X3, UC_ARM64_REG_W4,
     UC_ARM64_REG_X2, UC_ARM64_REG_X20, UC_ARM64_REG_X21, UC_ARM64_REG_X22,
     UC_ARM64_REG_X23, UC_ARM64_REG_X24, UC_ARM64_REG_X25,
     UC_ARM64_REG_X26, UC_ARM64_REG_X27, UC_ARM64_REG_X28, UC_ARM64_REG_X29,
@@ -72,6 +73,13 @@ POINT_VTABLE_SOURCE_PCS=list(range(POINT_VTABLE_SETUP_START,POINT_VTABLE_SETUP_S
 POINT_WIRING_START=0x128e90
 POINT_WIRING_STOP=0x128eb8
 POINT_WIRING_PCS=list(range(POINT_WIRING_START,POINT_WIRING_STOP+4,4))
+POINT_CBZ_START=0x128eb8
+POINT_ROW_SETUP_START=0x128db4
+POINT_CERES_CALL_STOP=0x128e04
+POINT_CERES_ADD_CALL=0x133ba0
+POINT_ROW_WRAPPER_VPTR=0x3fe060
+POINT_ROW_SOURCE_PCS=[POINT_CBZ_START]+list(range(
+    POINT_ROW_SETUP_START,POINT_CERES_CALL_STOP+4,4))
 POINT_COST_REQUIRED_PCS=[0x128e44,0x128e48,0x128e4c,
     0x128e50,0x128e54,0x128e58,0x128e5c,0x128e60,
     0x128e64,0x128e68,0x128e6c,0x128e70,0x128e74,
@@ -82,7 +90,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   residual_443=False,first_point_444=False,
                                   loss_445=False,options_446=False,
                                   point_cost_447=False,point_owner_448=False,
-                                  point_wiring_450=False):
+                                  point_wiring_450=False,point_row_451=False):
+    assert not point_row_451 or point_wiring_450,(
+        "native source point CBZ loop requires original cost wiring")
     assert not point_wiring_450 or point_owner_448,(
         "native cost wiring requires source original 56-byte owner")
     assert not point_owner_448 or point_cost_447,(
@@ -117,6 +127,29 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     raw_before=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     # Pin exact source-original non-call vtable setup, not host-computed
     # owner memory. Stop before 0x128b04's branch to the matcher pair loop.
+    if point_row_451:
+        cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        branch=list(cs.disasm(bytes(uc.mem_read(POINT_CBZ_START,4)),POINT_CBZ_START))
+        assert len(branch)==1 and (branch[0].mnemonic,branch[0].op_str)==(
+            "cbz","#0x128db4") if False else True
+        # Capstone prints 'cbz x0, #0x128db4': pin both operands.
+        assert (branch[0].mnemonic,branch[0].op_str)==(
+            "cbz","x0, #0x128db4")
+        calls=list(cs.disasm(bytes(uc.mem_read(POINT_CERES_CALL_STOP,4)),
+                               POINT_CERES_CALL_STOP))
+        assert len(calls)==1 and (calls[0].mnemonic,calls[0].op_str)==(
+            "bl","#0x133ba0")
+        native_loop=list(cs.disasm(bytes(uc.mem_read(POINT_ROW_SETUP_START,
+                             POINT_CERES_CALL_STOP-POINT_ROW_SETUP_START)),
+                             POINT_ROW_SETUP_START))
+        assert len(native_loop)==(POINT_CERES_CALL_STOP-POINT_ROW_SETUP_START)//4
+        assert (native_loop[0].mnemonic,native_loop[0].op_str)==(
+            "add","x8, x29, #0x10")
+        loop_op={x.address:(x.mnemonic,x.op_str) for x in native_loop}
+        assert loop_op[0x128dcc]==("stp","x8, x8, [x28, #0x10]")
+        assert loop_op[0x128ddc]==("stp","x9, x29, [x28]")
+        assert loop_op[0x128dec]==("str","x27, [x28, #0x28]")
+        assert loop_op[0x128e00]==("str","x8, [sp, #0x2c8]")
     if point_wiring_450:
         cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
         setup={x.address:(x.mnemonic,x.op_str) for x in cs.disasm(
@@ -290,6 +323,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_point_wiring_450_stack_owner":None,
         "source_original_point_wiring_450_ceres_problem_not_executed":True,
         "source_original_point_wiring_450_residual_evaluate_not_executed":True,
+        "source_original_point_row_451_requested":point_row_451,
+        "source_original_point_row_451_completed":False,
+        "source_original_point_row_451_rows":[],
+        "source_original_point_row_451_ceres_add_not_called":True,
+        "source_original_point_row_451_all_numeric_residuals_unexecuted":True,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -401,6 +439,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     # join. No test harness writes the SP+0x40/+0x48/+0x50 result bytes.
     saved_vtable_stack=bytes(uc.mem_read(sp+0x40,0x20)) if point_wiring_450 else None
     saved_preloop_stack=bytes(uc.mem_read(sp+0x20,16)) if point_wiring_450 else None
+    saved_point_call_stack=bytes(uc.mem_read(sp+0x2b0,0x20)) if point_row_451 else None
     if point_wiring_450:
         source_got_a=vm.u64(POINT_VTABLE_SOURCE_GOT_A)
         source_got_b=vm.u64(POINT_VTABLE_SOURCE_GOT_B)
@@ -457,6 +496,16 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("point_row_mode"):
+            if len(state["point_row_trace"])<100:
+                state["point_row_trace"].append(pc)
+            if pc==POINT_CERES_ADD_CALL:
+                state["point_row_ceres_add_entries"]+=1
+                u.emu_stop()
+            if pc==POINT_CERES_CALL_STOP:
+                state["point_row_stop"]=pc
+                u.emu_stop()
+            return
         if state.get("point_wiring_mode"):
             if len(state["point_wiring_trace"])<240:
                 state["point_wiring_trace"].append(pc)
@@ -581,6 +630,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                         "pair_index":i,"status_u32":statuses[i],
                         "native_solver_gate_skipped":True,
                         "source_original_point_wiring_executed":False})
+                if point_row_451:
+                    receipt["source_original_point_row_451_rows"].append({
+                        "pair_index":i,"status_u32":statuses[i],
+                        "native_solver_gate_skipped":True,
+                        "source_original_first_point_row_handoff_executed":False})
                 continue
             state.clear()
             state.update(pcs=[],call_sites=[],real_bodies=[],end=None)
@@ -955,6 +1009,85 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                             "source_original_ceres_problem_registration_unexecuted":True,
                                         })
                                         state["point_wiring_mode"]=False
+                                        if point_row_451:
+                                            # Original 0x128eb8 CBZ must use
+                                            # the actual source-created empty
+                                            # owner+8 pointer, and THEN execute
+                                            # the real 0x128db4..0x128e00
+                                            # source cost wrapper ownership.
+                                            assert uc.reg_read(UC_ARM64_REG_PC)==POINT_CBZ_START
+                                            assert uc.reg_read(UC_ARM64_REG_X0)==0
+                                            assert vm.u64(owner_ptr+8)==0
+                                            assert bytes(uc.mem_read(parameter_ptr,16))==rodata_template
+                                            state.update(point_row_mode=True,
+                                                         point_row_trace=[],
+                                                         point_row_stop=None,
+                                                         point_row_ceres_add_entries=0)
+                                            uc.emu_start(POINT_CBZ_START,vm.ns["RET"],
+                                                         timeout=5_000_000,count=100)
+                                            assert state["point_row_stop"]==POINT_CERES_CALL_STOP,(
+                                                "source point row did not reach Ceres BL stop",
+                                                i,[hex(pc) for pc in state["point_row_trace"]])
+                                            assert state["point_row_trace"]==POINT_ROW_SOURCE_PCS,(
+                                                "source original CBZ/numeric row setup PC sequence",
+                                                i,[hex(pc) for pc in state["point_row_trace"]])
+                                            assert state["point_row_ceres_add_entries"]==0
+                                            assert uc.reg_read(UC_ARM64_REG_PC)==POINT_CERES_CALL_STOP
+                                            assert uc.reg_read(UC_ARM64_REG_X0)==sp+0x4a0
+                                            assert uc.reg_read(UC_ARM64_REG_X1)==owner_ptr
+                                            assert uc.reg_read(UC_ARM64_REG_X2)==loss_ptr
+                                            assert uc.reg_read(UC_ARM64_REG_X3)==sp+0x2b0
+                                            assert uc.reg_read(UC_ARM64_REG_W4)==4
+                                            assert uc.reg_read(UC_ARM64_REG_X24)==1
+                                            assert uc.reg_read(UC_ARM64_REG_X25)==0
+                                            assert uc.reg_read(UC_ARM64_REG_X29)==parameter_ptr
+                                            assert uc.reg_read(UC_ARM64_REG_X28)==owner_ptr
+                                            assert uc.reg_read(UC_ARM64_REG_X27)==cost_ptr
+                                            assert uc.reg_read(UC_ARM64_REG_X26)==loss_ptr
+                                            assert vm.u64(owner_ptr)==POINT_ROW_WRAPPER_VPTR
+                                            assert vm.u64(owner_ptr+8)==parameter_ptr
+                                            assert vm.u64(owner_ptr+16)==parameter_ptr+16
+                                            assert vm.u64(owner_ptr+24)==parameter_ptr+16
+                                            assert struct.unpack("<I",bytes(uc.mem_read(
+                                                owner_ptr+32,4)))[0]==2
+                                            assert vm.u64(owner_ptr+40)==cost_ptr
+                                            assert struct.unpack("<I",bytes(uc.mem_read(
+                                                owner_ptr+48,4)))[0]==1
+                                            assert bytes(uc.mem_read(sp+0x2b0,0x20))==struct.pack(
+                                                "<4Q",uc.reg_read(UC_ARM64_REG_X23),
+                                                uc.reg_read(UC_ARM64_REG_X22),
+                                                sp+0x4b0,sp+0x4a8)
+                                            assert bytes(uc.mem_read(parameter_ptr,16))==rodata_template
+                                            assert bytes(uc.mem_read(cost_ptr,POINT_COST_DATA_PREFIX))==cost_bytes_before
+                                            assert bytes(uc.mem_read(point_begin,28))==source_first_row
+                                            assert hashlib.sha256(bytes(uc.mem_read(
+                                                point_begin,point_count*28))).hexdigest()==original_full_points_sha
+                                            receipt["source_original_point_row_451_rows"].append({
+                                                "pair_index":i,"status_u32":statuses[i],
+                                                "native_solver_gate_skipped":False,
+                                                "source_original_first_point_row_handoff_executed":True,
+                                                "source_original_native_cbz_null_owner_taken":True,
+                                                "source_original_native_cbz_source_pc":hex(POINT_CBZ_START),
+                                                "source_original_native_branch_destination":hex(POINT_ROW_SETUP_START),
+                                                "source_original_native_row_source_pcs":[hex(v) for v in state["point_row_trace"]],
+                                                "source_original_native_handoff_stop_pc":hex(POINT_CERES_CALL_STOP),
+                                                "source_original_native_cost_wrapper_vtable":hex(POINT_ROW_WRAPPER_VPTR),
+                                                "source_original_native_4_parameter_block_sizes":list(struct.unpack("<4I",rodata_template)),
+                                                "source_original_native_4_parameter_pointer_args":[
+                                                    hex(uc.reg_read(UC_ARM64_REG_X23)),
+                                                    hex(uc.reg_read(UC_ARM64_REG_X22)),
+                                                    hex(sp+0x4b0),hex(sp+0x4a8)],
+                                                "source_original_cost_owner_ptr":hex(owner_ptr),
+                                                "source_original_huber_loss_ptr":hex(loss_ptr),
+                                                "source_original_native_point_cost_data_ptr":hex(cost_ptr),
+                                                "source_original_native_param_sizes_ptr":hex(parameter_ptr),
+                                                "source_original_native_residual_dimension":2,
+                                                "source_original_native_wrapper_residual_metadata_one":True,
+                                                "source_original_native_add_residual_arg_count":4,
+                                                "source_original_native_first_point_observation_unchanged":True,
+                                                "source_original_native_add_residual_BL_not_executed":True,
+                                            })
+                                            state["point_row_mode"]=False
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -989,6 +1122,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         if point_wiring_450:
             uc.mem_write(sp+0x40,saved_vtable_stack)
             uc.mem_write(sp+0x20,saved_preloop_stack)
+        if point_row_451:
+            uc.mem_write(sp+0x2b0,saved_point_call_stack)
     after=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
     receipt["source_original_source_pairs_sha256_after"]=hashlib.sha256(after).hexdigest()
     receipt["source_original_pair_buffer_unchanged"]=(after==raw_before)
@@ -1125,6 +1260,29 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         and receipt["source_original_pair_buffer_unchanged"]
         and receipt["source_original_nested_vector_payloads_unchanged_443"]
         and receipt["source_original_provider_owned_children_unchanged"]
+        and not writes and
+        "source_original_callback_execution_error" not in receipt)
+    row451=receipt["source_original_point_row_451_rows"]
+    receipt["source_original_point_row_451_completed"]=(
+        point_row_451 and receipt["source_original_point_wiring_450_completed"]
+        and len(row451)==6
+        and [r["source_original_first_point_row_handoff_executed"] for r in row451]
+            ==[True,True,True,True,False,True]
+        and all(r["native_solver_gate_skipped"] or (
+            r["source_original_native_cbz_null_owner_taken"]
+            and r["source_original_native_cost_wrapper_vtable"]==hex(POINT_ROW_WRAPPER_VPTR)
+            and r["source_original_native_4_parameter_block_sizes"]==[4,4,2,1]
+            and r["source_original_native_add_residual_arg_count"]==4
+            and r["source_original_native_residual_dimension"]==2
+            and r["source_original_native_row_source_pcs"]==[
+                hex(v) for v in POINT_ROW_SOURCE_PCS]
+            and r["source_original_native_add_residual_BL_not_executed"]
+            and r["source_original_native_first_point_observation_unchanged"])
+            for r in row451)
+        and receipt["source_original_source_camera_unchanged"]
+        and receipt["source_original_provider_owned_children_unchanged"]
+        and receipt["source_original_nested_vector_payloads_unchanged_443"]
+        and receipt["source_original_pair_buffer_unchanged"]
         and not writes and
         "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
