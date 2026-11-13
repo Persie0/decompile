@@ -61,3 +61,27 @@ Run Actions **only on public `Persie0/Playground`**, checkout exact private `Per
 ## Next
 
 Trace native `0x133ba0` entry ABI and source `SP+0x4a0` object construction to determine exact `Ceres::Problem` call semantics. Then test bounded residual registration where safe. A separate future stage must execute all 86 point residuals and real native numerical derivatives/optimization before any claim of GCam Photo Sphere 1:1 output parity.
+
+
+## Verified native result — 13 November 2026
+
+[Public Playground run #43365471165](https://github.com/Persie0/Playground/actions/runs/43365471165) **PASSED** the original APK and native ELF SHA256 verification, original imported `sin` symbol ABI scan, same four-image 550-trial original ARM64 matcher/graph/postgraph, six genuine source-owned pair records, five native camera getter paths (15 calls), source-native loss-selector options and five original HuberLoss(35) objects, five original cost-data/owner/vtable/parameter-block-size records, the new source-native row-branch/wrapper instructions and four original FOV-copy helpers. Original proprietary APK and ELF were deleted before source-only diagnostic artifact upload; **no private GitHub Actions ran**.
+
+Original source native six-pair results:
+
+| Pair | Status | 28-byte source observations | Original CBZ, wrapper and `0x128e04` handoff |
+| --- | ---: | ---: | --- |
+| `0→1` | 0 | 25 | Passed |
+| `0→2` | 0 | 15 | Passed |
+| `1→2` | 0 | 16 | Passed |
+| `0→3` | 0 | 11 | Passed |
+| `1→3` | 2 | 0 | Excluded by original status gate |
+| `2→3` | 0 | 19 | Passed |
+
+The native source PC trace for each of the five eligible pairs was **`0x128eb8` → `0x128db4` → every original instruction in 4-byte steps through `0x128e00` → stop at `0x128e04`**. No original `0x128ebc` cleanup code was entered and no `0x133ba0` callee was executed.
+
+Each original cost owner retained original native `X29` parameter-size buffer with four int32 values **[4,4,2,1]**, original HuberLoss(35) `X26`, original first-point 40-byte data `X27`; its final native wrapper `+0` vtable was **`0x3fe060`**, `+8` size vector begin, `+16/+24` vector end/cap, `+32` residual dimension **2**, `+40` first point cost-data pointer and `+48` flag **1**. Native source call argument registers before executing the pending BL were `X0=SP+0x4a0`, `X1=cost-owner`, `X2=HuberLoss pointer`, `X3=SP+0x2b0`, `W4=4`. Original native instructions populated the four pointer-array entries with source camera model sample pointers and the two stack-local model parameter locations. Original 86 matcher 28-byte observations, all six pair statuses, original four provider camera children, 15 native getter calls and FOV-copy output remained validated unchanged.
+
+The public summary marker reported `source_native_point_row_451_verified=true`, `source_native_point_row_451_count=5`, `source_native_point_row_451_cost_vtable=0x3fe060`, `source_native_point_row_451_params=[4,4,2,1]`, `source_native_point_row_451_stop_pc=0x128e04`, `source_native_point_row_451_ceres_not_executed=true`.
+
+**Still unverified:** original `0x133ba0` implementation and exact Ceres registration semantics, natural original `SP+0x4a0` Problem construction, actual Ceres residual evaluation and Jacobians, all 86 point-residual registrations, complete optimization, natural full-session camera initialization or Android Bionic libm and final panorama pixels. No PhotosphereRust production change is justified by this first-row-only bounded test alone.
