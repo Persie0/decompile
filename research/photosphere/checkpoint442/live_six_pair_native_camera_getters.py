@@ -487,8 +487,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             nonlocal problem_stopped
             if len(problem_trace)<200:
                 problem_trace.append(pc)
-            if pc==0x3f19f4:
-                problem_malloc_requests.append(u.reg_read(UC_ARM64_REG_X0))
+            # Read source W0 before BL, not at the mapped allocator entry.
+            # The VM's allocator hook may already replace X0 with the
+            # HEAP RETURN POINTER before subsequent code hooks observe it.
+            if pc in (0x133b58,0x13433c,0x134378):
+                problem_malloc_requests.append(u.reg_read(UC_ARM64_REG_W0))
             if pc in PROBLEM_NATIVE_CTOR_RETURN_PCS:
                 problem_malloc_return[pc]=u.reg_read(UC_ARM64_REG_X0)
             if pc==PROBLEM_NATIVE_CTOR_BOUNDARY:
@@ -515,6 +518,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             aux216=problem_malloc_return[0x13437c]
             assert all(p and p%8==0 for p in (pimpl,aux56,aux216))
             assert len({pimpl,aux56,aux216})==3
+            assert aux56==pimpl+0xc0,("original PImpl→aux56 native heap stride",pimpl,aux56)
+            assert aux216==aux56+0x40,("original aux56→aux216 native heap stride",aux56,aux216)
             assert bytes(uc.mem_read(wrapper,8))==previous_wrapper_word,(
                 "original wrapper owner store must not execute before auxiliary initializer")
             assert vm.u64(pimpl)==0x100000001
