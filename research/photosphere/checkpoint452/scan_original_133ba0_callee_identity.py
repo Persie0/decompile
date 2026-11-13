@@ -40,12 +40,9 @@ def main():
  assert (bypc[PIN_CALL]["mnemonic"],bypc[PIN_CALL]["operands"])==(
     "bl","#0x133ba0"),bypc[PIN_CALL]
  early=windows["solver_early_stack_object_init"]
- touches=[x for x in early if (
-   re.search(r"\\[sp(?:, #0x4a[0-9a-f]|, #0x4b[0-9a-f])?\\]",x["operands"])
-   or "sp, #0x4a0" in x["operands"]
-   or "sp, #0x4a8" in x["operands"]
-   or "sp, #0x4b0" in x["operands"]
- )]
+ touches=[x for x in early if any(k in x["operands"] for k in (
+    "[sp, #0x4a0]","[sp, #0x4a8]","[sp, #0x4b0]",
+    "sp, #0x4a0","sp, #0x4a8","sp, #0x4b0"))]
  callee=windows["callee_133ba0"]
  direct_branches=[x for x in callee if x["mnemonic"].startswith(
     ("b","bl","cb","tb","ret"))]
