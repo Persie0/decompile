@@ -1,4 +1,4 @@
-# Photo Sphere checkpoint450 — source-native point vtable and parameter-pointer wiring
+# Photo Sphere checkpoint450 — source-native point vtable and parameter-block-size wiring
 
 ## Evidence
 
@@ -34,11 +34,11 @@ Original consumer after checkpoint448's bounded stop:
 0x128e98  str  x8,[x28]        source-selected cost vtable
 0x128e9c  mov  w8,#2
 0x128ea0  str  w8,[x28,#0x20]  two residual scalars
-0x128ea4  bl   #0x3f19f4     source 16-byte parameter owner allocation
+0x128ea4  bl   #0x3f19f4     source 16-byte parameter-block-size buffer allocation
 0x128ea8  mov  x29,x0
 0x128eac  ldr  x0,[x28,#8]   still null after bare ctor
 0x128eb0  ldr  q0,[sp,#0x50]
-0x128eb4  str  q0,[x29]      original 16-byte parameter template
+0x128eb4  str  q0,[x29]      original 16-byte parameter-block-size template
 0x128eb8  cbz  x0,#0x128db4 STOP BEFORE executing branch/further registration
 ```
 
@@ -56,4 +56,26 @@ All Actions must run **only in public `Persie0/Playground`** using a read-only e
 
 ## Next frontier
 
-Trace original source `0x128ac4` branch inputs (pair vector owner), and after `0x128eb8`, determine native ownership and return loop behavior at `0x128db4` before attempting any Ceres Problem residual registration or numerical point evaluation. No production PhotosphereRust behavior should be inferred without the device-level complete optimizer and image output.
+Recover the **natural original `X24` provider and `X25` pair-vector owner initialization** before `0x128ab8` to remove the test-controlled entry seam. After `0x128eb8`, determine the source-native branch/loop behavior at `0x128db4` and actual size-vector ownership before attempting Ceres Problem residual registration or numerical point evaluation. No production PhotosphereRust behavior should be inferred without the device-level complete optimizer and image output.
+
+
+## Verified native execution — 13 November 2026
+
+The full original GCam four-image source-native run [public Playground #43363445485](https://github.com/Persie0/Playground/actions/runs/43363445485) **PASSED** after the minimal missing `UC_ARM64_REG_X29` observation-register import was added. The initial [public run #43362380205](https://github.com/Persie0/Playground/actions/runs/43362380205) had already executed original native code to the intended stop `0x128eb8` for the first accepted pair, but its receipt check failed on that missing Python register symbol. Public [PR #56](https://github.com/Persie0/Playground/pull/56) repinned the one-line fix; there were no private repository Actions.
+
+The passing run confirms:
+
+| Original matcher pair | Native status | Original 28-byte observations | Point cost owner vtable and size buffer |
+| --- | ---: | ---: | --- |
+| `0→1` | 0 | 25 | Native original wiring passed |
+| `0→2` | 0 | 15 | Native original wiring passed |
+| `1→2` | 0 | 16 | Native original wiring passed |
+| `0→3` | 0 | 11 | Native original wiring passed |
+| `1→3` | 2 | 0 | Skipped |
+| `2→3` | 0 | 19 | Native original wiring passed |
+
+The original source pair-vector header was read by native `0x128ab8` and original `0x128ac4` nonempty branch was naturally **not taken**; the input `X25` vector-owner pointer was test-supplied but pointed to the genuine six-pair matcher vector. The original native source pointer table yielded the owner vtable **`0x3fe0b8`** and the original native producer `0x128af4` wrote a 16-byte rodata value to `SP+0x50`.
+
+**New semantic identification**: Original 16-byte rodata template bytes are `04000000040000000200000001000000`, exactly four little-endian uint32 values **`[4,4,2,1]`**. They are **parameter-block sizes**, not runtime parameter pointers. This corrects the provisional `parameter-pointer` language of checkpoint449. The native source code allocates a new 16-byte size buffer through `0x128ea4 BL 0x3f19f4`, loads that 16-byte template from `SP+0x50`, and copies the four source-authored size values into native malloc-owned `X29`. GCam also overwrites the bare cost owner's `+0` vtable pointer with **`0x3fe0b8`** and writes the **two-scalar residual dimension** `2` at owner offset `+0x20`. The five actual native paths all reached **`0x128eb8`** and stopped **before executing** its conditional branch.
+
+The 86 original source matcher 28-byte point rows, 5 native HuberLoss(35) objects, 5 prior 40-byte point-data payloads, 5 native 56-byte owner allocations, native camera/provider headers, 15 camera getter calls and 4 original FOV vector copies remained verified. All 6 original native statuses remained `[0,0,0,0,2,0]`. Checkpoint450 **does not execute Ceres Problem registration, all 86 point residual cost-owner creations, any numerical residuals or complete Ceres solve**. The original Bionic `sin` import remains host-substituted, the source options X2 and sample-table pointers are controlled joins, and complete device pixel/photo sphere parity remains open.
