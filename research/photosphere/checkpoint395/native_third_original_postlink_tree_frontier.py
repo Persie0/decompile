@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint446_source_options = os.environ.get("PHOTOSPHERE_FOURTH_OPTIONS446") == "1"
+    checkpoint447_point_cost = os.environ.get("PHOTOSPHERE_FOURTH_COST447") == "1"
+    checkpoint446_source_options = (checkpoint447_point_cost or
+        os.environ.get("PHOTOSPHERE_FOURTH_OPTIONS446") == "1")
     checkpoint445_loss_call = (checkpoint446_source_options or
         os.environ.get("PHOTOSPHERE_FOURTH_LOSS445") == "1")
     checkpoint444_first_point = (checkpoint445_loss_call or
@@ -5935,7 +5937,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         residual_443=checkpoint443_native_residual,
                         first_point_444=checkpoint444_first_point,
                         loss_445=checkpoint445_loss_call,
-                        options_446=checkpoint446_source_options))
+                        options_446=checkpoint446_source_options,
+                        point_cost_447=checkpoint447_point_cost))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6085,6 +6088,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_options_native_owner_446"),
+    "checkpoint447_fourth_original_point_cost_payload":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_point_cost_447_rows",[]),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
