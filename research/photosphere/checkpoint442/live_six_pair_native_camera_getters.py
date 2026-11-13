@@ -78,6 +78,12 @@ POINT_ROW_SETUP_START=0x128db4
 POINT_CERES_CALL_STOP=0x128e04
 POINT_CERES_ADD_CALL=0x133ba0
 POINT_ROW_WRAPPER_VPTR=0x3fe060
+PROBLEM_WRAPPER_CTOR=0x133b48
+PROBLEM_PIMPL_CTOR=0x1342ec
+PROBLEM_AUX_216_CTOR=0x1399c0
+PROBLEM_NATIVE_CTOR_BOUNDARY=PROBLEM_AUX_216_CTOR
+PROBLEM_NATIVE_CTOR_ALLOC_REQUESTS=[192,56,216]
+PROBLEM_NATIVE_CTOR_RETURN_PCS=[0x133b5c,0x134340,0x13437c]
 POINT_ROW_SOURCE_PCS=[POINT_CBZ_START]+list(range(
     POINT_ROW_SETUP_START,POINT_CERES_CALL_STOP+4,4))
 POINT_COST_REQUIRED_PCS=[0x128e44,0x128e48,0x128e4c,
@@ -90,7 +96,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   residual_443=False,first_point_444=False,
                                   loss_445=False,options_446=False,
                                   point_cost_447=False,point_owner_448=False,
-                                  point_wiring_450=False,point_row_451=False):
+                                  point_wiring_450=False,point_row_451=False,
+                                  problem_ctor_453=False):
+    assert not problem_ctor_453 or point_row_451,(
+        "native Ceres Problem PImpl constructor probe requires original first-point handoff")
     assert not point_row_451 or point_wiring_450,(
         "native source point CBZ loop requires original cost wiring")
     assert not point_wiring_450 or point_owner_448,(
@@ -125,6 +134,24 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     begin,end,cap=struct.unpack("<3Q",bytes(uc.mem_read(owner,24)))
     assert begin and end-begin==6*PAIR_STRIDE and end<=cap
     raw_before=bytes(uc.mem_read(begin,6*PAIR_STRIDE))
+    # Pin exact source-original Problem wrapper -> PImpl call chain.
+    if problem_ctor_453:
+        cs=Cs(CS_ARCH_ARM64,CS_MODE_ARM)
+        original_source_ctor={pc:(next(cs.disasm(bytes(uc.mem_read(pc,4)),pc)).mnemonic,
+                                  next(cs.disasm(bytes(uc.mem_read(pc,4)),pc)).op_str)
+                              for pc in (0x133b54,0x133b58,0x133b60,0x133b64,
+                                         0x134338,0x13433c,0x134360,0x134378,
+                                         0x134380,0x134384)}
+        assert original_source_ctor[0x133b54]==("mov","w0, #0xc0")
+        assert original_source_ctor[0x133b58]==("bl","#0x3f19f4")
+        assert original_source_ctor[0x133b60]==("bl","#0x1342ec")
+        assert original_source_ctor[0x133b64]==("str","x20, [x19]")
+        assert original_source_ctor[0x134338]==("mov","w0, #0x38")
+        assert original_source_ctor[0x13433c]==("bl","#0x3f19f4")
+        assert original_source_ctor[0x134360]==("mov","w0, #0xd8")
+        assert original_source_ctor[0x134378]==("bl","#0x3f19f4")
+        assert original_source_ctor[0x134380]==("bl","#0x1399c0")
+        assert original_source_ctor[0x134384]==("stur","x20, [x19, #-0x88]")
     # Pin exact source-original non-call vtable setup, not host-computed
     # owner memory. Stop before 0x128b04's branch to the matcher pair loop.
     if point_row_451:
@@ -328,6 +355,12 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_point_row_451_rows":[],
         "source_original_point_row_451_ceres_add_not_called":True,
         "source_original_point_row_451_all_numeric_residuals_unexecuted":True,
+        "source_original_problem_ctor_453_requested":problem_ctor_453,
+        "source_original_problem_ctor_453_completed":False,
+        "source_original_problem_ctor_453_probe":None,
+        "source_original_problem_ctor_453_auxiliary_initializer_unexecuted":True,
+        "source_original_problem_ctor_453_original_wrapper_pointer_store_unexecuted":True,
+        "source_original_problem_ctor_453_ceres_add_residual_unexecuted":True,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -437,6 +470,111 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     # branch path leading to 0x128ac8 has NOT been run, so entry into this
     # original source snippet is another explicit test-owned ABI/control-flow
     # join. No test harness writes the SP+0x40/+0x48/+0x50 result bytes.
+    if problem_ctor_453:
+        # Original ELF 0x128a3c derives X0=SP+0x4a0 and calls the real
+        # 0x133b48/0x1342ec constructors. This test supplies that exact
+        # original stack-wrapper address at a bounded entry, rather than
+        # executing the unresolved early camera/solver caller path.
+        wrapper=sp+0x4a0
+        previous_wrapper_word=bytes(uc.mem_read(wrapper,8))
+        previous_stack_below=bytes(uc.mem_read(sp-0x100,0x100))
+        previous_context=uc.context_save()
+        problem_trace=[]
+        problem_malloc_requests=[]
+        problem_malloc_return={}
+        problem_stopped=False
+        def on_problem_ctor_code(u,pc,size,_):
+            nonlocal problem_stopped
+            if len(problem_trace)<200:
+                problem_trace.append(pc)
+            if pc==0x3f19f4:
+                problem_malloc_requests.append(u.reg_read(UC_ARM64_REG_X0))
+            if pc in PROBLEM_NATIVE_CTOR_RETURN_PCS:
+                problem_malloc_return[pc]=u.reg_read(UC_ARM64_REG_X0)
+            if pc==PROBLEM_NATIVE_CTOR_BOUNDARY:
+                problem_stopped=True
+                u.emu_stop()
+        ctor_hook=uc.hook_add(UC_HOOK_CODE,on_problem_ctor_code)
+        try:
+            uc.reg_write(UC_ARM64_REG_SP,sp)
+            uc.reg_write(UC_ARM64_REG_X0,wrapper)
+            uc.reg_write(UC_ARM64_REG_X30,vm.ns["RET"])
+            # No fake Ceres bytes or allocator results. The unmodified
+            # original Ceres object constructor runs to the first unknown
+            # 216-byte auxiliary initializer, which does NOT execute.
+            uc.emu_start(PROBLEM_WRAPPER_CTOR,vm.ns["RET"],
+                         timeout=5_000_000,count=1500)
+            assert problem_stopped and uc.reg_read(UC_ARM64_REG_PC)==PROBLEM_NATIVE_CTOR_BOUNDARY,(
+                "Ceres 192-byte Problem init did not reach exact helper boundary",
+                [hex(x) for x in problem_trace[-25:]])
+            assert problem_malloc_requests==PROBLEM_NATIVE_CTOR_ALLOC_REQUESTS,(
+                "source original Problem constructor allocations",problem_malloc_requests)
+            assert set(problem_malloc_return)==set(PROBLEM_NATIVE_CTOR_RETURN_PCS)
+            pimpl=problem_malloc_return[0x133b5c]
+            aux56=problem_malloc_return[0x134340]
+            aux216=problem_malloc_return[0x13437c]
+            assert all(p and p%8==0 for p in (pimpl,aux56,aux216))
+            assert len({pimpl,aux56,aux216})==3
+            assert bytes(uc.mem_read(wrapper,8))==previous_wrapper_word,(
+                "original wrapper owner store must not execute before auxiliary initializer")
+            assert vm.u64(pimpl)==0x100000001
+            assert struct.unpack("<I",bytes(uc.mem_read(pimpl+8,4)))[0]==1
+            assert bytes(uc.mem_read(pimpl+0xd,1))==b"\\x00"
+            assert vm.u64(pimpl+0x18)==0
+            assert bytes(uc.mem_read(pimpl+0x20,1))==b"\\x01"
+            assert vm.u64(pimpl+0x30)==pimpl+0x38
+            assert vm.u64(pimpl+0x38)==0
+            assert vm.u64(pimpl+0x40)==0
+            assert bytes(uc.mem_read(pimpl+0x48,32))==bytes(32)
+            assert struct.unpack("<I",bytes(uc.mem_read(pimpl+0x68,4)))[0]==0x3f800000
+            assert vm.u64(pimpl+0x70)==aux56
+            assert vm.u64(pimpl+0x78)==0
+            assert bytes(uc.mem_read(aux56,56))==bytes(56)
+            assert bytes(uc.mem_read(pimpl+0x80,16))==bytes(16)
+            assert vm.u64(pimpl+0x90)==pimpl+0x98
+            assert vm.u64(pimpl+0x98)==0
+            assert vm.u64(pimpl+0xa0)==0
+            assert vm.u64(pimpl+0xa8)==pimpl+0xb0
+            assert vm.u64(pimpl+0xb0)==0
+            assert vm.u64(pimpl+0xb8)==0
+            assert 0x133b48 in problem_trace
+            assert 0x133b60 in problem_trace
+            assert 0x1342ec in problem_trace
+            assert 0x134380 in problem_trace
+            assert PROBLEM_NATIVE_CTOR_BOUNDARY in problem_trace
+            assert 0x134384 not in problem_trace
+            assert 0x133b64 not in problem_trace
+            receipt["source_original_problem_ctor_453_completed"]=True
+            receipt["source_original_problem_ctor_453_probe"]={
+                "source_original_problem_wrapper_pointer_test_supplied":True,
+                "source_original_problem_wrapper_address":hex(wrapper),
+                "source_original_source_constructor_entry":hex(PROBLEM_WRAPPER_CTOR),
+                "source_original_source_internal_ctor_entry":hex(PROBLEM_PIMPL_CTOR),
+                "source_original_source_auxiliary_ctor_stop":hex(PROBLEM_NATIVE_CTOR_BOUNDARY),
+                "source_original_native_three_allocations":problem_malloc_requests,
+                "source_original_native_pimpl_address":hex(pimpl),
+                "source_original_native_56byte_address":hex(aux56),
+                "source_original_native_216byte_address":hex(aux216),
+                "source_original_native_pimpl_first_192_sha256":hashlib.sha256(
+                    bytes(uc.mem_read(pimpl,192))).hexdigest(),
+                "source_original_native_aux56_all_zero":True,
+                "source_original_native_internal_constructor_fields_verified":True,
+                "source_original_native_216byte_auxiliary_initializer_executed":False,
+                "source_original_native_pimpl_216byte_pointer_attachment_executed":False,
+                "source_original_native_stack_wrapper_pointer_store_executed":False,
+                "source_original_native_ceres_registration_executed":False,
+                "source_original_original_setup_x0_test_supplied":True,
+                "source_original_source_native_required_pcs":[hex(x) for x in (
+                    0x133b48,0x133b58,0x133b60,0x1342ec,
+                    0x13433c,0x134378,0x134380,0x1399c0)],
+            }
+        finally:
+            uc.hook_del(ctor_hook)
+            # Restore ONLY the test-controlled stack and register entry
+            # state. Native source heap objects remain intact for evidence.
+            uc.context_restore(previous_context)
+            uc.mem_write(wrapper,previous_wrapper_word)
+            uc.mem_write(sp-0x100,previous_stack_below)
     saved_vtable_stack=bytes(uc.mem_read(sp+0x40,0x20)) if point_wiring_450 else None
     saved_preloop_stack=bytes(uc.mem_read(sp+0x20,16)) if point_wiring_450 else None
     saved_point_call_stack=bytes(uc.mem_read(sp+0x2b0,0x20)) if point_row_451 else None
@@ -1285,6 +1423,19 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         and receipt["source_original_pair_buffer_unchanged"]
         and not writes and
         "source_original_callback_execution_error" not in receipt)
+    if problem_ctor_453:
+        receipt["source_original_problem_ctor_453_completed"]=(
+            receipt["source_original_problem_ctor_453_completed"]
+            and receipt["source_original_problem_ctor_453_probe"] is not None
+            and receipt["source_original_problem_ctor_453_probe"]["source_original_native_three_allocations"]
+                ==PROBLEM_NATIVE_CTOR_ALLOC_REQUESTS
+            and receipt["source_original_problem_ctor_453_probe"]["source_original_native_internal_constructor_fields_verified"]
+            and receipt["source_original_problem_ctor_453_probe"]["source_original_native_216byte_auxiliary_initializer_executed"] is False
+            and receipt["source_original_point_row_451_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
         len(rows)==6 and
         [r["source_original_callback_calls"] for r in rows]==[3,3,3,3,0,3] and
