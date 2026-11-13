@@ -36,3 +36,8 @@ Run GitHub Actions **only** on public `Persie0/Playground`, read-only private `P
 ## Next checkpoint
 
 Check the original ARM64 producer instructions near `0x128a80..0x128b08` to determine exact rodata/vtable provenance of `X10` and `X9`, native branch eligibility, and the two pointer-block words stored at `SP+0x50`. Only after these are grounded should a new native bounded run continue from original `0x128e90` through native residual dimension, parameter block allocation/wiring, and eventually Ceres `Problem` registration. Full Ceres solver numerical parity and device panorama output remain unverified.
+
+
+## Subsequent checkpoint450 correction — 13 November 2026
+
+[Public source-original native run #43363445485](https://github.com/Persie0/Playground/actions/runs/43363445485) recovered and verified the meaning of the 16-byte template loaded by original `0x128aec` and stored at `SP+0x50`: it is **four uint32 Ceres parameter-block sizes `[4,4,2,1]`**, not a pair of parameter pointers. Earlier checkpoint449 references to a `parameter-pointer pair` were provisional and are superseded by this native receipt. Original `X8` and `X10` originate from original source pointer slots at `0x412178`/`0x412180`; native `0x128b00` writes the actual cost vtable later consumed at `0x128e90`, producing original native vptr `0x3fe0b8`. The native `0x128ac4` nonempty pair-vector branch was also executed and naturally fell through with a test-supplied pointer to the original source six-pair header. The remaining constraints—X24/X25 test entry and complete Ceres registration/numerical solver—are explicitly retained.
