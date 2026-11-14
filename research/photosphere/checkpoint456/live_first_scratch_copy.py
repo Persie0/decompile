@@ -8,6 +8,8 @@ Neither sorting nor parameter-block creation/registration is claimed.
 """
 import hashlib
 import struct
+from importlib.util import spec_from_file_location, module_from_spec
+from pathlib import Path
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
@@ -40,7 +42,9 @@ PINS = {
 
 
 def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_bytes,
-                                         cost_owner, loss_owner, point_source):
+                                         cost_owner, loss_owner, point_source,
+                                         sort_457=False, pimpl_pointer=None,
+                                         aux216_pointer=None):
     uc = vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC) == FIRST_ALLOC_BL
     assert uc.reg_read(UC_ARM64_REG_X0) == 32
@@ -108,6 +112,24 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
     assert bytes(uc.mem_read(point_source, 28))
     assert bytes(uc.mem_read(cost_owner, 56))
     assert bytes(uc.mem_read(loss_owner, 16))
+    sort_receipt_457 = None
+    if sort_457:
+        assert pimpl_pointer is not None and aux216_pointer is not None
+        assert uc.reg_read(UC_ARM64_REG_PC)==SORT_STOP
+        file_457=(Path(__file__).resolve().parents[1] /
+                  "checkpoint457/live_first_native_four_pointer_sort.py")
+        spec_457=spec_from_file_location("photosphere_original_native_sort_457",file_457)
+        assert spec_457 and spec_457.loader
+        module_457=module_from_spec(spec_457)
+        spec_457.loader.exec_module(module_457)
+        sort_receipt_457=module_457.source_original_small_four_pointer_sort_457(
+            vm,solver_sp,original_pointer_bytes=source_parameter_bytes,
+            scratch_pointer=allocator_return_ptr,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            point_source=point_source,pimpl_pointer=pimpl_pointer,
+            aux216_pointer=aux216_pointer)
+        assert sort_receipt_457["source_original_four_pointer_sorted_ascending_verified"]
+        assert sort_receipt_457["source_original_first_parameter_lookup_executed"] is False
     return {
         "checkpoint": 456,
         "source_original_32byte_malloc_BL_executed": True,
@@ -127,4 +149,5 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
         "source_original_residual_registered": False,
         "source_original_source_pcs": [hex(pc) for pc in native_pcs],
         "source_original_gcam_full_solver_executed": False,
+        "source_original_457_sort_probe": sort_receipt_457,
     }
