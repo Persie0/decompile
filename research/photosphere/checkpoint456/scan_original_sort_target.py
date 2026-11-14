@@ -14,7 +14,7 @@ from elftools.elf.elffile import ELFFile
 
 ELF_SHA = "878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1"
 WINDOWS = {
-    "caller_scratch_and_sort": (0x134780, 0x134840),
+    "caller_scratch_and_sort": (0x134780, 0x134860),
     "sort_target_prefix": (0x3cedb0, 0x3cefb0),
     "parameter_owner_prefix": (0x133bd0, 0x133d00),
 }
