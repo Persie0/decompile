@@ -44,7 +44,8 @@ PINS = {
 def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_bytes,
                                          cost_owner, loss_owner, point_source,
                                          sort_457=False, pimpl_pointer=None,
-                                         aux216_pointer=None):
+                                         aux216_pointer=None,postsort_458=False):
+    assert not postsort_458 or sort_457, "458 requires original 457 sort"
     uc = vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC) == FIRST_ALLOC_BL
     assert uc.reg_read(UC_ARM64_REG_X0) == 32
@@ -127,7 +128,7 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
             scratch_pointer=allocator_return_ptr,
             cost_owner=cost_owner,loss_owner=loss_owner,
             point_source=point_source,pimpl_pointer=pimpl_pointer,
-            aux216_pointer=aux216_pointer)
+            aux216_pointer=aux216_pointer,postsort_458=postsort_458)
         assert sort_receipt_457["source_original_four_pointer_sorted_ascending_verified"]
         assert sort_receipt_457["source_original_first_parameter_lookup_executed"] is False
     return {
@@ -150,4 +151,7 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
         "source_original_source_pcs": [hex(pc) for pc in native_pcs],
         "source_original_gcam_full_solver_executed": False,
         "source_original_457_sort_probe": sort_receipt_457,
+        "source_original_458_postsort_probe": (
+            sort_receipt_457.get("source_original_458_postsort_probe")
+            if sort_receipt_457 is not None else None),
     }
