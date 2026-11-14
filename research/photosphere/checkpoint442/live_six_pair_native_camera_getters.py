@@ -9,6 +9,7 @@ eligible pairs. No test RET callbacks; no real Ceres or residual evaluation.
 """
 import hashlib
 import struct
+import traceback
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -1323,6 +1324,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                 receipt["source_original_callback_execution_error"]={
                     "pair_index":i,"type":type(error).__name__,
                     "message":str(error)[:450],
+                    "traceback_tail":traceback.format_exc(limit=9)[-2300:],
                     "pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
                     "recent_pcs":state.get("pcs",[])[-30:],
                     "real_bodies":state.get("real_bodies",[]),
