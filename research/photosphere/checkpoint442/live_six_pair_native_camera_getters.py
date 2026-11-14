@@ -97,7 +97,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   loss_445=False,options_446=False,
                                   point_cost_447=False,point_owner_448=False,
                                   point_wiring_450=False,point_row_451=False,
-                                  problem_ctor_453=False):
+                                  problem_ctor_453=False,problem_ctor_454=False):
+    assert not problem_ctor_454 or problem_ctor_453, (
+        "full original Ceres Problem constructor requires prefix regression probe")
     assert not problem_ctor_453 or point_row_451,(
         "native Ceres Problem PImpl constructor probe requires original first-point handoff")
     assert not point_row_451 or point_wiring_450,(
@@ -361,6 +363,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_problem_ctor_453_auxiliary_initializer_unexecuted":True,
         "source_original_problem_ctor_453_original_wrapper_pointer_store_unexecuted":True,
         "source_original_problem_ctor_453_ceres_add_residual_unexecuted":True,
+        "source_original_problem_ctor_454_requested":problem_ctor_454,
+        "source_original_problem_ctor_454_completed":False,
+        "source_original_problem_ctor_454_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -580,6 +585,21 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             uc.context_restore(previous_context)
             uc.mem_write(wrapper,previous_wrapper_word)
             uc.mem_write(sp-0x100,previous_stack_below)
+    if problem_ctor_454:
+        # Separate second native constructor: leave checkpoint453 bounded
+        # stop-before-auxiliary receipt unchanged as an independent control.
+        # Import only on opt-in; original heap objects are source-produced.
+        from importlib.util import spec_from_file_location, module_from_spec
+        from pathlib import Path
+        source_454 = (Path(__file__).resolve().parents[1] /
+                      "checkpoint454" / "live_original_problem_constructor.py")
+        spec_454 = spec_from_file_location("photosphere_original_problem_454", source_454)
+        assert spec_454 is not None and spec_454.loader is not None
+        module_454 = module_from_spec(spec_454)
+        spec_454.loader.exec_module(module_454)
+        receipt["source_original_problem_ctor_454_probe"] = (
+            module_454.probe_original_problem_constructor_454(vm, sp))
+        receipt["source_original_problem_ctor_454_completed"] = True
     saved_vtable_stack=bytes(uc.mem_read(sp+0x40,0x20)) if point_wiring_450 else None
     saved_preloop_stack=bytes(uc.mem_read(sp+0x20,16)) if point_wiring_450 else None
     saved_point_call_stack=bytes(uc.mem_read(sp+0x2b0,0x20)) if point_row_451 else None
@@ -1437,6 +1457,20 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and receipt["source_original_problem_ctor_453_probe"]["source_original_native_internal_constructor_fields_verified"]
             and receipt["source_original_problem_ctor_453_probe"]["source_original_native_216byte_auxiliary_initializer_executed"] is False
             and receipt["source_original_point_row_451_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if problem_ctor_454:
+        proof_454=receipt["source_original_problem_ctor_454_probe"]
+        receipt["source_original_problem_ctor_454_completed"]=(
+            receipt["source_original_problem_ctor_454_completed"]
+            and receipt["source_original_problem_ctor_453_completed"]
+            and proof_454 is not None
+            and proof_454["source_original_full_problem_constructor_source_executed"]
+            and proof_454["source_original_pimpl_plus28_pointer_native_attached"]
+            and proof_454["source_original_sp_plus4a0_wrapper_native_attached"]
+            and proof_454["source_original_problem_residual_registration_unexecuted"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
