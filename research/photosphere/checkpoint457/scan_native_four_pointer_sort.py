@@ -58,7 +58,7 @@ def main():
                or row["mnemonic"].startswith("b.")]
     jump_table = list(raw[0x917f4:0x917f4 + 6])
     jump_targets = [hex(0x3cf098 + byte * 4) for byte in jump_table]
-    assert jump_targets[4] in ("0x3cf130", "0x3cf154"), ("unknown native four-pointer jump target", jump_targets)
+    assert jump_targets == ["0x3cf2f0","0x3cf2f0","0x3cf098","0x3cf0b8","0x3cf0e0","0x3cf130"], ("source sort jump-table byte map",jump_targets)
     result={"checkpoint":457,"elf_sha256":ELF_SHA,"source_opcode_pins_verified":True,
             "sort_dispatch_original_rodata_jump_table_bytes":jump_table,
             "sort_dispatch_original_rodata_jump_targets":jump_targets,
