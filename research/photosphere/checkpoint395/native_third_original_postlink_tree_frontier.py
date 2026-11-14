@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint453_problem_ctor = os.environ.get("PHOTOSPHERE_FOURTH_CERES453") == "1"
+    checkpoint454_problem_ctor = os.environ.get("PHOTOSPHERE_FOURTH_CERES454") == "1"
+    checkpoint453_problem_ctor = (checkpoint454_problem_ctor or
+        os.environ.get("PHOTOSPHERE_FOURTH_CERES453") == "1")
     checkpoint451_point_row = (checkpoint453_problem_ctor or
         os.environ.get("PHOTOSPHERE_FOURTH_ROW451") == "1")
     checkpoint450_point_wiring = (checkpoint451_point_row or
@@ -5950,7 +5952,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         point_owner_448=checkpoint448_cost_owner,
                         point_wiring_450=checkpoint450_point_wiring,
                         point_row_451=checkpoint451_point_row,
-                        problem_ctor_453=checkpoint453_problem_ctor))
+                        problem_ctor_453=checkpoint453_problem_ctor,
+                        problem_ctor_454=checkpoint454_problem_ctor))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6124,6 +6127,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_problem_ctor_453_probe"),
+    "checkpoint454_fourth_native_ceres_full_problem_constructor":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_problem_ctor_454_probe"),
     "checkpoint407_alternate_original_pixels":{
         "mode":"third-x+2" if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else "baseline",
         "native_first_second_third_x_offsets":[0,1,2 if os.environ.get("PHOTOSPHERE_THIRD_SHIFT407")=="2" else 1],
