@@ -49,7 +49,9 @@ PINS = {
 
 
 def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner,
-                                        point_data, point_source, scratch_456=False):
+                                        point_data, point_source, scratch_456=False,
+                                        sort_457=False):
+    assert not sort_457 or scratch_456, "native 457 sort requires original scratch 456"
     uc = vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC) == CALLER_BL
     assert uc.reg_read(UC_ARM64_REG_SP) == solver_sp
@@ -154,7 +156,9 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
             scratch_receipt_456 = mod_456.original_first_ceres_scratch_copy_456(
                 vm, solver_sp, source_parameter_bytes=original_pointer_words,
                 cost_owner=cost_owner, loss_owner=loss_owner,
-                point_source=point_source)
+                point_source=point_source,
+                sort_457=sort_457, pimpl_pointer=pimpl,
+                aux216_pointer=aux216)
             assert scratch_receipt_456["source_original_parameter_pointer_copy_verified"]
             assert scratch_receipt_456["source_original_first_sort_BL_stop_pc"]=="0x1347b4"
             assert bytes(uc.mem_read(cost_owner, 56)) == original_cost
@@ -184,6 +188,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
             "original_source_constructor_454_reused_and_verified": True,
             "original_source_ceres_optimization_unexecuted": True,
             "source_original_456_scratch_probe": scratch_receipt_456,
+            "source_original_457_sort_probe": (scratch_receipt_456.get("source_original_457_sort_probe")
+               if scratch_receipt_456 is not None else None),
         }
     finally:
         uc.context_restore(snapshot)
