@@ -7,6 +7,8 @@ This resumes at actual original Ceres caller 0x1347b4 after checkpoint456's
 """
 import hashlib
 import struct
+from importlib.util import spec_from_file_location,module_from_spec
+from pathlib import Path
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -42,7 +44,8 @@ PINS = {
 }
 def source_original_small_four_pointer_sort_457(
         vm, solver_sp, *, original_pointer_bytes, scratch_pointer,
-        cost_owner, loss_owner, point_source, pimpl_pointer, aux216_pointer):
+        cost_owner, loss_owner, point_source, pimpl_pointer, aux216_pointer,
+        postsort_458=False):
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==SORT_CALL
     assert uc.reg_read(UC_ARM64_REG_SP)==solver_sp-0xd0
@@ -121,6 +124,22 @@ def source_original_small_four_pointer_sort_457(
     assert bytes(uc.mem_read(point_source,28))==old_point
     assert bytes(uc.mem_read(pimpl_pointer,192))==old_pimpl
     assert bytes(uc.mem_read(aux216_pointer,216))==old_aux
+    original_sorted_sha256=hashlib.sha256(bytes(uc.mem_read(scratch_pointer,32))).hexdigest()
+    postsort_receipt_458=None
+    if postsort_458:
+        source_458=(Path(__file__).resolve().parents[1] /
+                    "checkpoint458/live_original_postsort_to_lookup.py")
+        spec_458=spec_from_file_location("photosphere_original_postsort_458",source_458)
+        assert spec_458 and spec_458.loader
+        mod_458=module_from_spec(spec_458)
+        spec_458.loader.exec_module(mod_458)
+        postsort_receipt_458=mod_458.source_original_postsort_to_first_lookup_458(
+            vm,solver_sp,source_parameter_bytes=original_pointer_bytes,
+            sorted_scratch_pointer=scratch_pointer,cost_owner=cost_owner,
+            loss_owner=loss_owner,point_source=point_source,
+            pimpl_pointer=pimpl_pointer,aux216_pointer=aux216_pointer)
+        assert postsort_receipt_458["original_source_first_parameter_lookup_unexecuted"]
+        assert postsort_receipt_458["original_source_3_adjacent_sorted_unique_pointer_checks"]==3
     return {
         "checkpoint":457,
         "source_original_sort_callsite_executed":True,
@@ -136,10 +155,10 @@ def source_original_small_four_pointer_sort_457(
         "source_original_native_pimpl_unchanged":True,
         "source_original_native_aux216_unchanged":True,
         "source_original_source_observation_unchanged":True,
-        "source_original_sorted_pointer_sha256":hashlib.sha256(bytes(
-            uc.mem_read(scratch_pointer,32))).hexdigest(),
+        "source_original_sorted_pointer_sha256":original_sorted_sha256,
         "source_original_native_sort_executed_pcs":[hex(p) for p in source_pcs],
         "source_original_first_parameter_lookup_executed":False,
         "source_original_residual_registration_completed":False,
         "source_original_ceres_optimizer_unexecuted":True,
+        "source_original_458_postsort_probe":postsort_receipt_458,
     }
