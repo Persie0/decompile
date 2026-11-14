@@ -49,7 +49,7 @@ PINS = {
 
 
 def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner,
-                                        point_data, point_source):
+                                        point_data, point_source, scratch_456=False):
     uc = vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC) == CALLER_BL
     assert uc.reg_read(UC_ARM64_REG_SP) == solver_sp
@@ -139,6 +139,29 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
         assert bytes(uc.mem_read(solver_sp + 0x2b0, 32)) == original_pointer_words
         assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
         assert bytes(uc.mem_read(aux216, 216)) == aux216_before
+        scratch_receipt_456 = None
+        if scratch_456:
+            # The source 455 instruction stop is independently preserved as
+            # a regression. Resume its real PC in a separately audited 456
+            # native scratch/host-import-copy probe.
+            source_456 = Path(__file__).resolve().parents[1] / (
+                "checkpoint456/live_first_scratch_copy.py")
+            spec_456 = spec_from_file_location(
+                "photosphere_original_scratch_456", source_456)
+            assert spec_456 and spec_456.loader
+            mod_456 = module_from_spec(spec_456)
+            spec_456.loader.exec_module(mod_456)
+            scratch_receipt_456 = mod_456.original_first_ceres_scratch_copy_456(
+                vm, solver_sp, source_parameter_bytes=original_pointer_words,
+                cost_owner=cost_owner, loss_owner=loss_owner,
+                point_source=point_source)
+            assert scratch_receipt_456["source_original_parameter_pointer_copy_verified"]
+            assert scratch_receipt_456["source_original_first_sort_BL_stop_pc"]=="0x1347b4"
+            assert bytes(uc.mem_read(cost_owner, 56)) == original_cost
+            assert bytes(uc.mem_read(loss_owner, 16)) == original_loss
+            assert bytes(uc.mem_read(point_source, 28)) == original_point
+            assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
+            assert bytes(uc.mem_read(aux216, 216)) == aux216_before
         return {
             "checkpoint": 455,
             "original_source_0x128e04_call_executed": True,
@@ -160,6 +183,7 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
             "original_source_native_aux216_sha256": hashlib.sha256(aux216_before).hexdigest(),
             "original_source_constructor_454_reused_and_verified": True,
             "original_source_ceres_optimization_unexecuted": True,
+            "source_original_456_scratch_probe": scratch_receipt_456,
         }
     finally:
         uc.context_restore(snapshot)

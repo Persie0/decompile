@@ -98,7 +98,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   point_cost_447=False,point_owner_448=False,
                                   point_wiring_450=False,point_row_451=False,
                                   problem_ctor_453=False,problem_ctor_454=False,
-                                  registration_455=False):
+                                  registration_455=False,scratch_456=False):
+    assert not scratch_456 or registration_455, (
+        "original first Ceres scratch copy requires checkpoint455 bounded registration entry")
     assert not registration_455 or problem_ctor_454, (
         "first native Ceres registration entry requires source-native Problem owner")
     assert not problem_ctor_454 or problem_ctor_453, (
@@ -372,6 +374,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_first_registration_455_requested":registration_455,
         "source_original_first_registration_455_completed":False,
         "source_original_first_registration_455_probe":None,
+        "source_original_first_scratch_456_requested":scratch_456,
+        "source_original_first_scratch_456_completed":False,
+        "source_original_first_scratch_456_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1274,8 +1279,11 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                     result_455 = mod_455.source_original_first_add_entry_455(
                                                         vm, sp, cost_owner=owner_ptr,
                                                         loss_owner=loss_ptr, point_data=cost_ptr,
-                                                        point_source=point_begin)
+                                                        point_source=point_begin,
+                                                        scratch_456=scratch_456)
                                                     receipt["source_original_first_registration_455_probe"]=result_455
+                                                    if scratch_456:
+                                                        receipt["source_original_first_scratch_456_probe"]=result_455["source_original_456_scratch_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1517,6 +1525,24 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and entry_455["original_source_residual_block_registration_unexecuted"]
             and receipt["source_original_problem_ctor_454_completed"]
             and receipt["source_original_point_row_451_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if scratch_456:
+        stage_456=receipt["source_original_first_scratch_456_probe"]
+        receipt["source_original_first_scratch_456_completed"]=(
+            receipt["source_original_first_registration_455_completed"]
+            and stage_456 is not None
+            and stage_456["source_original_32byte_malloc_BL_executed"]
+            and stage_456["source_original_32byte_allocation_returned"]
+            and stage_456["source_original_source_memmove_BL_executed"]
+            and stage_456["source_original_memmove_import_host_substituted"]
+            and stage_456["source_original_parameter_pointer_copy_verified"]
+            and stage_456["source_original_first_sort_BL_stop_pc"]=="0x1347b4"
+            and not stage_456["source_original_sort_executed"]
+            and not stage_456["source_original_first_parameter_lookup_executed"]
+            and not stage_456["source_original_residual_registered"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
