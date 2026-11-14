@@ -16,6 +16,16 @@ The bounded opt-in source-native probe `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE
 
 All preexisting native PImpl, Ceres cost/loss, first 28-byte original point, source input parameter pointer words, four-camera providers and original nested matcher vectors must remain unchanged. Node layout is checked from **source-executed writes**; the original imported `malloc` implementation is served by the established host VM allocator, not original Bionic `malloc`. Original callback, model and Ceres parameter-vector writes are not injected or patched.
 
+## Verified source-native execution — 14 November 2026
+
+The [public original native four-image run #43649219242](https://github.com/Persie0/Playground/actions/runs/43649219242) **PASSED** both exact original APK/ELF SHA256 integrity checks and the checkpoint459 stage, after all previously established 454–458 original native regressions. The public-only workflow was introduced by [Playground PR #91](https://github.com/Persie0/Playground/pull/91) and checked out the exact read-only private research SHA `cd54e99c049c941d357e8b9a88f2a445fcacb165` using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. No private GitHub Actions ran. Proprietary original APK/ELF were removed before publishing a source-only diagnostic artifact.
+
+**40 native original ARM64 source-PC visits** were verified: original caller `0x134854`, actual Ceres lookup `0x133bd0..0x133c00`, original empty-map branches `0x133c70..0x133c80`, actual 80-byte original malloc request `0x133d88/0x133d8c` (imported host-mapped allocator), source-native first parameter object metadata initialization `0x133d90..0x133dd0`, stopping at original `0x133ddc` **before execution of the tree insertion**. The native initial parameter size is **4**, corresponding to the first camera model's original four-dimensional parameter block.
+
+The source-written 80-byte object was allocated at fixture address `0x7829dda0`, SHA256 `b19545eaf41dfd43a063e85b6ad15e414e25bce7ce1e6e8983f29cb3ae272a0b`. Its raw byte-level pointer, 32-bit size, zeroed flags/link fields, native parameter-vector count and initialized `0xffffffffffffffff` metadata word passed checks against the original instructions. Both the original source parameter array and temporary 32-byte zero result vector remained unchanged, as did the 192-byte Ceres PImpl, native cost/loss and original point observation. Original six-pair matcher statuses `[0,0,0,0,2,0]`, 86 source point rows and the original four provider-camera invariants also passed.
+
+Source-original RB-tree *insertion* and any return from first parameter lookup remain unexecuted, so this check **does not establish complete parameter ownership or residual registration**, numeric solver parity, or pixel parity.
+
 ## Explicit limits
 
 The source-original `0x133ddc` tree insertion and its `0x133e48` 48-byte red-black tree node allocation, parameter-node registration, return to `0x134858`, parameter-object size checks for remaining three source parameters, source residual-object creation, registration of all 86 original point observations, native Ceres nonlinear optimizer and device pixel/exposure parity are **not proven** by this stage. No PhotosphereRust implementation change is justified until native semantics are verified.
