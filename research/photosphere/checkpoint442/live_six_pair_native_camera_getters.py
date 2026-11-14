@@ -100,7 +100,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   point_wiring_450=False,point_row_451=False,
                                   problem_ctor_453=False,problem_ctor_454=False,
                                   registration_455=False,scratch_456=False,sort_457=False,
-                                  postsort_458=False):
+                                  postsort_458=False,parameter_459=False):
+    assert not parameter_459 or postsort_458, (
+        "original native first Ceres parameter owner requires 458 boundary")
     assert not postsort_458 or sort_457, (
         "source-original post-sort 458 requires verified native four pointer sort")
     assert not sort_457 or scratch_456, (
@@ -389,6 +391,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_postsort_458_requested":postsort_458,
         "source_original_postsort_458_completed":False,
         "source_original_postsort_458_probe":None,
+        "source_original_first_parameter_459_requested":parameter_459,
+        "source_original_first_parameter_459_completed":False,
+        "source_original_first_parameter_459_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1294,7 +1299,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         point_source=point_begin,
                                                         scratch_456=scratch_456,
                                                         sort_457=sort_457,
-                                                        postsort_458=postsort_458)
+                                                        postsort_458=postsort_458,
+                                                        parameter_459=parameter_459)
                                                     receipt["source_original_first_registration_455_probe"]=result_455
                                                     if scratch_456:
                                                         receipt["source_original_first_scratch_456_probe"]=result_455["source_original_456_scratch_probe"]
@@ -1302,6 +1308,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         receipt["source_original_four_pointer_sort_457_probe"]=result_455["source_original_457_sort_probe"]
                                                     if postsort_458:
                                                         receipt["source_original_postsort_458_probe"]=result_455["source_original_458_postsort_probe"]
+                                                    if parameter_459:
+                                                        receipt["source_original_first_parameter_459_probe"]=result_455["source_original_459_first_parameter_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1597,6 +1605,27 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and postsort["original_source_problem_owner_heap_unchanged"]
             and receipt["source_original_four_pointer_sort_457_completed"]
             and receipt["source_original_first_scratch_456_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if parameter_459:
+        param=receipt["source_original_first_parameter_459_probe"]
+        receipt["source_original_first_parameter_459_completed"]=(
+            param is not None
+            and param["checkpoint"]==459
+            and param["original_first_parameter_ceres_callsite_executed"]
+            and param["original_source_native_parameter_tree_empty_confirmed"]
+            and param["original_first_parameter_80byte_malloc_BL_executed"]
+            and param["original_first_parameter_object_byte_size"]==80
+            and param["original_first_parameter_object_parameter_size"]==4
+            and param["original_first_parameter_native_metadata_writes_executed"]
+            and param["original_first_parameter_lookup_native_tree_insert_stop_pc"]=="0x133ddc"
+            and param["original_first_parameter_native_tree_insertion_unexecuted"]
+            and param["original_first_parameter_lookup_return_unexecuted"]
+            and param["original_residual_registration_unexecuted"]
+            and param["original_native_problem_owner_unchanged"]
+            and receipt["source_original_postsort_458_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
