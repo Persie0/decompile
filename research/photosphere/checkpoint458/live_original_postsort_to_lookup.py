@@ -127,7 +127,10 @@ def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter
             assert u.reg_read(UC_ARM64_REG_X22)==4
             assert u.reg_read(UC_ARM64_REG_X27)==16
         if pc==IMPORTED_ALLOC:
-            assert u.reg_read(UC_ARM64_REG_X0)==32
+            # The inherited VM allocator hook may already have replaced X0
+            # with the returned heap pointer before this observer runs.
+            # Source-requested size is pinned at the original 0x134818 BL,
+            # while returned pointer ownership is checked at 0x13481c.
             imports.append("malloc-host")
         if pc==NEXT_ALLOC_RETURN:
             new_array_ptr=u.reg_read(UC_ARM64_REG_X0)
