@@ -105,7 +105,7 @@ def probe_original_problem_constructor_454(vm, solver_sp):
         }, ("source-native sequential aux vtable writes", vtables_seen)
         assert vm.u64(aux216) == EXPECTED_FINAL_VTABLE
         assert bytes(uc.mem_read(aux216 + 8, 0x88)) == bytes(0x88)
-        assert bytes(uc.mem_read(aux216 + 0x90, 1)) == b"\\x01"
+        assert bytes(uc.mem_read(aux216 + 0x90, 1)) == bytes([1])
         assert bytes(uc.mem_read(aux216 + 0x98, 0x40)) == bytes(0x40)
         assert bytes(uc.mem_read(aux56, 56)) == bytes(56)
         assert vm.u64(pimpl + 0x70) == aux56
