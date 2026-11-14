@@ -8,6 +8,8 @@ host service implementations; native Android bionic semantics are not proven.
 """
 import hashlib
 import struct
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
@@ -59,7 +61,7 @@ PINS={
 def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter_bytes,
                                                   sorted_scratch_pointer,cost_owner,
                                                   loss_owner,point_source,pimpl_pointer,
-                                                  aux216_pointer):
+                                                  aux216_pointer,parameter_459=False):
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==ENTRY
     assert uc.reg_read(UC_ARM64_REG_SP)==solver_sp-0xd0
@@ -184,6 +186,25 @@ def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter
     assert bytes(uc.mem_read(point_source,28))==point_before
     assert bytes(uc.mem_read(pimpl_pointer,192))==pimpl_before
     assert bytes(uc.mem_read(aux216_pointer,216))==aux_before
+    first_parameter_459=None
+    if parameter_459:
+        assert uc.reg_read(UC_ARM64_REG_PC)==LOOKUP_BL_STOP
+        source_459=(Path(__file__).resolve().parents[1] /
+                    "checkpoint459/live_first_parameter_owner.py")
+        spec_459=spec_from_file_location("photosphere_original_first_param_459",source_459)
+        assert spec_459 and spec_459.loader
+        mod_459=module_from_spec(spec_459)
+        spec_459.loader.exec_module(mod_459)
+        first_parameter_459=mod_459.source_original_first_parameter_owner_459(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            parameter_pointer=four_original[0],parameter_size=4,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            point_source=point_source,
+            original_four_parameter_pointer_bytes=source_parameter_bytes,
+            source_zero_buffer_pointer=new_array_ptr,
+            source_zero_buffer_bytes_before=bytes(uc.mem_read(new_array_ptr,32)))
+        assert first_parameter_459["original_first_parameter_native_tree_insertion_unexecuted"]
+        assert first_parameter_459["original_first_parameter_80byte_malloc_BL_executed"]
     return {
         "checkpoint":458,
         "original_source_3_adjacent_sorted_unique_pointer_checks":len(adjacent),
@@ -209,4 +230,5 @@ def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter
             uc.mem_read(new_array_ptr,32))).hexdigest(),
         "original_source_residual_registration_unexecuted":True,
         "original_source_ceres_solver_unexecuted":True,
+        "original_source_459_first_parameter_probe":first_parameter_459,
     }
