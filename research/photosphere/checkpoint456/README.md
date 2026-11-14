@@ -28,6 +28,23 @@ Original ARM64 source control-flow and copy-call arguments are checked byte for 
 
 The source-native Ceres PImpl and auxiliary-owner memory remain intact, first native 56-byte cost owner and HuberLoss remain unchanged, all original six matcher-owned pairs, 86 native observations and four original native provider cameras remain unchanged after restoring only test-borrowed stack/register context.
 
+## Verified original-source results — 14 November 2026
+
+The [public native original four-image run #43637770657](https://github.com/Persie0/Playground/actions/runs/43637770657) **PASSED** with SHA-verified GCam 8.8.225 APK and ARM64 ELF, previous 451/453/454/455 checkpoint regressions, and new source-original 32-byte scratch allocation. The public workflow was introduced by [Playground PR #77](https://github.com/Persie0/Playground/pull/77) and pinned source commit `4726b9957ee8a8fb61bb106cbcd65fe738ff2b10`. No private Actions ran; the original APK/ELF were deleted before the source-only diagnostic receipt.
+
+The exact 11 original source PCs `0x13478c, 0x134790, 0x134794, 0x134798, 0x13479c, 0x1347a0, 0x1347a4, 0x1347a8, 0x1347ac, 0x1347b0, 0x1347b4` executed/reached in order. The mapped source allocator returned `0x7829dd60` for 32 bytes; the existing host-imported copy provided a byte-exact clone of the 32 original source parameter-pointer bytes, SHA256 `4ff97ba9ab66f6ec4360c0205e6942904966521c9dfa2744adbbb6d3bae8855d`. The next source sorting `BL` was reached and **stopped before execution** at `0x1347b4`.
+
+The first static sort scan [public #43637988165](https://github.com/Persie0/Playground/actions/runs/43637988165) **failed only in the scanner**: its original caller decode window stopped at `0x134840`, before the separately pinned original `0x134854` lookup opcode; the exact original APK/ELF checks passed. Widening that bounded static decode range and updating public workflow via [PR #79](https://github.com/Persie0/Playground/pull/79) fixed the test without altering any original source opcodes. The corrected [public scan #43638136874](https://github.com/Persie0/Playground/actions/runs/43638136874) **PASSED** and confirmed:
+
+- Source `0x1347b4 BL #0x3cedb0` leads to a native sort function beginning with `PACIASP`, a stack frame and pointer-span setup.
+- The original `0x3cedec ASR X8,X9,#3` derives element count from the 8-byte pointer span; `0x3cedf0 CMP X8,#5` and `0x3cedf4 B.LS #0x3cf080` provide a short-array branch. For this four-element native scratch buffer, the next entry is expected to take this branch, but that native sort body is **not** source-executed in checkpoint456.
+- The static inventory includes other, larger-array branches/calls (`0x3cf310`, `0x3cf48c`) only as original decoded opcode evidence, not as executed dependencies.
+- The first actual parameter-owner lookup still lies downstream at original `0x134854 BL #0x133bd0`, unexecuted here.
+
+Original source six-pair statuses `[0,0,0,0,2,0]`, observation counts `[25,15,16,11,0,19]` (86 total), source-owned cameras and native Ceres PImpl/216-byte auxiliary remained unchanged during the bounded caller path. All prior checkpoint455 checks still passed.
+
+**Remaining parity boundary:** original native `0x3cf080` small-span sorting, subsequent `0x133bd0` parameter object creation, all residual registrations, original numeric Ceres solve, natural device exposure/capture and pixel-equivalent panorama output. The PhotosphereRust app has not been changed by this research checkpoint.
+
 ## Validation and next
 
 Only public `Persie0/Playground` GitHub Actions, with exact SHA-pinned read-only private `Persie0/decompile` checkout using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Hash-check original Google Camera APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and original ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Delete proprietary original APK/ELF before source-only artifacts.
