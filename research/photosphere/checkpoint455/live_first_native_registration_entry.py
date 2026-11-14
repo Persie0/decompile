@@ -169,7 +169,21 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
             assert bytes(uc.mem_read(cost_owner, 56)) == original_cost
             assert bytes(uc.mem_read(loss_owner, 16)) == original_loss
             assert bytes(uc.mem_read(point_source, 28)) == original_point
-            assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
+            if tree_insert_460:
+                # Checkpoint460 legitimately registers the first source
+                # parameter into the original PImpl map. Preserve all
+                # preexisting checkpoint455 proof bytes except exactly the
+                # original tree header slots +0x30/+0x38/+0x40.
+                tree_460=scratch_receipt_456["source_original_460_first_tree_insert_probe"]
+                assert tree_460 and tree_460["checkpoint"]==460
+                assert tree_460["source_original_original_pimpl_tree_invariants_verified"]
+                assert tree_460["source_original_first_parameter_tree_count"]==1
+                tree_root=int(tree_460["source_original_first_tree_node_pointer"],16)
+                after_expected=bytearray(pimpl_before)
+                struct.pack_into("<3Q",after_expected,0x30,tree_root,tree_root,1)
+                assert bytes(uc.mem_read(pimpl,192))==bytes(after_expected)
+            else:
+                assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
             assert bytes(uc.mem_read(aux216, 216)) == aux216_before
         return {
             "checkpoint": 455,
