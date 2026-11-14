@@ -69,7 +69,6 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
         struct.unpack_from("<Q", original_cost, 8)[0], 16))) == tuple(EXPECTED_PARAMS)
     assert struct.unpack_from("<Q", original_cost, 40)[0] == point_data
     assert struct.unpack_from("<I", original_cost, 32)[0] == 2
-    assert bytes(uc.mem_read(point_source, 28)) == bytes(uc.mem_read(point_source, 28))
     original_point = bytes(uc.mem_read(point_source, 28))
     original_loss = bytes(uc.mem_read(loss_owner, 16))
     snapshot = uc.context_save()
