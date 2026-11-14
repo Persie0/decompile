@@ -97,7 +97,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   loss_445=False,options_446=False,
                                   point_cost_447=False,point_owner_448=False,
                                   point_wiring_450=False,point_row_451=False,
-                                  problem_ctor_453=False,problem_ctor_454=False):
+                                  problem_ctor_453=False,problem_ctor_454=False,
+                                  registration_455=False):
+    assert not registration_455 or problem_ctor_454, (
+        "first native Ceres registration entry requires source-native Problem owner")
     assert not problem_ctor_454 or problem_ctor_453, (
         "full original Ceres Problem constructor requires prefix regression probe")
     assert not problem_ctor_453 or point_row_451,(
@@ -366,6 +369,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_problem_ctor_454_requested":problem_ctor_454,
         "source_original_problem_ctor_454_completed":False,
         "source_original_problem_ctor_454_probe":None,
+        "source_original_first_registration_455_requested":registration_455,
+        "source_original_first_registration_455_completed":False,
+        "source_original_first_registration_455_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -659,6 +665,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
     rows=receipt["source_original_callback_rows"]
     writes=receipt["source_original_pair_buffer_write_events"]
     def on_code(u,pc,size,_):
+        if state.get("first_add_455_mode"):
+            return
         if state.get("point_row_mode"):
             if len(state["point_row_trace"])<100:
                 state["point_row_trace"].append(pc)
@@ -1251,6 +1259,25 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                 "source_original_native_add_residual_BL_not_executed":True,
                                             })
                                             state["point_row_mode"]=False
+                                            if registration_455 and i == 0:
+                                                # First eligible source 0->1 matcher pair.
+                                                from importlib.util import spec_from_file_location, module_from_spec
+                                                from pathlib import Path
+                                                probe_path_455 = (Path(__file__).resolve().parents[1] /
+                                                    "checkpoint455" / "live_first_native_registration_entry.py")
+                                                spec_455 = spec_from_file_location("photosphere_native_first_add_455", probe_path_455)
+                                                assert spec_455 and spec_455.loader
+                                                mod_455 = module_from_spec(spec_455)
+                                                spec_455.loader.exec_module(mod_455)
+                                                state["first_add_455_mode"]=True
+                                                try:
+                                                    result_455 = mod_455.source_original_first_add_entry_455(
+                                                        vm, sp, cost_owner=owner_ptr,
+                                                        loss_owner=loss_ptr, point_data=cost_ptr,
+                                                        point_source=point_begin)
+                                                    receipt["source_original_first_registration_455_probe"]=result_455
+                                                finally:
+                                                    state["first_add_455_mode"]=False
                 rows.append({
                     "pair_index":i,"status_u32":statuses[i],
                     "pair_endpoints":[a,b],
@@ -1471,6 +1498,25 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and proof_454["source_original_pimpl_plus28_pointer_native_attached"]
             and proof_454["source_original_sp_plus4a0_wrapper_native_attached"]
             and proof_454["source_original_problem_residual_registration_unexecuted"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if registration_455:
+        entry_455=receipt["source_original_first_registration_455_probe"]
+        receipt["source_original_first_registration_455_completed"]=(
+            entry_455 is not None
+            and entry_455["original_source_0x128e04_call_executed"]
+            and entry_455["original_source_0x133ba0_wrapper_dereference_executed"]
+            and entry_455["original_source_0x134720_registration_entry_executed"]
+            and entry_455["original_source_native_problem_pimpl_owned"]
+            and entry_455["original_source_parameter_count_check_passed"]
+            and entry_455["original_source_first_allocator_request_bytes"]==32
+            and not entry_455["original_source_first_allocator_called"]
+            and entry_455["original_source_first_parameter_lookup_unexecuted"]
+            and entry_455["original_source_residual_block_registration_unexecuted"]
+            and receipt["source_original_problem_ctor_454_completed"]
+            and receipt["source_original_point_row_451_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
