@@ -1,4 +1,4 @@
-# Photo Sphere checkpoint454 — original 216-byte Ceres auxiliary continuation, bounded static CFG
+# Photo Sphere checkpoint454 — original ARM64 Ceres Problem constructor completed
 
 ## Scope
 
@@ -44,10 +44,25 @@ The scanner reports all original opcodes, direct calls, conditional branches, re
 
 The nested `0x139a30` is five instructions: it computes and writes the original initial vtable `0x3fe570` at the auxiliary base, then returns. The outer helper overwrites this with `0x3fe538`. The tail is a genuine **11-instruction leaf**, with no indirect transfers or calls; it zero-initializes the exact source instruction ranges `aux+8..aux+0x8f` and `aux+0x98..aux+0xd7`, and writes the original byte `1` at `aux+0x90`. The apparent uninitialized `aux+0x91..aux+0x97` gap is intentionally **not** assumed to be zero without native evidence.
 
-These are decoded source instructions only. The separate opt-in `live_original_problem_constructor.py` follows this source path in the same original four-image VM and will only mark constructor completion on a natural source return and direct native owner-field checks. It retains checkpoint453's earlier stop-before-auxiliary probe as an independent regression control.
+These original opcodes were first decoded statically; the separate opt-in `live_original_problem_constructor.py` subsequently executed the real native helper and tail as part of the complete source-original constructor. It retained checkpoint453's earlier stop-before-auxiliary probe as an independent regression control.
 
-## Original vs. unverified
+## Verified original source-native constructor completion
 
-The proof obligation is to use the original source auxiliary code and complete `0x134384` and `0x133b64` owner pointer writes, preserving the source native six-pair records and their 86 observations. Only after confirming this is it legitimate to pass a native-owned `Problem` PImpl to `0x133ba0` / `0x134720`. Any unresolved import, allocator, vtable, helper, indirect branch or tail must remain fail-closed. The snapshot 453 performs neither native auxiliary execution nor actual residual registration.
+[Public Playground run #43613814121](https://github.com/Persie0/Playground/actions/runs/43613814121) **PASSED** with checksum-verified original Google Camera 8.8.225 APK and `liblightcycle.so`, pinned private source commit `ed95f01a01205b4510861cd07bd6e767dcf11e17`, public-only workflow [PR #70](https://github.com/Persie0/Playground/pull/70), and no private GitHub Actions.
 
-Validation should run only in public `Persie0/Playground`. Use SHA-pinned, read-only private `Persie0/decompile` checkout with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Do not upload original APK or ELF; source-only disassembly receipts can be uploaded after deleting proprietary binaries.
+The exact-original four-image VM independently ran both checkpoint453's bounded stop-before-auxiliary prefix and then a **second, full source-original Problem constructor** with declared test-supplied `X0 = original solver SP+0x4a0`. It executed the original wrapper `0x133b48`, PImpl `0x1342ec`, native helper `0x139a30`, auxiliary `0x1399c0`, tail `0x17f494..0x17f4bc`, and returned through original `0x134384` and `0x133b64` to the caller's test return sentinel. The test **did not patch heap-owned Ceres fields** or replace the native auxiliary body, and observed requested allocations `[192,56,216]` at actual source BL callsites (not at allocator entry hooks).
+
+Validated source-native values: temporary auxiliary vtable `0x3fe570`, final vtable `0x3fe538`, verified initialized byte ranges and `aux+0x90 = 1`, `PImpl+0x70 = aux56`, **`PImpl+0x28 = aux216`** and **`[SP+0x4a0] = PImpl`**. Native-produced source object checksums, fixed to this same VM fixture:
+
+```text
+192-byte PImpl SHA256: b945968ccc48a53ea2fde69bf94f181296409fc5b9e37ca98c36f553747a37de
+216-byte auxiliary SHA256: ae4545a88e29f789970220486491b0bb1581fb05a3c76e0aa312f3c9b5b33bc4
+```
+
+All 6 original matcher-owned pair records remained source-owned and untouched, original statuses `[0,0,0,0,2,0]`, genuine point counts `[25,15,16,11,0,19]` (86 total), original provider child cameras unchanged, no modification of matcher-owned nested point or line vectors. Checkpoint453's independent stopped prefix still passed, preserving proof of what was *not* previously executed. The old owner attachments are now proven native-executed **only on this bounded test-supplied constructor entry**, not through the naturally initiated entire solver camera/sensor prologue.
+
+**Not executed or proven:** Calling `0x133ba0` / `0x134720` with this newly constructed source Ceres Problem PImpl; original `0x133bd0` parameter-block lookup/creation on all four parameter pointers; the native 32-byte residual owner insertion; 86 source point residual AddResidualBlock registrations; native residual/Jacobian numerical evaluation; complete Ceres solve, original Android capture/exposure or panorama output. The source PImpl is constructed, but the production `PhotosphereRust` optimizer must not claim full GCam parity.
+
+**Next checkpoint455:** Feed the truly native-owned wrapper/PImpl into the *first* original `0x128e04 BL 0x133ba0` registration on the existing same-VM source first-point handoff, explore `0x134720` only to an independently pinned bounded source branch, and fail closed on unresolved parameter-block owners, Ceres internal state or imported helper behavior. Do not fake PImpl fields or bypass source-native ownership.
+
+Validation must run only in public `Persie0/Playground` with SHA-pinned, read-only `Persie0/decompile` checkout via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. The original APK and ELF were deleted before source-only artifacts, as confirmed by the public workflow.
