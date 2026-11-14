@@ -7,6 +7,8 @@ source-original metadata writes. Stop BEFORE original RB-tree insertion
 at 0x133ddc. Imported allocator remains declared host VM service.
 """
 import hashlib,struct
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from unicorn import UC_HOOK_CODE
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn.arm64_const import (
@@ -49,7 +51,7 @@ EXPECTED_PCS=(
 def source_original_first_parameter_owner_459(vm,solver_sp,*,pimpl_pointer,
    parameter_pointer,parameter_size,cost_owner,loss_owner,point_source,
    original_four_parameter_pointer_bytes,source_zero_buffer_pointer,
-   source_zero_buffer_bytes_before):
+   source_zero_buffer_bytes_before,tree_insert_460=False):
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==CALLSITE
     assert uc.reg_read(UC_ARM64_REG_X0)==pimpl_pointer
@@ -142,6 +144,25 @@ def source_original_first_parameter_owner_459(vm,solver_sp,*,pimpl_pointer,
     assert bytes(uc.mem_read(point_source,28))==point_before
     assert bytes(uc.mem_read(source_zero_buffer_pointer,32))==bytes(32)
     assert bytes(uc.mem_read(solver_sp+0x2b0,32))==original_four_parameter_pointer_bytes
+    tree_receipt_460=None
+    if tree_insert_460:
+        assert uc.reg_read(UC_ARM64_REG_PC)==FIRST_INSERT_STOP
+        source460=(Path(__file__).resolve().parents[1] /
+                   "checkpoint460/live_first_parameter_tree_insert.py")
+        spec460=spec_from_file_location("photosphere_original_first_tree_460",source460)
+        assert spec460 and spec460.loader
+        module460=module_from_spec(spec460)
+        spec460.loader.exec_module(module460)
+        tree_receipt_460=module460.source_original_first_parameter_tree_insert_460(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            parameter_pointer=parameter_pointer,
+            parameter_object_pointer=first_80_pointer,
+            parameter_size=parameter_size,cost_owner=cost_owner,
+            loss_owner=loss_owner,point_source=point_source,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_parameter_result_buffer=source_zero_buffer_pointer)
+        assert tree_receipt_460["source_original_first_parameter_lookup_native_return_executed"]
+        assert tree_receipt_460["source_original_first_parameter_tree_count"]==1
     return {
        "checkpoint":459,
        "original_first_parameter_ceres_callsite_executed":True,
@@ -162,4 +183,5 @@ def source_original_first_parameter_owner_459(vm,solver_sp,*,pimpl_pointer,
        "original_native_parameter_result_vector_unchanged":True,
        "original_native_problem_owner_unchanged":True,
        "original_source_459_executed_pc_trace":[hex(p) for p in trace],
+       "original_source_460_first_tree_insert_probe":tree_receipt_460,
     }
