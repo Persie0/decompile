@@ -98,7 +98,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   point_cost_447=False,point_owner_448=False,
                                   point_wiring_450=False,point_row_451=False,
                                   problem_ctor_453=False,problem_ctor_454=False,
-                                  registration_455=False,scratch_456=False,sort_457=False):
+                                  registration_455=False,scratch_456=False,sort_457=False,
+                                  postsort_458=False):
+    assert not postsort_458 or sort_457, (
+        "source-original post-sort 458 requires verified native four pointer sort")
     assert not sort_457 or scratch_456, (
         "original source-native four pointer sort requires scratch stage")
     assert not scratch_456 or registration_455, (
@@ -382,6 +385,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_four_pointer_sort_457_requested":sort_457,
         "source_original_four_pointer_sort_457_completed":False,
         "source_original_four_pointer_sort_457_probe":None,
+        "source_original_postsort_458_requested":postsort_458,
+        "source_original_postsort_458_completed":False,
+        "source_original_postsort_458_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1286,12 +1292,15 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         loss_owner=loss_ptr, point_data=cost_ptr,
                                                         point_source=point_begin,
                                                         scratch_456=scratch_456,
-                                                        sort_457=sort_457)
+                                                        sort_457=sort_457,
+                                                        postsort_458=postsort_458)
                                                     receipt["source_original_first_registration_455_probe"]=result_455
                                                     if scratch_456:
                                                         receipt["source_original_first_scratch_456_probe"]=result_455["source_original_456_scratch_probe"]
                                                     if sort_457:
                                                         receipt["source_original_four_pointer_sort_457_probe"]=result_455["source_original_457_sort_probe"]
+                                                    if postsort_458:
+                                                        receipt["source_original_postsort_458_probe"]=result_455["source_original_458_postsort_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1567,6 +1576,28 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and receipt["source_original_point_row_451_completed"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_pair_buffer_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if postsort_458:
+        postsort=receipt["source_original_postsort_458_probe"]
+        receipt["source_original_postsort_458_completed"]=(
+            postsort is not None
+            and postsort["checkpoint"]==458
+            and postsort["original_source_3_adjacent_sorted_unique_pointer_checks"]==3
+            and postsort["original_source_native_duplicate_rejection_not_taken"]
+            and postsort["original_source_postsort_free_BL_executed"]
+            and postsort["original_source_free_import_host_substituted"]
+            and postsort["original_source_second_32byte_allocation_BL_executed"]
+            and postsort["original_source_32byte_zero_memset_BL_executed"]
+            and postsort["original_source_memset_import_host_substituted"]
+            and postsort["original_source_parameter_result_pointer_buffer_32byte_zero_verified"]
+            and postsort["original_source_first_parameter_lookup_callsite_reached"]=="0x134854"
+            and postsort["original_source_first_parameter_lookup_unexecuted"]
+            and postsort["original_source_problem_owner_heap_unchanged"]
+            and receipt["source_original_four_pointer_sort_457_completed"]
+            and receipt["source_original_first_scratch_456_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
             and "source_original_callback_execution_error" not in receipt)
     receipt["source_original_three_getter_bodies_native_executed"]=(
         len(rows)==6 and
