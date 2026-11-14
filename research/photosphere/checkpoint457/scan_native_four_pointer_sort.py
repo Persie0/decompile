@@ -56,7 +56,12 @@ def main():
                for row in windows[key] if row["mnemonic"] in (
                    "b","bl","br","blr","cbz","cbnz","tbz","tbnz","ret")
                or row["mnemonic"].startswith("b.")]
+    jump_table = list(raw[0x917f4:0x917f4 + 6])
+    jump_targets = [hex(0x3cf098 + byte * 4) for byte in jump_table]
+    assert jump_targets[4] in ("0x3cf130", "0x3cf154"), ("unknown native four-pointer jump target", jump_targets)
     result={"checkpoint":457,"elf_sha256":ELF_SHA,"source_opcode_pins_verified":True,
+            "sort_dispatch_original_rodata_jump_table_bytes":jump_table,
+            "sort_dispatch_original_rodata_jump_targets":jump_targets,
             "source_four_element_sort_executed":False,
             "source_function_bounds_not_assumed":True,
             "windows":windows,"transfers":transfers}
@@ -64,6 +69,7 @@ def main():
         args.output.write_text(json.dumps(result,indent=2,sort_keys=True)+"\n",encoding="utf-8")
     print("CHECKPOINT457_SOURCE_FOUR_SORT_SCAN="+json.dumps({
         "source_pins_verified":True,
+        "sort_jump_targets":jump_targets,
         "sort_dispatch":windows["sort_dispatch"],
         "four_sort_window":windows["four_element_sort"],
         "sort_transfers":transfers,
