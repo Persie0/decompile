@@ -41,6 +41,16 @@ Only the 0→1 pair is evaluated beyond checkpoint451. The other accepted pairs 
 
 Use only public `Persie0/Playground` GitHub Actions, checking out exact private `Persie0/decompile` commit read-only via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Verify original APK and ELF hashes. Delete proprietary APK and ELF before source-only receipts, including on failure. No private Actions.
 
+## Verified public original native execution — 14 November 2026
+
+[Public Playground run #43631465155](https://github.com/Persie0/Playground/actions/runs/43631465155) **PASSED** original GCam 8.8.225 APK/ARM64 ELF SHA256 checks, original four-image source-native matcher/graph/postgraph and camera regressions, checkpoint453 bounded PImpl, checkpoint454 complete source Problem constructor and first checkpoint455 Ceres entry. Public workflow [PR #74](https://github.com/Persie0/Playground/pull/74) uses a read-only exact research checkout SHA `4563b49d9194e1fcc1926b8dd3e59026ff61ec69`; no private Actions ran.
+
+The original native 451 callsite `0x128e04` genuinely executed its source BL; `0x133ba0` dereferenced the native 454 stack-wrapper PImpl; `0x133ba4` transferred to the original `0x134720` implementation. All **31 source instruction-entry PCs** matched the verified whitelist, through `0x13478c` and no further. On the source path, the native cost owner was nonnull, the size-vector check passed with `[4,4,2,1]`, four parameter pointers remained identical to source-original 451, the PImpl option byte `+0xd` read zero, and the native upcoming allocation request was exactly **32 bytes**. The 32-byte allocator at `0x13478c` was **not executed**. The source first `0x133bd0` parameter-block lookup and any Ceres registration remained unexecuted.
+
+The source native 192-byte PImpl remained unchanged within the bounded entry, source 216-byte auxiliary retained native checksum `ae4545a88e29f789970220486491b0bb1581fb05a3c76e0aa312f3c9b5b33bc4`. Original six pair statuses were `[0,0,0,0,2,0]`, 28-byte source-owned row counts `[25,15,16,11,0,19]` (86 total), first original matcher row bytes unchanged, original native cameras/provider snapshots and FOV preservation regressions passed.
+
+**Parity scope:** Proven source-native AddResidualBlock dispatch and pre-allocation validations only; *not* residual creation, four parameter block registration, numerical residual/Jacobian evaluation, a complete Ceres solve, device capture/exposure or final panoramic image equivalence.
+
 ## Next
 
 Complete original 32-byte scratch allocation, original `0x3fbb60` copy and `0x3cedb0` sorting behavior with real source evidence, then continue to the first original `0x133bd0` parameter-block lookup. Do not port speculative Ceres behavior into PhotosphereRust.
