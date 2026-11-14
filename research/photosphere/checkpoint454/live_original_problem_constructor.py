@@ -29,12 +29,13 @@ EXPECTED_TEMP_VTABLE = 0x3fe570
 EXPECTED_FINAL_VTABLE = 0x3fe538
 
 
-def probe_original_problem_constructor_454(vm, solver_sp):
+def probe_original_problem_constructor_454(vm, solver_sp, *, retain_native_wrapper=False):
     uc = vm.uc
     wrapper = solver_sp + 0x4a0
     previous_wrapper = bytes(uc.mem_read(wrapper, 8))
     previous_stack = bytes(uc.mem_read(solver_sp - 0x100, 0x100))
     previous_context = uc.context_save()
+    completed = False
 
     cs = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
     source_pins = {
@@ -139,12 +140,15 @@ def probe_original_problem_constructor_454(vm, solver_sp):
                 bytes(uc.mem_read(aux216, 216))).hexdigest(),
             "source_original_problem_residual_registration_unexecuted": True,
             "source_original_ceres_optimizer_unexecuted": True,
+            "source_original_native_wrapper_retained_for_455": retain_native_wrapper,
         }
+        completed = True
         return receipt
     finally:
         uc.hook_del(hook)
         # Restores borrowed fixture state only. No fabricated native PImpl,
         # auxiliary object, cost function, or heap patch is ever introduced.
         uc.context_restore(previous_context)
-        uc.mem_write(wrapper, previous_wrapper)
+        if not (retain_native_wrapper and completed):
+            uc.mem_write(wrapper, previous_wrapper)
         uc.mem_write(solver_sp - 0x100, previous_stack)
