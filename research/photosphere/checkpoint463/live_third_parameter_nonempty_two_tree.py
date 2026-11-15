@@ -229,7 +229,8 @@ def source_original_third_parameter_owner_463(
     third_tree_464=None
     if (os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES467")=="1"):
         source464=(Path(__file__).resolve().parents[1] /
                    "checkpoint464/live_third_parameter_tree_insert.py")
         spec464=spec_from_file_location("photosphere_third_tree_464",source464)
