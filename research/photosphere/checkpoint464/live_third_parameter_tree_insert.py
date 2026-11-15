@@ -279,7 +279,8 @@ def source_original_third_parameter_tree_insert_464(
     # Checkpoint465 resumes the native *returned* caller with the full
     # original 3-node tree. All 464 validations above still run first.
     fourth_465=None
-    if os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1":
+    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1"):
         source465=(Path(__file__).resolve().parents[1]/
                    "checkpoint465/live_fourth_parameter_nonempty_three_tree.py")
         spec465=spec_from_file_location("photosphere_fourth_owner_465",source465)
