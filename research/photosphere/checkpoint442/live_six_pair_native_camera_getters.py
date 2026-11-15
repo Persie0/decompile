@@ -103,7 +103,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   postsort_458=False,parameter_459=False,
                                   tree_insert_460=False,second_461=False,
                                   second_insert_462=False,third_463=False,fourth_465=False,
-                                  fourth_tree_466=False):
+                                  fourth_tree_466=False,caller_467=False):
+    assert not caller_467 or fourth_tree_466, "467 needs source-native fourth Ceres tree"
     assert not fourth_tree_466 or fourth_465, "466 requires source fourth 465 owner"
     assert not fourth_465 or third_463, "465 requires source-original third owner and three-node map"
     assert not third_463 or second_insert_462, (
@@ -425,6 +426,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_fourth_tree_insert_466_requested":fourth_tree_466,
         "source_original_fourth_tree_insert_466_completed":False,
         "source_original_fourth_tree_insert_466_probe":None,
+        "source_original_fourth_caller_completion_467_requested":caller_467,
+        "source_original_fourth_caller_completion_467_completed":False,
+        "source_original_fourth_caller_completion_467_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1363,6 +1367,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                             fourth=receipt["source_original_fourth_parameter_465_probe"]
                                                             assert fourth is not None
                                                             receipt["source_original_fourth_tree_insert_466_probe"]=fourth["original_source_466_fourth_tree_insert_probe"]
+                                                            if caller_467:
+                                                                four_tree=receipt["source_original_fourth_tree_insert_466_probe"]
+                                                                assert four_tree is not None
+                                                                receipt["source_original_fourth_caller_completion_467_probe"]=four_tree["original_source_467_fourth_caller_completion_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1851,6 +1859,30 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and receipt["source_original_fourth_parameter_465_completed"]
             and receipt["source_original_third_parameter_463_completed"]
             and receipt["source_original_second_tree_insert_462_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if caller_467:
+        caller=receipt["source_original_fourth_caller_completion_467_probe"]
+        receipt["source_original_fourth_caller_completion_467_completed"]=(
+            caller is not None
+            and caller["checkpoint"]==467
+            and caller["original_fourth_parameter_final_result_store_source_executed"]
+            and caller["original_four_parameter_native_loop_exited"]
+            and caller["original_four_parameter_result_array_all_four_owners"]
+            and caller["original_fourth_parameter_native_tree_count_four_unchanged"]
+            and caller["original_fourth_parameter_native_tree_colors_unchanged"]
+            and caller["original_fourth_parameter_four_80byte_owners_unchanged"]
+            and caller["original_fourth_parameter_source_owner_vector_unchanged"]
+            and caller["original_fourth_parameter_point_cost_loss_unchanged"]
+            and caller["original_fourth_parameter_original_input_pointers_unchanged"]
+            and caller["original_next_native_call_not_executed"]
+            and caller["original_ceres_residual_registration_not_verified"]
+            and caller["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_fourth_tree_insert_466_completed"]
+            and receipt["source_original_fourth_parameter_465_completed"]
+            and receipt["source_original_third_parameter_463_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
