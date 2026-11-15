@@ -66,7 +66,8 @@ def source_original_first_parameter_tree_insert_460(
     vm,solver_sp,*,pimpl_pointer,parameter_pointer,parameter_object_pointer,
     parameter_size,cost_owner,loss_owner,point_source,
     original_four_parameter_pointer_bytes,first_parameter_result_buffer,
-    second_461=False,second_insert_462=False):
+    second_461=False,second_insert_462=False,third_463=False):
+    assert not third_463 or second_insert_462, "463 requires source two-node tree"
     assert not second_insert_462 or second_461, "462 requires 461 second node"
     uc=vm.uc
     sp=solver_sp-0xd0-0x60
@@ -193,7 +194,7 @@ def source_original_first_parameter_tree_insert_460(
             parameter_result_buffer=first_parameter_result_buffer,
             original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
             cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source,
-            second_insert_462=second_insert_462)
+            second_insert_462=second_insert_462,third_463=third_463)
         assert second_receipt_461["original_second_parameter_nonempty_tree_traversal_executed"]
         assert second_receipt_461["original_second_parameter_tree_insertion_unexecuted"]
     return {
@@ -224,5 +225,8 @@ def source_original_first_parameter_tree_insert_460(
       "source_original_461_second_parameter_probe":second_receipt_461,
       "source_original_462_second_tree_insert_probe":(
           second_receipt_461.get("original_source_462_second_tree_insert_probe")
+          if second_receipt_461 is not None else None),
+      "source_original_463_third_parameter_probe": (
+          second_receipt_461.get("original_source_463_third_parameter_probe")
           if second_receipt_461 is not None else None),
     }
