@@ -5,6 +5,8 @@ node, original rebalance helper, vector allocation and caller return execute;
 imported malloc remains host-mapped. Stops before caller 0x134858 executes.
 """
 import hashlib,struct
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -63,7 +65,8 @@ EXPECTED=(
 def source_original_first_parameter_tree_insert_460(
     vm,solver_sp,*,pimpl_pointer,parameter_pointer,parameter_object_pointer,
     parameter_size,cost_owner,loss_owner,point_source,
-    original_four_parameter_pointer_bytes,first_parameter_result_buffer):
+    original_four_parameter_pointer_bytes,first_parameter_result_buffer,
+    second_461=False):
     uc=vm.uc
     sp=solver_sp-0xd0-0x60
     assert uc.reg_read(UC_ARM64_REG_PC)==START
@@ -169,6 +172,28 @@ def source_original_first_parameter_tree_insert_460(
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
     assert bytes(uc.mem_read(solver_sp+0x2b0,32))==source_bytes
+    second_receipt_461=None
+    if second_461:
+        assert uc.reg_read(UC_ARM64_REG_PC)==CALLER_STOP
+        pointer_words=struct.unpack("<4Q",original_four_parameter_pointer_bytes)
+        source_461=(Path(__file__).resolve().parents[1] /
+                    "checkpoint461/live_second_parameter_nonempty_tree.py")
+        spec_461=spec_from_file_location("photosphere_second_parameter_461",source_461)
+        assert spec_461 and spec_461.loader
+        module_461=module_from_spec(spec_461)
+        spec_461.loader.exec_module(module_461)
+        second_receipt_461=module_461.source_original_second_parameter_owner_461(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_parameter_pointer=pointer_words[0],
+            second_parameter_pointer=pointer_words[1],
+            first_object_pointer=parameter_object_pointer,
+            first_tree_node_pointer=rb_node,
+            first_parameter_vector_pointer=new_vector,
+            parameter_result_buffer=first_parameter_result_buffer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert second_receipt_461["original_second_parameter_nonempty_tree_traversal_executed"]
+        assert second_receipt_461["original_second_parameter_tree_insertion_unexecuted"]
     return {
       "checkpoint":460,
       "source_original_first_tree_48byte_malloc_BL_executed":True,
@@ -194,4 +219,5 @@ def source_original_first_parameter_tree_insert_460(
       "source_original_second_parameter_lookup_unexecuted":True,
       "source_original_ceres_residual_registration_unexecuted":True,
       "source_original_ceres_optimizer_unexecuted":True,
+      "source_original_461_second_parameter_probe":second_receipt_461,
     }
