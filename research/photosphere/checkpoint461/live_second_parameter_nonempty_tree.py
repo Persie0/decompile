@@ -72,7 +72,8 @@ def source_original_second_parameter_owner_461(
         second_parameter_pointer,first_object_pointer,first_tree_node_pointer,
         first_parameter_vector_pointer,parameter_result_buffer,
         original_four_parameter_pointer_bytes,cost_owner,loss_owner,
-        point_source,second_insert_462=False):
+        point_source,second_insert_462=False,third_463=False):
+    assert not third_463 or second_insert_462, "463 requires native second parameter tree"
     uc=vm.uc
     sp=solver_sp-0xd0
     assert uc.reg_read(UC_ARM64_REG_PC)==ENTRY
@@ -248,7 +249,8 @@ def source_original_second_parameter_owner_461(
             first_vector_pointer=first_parameter_vector_pointer,
             parameter_result_buffer=parameter_result_buffer,
             original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
-            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source,
+            third_463=third_463)
         assert second_insert_receipt_462["original_second_tree_source_original_lookup_native_return_executed"]
         assert second_insert_receipt_462["original_second_tree_node_count"]==2
     return {
@@ -277,4 +279,7 @@ def source_original_second_parameter_owner_461(
         "original_second_parameter_native_PC_trace":[hex(p) for p in pcs],
         "original_second_parameter_native_caller_PC_trace":[hex(p) for p in original_source_caller],
         "original_source_462_second_tree_insert_probe":second_insert_receipt_462,
+        "original_source_463_third_parameter_probe":(
+            second_insert_receipt_462.get("original_source_463_third_parameter_probe")
+            if second_insert_receipt_462 is not None else None),
     }
