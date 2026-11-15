@@ -1680,6 +1680,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and second["original_second_parameter_caller_loop_executed"]
             and second["original_second_parameter_Ceres_lookup_BL_executed"]
             and second["original_second_parameter_nonempty_tree_traversal_executed"]
+            and second["original_second_parameter_source_overlap_helper_executed"]
+            and second["original_second_parameter_source_nonoverlap_verified"]
+            and second["original_second_parameter_source_overlap_helper_return_verified"]
             and second["original_second_parameter_80byte_malloc_BL_executed"]
             and second["original_second_parameter_allocator_host_mapped"]
             and second["original_second_parameter_dimension"]==4
