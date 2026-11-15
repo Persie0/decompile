@@ -102,7 +102,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   registration_455=False,scratch_456=False,sort_457=False,
                                   postsort_458=False,parameter_459=False,
                                   tree_insert_460=False,second_461=False,
-                                  second_insert_462=False,third_463=False):
+                                  second_insert_462=False,third_463=False,fourth_465=False):
+    assert not fourth_465 or third_463, "465 requires source-original third owner and three-node map"
     assert not third_463 or second_insert_462, (
         "463 third original Ceres dimension-two owner requires registered two-node tree")
     assert not second_insert_462 or second_461, (
@@ -416,6 +417,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_third_parameter_463_requested":third_463,
         "source_original_third_parameter_463_completed":False,
         "source_original_third_parameter_463_probe":None,
+        "source_original_fourth_parameter_465_requested":fourth_465,
+        "source_original_fourth_parameter_465_completed":False,
+        "source_original_fourth_parameter_465_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1344,6 +1348,12 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         receipt["source_original_second_tree_insert_462_probe"]=result_455["source_original_462_second_tree_insert_probe"]
                                                     if third_463:
                                                         receipt["source_original_third_parameter_463_probe"]=result_455["source_original_463_third_parameter_probe"]
+                                                    if fourth_465:
+                                                        third=result_455["source_original_463_third_parameter_probe"]
+                                                        assert third is not None
+                                                        triple=third["original_source_464_third_tree_insert_probe"]
+                                                        assert triple is not None
+                                                        receipt["source_original_fourth_parameter_465_probe"]=triple["original_source_465_fourth_parameter_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1775,6 +1785,36 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and receipt["source_original_second_parameter_461_completed"]
             and receipt["source_original_first_tree_insert_460_completed"]
             and receipt["source_original_first_parameter_459_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if fourth_465:
+        fourth=receipt["source_original_fourth_parameter_465_probe"]
+        receipt["source_original_fourth_parameter_465_completed"]=(
+            fourth is not None
+            and fourth["checkpoint"]==465
+            and fourth["original_fourth_parameter_caller_advance_executed"]
+            and fourth["original_fourth_parameter_native_lookup_executed"]
+            and fourth["original_fourth_parameter_three_node_tree_traversed"]
+            and fourth["original_fourth_parameter_original_overlap_helper_executed"]
+            and fourth["original_fourth_parameter_adjacent_third_nonoverlap_verified"]
+            and fourth["original_fourth_parameter_dimension_one"]
+            and fourth["original_fourth_parameter_original_80byte_allocator_BL_executed"]
+            and fourth["original_fourth_parameter_native_80byte_metadata_initialized"]
+            and fourth["original_fourth_parameter_tree_count_still_three"]
+            and fourth["original_fourth_parameter_existing_three_tree_nodes_unchanged"]
+            and fourth["original_fourth_parameter_existing_three_80byte_objects_unchanged"]
+            and fourth["original_fourth_parameter_existing_three_owner_vector_unchanged"]
+            and fourth["original_fourth_parameter_native_result_array_three_pointers"]
+            and fourth["original_fourth_parameter_input_point_cost_loss_unchanged"]
+            and fourth["original_fourth_parameter_native_insertion_stop_pc"]=="0x133ddc"
+            and fourth["original_fourth_parameter_native_tree_insertion_unexecuted"]
+            and fourth["original_ceres_residual_registration_unexecuted"]
+            and fourth["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_third_parameter_463_completed"]
+            and receipt["source_original_second_tree_insert_462_completed"]
+            and receipt["source_original_first_tree_insert_460_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
