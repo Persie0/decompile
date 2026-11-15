@@ -226,7 +226,10 @@ def source_original_third_parameter_tree_insert_464(
     struct.pack_into("<Q",root_expected,0,third_node)
     assert bytes(uc.mem_read(first_tree_pointer,48))==bytes(root_expected)
     pimpl_expected=bytearray(pimpl_before)
-    struct.pack_into("<Q",pimpl_expected,0x38,third_node)
+    # Constructor initializes P+0x30 to the address of the root/header
+    # sentinel (P+0x38). The source new-minimum path updates P+0x30;
+    # P+0x38 still points to the black root, not the new red child.
+    struct.pack_into("<Q",pimpl_expected,0x30,third_node)
     struct.pack_into("<Q",pimpl_expected,0x40,3)
     # Gather *all* post-return differences in one failure rather than
     # hiding the next source-native mismatch behind the first assertion.
