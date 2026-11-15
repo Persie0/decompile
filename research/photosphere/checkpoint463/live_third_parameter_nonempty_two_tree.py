@@ -227,7 +227,8 @@ def source_original_third_parameter_owner_463(
     # Checkpoint464 is an independent, opt-in extension of this *verified*
     # pre-insertion boundary. The 463 receipt retains its boundary claims.
     third_tree_464=None
-    if os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1":
+    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1"):
         source464=(Path(__file__).resolve().parents[1] /
                    "checkpoint464/live_third_parameter_tree_insert.py")
         spec464=spec_from_file_location("photosphere_third_tree_464",source464)
