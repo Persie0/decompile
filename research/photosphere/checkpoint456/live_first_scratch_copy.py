@@ -46,7 +46,8 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
                                          sort_457=False, pimpl_pointer=None,
                                          aux216_pointer=None,postsort_458=False,
                                          parameter_459=False,tree_insert_460=False,
-                                         second_461=False):
+                                         second_461=False,second_insert_462=False):
+    assert not second_insert_462 or second_461, "462 requires source second node"
     assert not second_461 or tree_insert_460, "461 requires source first tree"
     assert not tree_insert_460 or parameter_459, "460 requires 459 node"
     assert not parameter_459 or postsort_458, "459 requires original 458 handoff"
@@ -135,7 +136,7 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
             point_source=point_source,pimpl_pointer=pimpl_pointer,
             aux216_pointer=aux216_pointer,postsort_458=postsort_458,
             parameter_459=parameter_459,tree_insert_460=tree_insert_460,
-            second_461=second_461)
+            second_461=second_461,second_insert_462=second_insert_462)
         assert sort_receipt_457["source_original_four_pointer_sorted_ascending_verified"]
         assert sort_receipt_457["source_original_first_parameter_lookup_executed"] is False
     return {
@@ -169,5 +170,8 @@ def original_first_ceres_scratch_copy_456(vm, solver_sp, *, source_parameter_byt
             if sort_receipt_457 is not None else None),
         "source_original_461_second_parameter_probe": (
             sort_receipt_457.get("source_original_461_second_parameter_probe")
+            if sort_receipt_457 is not None else None),
+        "source_original_462_second_tree_insert_probe": (
+            sort_receipt_457.get("source_original_462_second_tree_insert_probe")
             if sort_receipt_457 is not None else None),
     }
