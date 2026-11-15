@@ -1366,7 +1366,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                 receipt["source_original_callback_execution_error"]={
                     "pair_index":i,"type":type(error).__name__,
                     "message":str(error)[:450],
-                    "traceback_tail":traceback.format_exc(limit=9)[-2300:],
+                    "traceback_tail":traceback.format_exc(limit=-12 if third_463 else 9)[-4000 if third_463 else -2300:],
                     "pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
                     "recent_pcs":state.get("pcs",[])[-30:],
                     "real_bodies":state.get("real_bodies",[]),
