@@ -46,7 +46,8 @@ def source_original_small_four_pointer_sort_457(
         vm, solver_sp, *, original_pointer_bytes, scratch_pointer,
         cost_owner, loss_owner, point_source, pimpl_pointer, aux216_pointer,
         postsort_458=False,parameter_459=False,tree_insert_460=False,
-        second_461=False):
+        second_461=False,second_insert_462=False):
+    assert not second_insert_462 or second_461, "462 requires second native node"
     assert not second_461 or tree_insert_460, "461 requires native first source tree"
     assert not tree_insert_460 or parameter_459, "460 requires native 459 node"
     assert not parameter_459 or postsort_458, "459 requires 458 source handoff"
@@ -143,7 +144,7 @@ def source_original_small_four_pointer_sort_457(
             loss_owner=loss_owner,point_source=point_source,
             pimpl_pointer=pimpl_pointer,aux216_pointer=aux216_pointer,
             parameter_459=parameter_459,tree_insert_460=tree_insert_460,
-            second_461=second_461)
+            second_461=second_461,second_insert_462=second_insert_462)
         assert postsort_receipt_458["original_source_first_parameter_lookup_unexecuted"]
         assert postsort_receipt_458["original_source_3_adjacent_sorted_unique_pointer_checks"]==3
     return {
@@ -175,5 +176,8 @@ def source_original_small_four_pointer_sort_457(
             if postsort_receipt_458 is not None else None),
         "source_original_461_second_parameter_probe":(
             postsort_receipt_458.get("original_source_461_second_parameter_probe")
+            if postsort_receipt_458 is not None else None),
+        "source_original_462_second_tree_insert_probe":(
+            postsort_receipt_458.get("original_source_462_second_tree_insert_probe")
             if postsort_receipt_458 is not None else None),
     }
