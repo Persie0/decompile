@@ -51,7 +51,9 @@ PINS = {
 def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner,
                                         point_data, point_source, scratch_456=False,
                                         sort_457=False,postsort_458=False,
-                                        parameter_459=False,tree_insert_460=False):
+                                        parameter_459=False,tree_insert_460=False,
+                                        second_461=False):
+    assert not second_461 or tree_insert_460, "461 requires source native tree owner"
     assert not tree_insert_460 or parameter_459, "460 requires 459 first native node"
     assert not parameter_459 or postsort_458, "459 requires original 458 handoff"
     assert not postsort_458 or sort_457, "458 post-sort requires original 457 source sort"
@@ -163,7 +165,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                 point_source=point_source,
                 sort_457=sort_457, pimpl_pointer=pimpl,
                 aux216_pointer=aux216,postsort_458=postsort_458,
-                parameter_459=parameter_459,tree_insert_460=tree_insert_460)
+                parameter_459=parameter_459,tree_insert_460=tree_insert_460,
+                second_461=second_461)
             assert scratch_receipt_456["source_original_parameter_pointer_copy_verified"]
             assert scratch_receipt_456["source_original_first_sort_BL_stop_pc"]=="0x1347b4"
             assert bytes(uc.mem_read(cost_owner, 56)) == original_cost
@@ -216,6 +219,9 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                if scratch_receipt_456 is not None else None),
             "source_original_460_first_tree_insert_probe": (
                scratch_receipt_456.get("source_original_460_first_tree_insert_probe")
+               if scratch_receipt_456 is not None else None),
+            "source_original_461_second_parameter_probe": (
+               scratch_receipt_456.get("source_original_461_second_parameter_probe")
                if scratch_receipt_456 is not None else None),
         }
     finally:

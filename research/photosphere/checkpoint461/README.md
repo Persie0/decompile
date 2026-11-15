@@ -1,0 +1,41 @@
+# Photosphere checkpoint461 — original second Ceres parameter through nonempty tree
+
+## Scope and starting evidence
+
+Checkpoint460 [public native run #43655761978](https://github.com/Persie0/Playground/actions/runs/43655761978) **passed** original source ARM64 first Ceres parameter-keyed red-black-tree insertion, first native root rebalance, first auxiliary owner vector write, first parameter-block `0x133bd0` return, and real caller handoff `0x134858`. The original first 80-byte node has dimension 4; its 48-byte RB tree root and one 8-byte auxiliary pointer are source-original, not synthesized. Original six pair statuses are `[0,0,0,0,2,0]` with 86 total original matcher-owned 28-byte points `[25,15,16,11,0,19]`.
+
+The original source instruction scanner in checkpoint459 checked `0x133bd0..0x133f10` and `0x134840..0x134a10`. The checkpoint460 source scanner covered `0x133ddc..0x133fbc` and rebalance `0x110170..0x1103b0`. The original pointer-overlap helper was independently verified in [public Playground static run #43658333161](https://github.com/Persie0/Playground/actions/runs/43658333161): both candidate nonempty-tree callsites `0x133d68` and `0x133d84` branch to native `0x134004`. On non-overlapping parameter buffers the original helper executes `0x134004..0x134048` and returns without entering the error arm at `0x13404c`. These source scans verified the original Google Camera 8.8.225 APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and native ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
+
+## New bounded native source continuation
+
+Use `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_CERES461=1` to enable original prerequisite stages 454–460 and run the new checkpoint461 native probe in the **same four-image source VM**.
+
+Starting exactly at the source original `0x134858` first-parameter lookup return:
+
+- Execute `0x134858..0x134868` to advance the four-element parameter loop and write the original first Ceres 80-byte object pointer into the source-created 32-byte temporary result buffer.
+- Execute the original next `0x134840..0x134854` caller arguments: `X0` is the original Ceres Problem PImpl, `X1` is the original *second* camera parameter-data pointer, and `W2=4`. The source Ceres PImpl and all parameter byte pointers come from the previous genuine native construction and graph-owned cameras.
+- Execute original `0x133bd0` Ceres parameter-owner search through the **nonempty**, pointer-keyed Ceres red-black tree (one entry). Verify source original comparison against the first parameter pointer; no artificial tree or branch bypass.
+- Execute the original `0x134004` parameter-span overlap checker through its source-original no-overlap return before taking the second object allocation branch. The helper compares the original 4-double memory ranges of the first and second camera parameters, and its exception/error branch is forbidden on this verified distinct-parameter fixture.
+- For a genuinely distinct, non-overlapping second parameter, execute the original `0x133d88/0x133d8c` second 80-byte Ceres parameter-owner malloc call and the original `0x133d90..0x133dd0` source metadata writes. **Stop immediately before `0x133ddc`**, so this second parameter object is initialized but not registered in the tree.
+
+Native source instruction identity and a whitelist of source-original caller and tree-search addresses are required. Any unexpected original callsite, exception branch, allocation or incorrect 80-byte size fails closed. The existing host VM implements the imported allocator (not native Android Bionic), while every Ceres caller/lookup/metadata instruction is from the original ELF. No 80-byte Ceres object, tree link, camera pointer or source metadata is injected by Python.
+
+At the bounded stop the verified first RB root (48 bytes), first 80-byte parameter object, original auxiliary owned pointer-vector, PImpl tree header/count=1, source input four-pointer words, first matcher-owned 28-byte observation and source cost/loss objects must remain unchanged. The result 32-byte temporary vector must now contain exactly `[first_parameter_owner,0,0,0]` from genuine caller `0x134864`.
+
+## Verified source-native result — 15 November 2026
+
+The corrected [public Playground original native run #43658701165](https://github.com/Persie0/Playground/actions/runs/43658701165) **PASSED**, including exact original GCam 8.8.225 APK and ARM64 `liblightcycle.so` SHA256, checkpoint454–460 source-native regression receipts, original six pair statuses, 86 original 28-byte point rows, provider-owned camera values and original cost/loss. The first public 461 native run [#43658179562](https://github.com/Persie0/Playground/actions/runs/43658179562) failed closed at original `0x133c9c` because the first probe's code-PC whitelist was too narrow; the failure was **in instrumentation**, not original source native GCam behavior. Original source [public static overlap-helper run #43658333161](https://github.com/Persie0/Playground/actions/runs/43658333161) established both original `0x133d68/0x133d84 BL #0x134004` calls and the normal original non-overlap helper's source instructions. [Public Playground PR #97](https://github.com/Persie0/Playground/pull/97) then validated exact private research source SHA `464efc6cfde0c9d69c048783bbd0a366166f82be` with source-native overlap helper execution included. The source original GCam ELF was not patched.
+
+**103 real original ARM64 source-PC visits** were verified, starting at original `0x134858`, executing 11 original caller-PC visits through `0x134864` first owner result store, entering the true second parameter (dimension=4) `0x133bd0` Ceres native lookup on an already populated tree, comparing the first source-native parameter-tree key at `0x133c0c`, following the original larger-pointer path through `0x133c9c`, executing the original `0x133d68 BL #0x134004` memory overlap checker, its native non-overlap return at `0x134048`, genuine source `0x133d8c BL #0x3f19f4` 80-byte allocation request (existing declared host allocator), and original 80-byte node initialization `0x133d90..0x133dd0`. Execution **stopped before** second source tree insertion `0x133ddc`; no second parameter lookup return has happened.
+
+The second source-created parameter object is at fixture address `0x7829de30`, SHA256 `86cca5d0b381ab111c90eb946d5cbd31449a0ea953f8de08752ae8da195eb235`; it has native dimension 4, original pointer/key metadata, one already registered owner count and source-written initialized fields. The existing first 80-byte parameter object, its black 48-byte RB root, auxiliary owner vector and complete Ceres PImpl remained unchanged during second object initialization, as did source first point/cost/loss/four original camera parameter pointer words. The temporary 32-byte result vector now has the original first parameter object pointer in entry zero and zero in entries 1–3, written by original `0x134864`.
+
+All work ran in **public** `Persie0/Playground` GitHub Actions with a SHA-pinned read-only checkout of private research via `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. No private Actions. Original APK/ELF removed before source-only artifacts. Android Bionic imported malloc semantics remain **host substituted**, not native parity.
+
+## Limits
+
+This checkpoint does **not** execute second owner tree insertion, its native return, third/fourth parameter lookup (remaining dimensions 2 and 1), full residual ownership or registration, nonlinear Ceres solver or final panorama. It does not establish Android native imported allocator behavior. PhotosphereRust should not be changed based only on these ownership-side observations.
+
+## CI
+
+Only run original SHA256-checked four-image native work in public `Persie0/Playground` Actions. Private `Persie0/decompile` research must be checked out at an **exact pinned source SHA**, read-only, with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Delete original APK/ELF before any source-only diagnostic artifact. All earlier native matcher and Ceres ownership checkpoints must pass alongside the new second parameter receipt. **Do not merge** until public native validation succeeds.
