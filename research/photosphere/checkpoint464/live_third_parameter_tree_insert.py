@@ -228,21 +228,48 @@ def source_original_third_parameter_tree_insert_464(
     pimpl_expected=bytearray(pimpl_before)
     struct.pack_into("<Q",pimpl_expected,0x38,third_node)
     struct.pack_into("<Q",pimpl_expected,0x40,3)
-    assert bytes(uc.mem_read(pimpl_pointer,192))==bytes(pimpl_expected)
-    assert struct.unpack_from("<3Q",bytes(uc.mem_read(owner_pointer,24))) == (
-        grown_vector,grown_vector+24,grown_vector+32)
-    assert bytes(uc.mem_read(owner_pointer+24,32))==owner_before[24:]
-    assert struct.unpack("<3Q",bytes(uc.mem_read(grown_vector,24))) == (
-        first_object_pointer,second_object_pointer,third_object_pointer)
-    assert bytes(uc.mem_read(first_object_pointer,80))==first80
-    assert bytes(uc.mem_read(second_object_pointer,80))==second80
-    assert bytes(uc.mem_read(third_object_pointer,80))==third80
-    assert bytes(uc.mem_read(solver_sp+0x2b0,32))==original_four_parameter_pointer_bytes
-    assert struct.unpack("<4Q",bytes(uc.mem_read(parameter_result_buffer,32))) == (
-        first_object_pointer,second_object_pointer,0,0)
-    assert bytes(uc.mem_read(cost_owner,56))==cost_before
-    assert bytes(uc.mem_read(loss_owner,16))==loss_before
-    assert bytes(uc.mem_read(point_source,28))==point_before
+    # Gather *all* post-return differences in one failure rather than
+    # hiding the next source-native mismatch behind the first assertion.
+    actual_pimpl=bytes(uc.mem_read(pimpl_pointer,192))
+    actual_owner=bytes(uc.mem_read(owner_pointer,56))
+    actual_grown=bytes(uc.mem_read(grown_vector,24))
+    issues=[]
+    if actual_pimpl!=bytes(pimpl_expected):
+        changes=[
+            {"offset":hex(i),
+             "before":hex(pimpl_before[i]),
+             "expected":hex(pimpl_expected[i]),
+             "actual":hex(actual_pimpl[i])}
+            for i in range(192) if actual_pimpl[i]!=pimpl_expected[i]]
+        issues.append(("pimpl_native_bytes",changes,
+                       [hex(x) for x in struct.unpack_from("<12Q",actual_pimpl)]))
+    actual_vec_header=struct.unpack_from("<3Q",actual_owner)
+    expected_vec_header=(grown_vector,grown_vector+24,grown_vector+32)
+    if actual_vec_header!=expected_vec_header:
+        issues.append(("vector_header",
+                       [hex(x) for x in actual_vec_header],
+                       [hex(x) for x in expected_vec_header]))
+    if actual_owner[24:]!=owner_before[24:]:
+        issues.append(("vector_owner_trailing_bytes",
+                       actual_owner[24:].hex(),owner_before[24:].hex()))
+    expected_vec=struct.pack("<3Q",first_object_pointer,
+                             second_object_pointer,third_object_pointer)
+    if actual_grown!=expected_vec:
+        issues.append(("three_vector_entries",actual_grown.hex(),expected_vec.hex()))
+    for label,pointer,expected in (
+        ("first80",first_object_pointer,first80),
+        ("second80",second_object_pointer,second80),
+        ("third80",third_object_pointer,third80),
+        ("parameter_inputs",solver_sp+0x2b0,original_four_parameter_pointer_bytes),
+        ("result_buffer",parameter_result_buffer,struct.pack(
+            "<4Q",first_object_pointer,second_object_pointer,0,0)),
+        ("cost",cost_owner,cost_before),
+        ("loss",loss_owner,loss_before),
+        ("point",point_source,point_before)):
+        actual=bytes(uc.mem_read(pointer,len(expected)))
+        if actual!=expected:
+            issues.append((label,actual.hex(),expected.hex()))
+    assert not issues, ("checkpoint464 native state mismatches",issues)
     return {
         "checkpoint":464,
         "original_third_tree_source_native_left_child_inserted":True,
