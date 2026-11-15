@@ -12,6 +12,9 @@ patched. Imported malloc is still the explicit VM host allocator service.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location, module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -250,8 +253,35 @@ def source_original_fourth_parameter_owner_465(
     assert bytes(uc.mem_read(cost_owner,56))==cost_before
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
+    # All checkpoint465 pre-insertion checks above have completed. The
+    # opt-in checkpoint466 executes genuine source instructions from that
+    # exact stop, without modifying the 465 pre-insertion receipt.
+    fourth_tree_466=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1":
+        source466=(Path(__file__).resolve().parents[1] /
+                   "checkpoint466/live_fourth_parameter_tree_insert.py")
+        spec466=spec_from_file_location("photosphere_fourth_tree_466",source466)
+        assert spec466 and spec466.loader
+        module466=module_from_spec(spec466)
+        spec466.loader.exec_module(module466)
+        fourth_tree_466=module466.source_original_fourth_parameter_tree_insert_466(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert fourth_tree_466["original_fourth_tree_native_lookup_return_executed"]
+        assert fourth_tree_466["original_fourth_tree_original_caller_stop_pc"]=="0x134858"
     return {
         "checkpoint":465,
+        "original_source_466_fourth_tree_insert_probe":fourth_tree_466,
         "original_fourth_parameter_caller_advance_executed":True,
         "original_fourth_parameter_native_lookup_executed":True,
         "original_fourth_parameter_three_node_tree_traversed":True,
