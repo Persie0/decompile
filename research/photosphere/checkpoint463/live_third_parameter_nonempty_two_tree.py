@@ -64,8 +64,12 @@ def source_original_third_parameter_owner_463(
     assert uc.reg_read(UC_ARM64_REG_X25)==4
     source_pointers=struct.unpack("<4Q",original_four_parameter_pointer_bytes)
     a,b,c,d=source_pointers
-    assert a<b<c and c==solver_sp+0x4b0 and d==solver_sp+0x4a8
-    assert b+32<=c and a+32<=c
+    assert c<a<b and c==solver_sp+0x4b0 and d==solver_sp+0x4a8, (
+        "original 463 stack-backed third parameter must precede both heap-backed camera parameters",
+        [hex(x) for x in source_pointers],hex(solver_sp))
+    assert c+16<=a and c+16<=b, (
+        "original dimension-two stack parameter must not overlap dimension-four camera parameters",
+        [hex(x) for x in source_pointers])
     assert bytes(uc.mem_read(solver_sp+0x2b0,32))==original_four_parameter_pointer_bytes
     assert struct.unpack("<4Q",bytes(uc.mem_read(parameter_result_buffer,32)))==(
         first_object_pointer,0,0,0)
@@ -153,7 +157,9 @@ def source_original_third_parameter_owner_463(
             assert prev in (a,b) and u.reg_read(UC_ARM64_REG_X2)==c
             assert u.reg_read(UC_ARM64_REG_W1)==4
             assert u.reg_read(UC_ARM64_REG_W3)==2
-            assert prev+32<=c
+            assert c+16<=prev, (
+                "source third parameter successor overlaps original camera parameter",
+                hex(c),hex(prev))
             check_calls.append(prev)
         if pc==OVERLAP_RET:
             assert trace[-18:]==list(range(OVERLAP_ENTRY,OVERLAP_RET+4,4)),(
