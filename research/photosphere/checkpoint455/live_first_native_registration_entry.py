@@ -195,7 +195,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                     tree_count=2
                 if (os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1" or
                         os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1" or
-                        os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1"):
+                        os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1" or
+                        os.environ.get("PHOTOSPHERE_FOURTH_CERES467")=="1"):
                     # Source-original checkpoint464 extends the nested 463
                     # stop to insert a lower-key third node. +0x30 is the
                     # leftmost pointer, +0x38 remains the black root, and
@@ -208,7 +209,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                     assert third_tree["original_third_tree_node_count"]==3
                     assert third_tree["original_third_tree_root_black_two_red_children_verified"]
                     third_node=int(third_tree["original_third_tree_node_pointer"],16)
-                    if os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1":
+                    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES466")=="1" or
+                            os.environ.get("PHOTOSPHERE_FOURTH_CERES467")=="1"):
                         fourth=third_tree["original_source_465_fourth_parameter_probe"]
                         assert fourth and fourth["checkpoint"]==465
                         fourth_tree=fourth["original_source_466_fourth_tree_insert_probe"]
