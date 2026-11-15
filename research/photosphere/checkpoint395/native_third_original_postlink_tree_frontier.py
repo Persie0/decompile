@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint465_fourth_parameter = os.environ.get("PHOTOSPHERE_FOURTH_CERES465") == "1"
+    checkpoint466_fourth_tree = os.environ.get("PHOTOSPHERE_FOURTH_CERES466") == "1"
+    checkpoint465_fourth_parameter = (checkpoint466_fourth_tree or
+        os.environ.get("PHOTOSPHERE_FOURTH_CERES465") == "1")
     checkpoint463_third_parameter = (checkpoint465_fourth_parameter or
         os.environ.get("PHOTOSPHERE_FOURTH_CERES463") == "1")
     checkpoint462_second_tree_insert = (checkpoint463_third_parameter or
@@ -6165,6 +6167,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_first_registration_455_probe"),
+    "checkpoint466_fourth_original_fourth_tree":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_fourth_tree_insert_466_probe"),
     "checkpoint465_fourth_original_fourth_parameter":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
