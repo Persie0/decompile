@@ -8,6 +8,9 @@ No ARM64 bytes, source camera or Ceres data are synthesized by this probe.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location, module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -273,8 +276,33 @@ def source_original_third_parameter_tree_insert_464(
         if actual!=expected:
             issues.append((label,actual.hex(),expected.hex()))
     assert not issues, ("checkpoint464 native state mismatches",issues)
+    # Checkpoint465 resumes the native *returned* caller with the full
+    # original 3-node tree. All 464 validations above still run first.
+    fourth_465=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1":
+        source465=(Path(__file__).resolve().parents[1]/
+                   "checkpoint465/live_fourth_parameter_nonempty_three_tree.py")
+        spec465=spec_from_file_location("photosphere_fourth_owner_465",source465)
+        assert spec465 and spec465.loader
+        module465=module_from_spec(spec465)
+        spec465.loader.exec_module(module465)
+        fourth_465=module465.source_original_fourth_parameter_owner_465(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_node,
+            three_owner_vector_pointer=grown_vector,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert fourth_465["original_fourth_parameter_native_80byte_metadata_initialized"]
+        assert fourth_465["original_fourth_parameter_native_insertion_stop_pc"]=="0x133ddc"
     return {
         "checkpoint":464,
+        "original_source_465_fourth_parameter_probe":fourth_465,
         "original_third_tree_source_native_left_child_inserted":True,
         "original_third_tree_native_rebalance_helper_executed":True,
         "original_third_tree_root_black_two_red_children_verified":True,

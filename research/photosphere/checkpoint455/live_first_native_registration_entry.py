@@ -193,7 +193,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                     assert second_tree["original_second_tree_node_count"]==2
                     assert second_tree["original_second_tree_native_return_pc"]=="0x134858"
                     tree_count=2
-                if os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1":
+                if (os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1" or
+                        os.environ.get("PHOTOSPHERE_FOURTH_CERES465")=="1"):
                     # Source-original checkpoint464 extends the nested 463
                     # stop to insert a lower-key third node. +0x30 is the
                     # leftmost pointer, +0x38 remains the black root, and
