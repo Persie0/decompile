@@ -8,6 +8,7 @@ unmodified original call / forwarding / branch checks. The first Ceres-owned
 """
 import hashlib
 import struct
+import os
 
 from capstone import CS_ARCH_ARM64, CS_MODE_ARM, Cs
 from unicorn import UC_HOOK_CODE
@@ -192,7 +193,22 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                     assert second_tree["original_second_tree_node_count"]==2
                     assert second_tree["original_second_tree_native_return_pc"]=="0x134858"
                     tree_count=2
-                struct.pack_into("<3Q",after_expected,0x30,tree_root,tree_root,tree_count)
+                if os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1":
+                    # Source-original checkpoint464 extends the nested 463
+                    # stop to insert a lower-key third node. +0x30 is the
+                    # leftmost pointer, +0x38 remains the black root, and
+                    # +0x40 holds the native map's three-node count.
+                    assert third_463 and second_insert_462
+                    third=scratch_receipt_456["source_original_463_third_parameter_probe"]
+                    assert third and third["checkpoint"]==463
+                    third_tree=third["original_source_464_third_tree_insert_probe"]
+                    assert third_tree and third_tree["checkpoint"]==464
+                    assert third_tree["original_third_tree_node_count"]==3
+                    assert third_tree["original_third_tree_root_black_two_red_children_verified"]
+                    third_node=int(third_tree["original_third_tree_node_pointer"],16)
+                    struct.pack_into("<3Q",after_expected,0x30,third_node,tree_root,3)
+                else:
+                    struct.pack_into("<3Q",after_expected,0x30,tree_root,tree_root,tree_count)
                 assert bytes(uc.mem_read(pimpl,192))==bytes(after_expected)
             else:
                 assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
