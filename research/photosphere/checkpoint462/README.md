@@ -20,6 +20,18 @@ This stage resumes exactly at the second original parameter's `0x133ddc` source-
 
 An exact source-PC trace, source instruction opcode signatures, original 48-byte child-parent/color/key/value bytes, original PImpl tree size, both original 80-byte Ceres objects, updated auxiliary owner vector, real imported malloc/memmove/free callsites and source output-pointer array are checked. Source camera four-pointer input array, matcher 28-byte point, native cost/loss, original PImpl fields outside size and first-child link remain identical. No Ceres object or data structure is synthesized by the probe.
 
+## Verified original-native execution — 15 November 2026
+
+[Public original native Playground run #43661121871](https://github.com/Persie0/Playground/actions/runs/43661121871) **PASSED**, including original GCam APK and ELF SHA256 integrity, source-original native checkpoints 454–461, original six matcher statuses `[0,0,0,0,2,0]`, 86 source-owned original 28-byte matcher points, all four provider camera invariants, first source point, Ceres cost/loss owners and original parameter input pointers. The public-only workflow was introduced by [Playground PR #98](https://github.com/Persie0/Playground/pull/98), with read-only private source pinned to SHA `6ddb9bf21a2b034cdd064ec4fa5f2255a754f654` using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. No private-repository Actions ran; original APK/ELF deleted before source-only artifacts.
+
+The original ELF executed **93 real ARM64 instruction entry points** from `0x133ddc` to caller stop `0x134858`. Source `0x133e4c` allocated a new 48-byte second tree node, `0x133e60` installed it as original first RB root's right child, and real source balancing helper `0x133e84 BL #0x110170` used the **existing black parent's fast return** through original `0x1101a4..0x1101ac`, making the second child red with no rotation. The original Ceres PImpl maintained the first root and leftmost pointer, updated the tree count from one to two, and had no other changed bytes.
+
+The source-native `std::vector` path allocated **16 bytes** at `0x133ef8` for `[first 80-byte Ceres owner, second 80-byte Ceres owner]`, executed original `0x133f28 BL #0x3fbb60` to host-mapped copy the prior eight-byte pointer, and source `0x133f3c BL #0x3f1a98` to host-mapped free the old eight-byte buffer. The native routine returned to original `0x134858` by executing source `0x133f5c RET`, but caller `0x134858` itself remains unexecuted.
+
+Fixture second 48-byte RB-tree node address `0x7829de80`, SHA256 `c32a0c91d3df61536cb745fca68b92e0c7a1035238ca4fac26b645c1e955ceaf`. Source-created two-owner 16-byte auxiliary vector address `0x7829deb0`, SHA256 `567365f39febea679e054cf0cafc959b8495b22a98bbd6e0aeb86eb41a6aeeba`. These are **fixture-specific pointers**, not fixed native ABI addresses. Both source-created 80-byte Ceres owner objects, original cost/loss and first 28-byte observation, four source camera parameter pointer words and the 32-byte first-only caller result array remained unchanged at the bounded stop.
+
+The second dimension-4 native Ceres parameter is therefore now registered alongside the first in original Ceres ownership structures, under declared host-import assumptions. Third/fourth native parameter registration (`[2,1]`), real Ceres residual registration and numerical optimizer remain outside this verified boundary.
+
 ## Limits and validation
 
 Imported malloc, memmove and free are the **existing declared VM host-service substitutes**, not proof of original Android Bionic behavior. No third/fourth source parameter lookup (dimensions `[2,1]`), Ceres residual block registration, actual nonlinear solver, exposure normalization or device panorama parity is claimed.
