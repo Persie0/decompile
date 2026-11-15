@@ -62,7 +62,8 @@ def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter
                                                   sorted_scratch_pointer,cost_owner,
                                                   loss_owner,point_source,pimpl_pointer,
                                                   aux216_pointer,parameter_459=False,tree_insert_460=False,
-                                                  second_461=False,second_insert_462=False):
+                                                  second_461=False,second_insert_462=False,third_463=False):
+    assert not third_463 or second_insert_462, "463 requires source two-node tree"
     assert not second_insert_462 or second_461, "462 requires native second node"
     assert not second_461 or tree_insert_460, "461 requires first parameter tree registration"
     assert not tree_insert_460 or parameter_459, "460 requires native 459 first parameter node"
@@ -208,7 +209,7 @@ def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter
             source_zero_buffer_pointer=new_array_ptr,
             source_zero_buffer_bytes_before=bytes(uc.mem_read(new_array_ptr,32)),
             tree_insert_460=tree_insert_460,second_461=second_461,
-            second_insert_462=second_insert_462)
+            second_insert_462=second_insert_462,third_463=third_463)
         assert first_parameter_459["original_first_parameter_native_tree_insertion_unexecuted"]
         assert first_parameter_459["original_first_parameter_80byte_malloc_BL_executed"]
     return {
@@ -245,5 +246,8 @@ def source_original_postsort_to_first_lookup_458(vm,solver_sp,*,source_parameter
             if first_parameter_459 is not None else None),
         "original_source_462_second_tree_insert_probe":(
             first_parameter_459.get("original_source_462_second_tree_insert_probe")
+            if first_parameter_459 is not None else None),
+        "original_source_463_third_parameter_probe": (
+            first_parameter_459.get("original_source_463_third_parameter_probe")
             if first_parameter_459 is not None else None),
     }

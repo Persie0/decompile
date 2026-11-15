@@ -9,6 +9,8 @@ BEFORE that caller instruction executes. Imported malloc/memmove/free use
 existing explicitly declared host VM services (not Android Bionic parity).
 """
 import hashlib,struct
+from importlib.util import spec_from_file_location,module_from_spec
+from pathlib import Path
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -85,7 +87,8 @@ def source_original_second_parameter_tree_insert_462(
       vm,solver_sp,*,pimpl_pointer,first_parameter_pointer,
       second_parameter_pointer,first_object_pointer,second_object_pointer,
       first_tree_pointer,first_vector_pointer,parameter_result_buffer,
-      original_four_parameter_pointer_bytes,cost_owner,loss_owner,point_source):
+      original_four_parameter_pointer_bytes,cost_owner,loss_owner,point_source,
+      third_463=False):
     uc=vm.uc
     caller_sp=solver_sp-0xd0
     assert uc.reg_read(UC_ARM64_REG_PC)==ENTRY
@@ -236,6 +239,27 @@ def source_original_second_parameter_tree_insert_462(
     assert bytes(uc.mem_read(cost_owner,56))==cost_before
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
+    third_receipt_463=None
+    if third_463:
+        assert uc.reg_read(UC_ARM64_REG_PC)==CALLER_STOP
+        source463=(Path(__file__).resolve().parents[1] /
+                   "checkpoint463/live_third_parameter_nonempty_two_tree.py")
+        spec463=spec_from_file_location("photosphere_third_native_463",source463)
+        assert spec463 and spec463.loader
+        module463=module_from_spec(spec463)
+        spec463.loader.exec_module(module463)
+        third_receipt_463=module463.source_original_third_parameter_owner_463(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree,
+            first_second_vector_pointer=second_vector,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert third_receipt_463["original_third_parameter_native_80byte_metadata_initialized"]
+        assert third_receipt_463["original_third_parameter_native_tree_insertion_stop_pc"]=="0x133ddc"
     return {
       "checkpoint":462,
       "original_second_tree_source_native_48byte_allocation_executed":True,
@@ -261,4 +285,5 @@ def source_original_second_parameter_tree_insert_462(
       "original_third_parameter_lookup_unexecuted":True,
       "original_ceres_residual_registration_unexecuted":True,
       "original_ceres_optimizer_unexecuted":True,
+      "original_source_463_third_parameter_probe":third_receipt_463,
     }

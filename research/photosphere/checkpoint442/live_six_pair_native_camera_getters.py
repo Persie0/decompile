@@ -102,7 +102,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   registration_455=False,scratch_456=False,sort_457=False,
                                   postsort_458=False,parameter_459=False,
                                   tree_insert_460=False,second_461=False,
-                                  second_insert_462=False):
+                                  second_insert_462=False,third_463=False):
+    assert not third_463 or second_insert_462, (
+        "463 third original Ceres dimension-two owner requires registered two-node tree")
     assert not second_insert_462 or second_461, (
         "original native 462 second tree insertion requires 461 source owner")
     assert not second_461 or tree_insert_460, (
@@ -411,6 +413,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_second_tree_insert_462_requested":second_insert_462,
         "source_original_second_tree_insert_462_completed":False,
         "source_original_second_tree_insert_462_probe":None,
+        "source_original_third_parameter_463_requested":third_463,
+        "source_original_third_parameter_463_completed":False,
+        "source_original_third_parameter_463_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1320,7 +1325,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         parameter_459=parameter_459,
                                                         tree_insert_460=tree_insert_460,
                                                         second_461=second_461,
-                                                        second_insert_462=second_insert_462)
+                                                        second_insert_462=second_insert_462,
+                                                        third_463=third_463)
                                                     receipt["source_original_first_registration_455_probe"]=result_455
                                                     if scratch_456:
                                                         receipt["source_original_first_scratch_456_probe"]=result_455["source_original_456_scratch_probe"]
@@ -1336,6 +1342,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         receipt["source_original_second_parameter_461_probe"]=result_455["source_original_461_second_parameter_probe"]
                                                     if second_insert_462:
                                                         receipt["source_original_second_tree_insert_462_probe"]=result_455["source_original_462_second_tree_insert_probe"]
+                                                    if third_463:
+                                                        receipt["source_original_third_parameter_463_probe"]=result_455["source_original_463_third_parameter_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1358,7 +1366,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                 receipt["source_original_callback_execution_error"]={
                     "pair_index":i,"type":type(error).__name__,
                     "message":str(error)[:450],
-                    "traceback_tail":traceback.format_exc(limit=9)[-2300:],
+                    "traceback_tail":traceback.format_exc(limit=-12 if third_463 else 9)[-4000 if third_463 else -2300:],
                     "pc":hex(uc.reg_read(UC_ARM64_REG_PC)),
                     "recent_pcs":state.get("pcs",[])[-30:],
                     "real_bodies":state.get("real_bodies",[]),
@@ -1732,6 +1740,38 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and t["original_second_tree_32byte_result_array_first_only"]
             and t["original_third_parameter_lookup_unexecuted"]
             and t["original_ceres_residual_registration_unexecuted"]
+            and receipt["source_original_second_parameter_461_completed"]
+            and receipt["source_original_first_tree_insert_460_completed"]
+            and receipt["source_original_first_parameter_459_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if third_463:
+        third=receipt["source_original_third_parameter_463_probe"]
+        receipt["source_original_third_parameter_463_completed"]=(
+            third is not None
+            and third["checkpoint"]==463
+            and third["original_third_parameter_caller_advance_executed"]
+            and third["original_third_parameter_native_lookup_executed"]
+            and third["original_third_parameter_nonempty_two_node_tree_traversed"]
+            and third["original_third_parameter_original_overlap_helper_executed"]
+            and third["original_third_parameter_original_overlap_nonthrow_verified"]
+            and third["original_third_parameter_source_size_two"]
+            and third["original_third_parameter_original_80byte_allocator_BL_executed"]
+            and third["original_third_parameter_native_80byte_metadata_initialized"]
+            and third["original_third_parameter_tree_count_still_two"]
+            and third["original_third_parameter_existing_two_tree_nodes_unchanged"]
+            and third["original_third_parameter_existing_two_80byte_objects_unchanged"]
+            and third["original_third_parameter_existing_two_owner_vector_unchanged"]
+            and third["original_third_parameter_native_result_array_two_pointers"]
+            and third["original_third_parameter_input_point_cost_loss_unchanged"]
+            and third["original_third_parameter_native_tree_insertion_stop_pc"]=="0x133ddc"
+            and third["original_third_parameter_native_tree_insertion_unexecuted"]
+            and third["original_fourth_parameter_lookup_unexecuted"]
+            and third["original_ceres_residual_registration_unexecuted"]
+            and third["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_second_tree_insert_462_completed"]
             and receipt["source_original_second_parameter_461_completed"]
             and receipt["source_original_first_tree_insert_460_completed"]
             and receipt["source_original_first_parameter_459_completed"]
