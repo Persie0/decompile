@@ -5985,7 +5985,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         second_461=checkpoint461_second_parameter,
                         second_insert_462=checkpoint462_second_tree_insert,
                         third_463=checkpoint463_third_parameter,
-                        fourth_465=checkpoint465_fourth_parameter))
+                        fourth_465=checkpoint465_fourth_parameter,
+                        fourth_tree_466=checkpoint466_fourth_tree))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
