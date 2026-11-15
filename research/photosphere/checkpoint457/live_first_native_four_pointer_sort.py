@@ -45,7 +45,8 @@ PINS = {
 def source_original_small_four_pointer_sort_457(
         vm, solver_sp, *, original_pointer_bytes, scratch_pointer,
         cost_owner, loss_owner, point_source, pimpl_pointer, aux216_pointer,
-        postsort_458=False,parameter_459=False):
+        postsort_458=False,parameter_459=False,tree_insert_460=False):
+    assert not tree_insert_460 or parameter_459, "460 requires native 459 node"
     assert not parameter_459 or postsort_458, "459 requires 458 source handoff"
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==SORT_CALL
@@ -139,7 +140,7 @@ def source_original_small_four_pointer_sort_457(
             sorted_scratch_pointer=scratch_pointer,cost_owner=cost_owner,
             loss_owner=loss_owner,point_source=point_source,
             pimpl_pointer=pimpl_pointer,aux216_pointer=aux216_pointer,
-            parameter_459=parameter_459)
+            parameter_459=parameter_459,tree_insert_460=tree_insert_460)
         assert postsort_receipt_458["original_source_first_parameter_lookup_unexecuted"]
         assert postsort_receipt_458["original_source_3_adjacent_sorted_unique_pointer_checks"]==3
     return {
@@ -165,5 +166,8 @@ def source_original_small_four_pointer_sort_457(
         "source_original_458_postsort_probe":postsort_receipt_458,
         "source_original_459_first_parameter_probe":(
             postsort_receipt_458.get("original_source_459_first_parameter_probe")
+            if postsort_receipt_458 is not None else None),
+        "source_original_460_first_tree_insert_probe":(
+            postsort_receipt_458.get("original_source_460_first_tree_insert_probe")
             if postsort_receipt_458 is not None else None),
     }

@@ -100,7 +100,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   point_wiring_450=False,point_row_451=False,
                                   problem_ctor_453=False,problem_ctor_454=False,
                                   registration_455=False,scratch_456=False,sort_457=False,
-                                  postsort_458=False,parameter_459=False):
+                                  postsort_458=False,parameter_459=False,
+                                  tree_insert_460=False):
+    assert not tree_insert_460 or parameter_459, (
+        "original source-native 460 Ceres tree insert requires 459 node")
     assert not parameter_459 or postsort_458, (
         "original native first Ceres parameter owner requires 458 boundary")
     assert not postsort_458 or sort_457, (
@@ -394,6 +397,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_first_parameter_459_requested":parameter_459,
         "source_original_first_parameter_459_completed":False,
         "source_original_first_parameter_459_probe":None,
+        "source_original_first_tree_insert_460_requested":tree_insert_460,
+        "source_original_first_tree_insert_460_completed":False,
+        "source_original_first_tree_insert_460_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1300,7 +1306,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         scratch_456=scratch_456,
                                                         sort_457=sort_457,
                                                         postsort_458=postsort_458,
-                                                        parameter_459=parameter_459)
+                                                        parameter_459=parameter_459,
+                                                        tree_insert_460=tree_insert_460)
                                                     receipt["source_original_first_registration_455_probe"]=result_455
                                                     if scratch_456:
                                                         receipt["source_original_first_scratch_456_probe"]=result_455["source_original_456_scratch_probe"]
@@ -1310,6 +1317,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                         receipt["source_original_postsort_458_probe"]=result_455["source_original_458_postsort_probe"]
                                                     if parameter_459:
                                                         receipt["source_original_first_parameter_459_probe"]=result_455["source_original_459_first_parameter_probe"]
+                                                    if tree_insert_460:
+                                                        receipt["source_original_first_tree_insert_460_probe"]=result_455["source_original_460_first_tree_insert_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1625,6 +1634,31 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and param["original_first_parameter_lookup_return_unexecuted"]
             and param["original_residual_registration_unexecuted"]
             and param["original_native_problem_owner_unchanged"]
+            and receipt["source_original_postsort_458_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if tree_insert_460:
+        tree=receipt["source_original_first_tree_insert_460_probe"]
+        receipt["source_original_first_tree_insert_460_completed"]=(
+            tree is not None
+            and tree["checkpoint"]==460
+            and tree["source_original_first_tree_48byte_malloc_BL_executed"]
+            and tree["source_original_first_tree_native_rebalance_call_executed"]
+            and tree["source_original_first_tree_native_rebalance_root_color_verified"]
+            and tree["source_original_first_tree_root_and_header_source_written"]
+            and tree["source_original_first_parameter_tree_count"]==1
+            and tree["source_original_native_parameter_first_vector_malloc_BL_executed"]
+            and tree["source_original_native_first_parameter_aux_vector_append_verified"]
+            and tree["source_original_first_parameter_lookup_return_pc"]=="0x134858"
+            and tree["source_original_first_parameter_lookup_native_return_executed"]
+            and tree["source_original_first_parameter_object_unchanged"]
+            and tree["source_original_original_pimpl_tree_invariants_verified"]
+            and tree["source_original_source_28byte_point_unchanged"]
+            and tree["source_original_first_result_buffer_unchanged"]
+            and tree["source_original_second_parameter_lookup_unexecuted"]
+            and receipt["source_original_first_parameter_459_completed"]
             and receipt["source_original_postsort_458_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
