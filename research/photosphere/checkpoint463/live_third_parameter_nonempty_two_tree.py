@@ -7,7 +7,9 @@ red-black tree, run source-original non-overlap validation, create and
 initialize the third 80-byte parameter object. STOP before its insertion
 at 0x133ddc. Imported malloc remains a declared VM host service.
 """
-import hashlib,struct
+import hashlib,struct,os
+from importlib.util import spec_from_file_location,module_from_spec
+from pathlib import Path
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -222,8 +224,31 @@ def source_original_third_parameter_owner_463(
     assert bytes(uc.mem_read(cost_owner,56))==cost_before
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
+    # Checkpoint464 is an independent, opt-in extension of this *verified*
+    # pre-insertion boundary. The 463 receipt retains its boundary claims.
+    third_tree_464=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES464")=="1":
+        source464=(Path(__file__).resolve().parents[1] /
+                   "checkpoint464/live_third_parameter_tree_insert.py")
+        spec464=spec_from_file_location("photosphere_third_tree_464",source464)
+        assert spec464 and spec464.loader
+        module464=module_from_spec(spec464)
+        spec464.loader.exec_module(module464)
+        third_tree_464=module464.source_original_third_parameter_tree_insert_464(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            first_second_vector_pointer=first_second_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert third_tree_464["original_third_tree_source_lookup_return_executed"]
     return {
       "checkpoint":463,
+      "original_source_464_third_tree_insert_probe":third_tree_464,
       "original_third_parameter_caller_advance_executed":True,
       "original_third_parameter_native_lookup_executed":True,
       "original_third_parameter_nonempty_two_node_tree_traversed":True,
