@@ -8,6 +8,8 @@ The imported malloc implementation remains the declared host VM service.
 """
 import hashlib
 import struct
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
@@ -70,7 +72,7 @@ def source_original_second_parameter_owner_461(
         second_parameter_pointer,first_object_pointer,first_tree_node_pointer,
         first_parameter_vector_pointer,parameter_result_buffer,
         original_four_parameter_pointer_bytes,cost_owner,loss_owner,
-        point_source):
+        point_source,second_insert_462=False):
     uc=vm.uc
     sp=solver_sp-0xd0
     assert uc.reg_read(UC_ARM64_REG_PC)==ENTRY
@@ -227,6 +229,28 @@ def source_original_second_parameter_owner_461(
     assert bytes(uc.mem_read(cost_owner,56))==cost_before
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
+    second_insert_receipt_462=None
+    if second_insert_462:
+        assert uc.reg_read(UC_ARM64_REG_PC)==STOP
+        native_462=(Path(__file__).resolve().parents[1]/
+                    "checkpoint462/live_second_parameter_tree_insert.py")
+        spec_462=spec_from_file_location("photosphere_original_second_tree_462",native_462)
+        assert spec_462 and spec_462.loader
+        module_462=module_from_spec(spec_462)
+        spec_462.loader.exec_module(module_462)
+        second_insert_receipt_462=module_462.source_original_second_parameter_tree_insert_462(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_parameter_pointer=first_parameter_pointer,
+            second_parameter_pointer=second_parameter_pointer,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object,
+            first_tree_pointer=first_tree_node_pointer,
+            first_vector_pointer=first_parameter_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert second_insert_receipt_462["original_second_tree_source_original_lookup_native_return_executed"]
+        assert second_insert_receipt_462["original_second_tree_node_count"]==2
     return {
         "checkpoint":461,
         "original_second_parameter_caller_loop_executed":True,
@@ -252,4 +276,5 @@ def source_original_second_parameter_owner_461(
         "original_Ceres_optimizer_unexecuted":True,
         "original_second_parameter_native_PC_trace":[hex(p) for p in pcs],
         "original_second_parameter_native_caller_PC_trace":[hex(p) for p in original_source_caller],
+        "original_source_462_second_tree_insert_probe":second_insert_receipt_462,
     }

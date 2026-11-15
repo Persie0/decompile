@@ -52,7 +52,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                                         point_data, point_source, scratch_456=False,
                                         sort_457=False,postsort_458=False,
                                         parameter_459=False,tree_insert_460=False,
-                                        second_461=False):
+                                        second_461=False,second_insert_462=False):
+    assert not second_insert_462 or second_461, "462 requires native second parameter"
     assert not second_461 or tree_insert_460, "461 requires source native tree owner"
     assert not tree_insert_460 or parameter_459, "460 requires 459 first native node"
     assert not parameter_459 or postsort_458, "459 requires original 458 handoff"
@@ -166,7 +167,7 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                 sort_457=sort_457, pimpl_pointer=pimpl,
                 aux216_pointer=aux216,postsort_458=postsort_458,
                 parameter_459=parameter_459,tree_insert_460=tree_insert_460,
-                second_461=second_461)
+                second_461=second_461,second_insert_462=second_insert_462)
             assert scratch_receipt_456["source_original_parameter_pointer_copy_verified"]
             assert scratch_receipt_456["source_original_first_sort_BL_stop_pc"]=="0x1347b4"
             assert bytes(uc.mem_read(cost_owner, 56)) == original_cost
@@ -183,7 +184,14 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                 assert tree_460["source_original_first_parameter_tree_count"]==1
                 tree_root=int(tree_460["source_original_first_tree_node_pointer"],16)
                 after_expected=bytearray(pimpl_before)
-                struct.pack_into("<3Q",after_expected,0x30,tree_root,tree_root,1)
+                tree_count=1
+                if second_insert_462:
+                    second_tree=scratch_receipt_456["source_original_462_second_tree_insert_probe"]
+                    assert second_tree and second_tree["checkpoint"]==462
+                    assert second_tree["original_second_tree_node_count"]==2
+                    assert second_tree["original_second_tree_native_return_pc"]=="0x134858"
+                    tree_count=2
+                struct.pack_into("<3Q",after_expected,0x30,tree_root,tree_root,tree_count)
                 assert bytes(uc.mem_read(pimpl,192))==bytes(after_expected)
             else:
                 assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
@@ -222,6 +230,9 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                if scratch_receipt_456 is not None else None),
             "source_original_461_second_parameter_probe": (
                scratch_receipt_456.get("source_original_461_second_parameter_probe")
+               if scratch_receipt_456 is not None else None),
+            "source_original_462_second_tree_insert_probe": (
+               scratch_receipt_456.get("source_original_462_second_tree_insert_probe")
                if scratch_receipt_456 is not None else None),
         }
     finally:
