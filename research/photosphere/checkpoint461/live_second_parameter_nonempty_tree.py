@@ -13,7 +13,8 @@ from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
     UC_ARM64_REG_PC, UC_ARM64_REG_SP, UC_ARM64_REG_X0, UC_ARM64_REG_X1,
-    UC_ARM64_REG_W0, UC_ARM64_REG_W2, UC_ARM64_REG_X19, UC_ARM64_REG_X20,
+    UC_ARM64_REG_W0, UC_ARM64_REG_W1, UC_ARM64_REG_W2, UC_ARM64_REG_W3,
+    UC_ARM64_REG_X2, UC_ARM64_REG_X19, UC_ARM64_REG_X20,
     UC_ARM64_REG_X21, UC_ARM64_REG_X22, UC_ARM64_REG_X23, UC_ARM64_REG_X24,
     UC_ARM64_REG_X25, UC_ARM64_REG_X26,
 )
@@ -27,15 +28,23 @@ MALLOC_SIZE=0x133d88
 MALLOC_CALL=0x133d8c
 MALLOC_IMPORT=0x3f19f4
 MALLOC_RETURN=0x133d90
+OVERLAP_CHECK_BL_LOW=0x133d68
+OVERLAP_CHECK_BL_HIGH=0x133d84
+OVERLAP_HELPER=0x134004
+OVERLAP_HELPER_RET=0x134048
 STOP=0x133ddc
 CALLER_PCS=set(range(0x134840,0x13486c,4))
 # The next parameter's existing-tree search may take either original
 # pointer-order branch; no native helper or error/throw path is permitted.
-OWNER_PCS=set(range(0x133bd0,0x133c9c,4)) | {
+OWNER_PCS=set(range(0x133bd0,0x133ca8,4)) | {
+    0x133d58,0x133d5c,0x133d60,0x133d64,0x133d68,
+    0x133d6c,0x133d70,0x133d74,0x133d78,0x133d7c,
+    0x133d80,0x133d84,
     0x133d28,0x133d2c,0x133d30,0x133d34,0x133d38,
     0x133d3c,0x133d40,0x133d44,0x133d48,0x133d4c,
     0x133d50,0x133d54,
 } | set(range(0x133d88,0x133de0,4))
+OVERLAP_PCS=set(range(OVERLAP_HELPER,OVERLAP_HELPER_RET+4,4))
 PINS={
     ENTRY:("add","x24, x24, #1"),
     0x134864:("str","x0, [x8, x26]"),
@@ -49,6 +58,11 @@ PINS={
     0x133da0:("str","x20, [x0]"),
     0x133da4:("str","w21, [x0, #8]"),
     0x133dd0:("cbz","w9, #0x133ddc"),
+    OVERLAP_CHECK_BL_LOW:("bl","#0x134004"),
+    OVERLAP_CHECK_BL_HIGH:("bl","#0x134004"),
+    OVERLAP_HELPER:("sub","sp, sp, #0x40"),
+    0x134038:("b.eq","#0x13404c"),
+    OVERLAP_HELPER_RET:("ret",""),
 }
 
 def source_original_second_parameter_owner_461(
@@ -102,12 +116,14 @@ def source_original_second_parameter_owner_461(
     seen_nonempty=False
     visited_tree_compare=False
     seen_original_malloc=False
+    overlap_checks=[]
+    overlap_helper_rets=0
     second_object=None
     reached=False
     def on_code(u,pc,size,_):
-        nonlocal seen_nonempty,visited_tree_compare,seen_original_malloc,second_object,reached
+        nonlocal seen_nonempty,visited_tree_compare,seen_original_malloc,second_object,reached,overlap_helper_rets
         pcs.append(pc)
-        if len(pcs)>230 or pc not in CALLER_PCS|OWNER_PCS|{MALLOC_IMPORT}:
+        if len(pcs)>230 or pc not in CALLER_PCS|OWNER_PCS|OVERLAP_PCS|{MALLOC_IMPORT}:
             u.emu_stop()
             raise AssertionError(("unverified original second Ceres parameter branch",
                                    hex(pc),[hex(x) for x in pcs[-24:]]))
@@ -136,8 +152,29 @@ def source_original_second_parameter_owner_461(
         if pc==NATIVE_NONEMPTY_TREE_COMPARE:
             assert seen_nonempty
             visited_tree_compare=True
+        if pc in (OVERLAP_CHECK_BL_LOW,OVERLAP_CHECK_BL_HIGH):
+            assert seen_nonempty and visited_tree_compare
+            assert u.reg_read(UC_ARM64_REG_X0)==first_parameter_pointer
+            assert u.reg_read(UC_ARM64_REG_X2)==second_parameter_pointer
+            assert u.reg_read(UC_ARM64_REG_W1)==4
+            assert u.reg_read(UC_ARM64_REG_W3)==4
+        if pc==OVERLAP_HELPER:
+            assert u.reg_read(UC_ARM64_REG_X0)==first_parameter_pointer
+            assert u.reg_read(UC_ARM64_REG_X2)==second_parameter_pointer
+            assert u.reg_read(UC_ARM64_REG_W1)==4
+            assert u.reg_read(UC_ARM64_REG_W3)==4
+            assert (first_parameter_pointer+32<=second_parameter_pointer or
+                    second_parameter_pointer+32<=first_parameter_pointer),(
+                    "native Ceres parameter memory ranges overlap unexpectedly")
+            overlap_checks.append(pc)
+        if pc==OVERLAP_HELPER_RET:
+            assert pcs[-18:]==list(range(OVERLAP_HELPER,OVERLAP_HELPER_RET+4,4)),(
+                "native overlap check unexpectedly took original throw branch")
+            overlap_helper_rets+=1
         if pc==MALLOC_CALL:
             assert seen_nonempty and visited_tree_compare
+            assert len(overlap_checks)==overlap_helper_rets==1,(
+                "original nonempty tree overlap checker not executed exactly once")
             assert u.reg_read(UC_ARM64_REG_W0)==80
             assert u.reg_read(UC_ARM64_REG_X20)==second_parameter_pointer
             assert u.reg_read(UC_ARM64_REG_X21)==4
@@ -160,6 +197,7 @@ def source_original_second_parameter_owner_461(
     assert pcs[0]==ENTRY and pcs[-1]==STOP
     assert pcs.count(LOOKUP_CALL)==1 and pcs.count(LOOKUP_ENTRY)==1
     assert seen_nonempty and visited_tree_compare and seen_original_malloc
+    assert len(overlap_checks)==overlap_helper_rets==1
     assert second_object is not None
     assert uc.reg_read(UC_ARM64_REG_SP)==sp-0x60
     assert uc.reg_read(UC_ARM64_REG_X19)==pimpl_pointer
@@ -194,6 +232,9 @@ def source_original_second_parameter_owner_461(
         "original_second_parameter_caller_loop_executed":True,
         "original_second_parameter_Ceres_lookup_BL_executed":True,
         "original_second_parameter_nonempty_tree_traversal_executed":True,
+        "original_second_parameter_source_overlap_helper_executed":True,
+        "original_second_parameter_source_nonoverlap_verified":True,
+        "original_second_parameter_source_overlap_helper_return_verified":True,
         "original_second_parameter_80byte_malloc_BL_executed":True,
         "original_second_parameter_allocator_host_mapped":True,
         "original_second_parameter_dimension":4,
