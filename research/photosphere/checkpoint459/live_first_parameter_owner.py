@@ -51,7 +51,8 @@ EXPECTED_PCS=(
 def source_original_first_parameter_owner_459(vm,solver_sp,*,pimpl_pointer,
    parameter_pointer,parameter_size,cost_owner,loss_owner,point_source,
    original_four_parameter_pointer_bytes,source_zero_buffer_pointer,
-   source_zero_buffer_bytes_before,tree_insert_460=False):
+   source_zero_buffer_bytes_before,tree_insert_460=False,second_461=False):
+    assert not second_461 or tree_insert_460, "461 requires original source first tree"
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==CALLSITE
     assert uc.reg_read(UC_ARM64_REG_X0)==pimpl_pointer
@@ -160,7 +161,8 @@ def source_original_first_parameter_owner_459(vm,solver_sp,*,pimpl_pointer,
             parameter_size=parameter_size,cost_owner=cost_owner,
             loss_owner=loss_owner,point_source=point_source,
             original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
-            first_parameter_result_buffer=source_zero_buffer_pointer)
+            first_parameter_result_buffer=source_zero_buffer_pointer,
+            second_461=second_461)
         assert tree_receipt_460["source_original_first_parameter_lookup_native_return_executed"]
         assert tree_receipt_460["source_original_first_parameter_tree_count"]==1
     return {
@@ -184,4 +186,7 @@ def source_original_first_parameter_owner_459(vm,solver_sp,*,pimpl_pointer,
        "original_native_problem_owner_unchanged":True,
        "original_source_459_executed_pc_trace":[hex(p) for p in trace],
        "original_source_460_first_tree_insert_probe":tree_receipt_460,
+       "original_source_461_second_parameter_probe":(
+           tree_receipt_460.get("source_original_461_second_parameter_probe")
+           if tree_receipt_460 is not None else None),
     }
