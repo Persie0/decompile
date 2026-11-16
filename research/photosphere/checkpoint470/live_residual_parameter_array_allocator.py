@@ -28,7 +28,7 @@ RETURN_FROM_ALLOC=0x14d26c
 CTOR_START=0x14d238
 CTOR_LIMIT=0x14d3d8
 CALLER_RETURN=0x1348e0
-ALLOWED=set(range(ENTRY,CTOR_LIMIT,4))|{ALLOC_IMPORT,ALLOC_HOST_SERVICE,MEMMOVE_IMPORT,CALLER_RETURN}
+ALLOWED=set(range(ENTRY,CTOR_LIMIT,4))|{ALLOC_IMPORT,ALLOC_HOST_SERVICE,CALLER_RETURN}
 PINS={
     ENTRY:("bl","#0x3f1a90"),
 }
@@ -120,21 +120,23 @@ def source_original_residual_parameter_array_allocator_470(
             assert alloc_count==1
             trace.append([hex(pc),"host-allocator-service","declared VM substitute"])
             return
-        if pc==MEMMOVE_IMPORT:
-            assert alloc_returned and len(pcs)>=2
-            assert pcs[-2]==EXPECTED_MEMMOVE_BRANCH
-            branch=list(cs.disasm(
-                bytes(u.mem_read(EXPECTED_MEMMOVE_BRANCH,4)),
-                EXPECTED_MEMMOVE_BRANCH))
-            assert len(branch)==1 and branch[0].mnemonic.startswith("b")
-            assert branch[0].op_str=="#0x3fbca0",(
-                "checkpoint470 unexpected direct source imported memory transfer",
-                branch[0].mnemonic,branch[0].op_str)
-            next_call=EXPECTED_MEMMOVE_BRANCH
+        # Stop at the ORIGINAL source transfer instruction, not at
+        # the imported address: VM host callbacks at 0x3fbca0 can mutate
+        # PC even when our own hook calls emu_stop at that address.
+        # This also guarantees that no host memmove executes here.
+        if pc==EXPECTED_MEMMOVE_BRANCH:
+            branch=list(cs.disasm(bytes(u.mem_read(pc,4)),pc))
+            assert len(branch)==1 and (
+                branch[0].mnemonic,branch[0].op_str)==(
+                    "b","#0x3fbca0"),(
+                    "checkpoint470 unexpected original imported memmove branch",
+                    [(i.mnemonic,i.op_str) for i in branch])
+            assert alloc_returned
+            next_call=pc
             next_op=(branch[0].mnemonic,branch[0].op_str)
             next_args=[u.reg_read(r) for r in ARG_REGS]
             stop_reason="imported_memmove_boundary"
-            trace.append([hex(pc),"imported-memmove","unexecuted"])
+            trace.append([hex(pc),branch[0].mnemonic,branch[0].op_str])
             u.emu_stop()
             return
         ins=list(cs.disasm(bytes(u.mem_read(pc,4)),pc))
@@ -183,7 +185,7 @@ def source_original_residual_parameter_array_allocator_470(
     assert stop_reason in ("next_call","constructor_return","imported_memmove_boundary")
     assert uc.reg_read(UC_ARM64_REG_PC)==(
         next_call if stop_reason=="next_call" else
-        MEMMOVE_IMPORT if stop_reason=="imported_memmove_boundary" else
+        EXPECTED_MEMMOVE_BRANCH if stop_reason=="imported_memmove_boundary" else
         CALLER_RETURN)
     assert bytes(uc.mem_read(pimpl_pointer,192))==pimpl_before
     for ptr,before in zip(trees,tree_before):
