@@ -12,6 +12,9 @@ bytes produced by the original ARM64 helper, not Python-side mutations.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -230,8 +233,36 @@ def source_original_fourth_parameter_tree_insert_466(
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
 
+    # Checkpoint467 independently resumes exactly after all 466 native
+    # post-return invariants above. The historical 466 boundary remains
+    # a pre-caller result array with only three owner pointers.
+    caller_467=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES467")=="1":
+        path467=(Path(__file__).resolve().parents[1]/
+                 "checkpoint467/live_fourth_parameter_caller_completion.py")
+        spec467=spec_from_file_location("photosphere_ceres_fourth_caller_467",path467)
+        assert spec467 and spec467.loader
+        module467=module_from_spec(spec467)
+        spec467.loader.exec_module(module467)
+        caller_467=module467.source_original_fourth_parameter_caller_completion_467(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=new_tree,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert caller_467["original_four_parameter_result_array_all_four_owners"]
+        assert caller_467["original_next_native_call_not_executed"]
     return {
         "checkpoint":466,
+        "original_source_467_fourth_caller_completion_probe":caller_467,
         "original_fourth_tree_source_native_48byte_allocation_executed":True,
         "original_fourth_tree_source_native_left_child_inserted":True,
         "original_fourth_tree_native_rebalance_helper_executed":True,
