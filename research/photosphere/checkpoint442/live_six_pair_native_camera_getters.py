@@ -105,7 +105,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   second_insert_462=False,third_463=False,fourth_465=False,
                                   fourth_tree_466=False,caller_467=False,
                                   allocator_468=False,residual_ctor_469=False,
-                                  residual_array_470=False,memmove_return_471=False):
+                                  residual_array_470=False,memmove_return_471=False,
+                                   caller_frontier_472=False):
+    assert not caller_frontier_472 or memmove_return_471, "472 requires original 471 constructor return"
     assert not memmove_return_471 or residual_array_470, "471 requires original 470 residual parameter array"
     assert not residual_array_470 or residual_ctor_469, "470 needs source 469 constructor"
     assert not residual_ctor_469 or allocator_468, "469 requires source 468 allocator"
@@ -447,6 +449,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_residual_memmove_return_471_requested":memmove_return_471,
         "source_original_residual_memmove_return_471_completed":False,
         "source_original_residual_memmove_return_471_probe":None,
+        "source_original_residual_registration_caller_472_requested":caller_frontier_472,
+        "source_original_residual_registration_caller_472_completed":False,
+        "source_original_residual_registration_caller_472_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1405,6 +1410,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                                                 array=receipt["source_original_residual_parameter_array_470_probe"]
                                                                                 assert array is not None
                                                                                 receipt["source_original_residual_memmove_return_471_probe"]=array["original_source_471_residual_memmove_return_probe"]
+                                                                                if caller_frontier_472:
+                                                                                    returned=receipt["source_original_residual_memmove_return_471_probe"]
+                                                                                    assert returned is not None
+                                                                                    receipt["source_original_residual_registration_caller_472_probe"]=returned["original_source_472_residual_caller_frontier_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -2013,6 +2022,30 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and return_copy["original_ceres_optimizer_unexecuted"]
             and receipt["source_original_residual_parameter_array_470_completed"]
             and receipt["source_original_residual_owner_ctor_469_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if caller_frontier_472:
+        frontier=receipt["source_original_residual_registration_caller_472_probe"]
+        receipt["source_original_residual_registration_caller_472_completed"]=(
+            frontier is not None
+            and frontier["checkpoint"]==472
+            and frontier["original_residual_first_caller_return_source_executed"]
+            and frontier["original_residual_source_caller_entry_pc"]=="0x1348e0"
+            and frontier["original_residual_source_caller_next_dependency_not_executed"]
+            and frontier["original_residual_source_caller_stop_reason"] in (
+                "next_call_not_executed","next_return_or_indirect_not_executed")
+            and frontier["original_residual_source_four_parameter_tree_owners_unchanged"]
+            and frontier["original_residual_source_four_parameter_vectors_unchanged"]
+            and frontier["original_residual_source_registered_owner_metadata_unchanged"]
+            and frontier["original_residual_source_point_cost_loss_inputs_unchanged"]
+            and frontier["original_residual_source_constructor_32byte_object_unchanged"]
+            and frontier["original_residual_source_constructor_owner_copy_unchanged"]
+            and frontier["original_ceres_full_residual_registration_not_verified"]
+            and frontier["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_residual_memmove_return_471_completed"]
+            and receipt["source_original_residual_parameter_array_470_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]

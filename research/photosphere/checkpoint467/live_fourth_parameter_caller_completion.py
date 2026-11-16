@@ -181,7 +181,8 @@ def source_original_fourth_parameter_caller_completion_467(
     if (os.environ.get("PHOTOSPHERE_FOURTH_CERES468")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES469")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1"):
         source468=(Path(__file__).resolve().parents[1]/
                    "checkpoint468/live_post_four_parameters_allocator.py")
         spec468=spec_from_file_location("photosphere_post_four_alloc_468",source468)
