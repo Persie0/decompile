@@ -193,7 +193,8 @@ def source_original_residual_owner_constructor_frontier_469(
     parameter_array_470=None
     if (os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
         assert stop_reason=="nested_call_boundary"
         assert dependency_pc==0x14d268
         assert (dependency_mnemonic,dependency_operands)==("bl","#0x3f1a90")
