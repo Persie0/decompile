@@ -14,6 +14,9 @@ that a residual block has been registered or evaluated.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -185,8 +188,40 @@ def source_original_residual_owner_constructor_frontier_469(
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
     residual_after=bytes(uc.mem_read(residual_owner_pointer,32))
+    # Keep the verified 469 before-nested-BL stop and its original-state
+    # assertions independent from the opt-in 470 execution.
+    parameter_array_470=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1":
+        assert stop_reason=="nested_call_boundary"
+        assert dependency_pc==0x14d268
+        assert (dependency_mnemonic,dependency_operands)==("bl","#0x3f1a90")
+        assert dependency_regs[0]==32
+        path470=(Path(__file__).resolve().parents[1]/
+                 "checkpoint470/live_residual_parameter_array_allocator.py")
+        spec470=spec_from_file_location("photosphere_residual_array_alloc_470",path470)
+        assert spec470 and spec470.loader
+        module470=module_from_spec(spec470)
+        spec470.loader.exec_module(module470)
+        parameter_array_470=module470.source_original_residual_parameter_array_allocator_470(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=fourth_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            point_source=point_source,residual_owner_pointer=residual_owner_pointer)
+        assert parameter_array_470["original_residual_parameter_array_source_32byte_allocator_BL_executed"]
+        assert parameter_array_470["original_residual_parameter_array_native_return_observed"]
     return {
         "checkpoint":469,
+        "original_source_470_residual_parameter_array_probe":parameter_array_470,
         "original_residual_owner_source_ctor_BL_executed":True,
         "original_residual_owner_native_entry_executed":True,
         "original_residual_owner_original_32byte_allocation_reused":True,
