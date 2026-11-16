@@ -171,7 +171,8 @@ def source_original_residual_parameter_array_memmove_return_471(
     # Historical checkpoint471 stops at original source Ceres caller return.
     # Only optional 472 executes the original AddResidualBlock continuation.
     caller_472=None
-    if os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1":
+    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
         path472=(Path(__file__).resolve().parents[1]/
                  "checkpoint472/live_residual_registration_caller_frontier.py")
         spec472=spec_from_file_location("photosphere_ceres_caller_472",path472)
