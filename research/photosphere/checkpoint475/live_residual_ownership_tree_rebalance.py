@@ -11,6 +11,9 @@ residual registration, Ceres optimization, or Bionic parity.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -132,7 +135,26 @@ def source_original_residual_ownership_rebalance_475(
     assert node_after[24]==1,(
         "checkpoint475 original cost-ownership root not black",
         node_before[24],node_after[24])
+    # Source checkpoint475 is complete at the pre-caller return boundary.
+    # Optional checkpoint476 now continues the same live original VM,
+    # without modifying this probe's historical standalone stop or receipt.
+    caller_476=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES476")=="1":
+        source476=(Path(__file__).resolve().parents[1]/
+                   "checkpoint476/live_cost_ownership_caller.py")
+        spec476=spec_from_file_location(
+            "photosphere_original_cost_ownership_caller476",source476)
+        assert spec476 and spec476.loader
+        module476=module_from_spec(spec476)
+        spec476.loader.exec_module(module476)
+        caller_476=module476.source_original_cost_ownership_caller_476(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            new_node_pointer=new_node_pointer,cost_owner=cost_owner,
+            protected_snapshots=protected_snapshots)
+        assert caller_476["original_source_next_dependency_not_executed"]
+        assert caller_476["original_source_protected_residual_parameter_state_retained"]
     return {
+        "original_source_476_cost_ownership_caller_probe":caller_476,
         "checkpoint":475,
         "original_source_rebalance_callsite":hex(CALLSITE),
         "original_source_rebalance_native_entry":hex(BALANCE_ENTRY),
