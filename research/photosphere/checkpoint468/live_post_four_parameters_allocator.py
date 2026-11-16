@@ -12,6 +12,9 @@ The malloc service remains host-substituted, not Android Bionic.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -155,8 +158,38 @@ def source_original_post_four_parameters_allocator_468(
     assert bytes(uc.mem_read(loss_owner,16))==loss_bytes
     assert bytes(uc.mem_read(point_source,28))==point_bytes
 
+    # An independent opt-in continuation of the verified 468 stop, which
+    # remains before original BL 0x1348dc in the historical 468 receipt.
+    residual_469=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES469")=="1":
+        assert next_callsite==0x1348dc
+        assert next_call_op==("bl","#0x14d238")
+        source469=(Path(__file__).resolve().parents[1]/
+                   "checkpoint469/live_residual_owner_constructor_frontier.py")
+        spec469=spec_from_file_location("photosphere_residual_owner_ctor_469",source469)
+        assert spec469 and spec469.loader
+        module469=module_from_spec(spec469)
+        spec469.loader.exec_module(module469)
+        residual_469=module469.source_original_residual_owner_constructor_frontier_469(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=fourth_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source,
+            residual_owner_pointer=allocated)
+        assert residual_469["original_residual_owner_source_ctor_BL_executed"]
+        assert residual_469["original_residual_owner_native_entry_executed"]
     return {
         "checkpoint":468,
+        "original_source_469_residual_owner_ctor_probe":residual_469,
         "original_post_four_parameter_32byte_source_malloc_BL_executed":True,
         "original_post_four_parameter_host_malloc_import_substituted":True,
         "original_post_four_parameter_32byte_allocated_pointer":hex(allocated),

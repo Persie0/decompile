@@ -104,7 +104,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   tree_insert_460=False,second_461=False,
                                   second_insert_462=False,third_463=False,fourth_465=False,
                                   fourth_tree_466=False,caller_467=False,
-                                  allocator_468=False):
+                                  allocator_468=False,residual_ctor_469=False):
+    assert not residual_ctor_469 or allocator_468, "469 requires source 468 allocator"
     assert not allocator_468 or caller_467, "468 requires fourth caller source stop"
     assert not caller_467 or fourth_tree_466, "467 needs source-native fourth Ceres tree"
     assert not fourth_tree_466 or fourth_465, "466 requires source fourth 465 owner"
@@ -434,6 +435,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_post_four_allocator_468_requested":allocator_468,
         "source_original_post_four_allocator_468_completed":False,
         "source_original_post_four_allocator_468_probe":None,
+        "source_original_residual_owner_ctor_469_requested":residual_ctor_469,
+        "source_original_residual_owner_ctor_469_completed":False,
+        "source_original_residual_owner_ctor_469_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1380,6 +1384,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                                     caller=receipt["source_original_fourth_caller_completion_467_probe"]
                                                                     assert caller is not None
                                                                     receipt["source_original_post_four_allocator_468_probe"]=caller["original_source_468_post_four_allocator_probe"]
+                                                                    if residual_ctor_469:
+                                                                        alloc=receipt["source_original_post_four_allocator_468_probe"]
+                                                                        assert alloc is not None
+                                                                        receipt["source_original_residual_owner_ctor_469_probe"]=alloc["original_source_469_residual_owner_ctor_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1913,6 +1921,31 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and original_alloc["original_post_four_parameter_source_input_pointers_unchanged"]
             and original_alloc["original_ceres_residual_registration_not_verified"]
             and original_alloc["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_fourth_caller_completion_467_completed"]
+            and receipt["source_original_fourth_tree_insert_466_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if residual_ctor_469:
+        residual_ctor=receipt["source_original_residual_owner_ctor_469_probe"]
+        receipt["source_original_residual_owner_ctor_469_completed"]=(
+            residual_ctor is not None
+            and residual_ctor["checkpoint"]==469
+            and residual_ctor["original_residual_owner_source_ctor_BL_executed"]
+            and residual_ctor["original_residual_owner_native_entry_executed"]
+            and residual_ctor["original_residual_owner_original_32byte_allocation_reused"]
+            and residual_ctor["original_residual_owner_source_cost_and_huber_loss_passed"]
+            and residual_ctor["original_residual_owner_stop_reason"] in (
+                "nested_call_boundary","constructor_return")
+            and residual_ctor["original_residual_owner_all_four_ceres_map_nodes_unchanged"]
+            and residual_ctor["original_residual_owner_all_four_80byte_parameter_owners_unchanged"]
+            and residual_ctor["original_residual_owner_parameter_vector_unchanged"]
+            and residual_ctor["original_residual_owner_original_result_array_unchanged"]
+            and residual_ctor["original_residual_owner_input_point_cost_loss_unchanged"]
+            and residual_ctor["original_ceres_residual_registration_not_verified"]
+            and residual_ctor["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_post_four_allocator_468_completed"]
             and receipt["source_original_fourth_caller_completion_467_completed"]
             and receipt["source_original_fourth_tree_insert_466_completed"]
             and receipt["source_original_pair_buffer_unchanged"]

@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint468_allocator = os.environ.get("PHOTOSPHERE_FOURTH_CERES468") == "1"
+    checkpoint469_residual_ctor = os.environ.get("PHOTOSPHERE_FOURTH_CERES469") == "1"
+    checkpoint468_allocator = (checkpoint469_residual_ctor or
+        os.environ.get("PHOTOSPHERE_FOURTH_CERES468") == "1")
     checkpoint467_caller = (checkpoint468_allocator or
         os.environ.get("PHOTOSPHERE_FOURTH_CERES467") == "1")
     checkpoint466_fourth_tree = (checkpoint467_caller or
@@ -5992,7 +5994,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         fourth_465=checkpoint465_fourth_parameter,
                         fourth_tree_466=checkpoint466_fourth_tree,
                         caller_467=checkpoint467_caller,
-                        allocator_468=checkpoint468_allocator))
+                        allocator_468=checkpoint468_allocator,
+                        residual_ctor_469=checkpoint469_residual_ctor))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6174,6 +6177,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_first_registration_455_probe"),
+    "checkpoint469_fourth_original_residual_owner_constructor":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_residual_owner_ctor_469_probe"),
     "checkpoint468_fourth_original_allocator_frontier":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
