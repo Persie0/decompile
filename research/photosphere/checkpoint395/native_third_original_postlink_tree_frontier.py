@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint472_caller_frontier = os.environ.get("PHOTOSPHERE_FOURTH_CERES472") == "1"
+    checkpoint473_storage = os.environ.get("PHOTOSPHERE_FOURTH_CERES473") == "1"
+    checkpoint472_caller_frontier = (checkpoint473_storage or
+        os.environ.get("PHOTOSPHERE_FOURTH_CERES472") == "1")
     checkpoint471_memmove_return = (checkpoint472_caller_frontier or
         os.environ.get("PHOTOSPHERE_FOURTH_CERES471") == "1")
     checkpoint470_residual_array = (checkpoint471_memmove_return or
@@ -6004,7 +6006,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         residual_ctor_469=checkpoint469_residual_ctor,
                         residual_array_470=checkpoint470_residual_array,
                         memmove_return_471=checkpoint471_memmove_return,
-                        caller_frontier_472=checkpoint472_caller_frontier))
+                        caller_frontier_472=checkpoint472_caller_frontier,
+                        residual_storage_473=checkpoint473_storage))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6186,6 +6189,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_first_registration_455_probe"),
+    "checkpoint473_fourth_original_residual_vector_storage":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_residual_vector_storage_473_probe"),
     "checkpoint472_fourth_original_residual_registration_caller":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
