@@ -21,11 +21,12 @@ from unicorn.arm64_const import (
 
 ENTRY=0x14d268
 ALLOC_IMPORT=0x3f1a90
+ALLOC_HOST_SERVICE=0x3f19f4
 RETURN_FROM_ALLOC=0x14d26c
 CTOR_START=0x14d238
 CTOR_LIMIT=0x14d3d8
 CALLER_RETURN=0x1348e0
-ALLOWED=set(range(ENTRY,CTOR_LIMIT,4))|{ALLOC_IMPORT,CALLER_RETURN}
+ALLOWED=set(range(ENTRY,CTOR_LIMIT,4))|{ALLOC_IMPORT,ALLOC_HOST_SERVICE,CALLER_RETURN}
 PINS={
     ENTRY:("bl","#0x3f1a90"),
 }
@@ -110,7 +111,12 @@ def source_original_residual_parameter_array_allocator_470(
             assert pcs[:2]==[ENTRY,ALLOC_IMPORT]
             alloc_count+=1
             assert alloc_count==1
-            trace.append([hex(pc),"host-allocator-import","declared VM substitute"])
+            trace.append([hex(pc),"host-allocator-import","source BL thunk"])
+            return
+        if pc==ALLOC_HOST_SERVICE:
+            assert pcs[:3]==[ENTRY,ALLOC_IMPORT,ALLOC_HOST_SERVICE]
+            assert alloc_count==1
+            trace.append([hex(pc),"host-allocator-service","declared VM substitute"])
             return
         ins=list(cs.disasm(bytes(u.mem_read(pc,4)),pc))
         assert len(ins)==1
@@ -153,7 +159,7 @@ def source_original_residual_parameter_array_allocator_470(
         uc.emu_start(ENTRY,vm.ns["RET"],timeout=5_000_000,count=340)
     finally:
         uc.hook_del(hook)
-    assert pcs[:3]==[ENTRY,ALLOC_IMPORT,RETURN_FROM_ALLOC]
+    assert pcs[:4]==[ENTRY,ALLOC_IMPORT,ALLOC_HOST_SERVICE,RETURN_FROM_ALLOC]
     assert alloc_count==1 and alloc_returned and array_pointer
     assert stop_reason in ("next_call","constructor_return")
     assert uc.reg_read(UC_ARM64_REG_PC)==(
