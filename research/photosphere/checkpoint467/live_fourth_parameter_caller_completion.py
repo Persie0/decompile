@@ -11,6 +11,9 @@ No instructions, PImpl, owners, sources or result array are Python-patched.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -171,8 +174,36 @@ def source_original_fourth_parameter_caller_completion_467(
     assert bytes(uc.mem_read(cost_owner,56))==cost_before
     assert bytes(uc.mem_read(loss_owner,16))==loss_before
     assert bytes(uc.mem_read(point_source,28))==point_before
+    # Independent opt-in original allocator continuation. All checkpoint467
+    # source-native return-array and PImpl invariants above remain checked
+    # before checkpoint468 executes the original BL 0x1348b8.
+    allocator_468=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES468")=="1":
+        source468=(Path(__file__).resolve().parents[1]/
+                   "checkpoint468/live_post_four_parameters_allocator.py")
+        spec468=spec_from_file_location("photosphere_post_four_alloc_468",source468)
+        assert spec468 and spec468.loader
+        module468=module_from_spec(spec468)
+        spec468.loader.exec_module(module468)
+        allocator_468=module468.source_original_post_four_parameters_allocator_468(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=fourth_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,point_source=point_source)
+        assert allocator_468["original_post_four_parameter_32byte_source_malloc_BL_executed"]
+        assert allocator_468["original_post_four_parameter_next_call_not_executed"]
     return {
         "checkpoint":467,
+        "original_source_468_post_four_allocator_probe":allocator_468,
         "original_fourth_parameter_final_result_store_source_executed":True,
         "original_four_parameter_native_loop_exited":True,
         "original_four_parameter_result_array_all_four_owners":True,
