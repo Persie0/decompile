@@ -243,7 +243,8 @@ def source_original_fourth_parameter_tree_insert_466(
             os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1"):
         path467=(Path(__file__).resolve().parents[1]/
                  "checkpoint467/live_fourth_parameter_caller_completion.py")
         spec467=spec_from_file_location("photosphere_ceres_fourth_caller_467",path467)
