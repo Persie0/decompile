@@ -202,7 +202,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                         os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1" or
                         os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1"):
                     # Source-original checkpoint464 extends the nested 463
                     # stop to insert a lower-key third node. +0x30 is the
                     # leftmost pointer, +0x38 remains the black root, and
@@ -222,7 +223,8 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                         os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1" or
                         os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1"):
                         fourth=third_tree["original_source_465_fourth_parameter_probe"]
                         assert fourth and fourth["checkpoint"]==465
                         fourth_tree=fourth["original_source_466_fourth_tree_insert_probe"]
@@ -235,7 +237,21 @@ def source_original_first_add_entry_455(vm, solver_sp, *, cost_owner, loss_owner
                         struct.pack_into("<3Q",after_expected,0x30,third_node,tree_root,3)
                 else:
                     struct.pack_into("<3Q",after_expected,0x30,tree_root,tree_root,tree_count)
-                assert bytes(uc.mem_read(pimpl,192))==bytes(after_expected)
+                # Checkpoint474 legitimately continues well beyond this old
+                # checkpoint455 entry: the source residual-node tree may
+                # mutate PImpl +0x90..+0xbf. Keep this predecessor's
+                # four-parameter map (+0x30..+0x40) and all earlier fields
+                # byte-for-byte pinned. The dedicated source-native 474
+                # probe verifies every residual-tree mutation and preserves
+                # its own pre-allocation PImpl snapshot.
+                after_actual=bytes(uc.mem_read(pimpl,192))
+                if os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1":
+                    assert after_actual[:0x90]==bytes(after_expected[:0x90]),(
+                        "checkpoint455 source parameter/PImpl prefix changed",
+                        [hex(i) for i in range(0x90)
+                         if after_actual[i]!=after_expected[i]])
+                else:
+                    assert after_actual==bytes(after_expected)
             else:
                 assert bytes(uc.mem_read(pimpl, 192)) == pimpl_before
             assert bytes(uc.mem_read(aux216, 216)) == aux216_before

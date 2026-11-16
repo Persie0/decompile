@@ -11,6 +11,9 @@ Imported malloc remains host-substituted rather than Android Bionic parity.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -189,8 +192,42 @@ def source_original_first_residual_vector_allocation_473(
         and struct.unpack("<Q",bytes(uc.mem_read(malloc_pointer,8)))[0]
             ==residual_owner_pointer)
     new_storage_bytes=bytes(uc.mem_read(malloc_pointer,8))
+    # Preserve the verified checkpoint473 first vector append before
+    # optionally executing its next original 48-byte native allocator.
+    residual_node_474=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1":
+        assert stop_reason=="next_native_dependency_unexecuted"
+        assert next_pc==0x134a5c and next_opcode==("bl","#0x3f19f4")
+        assert next_args[0]==0x30
+        assert observed_first_append
+        source474=(Path(__file__).resolve().parents[1]/
+                   "checkpoint474/live_residual_node_48byte_allocation.py")
+        spec474=spec_from_file_location("photosphere_residual_node_allocator474",source474)
+        assert spec474 and spec474.loader
+        module474=module_from_spec(spec474)
+        spec474.loader.exec_module(module474)
+        residual_node_474=module474.source_original_residual_node_allocator_474(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=fourth_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            point_source=point_source,residual_owner_pointer=residual_owner_pointer,
+            parameter_array_pointer=parameter_array_pointer,
+            first_residual_vector_storage_pointer=malloc_pointer)
+        assert residual_node_474["original_residual_source_48byte_allocation_BL_executed"]
+        assert residual_node_474["original_residual_source_48byte_allocator_returned"]
     return {
         "checkpoint":473,
+        "original_source_474_residual_node_allocation_probe":residual_node_474,
         "original_residual_source_8byte_allocation_BL_executed":True,
         "original_residual_source_malloc_host_substituted":True,
         "original_residual_source_8byte_allocator_returned":True,

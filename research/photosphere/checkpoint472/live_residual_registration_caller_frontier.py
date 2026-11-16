@@ -183,7 +183,8 @@ def source_original_residual_caller_frontier_472(
     # Keep checkpoint472's verified original no-capacity/malloc callsite
     # independent. Opt-in checkpoint473 runs only after its source tests.
     storage_473=None
-    if os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1":
+    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1"):
         assert stop_reason=="next_call_not_executed"
         assert next_call_pc==0x134994
         assert next_call_op==("bl","#0x3f19f4")

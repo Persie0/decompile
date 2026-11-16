@@ -209,7 +209,8 @@ def source_original_residual_parameter_array_allocator_470(
     copied_return_471=None
     if (os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES474")=="1"):
         assert stop_reason=="imported_memmove_boundary"
         assert next_call==EXPECTED_MEMMOVE_BRANCH
         assert next_op==("b","#0x3fbca0")
