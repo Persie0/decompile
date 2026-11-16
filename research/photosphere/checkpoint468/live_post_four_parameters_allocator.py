@@ -164,7 +164,8 @@ def source_original_post_four_parameters_allocator_468(
     if (os.environ.get("PHOTOSPHERE_FOURTH_CERES469")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES470")=="1" or
             os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
-            os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1"):
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1"):
         assert next_callsite==0x1348dc
         assert next_call_op==("bl","#0x14d238")
         source469=(Path(__file__).resolve().parents[1]/

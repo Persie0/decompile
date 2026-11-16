@@ -106,7 +106,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   fourth_tree_466=False,caller_467=False,
                                   allocator_468=False,residual_ctor_469=False,
                                   residual_array_470=False,memmove_return_471=False,
-                                   caller_frontier_472=False):
+                                   caller_frontier_472=False,residual_storage_473=False):
+    assert not residual_storage_473 or caller_frontier_472, "473 requires original 472 caller"
     assert not caller_frontier_472 or memmove_return_471, "472 requires original 471 constructor return"
     assert not memmove_return_471 or residual_array_470, "471 requires original 470 residual parameter array"
     assert not residual_array_470 or residual_ctor_469, "470 needs source 469 constructor"
@@ -452,6 +453,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_residual_registration_caller_472_requested":caller_frontier_472,
         "source_original_residual_registration_caller_472_completed":False,
         "source_original_residual_registration_caller_472_probe":None,
+        "source_original_residual_vector_storage_473_requested":residual_storage_473,
+        "source_original_residual_vector_storage_473_completed":False,
+        "source_original_residual_vector_storage_473_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1414,6 +1418,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                                                     returned=receipt["source_original_residual_memmove_return_471_probe"]
                                                                                     assert returned is not None
                                                                                     receipt["source_original_residual_registration_caller_472_probe"]=returned["original_source_472_residual_caller_frontier_probe"]
+                                                                                    if residual_storage_473:
+                                                                                        caller=receipt["source_original_residual_registration_caller_472_probe"]
+                                                                                        assert caller is not None
+                                                                                        receipt["source_original_residual_vector_storage_473_probe"]=caller["original_source_473_residual_8byte_vector_allocation_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -2046,6 +2054,29 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and frontier["original_ceres_optimizer_unexecuted"]
             and receipt["source_original_residual_memmove_return_471_completed"]
             and receipt["source_original_residual_parameter_array_470_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if residual_storage_473:
+        storage=receipt["source_original_residual_vector_storage_473_probe"]
+        receipt["source_original_residual_vector_storage_473_completed"]=(
+            storage is not None
+            and storage["checkpoint"]==473
+            and storage["original_residual_source_8byte_allocation_BL_executed"]
+            and storage["original_residual_source_malloc_host_substituted"]
+            and storage["original_residual_source_8byte_allocator_returned"]
+            and storage["original_residual_source_next_dependency_not_executed"]
+            and storage["original_residual_source_next_dependency_stop_reason"] in (
+                "next_native_dependency_unexecuted","next_external_branch_unexecuted")
+            and storage["original_residual_source_pimpl_four_registered_parameter_owners_unchanged"]
+            and storage["original_residual_source_four_parameter_vector_unchanged"]
+            and storage["original_residual_source_cost_loss_point_inputs_unchanged"]
+            and storage["original_residual_source_constructor_owner_and_copy_unchanged"]
+            and storage["original_ceres_all_residuals_registered_unverified"]
+            and storage["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_residual_registration_caller_472_completed"]
+            and receipt["source_original_residual_memmove_return_471_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]

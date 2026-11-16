@@ -13,6 +13,9 @@ the original source actually executes and proves the append.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -177,8 +180,43 @@ def source_original_residual_caller_frontier_472(
     pimpl_changed=[i for i,(a,b) in enumerate(zip(pimpl_before,pimpl_after)) if a!=b]
     assert all(0x00<=i<0x30 for i in pimpl_changed),(
         "unexpected source original PImpl mutation",pimpl_changed)
+    # Keep checkpoint472's verified original no-capacity/malloc callsite
+    # independent. Opt-in checkpoint473 runs only after its source tests.
+    storage_473=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES473")=="1":
+        assert stop_reason=="next_call_not_executed"
+        assert next_call_pc==0x134994
+        assert next_call_op==("bl","#0x3f19f4")
+        assert next_call_regs[0]==8
+        assert not append_store_seen and not append_store_completed
+        source473=(Path(__file__).resolve().parents[1]/
+                   "checkpoint473/live_first_residual_vector_allocation.py")
+        spec473=spec_from_file_location("photosphere_first_residual_storage473",source473)
+        assert spec473 and spec473.loader
+        module473=module_from_spec(spec473)
+        spec473.loader.exec_module(module473)
+        storage_473=module473.source_original_first_residual_vector_allocation_473(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=fourth_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            point_source=point_source,
+            residual_owner_pointer=residual_owner_pointer,
+            parameter_array_pointer=parameter_array_pointer)
+        assert storage_473["original_residual_source_8byte_allocation_BL_executed"]
+        assert storage_473["original_residual_source_8byte_allocator_returned"]
     return {
         "checkpoint":472,
+        "original_source_473_residual_8byte_vector_allocation_probe":storage_473,
         "original_residual_first_caller_return_source_executed":True,
         "original_residual_source_caller_entry_pc":hex(ENTRY),
         "original_residual_source_caller_next_dependency_not_executed":True,
