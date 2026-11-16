@@ -237,7 +237,8 @@ def source_original_fourth_parameter_tree_insert_466(
     # post-return invariants above. The historical 466 boundary remains
     # a pre-caller result array with only three owner pointers.
     caller_467=None
-    if os.environ.get("PHOTOSPHERE_FOURTH_CERES467")=="1":
+    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES467")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES468")=="1"):
         path467=(Path(__file__).resolve().parents[1]/
                  "checkpoint467/live_fourth_parameter_caller_completion.py")
         spec467=spec_from_file_location("photosphere_ceres_fourth_caller_467",path467)
