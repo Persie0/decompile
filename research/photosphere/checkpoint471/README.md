@@ -6,7 +6,7 @@
 
 Original APK SHA256: `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47`. Original `liblightcycle.so` SHA256: `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`.
 
-## Source-original bounded continuation — validation candidate
+## Source-original bounded continuation — verified
 
 Set `PHOTOSPHERE_THIRD_SHIFT407=2 PHOTOSPHERE_FOURTH_CERES471=1`. This selects and verifies the predecessor native four-image chain including checkpoints 454–470 automatically. The new stage runs only after the complete checkpoint470 postconditions have passed; earlier modes remain at their prior stops.
 
@@ -21,3 +21,29 @@ All previously registered 192-byte PImpl, four 48-byte red-black map nodes, four
 Run only **public Persie0/Playground GitHub Actions**, checking out an exact pinned private `Persie0/decompile` source commit read-only with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Verify original APK and ELF hashes, the full original native predecessor receipts, 471 source branch/VM copy/return receipt and unchanged camera/provider/matcher data. Delete proprietary APK and ELF before uploading source-only diagnostics on success or failure.
 
 The source ARM64 branch and return are original, but the imported `memmove` implementation is an explicitly substituted VM host routine, **not Android Bionic parity**. This checkpoint cannot prove the original Ceres residual has been linked into the Problem's residual block set, all 86 residuals are registered, numerical optimization runs, camera exposure levels match GCam or final panorama pixels match the device. Do not change PhotosphereRust from internal Ceres bookkeeping alone.
+
+## Original native validation — 16 November 2026
+
+[Public Playground run #43881180893](https://github.com/Persie0/Playground/actions/runs/43881180893) passed the read-only private-source checkout, Python compilation and original APK/ELF integrity checks, but its native step failed at one **over-specific fixture assertion**. The original constructor copies **four pointer words**, but its `+0x18` field is actually the source `W4=0` metadata passed into `0x14d238`; it is *not* the number of copied pointers. The follow-up correction checked the actual source-native `W4=0` value and retained the independent four-pointer byte-copy assertions. No original instruction or native object field was patched by Python.
+
+The corrected [public Playground run #43882533539](https://github.com/Persie0/Playground/actions/runs/43882533539) **PASSED all stages**, including original GCam 8.8.225 APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47`, original ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`, complete 454–470 native predecessor receipts, new checkpoint471 original branch/copy/return, all native registered parameter and camera/provider/matcher invariants, proprietary binary cleanup and source-only diagnostic upload. Public Actions checked out private source commit **`a9c4ff12d1a20947f61d2aae5b4dbc38364dd346` read-only** using the approved token fallback. No private repository Actions ran.
+
+The original source-native PC trace was exactly **`0x14d288 → 0x3fbca0 → 0x1348e0`**: source original ARM64 **`b #0x3fbca0`** executed, the *existing, expressly host-substituted VM imported `memmove`* ran **exactly once**, and its native ABI return landed in the original Ceres AddResidualBlock caller **`0x1348e0`**, with original stack pointer restored. The caller instruction at `0x1348e0` was **not executed**.
+
+The imported host copy was observed and delegated rather than rewritten by the new probe. Original VM import ABI and resulting byte state:
+
+```text
+destination X0 = 0x7829e000       source-created, 32-byte result array
+source      X1 = 0x7829dd80       source-original 4-owner result vector
+length      X2 = 0x20             exactly 32 bytes / four 64-bit pointers
+caller      LR = 0x1348e0        original source return address
+
+destination SHA256 BEFORE: 66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925
+destination SHA256 AFTER:  bbd7d48804a89d127b66f80a496bc10773d1880bf4df6980669a9b1489d64b6c
+```
+
+The copied result digest exactly matches the source-original four-parameter owner pointer vector from checkpoints466/467. All four original **80-byte parameter owner objects** and their native **48-byte tree nodes**, source **192-byte PImpl**, 56-byte owner-vector header and original 32-byte input result vector remain byte-for-byte unchanged. The completed single residual owner object retains source-original cost pointer, Huber loss pointer, pointer to its newly populated four-owner array, and **`W4=0`** metadata at offset `+0x18`. The 28-byte original point observation, cost/loss objects, four source input parameter addresses, source cameras, provider children and six-pair matcher fixtures remain unchanged.
+
+**Scope:** This proves a fully returned **single residual-owner constructor** along the original ARM64 source path in the constrained original GCam fixture, with one declared host `memmove` substitution. It does **not** prove the residual owner has been appended to the Ceres Problem, that 86 residual blocks have been registered, that residuals/Jacobians have been evaluated, that nonlinear optimization executes, or device exposure/panorama equivalence.
+
+**Next checkpoint472:** continue from genuine original Ceres caller **`0x1348e0`** and inspect native residual-object insertion/ownership, the Problem residual vector, and next native callee. Do not silently treat constructor completion as registration. No PhotosphereRust Ceres port is justified by this bookkeeping milestone alone.
