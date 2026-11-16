@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint469_residual_ctor = os.environ.get("PHOTOSPHERE_FOURTH_CERES469") == "1"
+    checkpoint470_residual_array = os.environ.get("PHOTOSPHERE_FOURTH_CERES470") == "1"
+    checkpoint469_residual_ctor = (checkpoint470_residual_array or
+        os.environ.get("PHOTOSPHERE_FOURTH_CERES469") == "1")
     checkpoint468_allocator = (checkpoint469_residual_ctor or
         os.environ.get("PHOTOSPHERE_FOURTH_CERES468") == "1")
     checkpoint467_caller = (checkpoint468_allocator or
@@ -5995,7 +5997,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         fourth_tree_466=checkpoint466_fourth_tree,
                         caller_467=checkpoint467_caller,
                         allocator_468=checkpoint468_allocator,
-                        residual_ctor_469=checkpoint469_residual_ctor))
+                        residual_ctor_469=checkpoint469_residual_ctor,
+                        residual_array_470=checkpoint470_residual_array))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6177,6 +6180,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_first_registration_455_probe"),
+    "checkpoint470_fourth_original_residual_parameter_array":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_residual_parameter_array_470_probe"),
     "checkpoint469_fourth_original_residual_owner_constructor":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
