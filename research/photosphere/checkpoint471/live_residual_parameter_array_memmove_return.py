@@ -57,7 +57,10 @@ def source_original_residual_parameter_array_memmove_return_471(
     residual_before=bytes(uc.mem_read(residual_owner_pointer,32))
     assert struct.unpack_from("<2Q",residual_before)==(cost_owner,loss_owner)
     assert struct.unpack_from("<Q",residual_before,0x10)[0]==parameter_array_pointer
-    assert struct.unpack_from("<I",residual_before,0x18)[0]==4
+    # 469 source MOV W19,W4 and 470 source STR W19 preserve the actual
+    # constructor W4 argument, which the original 468 ABI records as ZERO.
+    # Do not confuse this metadata with the separate 4-entry source vector.
+    assert struct.unpack_from("<I",residual_before,0x18)[0]==0
     array_before=bytes(uc.mem_read(parameter_array_pointer,32))
     assert array_before!=source_result,(
         "copy destination was already filled before source memmove",array_before.hex())
