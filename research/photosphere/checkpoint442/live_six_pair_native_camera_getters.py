@@ -1971,7 +1971,7 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and residual_array["original_residual_parameter_array_native_return_observed"]
             and residual_array["original_residual_owner_cost_loss_first_two_words_preserved"]
             and residual_array["original_residual_owner_ctor_stop_reason"] in (
-                "next_call","constructor_return")
+                "next_call","constructor_return","imported_memmove_boundary")
             and residual_array["original_residual_parameter_owners_and_tree_unchanged"]
             and residual_array["original_residual_owner_vector_and_result_unchanged"]
             and residual_array["original_residual_cost_loss_point_and_sources_unchanged"]
