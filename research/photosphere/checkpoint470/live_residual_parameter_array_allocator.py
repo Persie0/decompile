@@ -207,7 +207,8 @@ def source_original_residual_parameter_array_allocator_470(
     # Checkpoint471 executes only after every checkpoint470 postcondition above
     # has passed, retaining the historical stop before 0x14d288.
     copied_return_471=None
-    if os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1":
+    if (os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1" or
+            os.environ.get("PHOTOSPHERE_FOURTH_CERES472")=="1"):
         assert stop_reason=="imported_memmove_boundary"
         assert next_call==EXPECTED_MEMMOVE_BRANCH
         assert next_op==("b","#0x3fbca0")
