@@ -106,7 +106,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   fourth_tree_466=False,caller_467=False,
                                   allocator_468=False,residual_ctor_469=False,
                                   residual_array_470=False,memmove_return_471=False,
-                                   caller_frontier_472=False,residual_storage_473=False):
+                                   caller_frontier_472=False,residual_storage_473=False,
+                                   residual_node_alloc_474=False):
+    assert not residual_node_alloc_474 or residual_storage_473, "474 requires original 473 vector append"
     assert not residual_storage_473 or caller_frontier_472, "473 requires original 472 caller"
     assert not caller_frontier_472 or memmove_return_471, "472 requires original 471 constructor return"
     assert not memmove_return_471 or residual_array_470, "471 requires original 470 residual parameter array"
@@ -456,6 +458,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_residual_vector_storage_473_requested":residual_storage_473,
         "source_original_residual_vector_storage_473_completed":False,
         "source_original_residual_vector_storage_473_probe":None,
+        "source_original_residual_node_allocation_474_requested":residual_node_alloc_474,
+        "source_original_residual_node_allocation_474_completed":False,
+        "source_original_residual_node_allocation_474_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1422,6 +1427,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                                                         caller=receipt["source_original_residual_registration_caller_472_probe"]
                                                                                         assert caller is not None
                                                                                         receipt["source_original_residual_vector_storage_473_probe"]=caller["original_source_473_residual_8byte_vector_allocation_probe"]
+                                                                                        if residual_node_alloc_474:
+                                                                                            storage=receipt["source_original_residual_vector_storage_473_probe"]
+                                                                                            assert storage is not None
+                                                                                            receipt["source_original_residual_node_allocation_474_probe"]=storage["original_source_474_residual_node_allocation_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -2077,6 +2086,33 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and storage["original_ceres_optimizer_unexecuted"]
             and receipt["source_original_residual_registration_caller_472_completed"]
             and receipt["source_original_residual_memmove_return_471_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if residual_node_alloc_474:
+        node_alloc=receipt["source_original_residual_node_allocation_474_probe"]
+        receipt["source_original_residual_node_allocation_474_completed"]=(
+            node_alloc is not None
+            and node_alloc["checkpoint"]==474
+            and node_alloc["original_residual_source_48byte_allocation_BL_executed"]
+            and node_alloc["original_residual_source_48byte_host_malloc_substituted"]
+            and node_alloc["original_residual_source_48byte_allocator_returned"]
+            and node_alloc["original_residual_source_next_dependency_not_executed"]
+            and node_alloc["original_residual_source_next_dependency_reason"] in (
+                "next_source_call_or_return_unexecuted",
+                "next_source_external_branch_unexecuted")
+            and node_alloc["original_residual_source_first_vector_append_retained"]
+            and node_alloc["original_residual_source_auxiliary_residual_vector_unchanged"]
+            and node_alloc["original_residual_source_four_parameter_owners_unchanged"]
+            and node_alloc["original_residual_source_four_parameter_tree_nodes_unchanged"]
+            and node_alloc["original_residual_source_four_pointer_arrays_unchanged"]
+            and node_alloc["original_residual_source_first_constructed_owner_unchanged"]
+            and node_alloc["original_residual_source_point_cost_huber_loss_unchanged"]
+            and node_alloc["original_ceres_all_residuals_registered_unverified"]
+            and node_alloc["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_residual_vector_storage_473_completed"]
+            and receipt["source_original_residual_registration_caller_472_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]
