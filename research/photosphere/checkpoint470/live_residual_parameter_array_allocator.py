@@ -8,6 +8,9 @@ Do not synthesize native residual fields or copy pointer words in Python.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE
 from unicorn.arm64_const import (
@@ -201,8 +204,42 @@ def source_original_residual_parameter_array_allocator_470(
     assert bytes(uc.mem_read(point_source,28))==point_before
     residual_after=bytes(uc.mem_read(residual_owner_pointer,32))
     array_after=bytes(uc.mem_read(array_pointer,32))
+    # Checkpoint471 executes only after every checkpoint470 postcondition above
+    # has passed, retaining the historical stop before 0x14d288.
+    copied_return_471=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES471")=="1":
+        assert stop_reason=="imported_memmove_boundary"
+        assert next_call==EXPECTED_MEMMOVE_BRANCH
+        assert next_op==("b","#0x3fbca0")
+        assert next_args[:3]==[
+            array_pointer,parameter_result_buffer,32]
+        path471=(Path(__file__).resolve().parents[1]/
+                 "checkpoint471/live_residual_parameter_array_memmove_return.py")
+        spec471=spec_from_file_location("photosphere_residual_memmove_return471",path471)
+        assert spec471 and spec471.loader
+        module471=module_from_spec(spec471)
+        spec471.loader.exec_module(module471)
+        copied_return_471=module471.source_original_residual_parameter_array_memmove_return_471(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            original_four_parameter_pointer_bytes=original_four_parameter_pointer_bytes,
+            first_object_pointer=first_object_pointer,
+            second_object_pointer=second_object_pointer,
+            third_object_pointer=third_object_pointer,
+            fourth_object_pointer=fourth_object_pointer,
+            first_tree_pointer=first_tree_pointer,
+            second_tree_pointer=second_tree_pointer,
+            third_tree_pointer=third_tree_pointer,
+            fourth_tree_pointer=fourth_tree_pointer,
+            three_owner_vector_pointer=three_owner_vector_pointer,
+            parameter_result_buffer=parameter_result_buffer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            point_source=point_source,residual_owner_pointer=residual_owner_pointer,
+            parameter_array_pointer=array_pointer)
+        assert copied_return_471["original_residual_parameter_array_all_four_source_owner_pointers_verified"]
+        assert copied_return_471["original_residual_native_constructor_return_reached"]
     return {
         "checkpoint":470,
+        "original_source_471_residual_memmove_return_probe":copied_return_471,
         "original_residual_parameter_array_source_32byte_allocator_BL_executed":True,
         "original_residual_parameter_array_host_allocator_substituted":True,
         "original_residual_parameter_array_native_return_observed":True,
