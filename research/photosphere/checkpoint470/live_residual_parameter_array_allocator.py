@@ -22,11 +22,13 @@ from unicorn.arm64_const import (
 ENTRY=0x14d268
 ALLOC_IMPORT=0x3f1a90
 ALLOC_HOST_SERVICE=0x3f19f4
+MEMMOVE_IMPORT=0x3fbca0
+EXPECTED_MEMMOVE_BRANCH=0x14d288
 RETURN_FROM_ALLOC=0x14d26c
 CTOR_START=0x14d238
 CTOR_LIMIT=0x14d3d8
 CALLER_RETURN=0x1348e0
-ALLOWED=set(range(ENTRY,CTOR_LIMIT,4))|{ALLOC_IMPORT,ALLOC_HOST_SERVICE,CALLER_RETURN}
+ALLOWED=set(range(ENTRY,CTOR_LIMIT,4))|{ALLOC_IMPORT,ALLOC_HOST_SERVICE,MEMMOVE_IMPORT,CALLER_RETURN}
 PINS={
     ENTRY:("bl","#0x3f1a90"),
 }
@@ -118,6 +120,23 @@ def source_original_residual_parameter_array_allocator_470(
             assert alloc_count==1
             trace.append([hex(pc),"host-allocator-service","declared VM substitute"])
             return
+        if pc==MEMMOVE_IMPORT:
+            assert alloc_returned and len(pcs)>=2
+            assert pcs[-2]==EXPECTED_MEMMOVE_BRANCH
+            branch=list(cs.disasm(
+                bytes(u.mem_read(EXPECTED_MEMMOVE_BRANCH,4)),
+                EXPECTED_MEMMOVE_BRANCH))
+            assert len(branch)==1 and branch[0].mnemonic.startswith("b")
+            assert branch[0].op_str=="#0x3fbca0",(
+                "checkpoint470 unexpected direct source imported memory transfer",
+                branch[0].mnemonic,branch[0].op_str)
+            next_call=EXPECTED_MEMMOVE_BRANCH
+            next_op=(branch[0].mnemonic,branch[0].op_str)
+            next_args=[u.reg_read(r) for r in ARG_REGS]
+            stop_reason="imported_memmove_boundary"
+            trace.append([hex(pc),"imported-memmove","unexecuted"])
+            u.emu_stop()
+            return
         ins=list(cs.disasm(bytes(u.mem_read(pc,4)),pc))
         assert len(ins)==1
         i=ins[0]
@@ -161,9 +180,11 @@ def source_original_residual_parameter_array_allocator_470(
         uc.hook_del(hook)
     assert pcs[:4]==[ENTRY,ALLOC_IMPORT,ALLOC_HOST_SERVICE,RETURN_FROM_ALLOC]
     assert alloc_count==1 and alloc_returned and array_pointer
-    assert stop_reason in ("next_call","constructor_return")
+    assert stop_reason in ("next_call","constructor_return","imported_memmove_boundary")
     assert uc.reg_read(UC_ARM64_REG_PC)==(
-        next_call if stop_reason=="next_call" else CALLER_RETURN)
+        next_call if stop_reason=="next_call" else
+        MEMMOVE_IMPORT if stop_reason=="imported_memmove_boundary" else
+        CALLER_RETURN)
     assert bytes(uc.mem_read(pimpl_pointer,192))==pimpl_before
     for ptr,before in zip(trees,tree_before):
         assert bytes(uc.mem_read(ptr,48))==before
@@ -195,6 +216,12 @@ def source_original_residual_parameter_array_allocator_470(
         "original_residual_owner_ctor_stop_reason":stop_reason,
         "original_residual_owner_ctor_completed":stop_reason=="constructor_return",
         "original_residual_owner_next_call_not_executed":stop_reason=="next_call",
+        "original_residual_owner_next_dependency_not_executed":
+            stop_reason in ("next_call","imported_memmove_boundary"),
+        "original_residual_owner_next_import_target":
+            hex(MEMMOVE_IMPORT) if stop_reason=="imported_memmove_boundary" else None,
+        "original_residual_owner_next_import_service":
+            "memmove" if stop_reason=="imported_memmove_boundary" else None,
         "original_residual_owner_next_callsite":
             hex(next_call) if next_call is not None else None,
         "original_residual_owner_next_call_mnemonic":
