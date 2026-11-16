@@ -105,7 +105,8 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                   second_insert_462=False,third_463=False,fourth_465=False,
                                   fourth_tree_466=False,caller_467=False,
                                   allocator_468=False,residual_ctor_469=False,
-                                  residual_array_470=False):
+                                  residual_array_470=False,memmove_return_471=False):
+    assert not memmove_return_471 or residual_array_470, "471 requires original 470 residual parameter array"
     assert not residual_array_470 or residual_ctor_469, "470 needs source 469 constructor"
     assert not residual_ctor_469 or allocator_468, "469 requires source 468 allocator"
     assert not allocator_468 or caller_467, "468 requires fourth caller source stop"
@@ -443,6 +444,9 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
         "source_original_residual_parameter_array_470_requested":residual_array_470,
         "source_original_residual_parameter_array_470_completed":False,
         "source_original_residual_parameter_array_470_probe":None,
+        "source_original_residual_memmove_return_471_requested":memmove_return_471,
+        "source_original_residual_memmove_return_471_completed":False,
+        "source_original_residual_memmove_return_471_probe":None,
         "source_original_callback_rows":[],
         "source_original_pair_buffer_write_events":[],
         "source_original_source_pairs_sha256_before":
@@ -1397,6 +1401,10 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
                                                                             ctor=receipt["source_original_residual_owner_ctor_469_probe"]
                                                                             assert ctor is not None
                                                                             receipt["source_original_residual_parameter_array_470_probe"]=ctor["original_source_470_residual_parameter_array_probe"]
+                                                                            if memmove_return_471:
+                                                                                array=receipt["source_original_residual_parameter_array_470_probe"]
+                                                                                assert array is not None
+                                                                                receipt["source_original_residual_memmove_return_471_probe"]=array["original_source_471_residual_memmove_return_probe"]
                                                 finally:
                                                     state["first_add_455_mode"]=False
                 rows.append({
@@ -1979,6 +1987,32 @@ def inspect_live_original_getters(vm,estimator,camera,rosettes,solver,*,
             and residual_array["original_ceres_optimizer_unexecuted"]
             and receipt["source_original_residual_owner_ctor_469_completed"]
             and receipt["source_original_post_four_allocator_468_completed"]
+            and receipt["source_original_pair_buffer_unchanged"]
+            and receipt["source_original_source_camera_unchanged"]
+            and receipt["source_original_provider_owned_children_unchanged"]
+            and "source_original_callback_execution_error" not in receipt)
+    if memmove_return_471:
+        return_copy=receipt["source_original_residual_memmove_return_471_probe"]
+        receipt["source_original_residual_memmove_return_471_completed"]=(
+            return_copy is not None
+            and return_copy["checkpoint"]==471
+            and return_copy["original_residual_native_tail_branch_executed"]
+            and return_copy["original_residual_host_memmove_existing_override_executed_once"]
+            and return_copy["original_residual_host_memmove_byte_count"]==32
+            and return_copy["original_residual_native_constructor_return_reached"]
+            and return_copy["original_residual_constructor_caller_return_pc"]=="0x1348e0"
+            and return_copy["original_residual_parameter_array_all_four_source_owner_pointers_verified"]
+            and return_copy["original_residual_object_cost_loss_and_array_metadata_unchanged"]
+            and return_copy["original_residual_192byte_pimpl_four_nodes_owners_unchanged"]
+            and return_copy["original_residual_56byte_owner_vector_unchanged"]
+            and return_copy["original_residual_input_point_cost_loss_unchanged"]
+            and return_copy["original_residual_source_result_array_unchanged"]
+            and return_copy["original_residual_original_caller_not_executed"]
+            and return_copy["original_residual_imported_bionic_unverified"]
+            and return_copy["original_residual_registration_unexecuted"]
+            and return_copy["original_ceres_optimizer_unexecuted"]
+            and receipt["source_original_residual_parameter_array_470_completed"]
+            and receipt["source_original_residual_owner_ctor_469_completed"]
             and receipt["source_original_pair_buffer_unchanged"]
             and receipt["source_original_source_camera_unchanged"]
             and receipt["source_original_provider_owned_children_unchanged"]

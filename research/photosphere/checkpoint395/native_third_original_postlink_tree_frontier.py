@@ -199,7 +199,9 @@ def execute(name, fov, decoded_size, index, matcher_width):
         checkpoint407_third_shift)
     # Opt-in original next fourth 1↔3 descriptor matcher: previous source
     # graph/postlink modes remain unchanged unless explicitly requested.
-    checkpoint470_residual_array = os.environ.get("PHOTOSPHERE_FOURTH_CERES470") == "1"
+    checkpoint471_memmove_return = os.environ.get("PHOTOSPHERE_FOURTH_CERES471") == "1"
+    checkpoint470_residual_array = (checkpoint471_memmove_return or
+        os.environ.get("PHOTOSPHERE_FOURTH_CERES470") == "1")
     checkpoint469_residual_ctor = (checkpoint470_residual_array or
         os.environ.get("PHOTOSPHERE_FOURTH_CERES469") == "1")
     checkpoint468_allocator = (checkpoint469_residual_ctor or
@@ -5998,7 +6000,8 @@ def execute(name, fov, decoded_size, index, matcher_width):
                         caller_467=checkpoint467_caller,
                         allocator_468=checkpoint468_allocator,
                         residual_ctor_469=checkpoint469_residual_ctor,
-                        residual_array_470=checkpoint470_residual_array))
+                        residual_array_470=checkpoint470_residual_array,
+                        memmove_return_471=checkpoint471_memmove_return))
             if checkpoint440_fov_copy:
                 fov_copy_path=ROOT / (
                     "research/photosphere/checkpoint440/"
@@ -6180,6 +6183,10 @@ result={
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
                 "source_original_first_registration_455_probe"),
+    "checkpoint471_fourth_original_residual_memmove_return":
+        case.get("checkpoint409_fourth_source_descriptor",{}).get(
+            "original_native_fourth_getters442",{}).get(
+                "source_original_residual_memmove_return_471_probe"),
     "checkpoint470_fourth_original_residual_parameter_array":
         case.get("checkpoint409_fourth_source_descriptor",{}).get(
             "original_native_fourth_getters442",{}).get(
