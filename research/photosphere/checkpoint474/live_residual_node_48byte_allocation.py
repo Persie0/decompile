@@ -210,7 +210,42 @@ def source_original_residual_node_allocator_474(
     observed_node_payload_changed=node_after!=node_initial
     final_node_root=struct.unpack_from("<Q",pimpl_after,0x98)[0]
     original_residual_node_root_points_new=final_node_root==new_node_pointer
+    # Preserve checkpoint474's historical pre-helper stop by default.
+    # Checkpoint475 opt-in resumes the *same* live VM, entering the actual
+    # source ARM64 red-black rebalance helper at original 0x134aa8.
+    rebalance_475=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES475")=="1":
+        assert next_pc==0x134aa8
+        assert next_opcode==("bl","#0x110170")
+        assert original_residual_node_root_points_new
+        source475=(Path(__file__).resolve().parents[1]/
+                   "checkpoint475/live_residual_ownership_tree_rebalance.py")
+        spec475=spec_from_file_location(
+            "photosphere_original_cost_ownership_rebalance475",source475)
+        assert spec475 and spec475.loader
+        module475=module_from_spec(spec475)
+        spec475.loader.exec_module(module475)
+        protected=[
+            (parameter_result_buffer,result),
+            (parameter_array_pointer,result),
+            (solver_sp+0x2b0,original_four_parameter_pointer_bytes),
+            (residual_owner_pointer,residual_before),
+            (first_residual_vector_storage_pointer,residual_vector_before),
+            (aux_owner,aux_before),
+            (three_owner_vector_pointer,original_aux_four_before),
+            (cost_owner,cost_before),(loss_owner,loss_before),
+            (point_source,point_before),
+        ]
+        protected.extend(zip(trees,tree_before))
+        protected.extend(zip(owners,owner_before))
+        rebalance_475=module475.source_original_residual_ownership_rebalance_475(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            new_node_pointer=new_node_pointer,cost_owner=cost_owner,
+            protected_snapshots=protected)
+        assert rebalance_475["original_source_rebalance_return_reached"]
+        assert rebalance_475["original_source_cost_ownership_root_black"]
     return {
+        "original_source_475_cost_ownership_rebalance_probe":rebalance_475,
         "checkpoint":474,
         "original_residual_source_48byte_allocation_BL_executed":True,
         "original_residual_source_48byte_host_malloc_substituted":True,
