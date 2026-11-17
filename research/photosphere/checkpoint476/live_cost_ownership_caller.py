@@ -7,6 +7,9 @@ No host-synthesized Ceres writes and no claim of completed optimization.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -26,7 +29,7 @@ ARG_REGS=(UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2,
 
 def source_original_cost_ownership_caller_476(
         vm, solver_sp, *, pimpl_pointer, new_node_pointer, cost_owner,
-        protected_snapshots):
+        loss_owner, protected_snapshots):
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==ENTRY
     assert uc.reg_read(UC_ARM64_REG_SP)==solver_sp-0xd0
@@ -117,7 +120,29 @@ def source_original_cost_ownership_caller_476(
     # parameter tree +0x40, but its meaning is not assumed until traced.
     count_before=struct.unpack_from("<Q",pimpl_before,0xa0)[0]
     count_after=struct.unpack_from("<Q",pimpl_after,0xa0)[0]
+    second_node_477=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES477")=="1":
+        assert next_pc==0x134b2c
+        assert next_opcode==("bl","#0x3f19f4")
+        assert uc.reg_read(UC_ARM64_REG_X0)==48
+        assert count_before==0 and count_after==1
+        source477=(Path(__file__).resolve().parents[1]/
+                   "checkpoint477/live_second_ownership_node_allocator.py")
+        spec477=spec_from_file_location(
+            "photosphere_original_second_ownership_node477",source477)
+        assert spec477 and spec477.loader
+        module477=module_from_spec(spec477)
+        spec477.loader.exec_module(module477)
+        second_node_477=module477.source_original_second_ownership_node_477(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=new_node_pointer,
+            cost_owner=cost_owner,
+            loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert second_node_477["original_source_second_allocator_return_observed"]
+        assert second_node_477["original_source_original_cost_tree_retained"]
     return {
+        "original_source_477_second_ownership_node_probe":second_node_477,
         "checkpoint":476,
         "original_source_caller_entry":hex(ENTRY),
         "original_source_caller_continuation_executed":len(visited)>1,

@@ -244,7 +244,7 @@ def source_original_residual_node_allocator_474(
         rebalance_475=module475.source_original_residual_ownership_rebalance_475(
             vm,solver_sp,pimpl_pointer=pimpl_pointer,
             new_node_pointer=new_node_pointer,cost_owner=cost_owner,
-            protected_snapshots=protected)
+            loss_owner=loss_owner,protected_snapshots=protected)
         assert rebalance_475["original_source_rebalance_return_reached"]
         assert rebalance_475["original_source_cost_ownership_root_black"]
     return {
