@@ -30,7 +30,7 @@ ALLOWED={CALLSITE,CALLER_RETURN}|set(range(BALANCE_ENTRY,BALANCE_LIMIT,4))
 
 def source_original_residual_ownership_rebalance_475(
         vm, solver_sp, *, pimpl_pointer, new_node_pointer, cost_owner,
-        protected_snapshots):
+        loss_owner, protected_snapshots):
     uc=vm.uc
     caller_sp=solver_sp-0xd0
     assert uc.reg_read(UC_ARM64_REG_PC)==CALLSITE
@@ -150,7 +150,7 @@ def source_original_residual_ownership_rebalance_475(
         caller_476=module476.source_original_cost_ownership_caller_476(
             vm,solver_sp,pimpl_pointer=pimpl_pointer,
             new_node_pointer=new_node_pointer,cost_owner=cost_owner,
-            protected_snapshots=protected_snapshots)
+            loss_owner=loss_owner,protected_snapshots=protected_snapshots)
         assert caller_476["original_source_next_dependency_not_executed"]
         assert caller_476["original_source_protected_residual_parameter_state_retained"]
     return {
