@@ -29,7 +29,7 @@ ARG_REGS=(UC_ARM64_REG_X0, UC_ARM64_REG_X1, UC_ARM64_REG_X2,
 
 def source_original_cost_ownership_caller_476(
         vm, solver_sp, *, pimpl_pointer, new_node_pointer, cost_owner,
-        protected_snapshots):
+        loss_owner, protected_snapshots):
     uc=vm.uc
     assert uc.reg_read(UC_ARM64_REG_PC)==ENTRY
     assert uc.reg_read(UC_ARM64_REG_SP)==solver_sp-0xd0
@@ -137,7 +137,7 @@ def source_original_cost_ownership_caller_476(
             vm,solver_sp,pimpl_pointer=pimpl_pointer,
             first_node_pointer=new_node_pointer,
             cost_owner=cost_owner,
-            loss_owner=None,
+            loss_owner=loss_owner,
             protected_snapshots=protected_snapshots)
         assert second_node_477["original_source_second_allocator_return_observed"]
         assert second_node_477["original_source_original_cost_tree_retained"]
