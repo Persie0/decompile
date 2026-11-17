@@ -21,3 +21,47 @@ Run through **public `Persie0/Playground` GitHub Actions only**, read-only check
 A second 48-byte ownership node is **not** proof that 86 source residual observations are registered, that Ceres evaluates the cost/Jacobian or executes nonlinear optimization, or that exposure-brightness and final panorama pixels match GCam. No PhotosphereRust port is justified until original source behavior connects to measurable app-visible output.
 
 **Do not merge before exact-SHA public original-native validation passes.**
+
+
+## Source-native validation — 17 November 2026
+
+The public [Playground run #44118233582](https://github.com/Persie0/Playground/actions/runs/44118233582) **PASSED every stage**, using read-only exact private research-source SHA `d6bd0980af168093ec2ed25d08e007650db145d5`. It verified the GCam APK and ARM64 ELF hashes, Python compilation, replayed the original 474–476 predecessor chain and this new checkpoint477, checked all protected source-state invariants, removed the proprietary original binaries and uploaded only the source diagnostic. No private repository Actions were run.
+
+The verified original ARM64 **16 instruction-entry events**, including the declared VM malloc import, were:
+
+```text
+0x134b2c  bl  #0x3f19f4                 request 48 bytes, X0=0x30
+0x3f19f4  host-malloc-import           declared VM substitute, not Bionic
+0x134b30  str  x20, [x0, #0x20]       source writes Huber-loss owner pointer
+0x134b34  mov  x21, x0
+0x134b38  str  wzr, [x0, #0x28]       initialize node metadata
+0x134b3c  stp  xzr, xzr, [x0]         clear both links
+0x134b40  str  x23, [x0, #0x10]      source writes tree sentinel parent
+0x134b44  str  x0, [x22]             source writes second tree root
+0x134b48  ldr  x8, [x19, #0xa8]
+0x134b4c  ldr  x8, [x8]
+0x134b50  cbz  x8, #0x134b70
+0x134b54  str  x8, [x19, #0xa8]     source updates second tree header
+0x134b58  ldr  x1, [x22]
+0x134b5c  b    #0x134b74
+0x134b74  ldr  x0, [x19, #0xb0]
+0x134b78  bl   #0x110170             STOP before original tree-rebalance helper
+```
+
+The original allocator returned an aligned 48-byte node pointer `0x7829e060` (fixture address). The source wrote node `+0x20 = 0x7829dae0`, **exactly matching the source Huber-loss owner pointer** propagated from the verified residual construction. Thus the native second ownership tree is proven to contain a node referencing the Huber-loss owner on this path. The node SHA256 changed from `17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1` to `ac2636cb6ac1b5f69d81efc742cec4b30bcb3c40717545cff15ffdec578c7f87` by original native writes only.
+
+Exact original node/PImpl writes:
+
+```text
+0x134b30  [0x7829e080] +0x20 8B = 0x7829dae0   Huber-loss owner
+0x134b38  [0x7829e088] +0x28 4B = 0             node metadata
+0x134b3c  [0x7829e060] +0x00 8B = 0             first child link
+0x134b3c  [0x7829e068] +0x08 8B = 0             second child link
+0x134b40  [0x7829e070] +0x10 8B = 0x7829dc30    tree sentinel parent
+0x134b44  [0x7829dc30] PImpl+0xb0 8B = 0x7829e060  second root
+0x134b54  [0x7829dc28] PImpl+0xa8 8B = 0x7829e060  second header
+```
+
+The native PImpl `(+0xa8,+0xb0,+0xb8)` header changed from `[0x7829dc30,0,0]` to `[0x7829e060,0x7829e060,0]`; only PImpl byte offsets `[168,169,176,177,178,179]` changed. The **root and leftmost header are linked**, but the second tree's root is not yet rebalanced black and its count remains zero at this boundary. The first original cost-function ownership tree and its count=1, all four Ceres parameter owners and tree nodes, the single residual vector entry, constructed 32-byte residual, point, cost and Huber-loss objects, original camera/matcher/provider state remain protected. No Python-written Ceres state or Bionic parity is claimed.
+
+**Next checkpoint478:** call the original `0x110170` RB-tree helper at `0x134b78` with native X0=X1=`0x7829e060`, verify the original Huber-loss tree root is marked black and return to `0x134b7c` (or explicitly stop at the first nested native dependency). A following checkpoint can then verify native second ownership-tree count increments and return toward residual registration. This is not proof of complete Ceres registration, optimizer convergence or panorama output parity.
