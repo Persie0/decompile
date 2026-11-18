@@ -29,6 +29,7 @@ HELPER_LIMIT=0x12a300
 ALLOWED={CALLSITE,RETURN,MALLOC}|set(range(ENTRY,HELPER_LIMIT,4))
 HUBER_VPTR=0x3fe228
 DELTA_BITS=struct.unpack("<Q",struct.pack("<d",35.0))[0]
+DELTA_SQUARED_BITS=struct.unpack("<Q",struct.pack("<d",1225.0))[0]
 
 
 def source_original_post_first_residual_huber_factory_483(
@@ -79,7 +80,8 @@ def source_original_post_first_residual_huber_factory_483(
     entry_visits=0
     malloc_visits=0
     seen_return=False
-    malloc_size_args=[]
+    native_malloc_requests=[]
+    malloc_hook_visible_x0=[]
     def on_write(u,access,address,size,value,_):
         x={"pc":hex(u.reg_read(UC_ARM64_REG_PC)),
            "address":hex(address),"size":size,"value":hex(value)}
@@ -113,7 +115,10 @@ def source_original_post_first_residual_huber_factory_483(
             assert malloc_visits<=3,(
                 "checkpoint483 unexpected number of host malloc imports",
                 malloc_visits)
-            malloc_size_args.append(u.reg_read(UC_ARM64_REG_X0))
+            # The preinstalled VM malloc code hook runs before this observer:
+            # X0 already contains the resulting pointer at this point.
+            # The actual request size must be read at the original BL.
+            malloc_hook_visible_x0.append(hex(u.reg_read(UC_ARM64_REG_X0)))
             opcodes.append([hex(pc),"host-malloc-import",
                             "existing VM allocation substitute, not Bionic"])
             return
@@ -123,6 +128,11 @@ def source_original_post_first_residual_huber_factory_483(
             assert visited==[CALLSITE]
             assert (i.mnemonic,i.op_str)==("bl","#0x129e80")
             assert u.reg_read(UC_ARM64_REG_X0)==1
+        if pc==0x129ed8:
+            assert (i.mnemonic,i.op_str)==("bl","#0x3f19f4")
+            requested=u.reg_read(UC_ARM64_REG_X0)
+            assert requested==24,("source Huber allocation must be 24 bytes",requested)
+            native_malloc_requests.append(requested)
         if pc==ENTRY:
             entry_visits+=1
             assert entry_visits==1
@@ -140,17 +150,20 @@ def source_original_post_first_residual_huber_factory_483(
     assert visited[-1]==RETURN
     assert uc.reg_read(UC_ARM64_REG_PC)==RETURN
     assert uc.reg_read(UC_ARM64_REG_SP)==solver_sp
-    assert malloc_visits>=1
+    assert malloc_visits==1 and native_malloc_requests==[24]
     result_pointer=uc.reg_read(UC_ARM64_REG_X0)
     assert result_pointer and result_pointer%8==0
     assert result_pointer not in (pimpl_pointer,first_node_pointer,
                                   loss_node_pointer,cost_owner,loss_owner)
-    obj=bytes(uc.mem_read(result_pointer,16))
-    vtable,delta_bits=struct.unpack("<2Q",obj)
+    obj=bytes(uc.mem_read(result_pointer,24))
+    vtable,delta_bits,delta_squared_bits=struct.unpack("<3Q",obj)
     assert vtable==HUBER_VPTR,(
         "checkpoint483 source factory did not create HuberLoss",hex(vtable))
     assert delta_bits==DELTA_BITS,(
         "checkpoint483 source factory delta not 35.0",hex(delta_bits))
+    assert delta_squared_bits==DELTA_SQUARED_BITS,(
+        "checkpoint483 source factory delta-squared not 1225.0",
+        hex(delta_squared_bits))
     assert uc.reg_read(UC_ARM64_REG_X21)==entry_x21
     assert uc.reg_read(UC_ARM64_REG_X25)==entry_x25
     assert struct.unpack("<I",bytes(uc.mem_read(original_opts+0x20,4)))[0]==1
@@ -180,12 +193,16 @@ def source_original_post_first_residual_huber_factory_483(
         "original_source_factory_native_return_pointer":hex(result_pointer),
         "original_source_factory_native_huber_vptr":hex(vtable),
         "original_source_factory_native_delta35_bits":hex(delta_bits),
+        "original_source_factory_native_delta_squared1225_bits":hex(delta_squared_bits),
+        "original_source_factory_native_huber_allocation_24_bytes_verified":True,
         "original_source_factory_native_huber_object_bytes":obj.hex(),
         "original_source_factory_huber_loss35_verified":True,
         "original_source_factory_host_malloc_entry":hex(MALLOC),
         "original_source_factory_host_malloc_substituted":True,
         "original_source_factory_host_malloc_visits":malloc_visits,
-        "original_source_factory_host_malloc_size_arguments":malloc_size_args,
+        "original_source_factory_native_malloc_requested_sizes":native_malloc_requests,
+        "original_source_factory_host_malloc_hook_x0_after_substitution":
+            malloc_hook_visible_x0,
         "original_source_factory_native_pc_trace":[hex(pc) for pc in visited],
         "original_source_factory_native_opcode_trace":opcodes,
         "original_source_factory_native_writes":source_writes,
