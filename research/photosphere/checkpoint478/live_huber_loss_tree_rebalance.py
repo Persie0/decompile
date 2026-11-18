@@ -8,6 +8,9 @@ No artificial node recoloring, count increment, or optimizer execution.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -138,7 +141,27 @@ def source_original_huber_loss_tree_rebalance_478(
     assert loss_node_after[0x18]==1,(
         "checkpoint478 native Huber-loss root not recolored black",
         loss_node_before[0x18],loss_node_after[0x18])
+    # Checkpoint478 ends at its original return-PC boundary.
+    # Checkpoint479 is an explicit opt-in continuation of the same live VM.
+    caller_479=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES479")=="1":
+        source479=(Path(__file__).resolve().parents[1]/
+                   "checkpoint479/live_huber_loss_ownership_caller.py")
+        spec479=spec_from_file_location(
+            "photosphere_original_huber_ownership_caller479",source479)
+        assert spec479 and spec479.loader
+        module479=module_from_spec(spec479)
+        spec479.loader.exec_module(module479)
+        caller_479=module479.source_original_huber_ownership_caller_479(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert caller_479["original_source_loss_caller_stop_before_boundary"]
+        assert caller_479["original_source_four_parameter_and_residual_predecessors_retained"]
     return {
+        "original_source_479_huber_loss_caller_probe":caller_479,
         "checkpoint":478,
         "original_source_loss_rebalance_callsite":hex(CALLSITE),
         "original_source_loss_rebalance_native_entry":hex(BALANCE_ENTRY),
