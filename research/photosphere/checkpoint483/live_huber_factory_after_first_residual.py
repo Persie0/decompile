@@ -13,6 +13,9 @@ Ceres residual without synthesizing W0, the factory result, or writes.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -177,7 +180,29 @@ def source_original_post_first_residual_huber_factory_483(
     assert not protected_writes,(
         "checkpoint483 Huber factory unexpectedly wrote protected state",
         protected_writes)
+    cost_data_484=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES484")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==0x128e44
+        assert struct.unpack("<3Q",obj)==(
+            HUBER_VPTR,DELTA_BITS,DELTA_SQUARED_BITS)
+        source484=(Path(__file__).resolve().parents[1]/
+                   "checkpoint484/live_second_point_cost_data.py")
+        spec484=spec_from_file_location(
+            "photosphere_original_second_point_cost_data484",source484)
+        assert spec484 and spec484.loader
+        module484=module_from_spec(spec484)
+        spec484.loader.exec_module(module484)
+        cost_data_484=module484.source_original_second_point_cost_data_484(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            new_huber_pointer=result_pointer,
+            protected_snapshots=protected_snapshots)
+        assert cost_data_484["original_source_point_cost_native_payload_matches_f32_to_f64"]
+        assert cost_data_484["original_source_point_cost_four_parameters_first_residual_retained"]
     return {
+        "original_source_484_second_point_cost_data_probe":cost_data_484,
         "checkpoint":483,
         "original_source_factory_callsite":hex(CALLSITE),
         "original_source_factory_entry":hex(ENTRY),
