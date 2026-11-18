@@ -17,3 +17,23 @@ Opt in with `PHOTOSPHERE_THIRD_SHIFT407=2` plus `PHOTOSPHERE_FOURTH_CERES474` th
 Use **only public `Persie0/Playground` GitHub Actions**, with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN` for read-only exact research-source SHA checkout. The original GCam 8.8.225 APK SHA256 is `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47`, and ARM64 `liblightcycle.so` SHA256 is `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Delete original APK/ELF before uploading source-only diagnostics. Merge only after the exact-SHA native and ELF relocation checks pass.
 
 No PhotosphereRust port is justified by internal Ceres destructor symbol lookup or return routing. Complete Ceres registration, numerical solver convergence, exposure uniformity, and final panorama pixel parity remain unverified.
+
+
+## Exact public native and ELF receipts — 18 November 2026
+
+[Public Playground run #44358359237](https://github.com/Persie0/Playground/actions/runs/44358359237) **PASSED every stage**, using read-only private research SHA `a857225a3f5e77065ed8be5dd230323569424fd8`. It verified original GCam APK and `liblightcycle.so` hashes, compiled all checkpoint source files, independently validated ELF relocation provenance before the full native replay, executed the entire source-native predecessor chain through the original `0x134bc8 RET`, checked protected Ceres state, deleted proprietary binaries and uploaded only source diagnostics.
+
+**Exact original imported symbol: `free`.** The original source trampoline `0x3f1a98` executes `bti c; b #0x3fbbf0`. ELF `.plt` begins at `0x3fbb00` and the target `0x3fbbf0` is PLT slot **13**, with `.rela.plt` relocation **`R_AARCH64_JUMP_SLOT` (type 1026)** at GOT `0x414f90`. That relocation refers to undefined dynamic symbol `free`. Original PLT slot instruction trace:
+
+```text
+0x3fbbf0 adrp x16, #0x414000
+0x3fbbf4 ldr  x17, [x16, #0xf90]
+0x3fbbf8 add  x16, x16, #0xf90
+0x3fbbfc br   x17
+```
+
+The exact 16-byte PLT slot SHA256 is `3d5e9cf68154fb41632d643d948b31a497f027493aa7b6d18f52d690f1b37141`. The old checkpoint188 emulator's identifier `DTOR` is therefore **a historical harness name for a PLT trampoline that resolves to `free`**, not evidence of a native C++ destructor body. The existing harness skipped the imported deallocation. No Bionic/free effect was performed.
+
+The original live ARM64 `0x134bc8 RET` **executed** and reached the original `0x128e08` parent PC; its decoded first instruction is `ldr x8, [x21]`. Exact PC receipt: `["0x134bc8","0x128e08"]`. The probe stopped **before** executing that parent instruction. Original SP at parent return is `0x7100f000`, and native writes during RET are `[]`. Source cost-function owner tree (count=1), Huber-loss owner tree (count=1), four registered parameter owners/tree nodes, first residual vector and constructed residual, point/cost/loss and earlier camera/matcher/provider state all remained byte-for-byte protected.
+
+**Next checkpoint482:** continue original Ceres parent caller at `0x128e08` from the same live VM, verifying source-native post-AddResidualBlock state transitions and next call/loop. In particular, do not claim complete registration of all target residuals or original Android memory-lifetime parity from the single source-native return. The returned Ceres pointer and parent branch must be interpreted using actual original instruction traces. Do not port internal `free` bookkeeping to PhotosphereRust; exposure and pixel parity remain unverified.
