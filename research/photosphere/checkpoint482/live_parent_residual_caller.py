@@ -12,6 +12,9 @@ host-substituted free at 0x3f1a98 remains a distinct parity limitation.
 import hashlib
 import re
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -166,7 +169,33 @@ def source_original_parent_residual_caller_482(
     cost_count=struct.unpack_from("<Q",pimpl_after,0xa0)[0]
     loss_count=struct.unpack_from("<Q",pimpl_after,0xb8)[0]
     assert cost_count>=1 and loss_count>=1
+    native_factory_483=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES483")=="1":
+        assert boundary["pc"]=="0x128e40"
+        assert boundary["opcode"]==["bl","#0x129e80"]
+        assert boundary["args_x0_x7"][0]=="0x1"
+        assert source_writes==[]
+        assert protected_writes==[]
+        assert prior_changes==[]
+        assert not pimpl_changed and not cost_node_changed and not loss_node_changed
+        assert cost_count==loss_count==1
+        source483=(Path(__file__).resolve().parents[1]/
+                   "checkpoint483/live_huber_factory_after_first_residual.py")
+        spec483=spec_from_file_location(
+            "photosphere_original_post_residual_huber_factory483",source483)
+        assert spec483 and spec483.loader
+        module483=module_from_spec(spec483)
+        spec483.loader.exec_module(module483)
+        native_factory_483=module483.source_original_post_first_residual_huber_factory_483(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert native_factory_483["original_source_factory_huber_loss35_verified"]
+        assert native_factory_483["original_source_factory_registered_parameter_and_residual_unchanged"]
     return {
+        "original_source_483_post_residual_huber_factory_probe":native_factory_483,
         "checkpoint":482,
         "source_original_parent_caller_entry":hex(ENTRY),
         "source_original_parent_first_instruction":[
