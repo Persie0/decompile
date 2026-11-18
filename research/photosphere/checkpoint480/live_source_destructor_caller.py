@@ -64,7 +64,11 @@ def source_original_post_huber_destructor_480(
     assert len(host_original_disassembly)>=1
     deletion_target=uc.reg_read(UC_ARM64_REG_X0)
     assert deletion_target and deletion_target%16==0
-    assert vm.ns["ARENA"]<=deletion_target<vm.ns["ARENA"]+0x200000
+    assert deletion_target not in (pimpl_pointer,first_node_pointer,
+                                   loss_node_pointer,cost_owner,loss_owner)
+    # Original Ceres's later allocator may extend beyond checkpoint188's
+    # early two-megabyte fixture. Verify the actual mapped source pointer
+    # by reading its bytes; do not impose that outdated address window.
     temp_before=bytes(uc.mem_read(deletion_target,32))
     pimpl_before=bytes(uc.mem_read(pimpl_pointer,192))
     first_before=bytes(uc.mem_read(first_node_pointer,48))
