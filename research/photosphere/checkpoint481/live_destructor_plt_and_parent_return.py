@@ -9,6 +9,9 @@ complete source destructor/Bionic deallocation or all Ceres residuals.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from elftools.elf.elffile import ELFFile
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -190,4 +193,26 @@ def source_original_destructor_plt_and_return_481(
         cost_owner=cost_owner,loss_owner=loss_owner,
         protected_snapshots=protected_snapshots)
     parent["source_destructor_elf_plt_provenance"]=symbol
+    native_482=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES482")=="1":
+        assert parent["source_original_parent_return_pc"]=="0x128e08"
+        assert parent["source_original_parent_instruction"]==[
+            "0x128e08","ldr","x8, [x21]"]
+        source482=(Path(__file__).resolve().parents[1]/
+                   "checkpoint482/live_parent_residual_caller.py")
+        spec482=spec_from_file_location(
+            "photosphere_original_parent_ceres_caller482",source482)
+        assert spec482 and spec482.loader
+        module482=module_from_spec(spec482)
+        spec482.loader.exec_module(module482)
+        native_482=module482.source_original_parent_residual_caller_482(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert native_482["source_original_parent_next_boundary_not_executed"]
+        assert native_482["source_original_parent_cost_tree_root_retained"]
+        assert native_482["source_original_parent_huber_tree_root_retained"]
+    parent["original_source_482_parent_residual_caller_probe"]=native_482
     return parent
