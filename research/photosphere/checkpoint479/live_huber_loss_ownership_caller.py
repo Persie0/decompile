@@ -8,6 +8,9 @@ loss-ownership tree count/metadata mutations without synthesizing writes.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -139,7 +142,31 @@ def source_original_huber_ownership_caller_479(
     node_count_before=struct.unpack_from("<I",loss_node_before,0x28)[0]
     node_count_after=struct.unpack_from("<I",loss_node_after,0x28)[0]
 
+    # The inherited checkpoint188 VM already hooks original destructor
+    # 0x3f1a98. Continue only with this explicitly declared host substitute.
+    destructor_480=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES480")=="1":
+        assert boundary_pc==0x134ba4
+        assert boundary_op==["bl","#0x3f1a98"]
+        assert tree_count_before==0 and tree_count_after==1
+        assert node_count_before==0 and node_count_after==1
+        source480=(Path(__file__).resolve().parents[1]/
+                   "checkpoint480/live_source_destructor_caller.py")
+        spec480=spec_from_file_location(
+            "photosphere_original_dtor_caller480",source480)
+        assert spec480 and spec480.loader
+        module480=module_from_spec(spec480)
+        spec480.loader.exec_module(module480)
+        destructor_480=module480.source_original_post_huber_destructor_480(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert destructor_480["original_source_destructor_host_return_observed"]
+        assert destructor_480["original_source_protected_parameter_and_residual_state_retained"]
     return {
+        "original_source_480_destructor_caller_probe":destructor_480,
         "checkpoint":479,
         "original_source_loss_caller_entry":hex(ENTRY),
         "original_source_loss_caller_native_executed":True,
