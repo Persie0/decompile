@@ -1,0 +1,15 @@
+# Photosphere checkpoint482 — original Ceres residual-parent caller after first AddResidualBlock
+
+Checkpoint481 passed [public Playground run #44358359237](https://github.com/Persie0/Playground/actions/runs/44358359237), proving original GCam 8.8.225's `0x134bc8 RET` returned into parent `0x128e08`, whose first unexecuted instruction is `ldr x8, [x21]`. It independently resolved original `0x3f1a98` via the ARM64 ELF `.plt/.rela.plt` symbol `free`, but the inherited checkpoint188 emulator still host-substitutes that imported deallocation.
+
+The new `live_parent_residual_caller.py` continues **the same original live ARM64 VM** beginning precisely at `0x128e08`. It executes unmodified parent instructions within `[0x128e08,0x128fc0)` until the next unexecuted BL, BLR, RET, BR, native trap, out-of-range branch, or backward branch/loop edge. The last boundary is *observed, not executed*. A backward branch is deliberately treated as an independent dependency because it could reenter Ceres residual construction under a new loop state; this checkpoint must not silently start a second residual registration.
+
+The native code hook records exact source PCs/opcodes, the X21 owner pointer and initial dereferenced word, X0–X7, X19–X22, LR and SP at the boundary, and original native memory writes. It snapshots the exact source PImpl (192 bytes), distinct first-cost and Huber-loss 48-byte ownership nodes, and all parameter/residual/point/cost/loss/camera predecessor snapshots inherited from checkpoint474. Original root pointer, source black color and original cost/loss owner identity must be preserved; new mutations (including legitimately modified parameter and residual owners) are reported with actual byte offsets rather than guessed away. The two tree counts at the stop must remain at least one. No Ceres memory writes are synthesized by the observer.
+
+The standalone checkpoint481 native return and receipt are preserved unless `PHOTOSPHERE_FOURTH_CERES482=1` is explicitly set, alongside prior `PHOTOSPHERE_THIRD_SHIFT407=2` and all `PHOTOSPHERE_FOURTH_CERES474` through `481` flags enabled.
+
+## Native validation
+
+Run only in **public `Persie0/Playground` Actions** with the read-only exact decompile research SHA and `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Verify original GCam APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Check source compilation, original destructor `free` relocation identity, full native predecessor chain, bounded source instructions and protections; remove original binaries before source-only artifacts. Do not merge research until native CI passes.
+
+This source-native parent control-flow experiment does not establish registration of all 86 residuals, Android `free` behavior, numerical Ceres optimizer execution, camera autoexposure matching, blending, or panorama pixel equality. No app-visible PhotosphereRust port is justified by parent loop bookkeeping alone.
