@@ -7,6 +7,9 @@ until the next native dependency; do not synthesize any tree/node writes.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -165,7 +168,31 @@ def source_original_second_ownership_node_477(
     # These are observed source-data fields, not asserted names/ABI.
     payload_pointer=struct.unpack_from("<Q",allocated_after,0x20)[0]
     payload_matches_loss=payload_pointer==loss_owner
+    loss_rebalance_478=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES478")=="1":
+        assert next_pc==0x134b78
+        assert next_op==("bl","#0x110170")
+        assert uc.reg_read(UC_ARM64_REG_X0)==allocated
+        assert uc.reg_read(UC_ARM64_REG_X1)==allocated
+        assert payload_matches_loss
+        assert second_header_after==(allocated,allocated,0)
+        path478=(Path(__file__).resolve().parents[1]/
+                 "checkpoint478/live_huber_loss_tree_rebalance.py")
+        spec478=spec_from_file_location(
+            "photosphere_original_huber_loss_rebalance478",path478)
+        assert spec478 and spec478.loader
+        module478=module_from_spec(spec478)
+        spec478.loader.exec_module(module478)
+        loss_rebalance_478=module478.source_original_huber_loss_tree_rebalance_478(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=allocated,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert loss_rebalance_478["original_source_loss_rebalance_caller_return_reached"]
+        assert loss_rebalance_478["original_source_huber_loss_root_black"]
     return {
+        "original_source_478_huber_loss_rebalance_probe":loss_rebalance_478,
         "checkpoint":477,
         "original_source_second_allocator_callsite":hex(ENTRY),
         "original_source_second_allocator_native_executed":True,
