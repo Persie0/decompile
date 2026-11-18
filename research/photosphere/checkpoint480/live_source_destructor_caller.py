@@ -11,7 +11,9 @@ Never claim Bionic heap, destructor effects or pixel-level GCam parity.
 """
 import hashlib
 import struct
+import os
 from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -178,7 +180,30 @@ def source_original_post_huber_destructor_480(
     assert pimpl_after[0x90:0xc0]==pimpl_before[0x90:0xc0]
     pimpl_changed=[i for i,(a,b) in enumerate(zip(pimpl_before,pimpl_after))
                    if a!=b]
+    # Preserve checkpoint480's old pre-RET stop without this opt-in.
+    # Checkpoint481 resolves exact ELF relocation and source-executes RET.
+    parent_481=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES481")=="1":
+        assert next_pc==0x134bc8
+        assert next_opcode==["ret",""]
+        assert next_sp==solver_sp
+        source481=(Path(__file__).resolve().parents[1]/
+                   "checkpoint481/live_destructor_plt_and_parent_return.py")
+        spec481=spec_from_file_location(
+            "photosphere_original_destructor_plt_parent481",source481)
+        assert spec481 and spec481.loader
+        module481=module_from_spec(spec481)
+        spec481.loader.exec_module(module481)
+        parent_481=module481.source_original_destructor_plt_and_return_481(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            protected_snapshots=protected_snapshots)
+        assert parent_481["source_original_parent_return_reached"]
+        assert parent_481["source_original_parameter_and_residual_predecessors_retained"]
     return {
+        "original_source_481_destructor_plt_parent_return_probe":parent_481,
         "checkpoint":480,
         "original_source_destructor_callsite":hex(ENTRY),
         "original_source_destructor_target":hex(HOST_DTOR),
