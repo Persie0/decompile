@@ -40,3 +40,39 @@ The source-owned first and second HuberLoss objects, first black Ceres cost-func
 Use **public `Persie0/Playground` Actions only**, never private repository Actions. Perform a read-only exact-commit checkout of `Persie0/decompile` using `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Verify the original GCam 8.8.225 APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Check compilation, native source provenance, Ceres predecessor invariants and 36-byte exact f32→f64 payload before removing original binaries and uploading source-only diagnostics. Merge only after the pinned native CI passes.
 
 The native second point cost-data payload should not be mistaken for completed registration of a second Ceres residual, native Ceres numeric cost/evaluation, exposure-uniformity matching, blending or final panorama pixel parity. PhotosphereRust requires evidence of an app-visible parity improvement before porting internal Ceres object construction.
+
+
+## Public source-native validation — 18 November 2026
+
+[Public Playground run #44404651030](https://github.com/Persie0/Playground/actions/runs/44404651030) **PASSED every stage**, including read-only exact private source commit `88b10f77bba22683909bd3d9dc5dc708eb217ca7`, original GCam 8.8.225 APK and ARM64 ELF SHA256, Python source compilation, original `free` PLT import resolution, full 474–483 source-native predecessors, original second point 40-byte buffer construction, proprietary binary cleanup and source-only artifact upload. Only the public `Playground` repository ran Actions. The original native numerical writer executed without source memory injection.
+
+The original ARM64 input was the **next original matcher point record** at fixture address `0x7822e21c`, with source X25 cursor `0x1c` (28 bytes). The 28 bytes of the native-owned observation were:
+
+```text
+000074420000044200007042000004420000000001000000085c583f
+```
+
+The original first four source `f32` values decode to `[61.0,33.0,60.0,33.0]`. The original source scale's `f32` bit pattern at source row `+0x18` is `0x3f585c08`. The exact native cost-data allocation request, read from original source PC `0x128e4c` before the preinstalled host allocator substitutes the call, was **40 bytes**. That malloc substitute returned fixture pointer `0x7829e0b0`.
+
+Source ARM64 `0x128e60` initialized the first 32 bytes of the allocated block to zero, `0x128e6c` wrote the first two widened f64s, `0x128e74` preserved the original 4-byte f32 scale at offset `+0x20`, and `0x128e7c` wrote the second two widened f64s. Native source writes to the new 40-byte block alone were:
+
+```text
+0x128e60  +0x00/+0x08/+0x10/+0x18  four x 8B zero stores
+0x128e6c  +0x00 8B 0x404e800000000000  61.0 f64
+0x128e6c  +0x08 8B 0x4040800000000000  33.0 f64
+0x128e74  +0x20 4B 0x3f585c08        original f32 scale
+0x128e7c  +0x10 8B 0x404e000000000000  60.0 f64
+0x128e7c  +0x18 8B 0x4040800000000000  33.0 f64
+```
+
+The **36 meaningful bytes** from original native ARM64 match the independent f32→f64 test oracle exactly:
+
+```text
+0000000000804e4000000000008040400000000000004e400000000000804040085c583f
+```
+
+The full native allocated 40-byte block ended in four zero padding bytes in this fixture (`00000000`), **without assigning meaning to padding or assuming it universally initializes to zero**. The source record SHA256 is `52f443eddd27177292028d6845fafede607ea3cd76e8c4b5dd6ad9f9593adf51`.
+
+The original source executed 16 instructions/entry events including the existing malloc substitute, and stopped at the unexecuted `0x128e80 MOV W0,#0x38` before the **next 56-byte point-cost owner**. The first native black Ceres cost/Huber ownership trees both remain count 1, the earlier four parameter owners/native tree nodes, single registered residual/vector, original matcher row, source camera/matcher/provider predecessors, original point/cost/loss objects and newly allocated 24-byte `HuberLoss(35)` remain unmodified. **Protected-source writes: none.**
+
+**Next checkpoint485:** run original `0x128e80 MOV W0,#0x38; 0x128e84 BL #0x3f19f4`, native 56-byte AutoDiff point-cost owner construction at `0x12e2fc..0x12e314`, return `0x128e90`, and verify original vptr/fields while protecting this second point's native 40-byte buffer and both first ownership trees. Earlier checkpoint448 confirmed this constructor on the first-row, bounded five-pair path; it has **not yet** been executed after the first Ceres residual in this continuous chain. Later wiring at `0x128e90` still requires stack provenance and cannot be guessed from the Ceres vptr. Full Ceres optimizer, Android `malloc/free`, exposure normalization, seam/blender and panorama pixel parity are unverified.
