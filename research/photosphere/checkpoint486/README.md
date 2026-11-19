@@ -35,3 +35,40 @@ The original conditional branch at `0x128eb8` can lead back to the point residua
 Run GitHub Actions **only** on public `Persie0/Playground`, not the private research/app repos. Checkout private `Persie0/decompile` read-only pinned to the exact research commit with `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`; verify original GCam 8.8.225 APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ARM64 `liblightcycle.so` SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`, original ELF `free` PLT relocation and full native 474–486 predecessor chain. Delete proprietary original binaries before source-only diagnostic upload. Merge the research only after the exact-SHA run and all protected-state assertions pass.
 
 **Next checkpoint487:** inspect and source-execute the branch at `0x128eb8` into the next point residual setup, starting from the verified source parameter sizes, if the original branch direction, pointer lifetimes and allocator/ownership semantics are proven. This checkpoint must not be treated as completed second residual registration or 1:1 original GCam stitching, brightness/exposure or device pixel parity.
+
+
+## Exact source-native validation — 19 November 2026
+
+Public [Playground run #44504338675](https://github.com/Persie0/Playground/actions/runs/44504338675) **PASSED every stage** using read-only exact executable research commit `3aa4f6492958524eb7395f5370ebc3961651f5f6`. Validated original GCam 8.8.225 APK SHA256, native ARM64 ELF SHA256, Python compilation, original `free` ELF relocation, full original-native Ceres 474–485 predecessor chain, checkpoint486 native stack values and wiring, earlier Ceres-state protection, proprietary-binary removal and source-only artifact upload. All Actions ran **only in public Playground**.
+
+Native ELF GOT `[0x412180]` contains **`0x3fe0a8`**. The original native source producer `0x128afc ADD X8,X10,#0x10; 0x128b00 STR X8,[SP,#0x40]` accounts for the exact **`0x3fe0b8`** recovered from the *current continuous VM* stack, not from an injected vtable constant. Original source rodata `0x620f0` and the actual live `SP+0x50` bytes both equal `04000000040000000200000001000000`, four `u32` sizes **`[4,4,2,1]`**. The source opcode checks also matched `0x128af4 STR Q0,[SP,#0x50]`.
+
+The genuine source-native ARM64 path executed:
+
+```text
+0x128e90 ldr x8, [sp,#0x40]          native vtable input = 0x3fe0b8
+0x128e94 mov w0, #0x10               native request 16-byte size array
+0x128e98 str x8, [x28]               original second owner vptr replacement
+0x128e9c mov w8, #2
+0x128ea0 str w8, [x28,#0x20]         residual dimension = 2
+0x128ea4 bl  #0x3f19f4              original source call, host malloc body
+0x3f19f4 [preinstalled VM host malloc substitute]
+0x128ea8 mov x29, x0                 allocated size array = 0x7829e120
+0x128eac ldr x0, [x28,#8]           original cost-owner pointer null
+0x128eb0 ldr q0, [sp,#0x50]
+0x128eb4 str q0, [x29]              genuine native copy of [4,4,2,1]
+0x128eb8 [STOP; CBZ X0,#0x128db4 unexecuted]
+```
+
+The source native allocation requested **16 bytes** at `0x128ea4 BL` and the declared host allocator returned `0x7829e120`. It executed precisely **four relevant native writes**, all to new/current-state objects:
+
+```text
+0x128e98  [0x7829e0e0] 8B 0x3fe0b8        second owner vptr
+0x128ea0  [0x7829e100] 4B 0x2             second owner residual dimension
+0x128eb4  [0x7829e120] 8B 0x400000004     sizes 4,4
+0x128eb4  [0x7829e128] 8B 0x100000002     sizes 2,1
+```
+
+Second owner pointer `0x7829e0e0` now has its first 36 bytes `b8e03f000000000000000000000000000000000000000000000000000000000002000000`. The original source parameter-size allocation contains `04000000040000000200000001000000`. The source cost/Huber owner PImpl trees remained unchanged, each black/count 1; four previously registered parameter owners/native tree nodes, first original Ceres residual/vector, second HuberLoss(35), second 40-byte observation cost data, original matcher row, camera and provider state stayed byte-for-byte protected. Native protected-region writes: **zero**.
+
+**Next checkpoint487:** inspect the actual `X0=0` at `0x128eb8`, source-execute only its original conditional branch to `0x128db4`, then gate a bounded continuation on original source row-wrapper pointer provenance. Do not assume that simply taking this branch registers the second Ceres residual. Original Android malloc/free are host substituted; numerical Ceres optimization, exposure/brightness consistency, seam blending and final panorama pixels remain unverified.
