@@ -10,6 +10,9 @@ produce four widened f64 coordinates and the source f32 scale of the
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -176,7 +179,30 @@ def source_original_second_point_cost_data_484(
     assert not protected_writes,(
         "checkpoint484 original point constructor modified prior source state",
         protected_writes)
+    original_owner_485=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES485")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==STOP
+        assert allocated and uc.reg_read(UC_ARM64_REG_X27)==allocated
+        source485=(Path(__file__).resolve().parents[1]/
+                   "checkpoint485/live_second_point_owner_constructor.py")
+        spec485=spec_from_file_location(
+            "photosphere_original_second_point_owner485",source485)
+        assert spec485 and spec485.loader
+        module485=module_from_spec(spec485)
+        spec485.loader.exec_module(module485)
+        original_owner_485=module485.source_original_second_point_owner_constructor_485(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            second_huber_pointer=new_huber_pointer,
+            second_cost_data_pointer=allocated,
+            original_row_pointer=point_ptr,
+            protected_snapshots=protected_snapshots)
+        assert original_owner_485["original_source_second_owner_constructor_executed"]
+        assert original_owner_485["original_source_second_owner_native_first36_match"]
     return {
+        "original_source_485_second_point_owner_constructor_probe":original_owner_485,
         "checkpoint":484,
         "original_source_point_cost_caller_entry":hex(BEGIN),
         "original_source_point_cost_allocator_callsite":hex(SOURCE_MALLOC_PC),
