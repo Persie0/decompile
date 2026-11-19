@@ -34,3 +34,40 @@ All of the earlier native 40-byte second observation payload, new 24-byte HuberL
 Run original native replay only in **public `Persie0/Playground` Actions**, checking the exact read-only private research SHA and both original GCam APK SHA256 `9ca2264cbf5680c8b5b740e53849c1586c53436a7e860616584c0349dba37c47` and ARM64 ELF SHA256 `878feb4ab3912bc0a4c399d9eb14b6c615926e132b324ad8ea02d4988fd428d1`. Include compilation, original `free` PLT relocation identity, full checkpoint474–485 source-native chain, exact constructor object evidence, protected-state checks, proprietary-binary cleanup and source-only diagnostics. Read-only checkout secret fallback is `secrets.PRIVATE_REPO_TOKEN || secrets.GH_TOKEN || secrets.GH_RELEASE_TOKEN`. Never use private-repository Actions.
 
 **Next checkpoint486**, after verified 485, should investigate the *actual live* `SP+0x40` pointer and the native source producers for the second cost object's final vtable and residual parameter bindings before allowing code at `0x128e90` to execute. Full original Android malloc/free semantics, complete Ceres registration and optimization, brightness/exposure normalization, stitching and final panorama pixel parity remain unverified. No PhotosphereRust port is justified by this internal owner constructor alone.
+
+
+## Verified original-native execution — 19 November 2026
+
+[Public Playground run #44501374531](https://github.com/Persie0/Playground/actions/runs/44501374531) **PASSED every stage** on read-only exact executable research commit `0f0437af217a5234bea972d089c8efa6e6343c0a`. It verified original GCam 8.8.225 APK SHA256 and original ARM64 ELF SHA256, Python compilation, original `free` ELF relocation, the full native checkpoint474–484 predecessor chain, native checkpoint485 second cost-owner allocation/constructor and its protected Ceres state, deletion of all proprietary original binaries and source-only artifact upload. Only the **public Playground repository** ran GitHub Actions.
+
+The genuine ARM64 instruction path, starting after the second observation's verified source-native 40-byte cost buffer, was:
+
+```text
+0x128e80 mov  w0,#0x38             source native request 56 bytes
+0x128e84 bl   #0x3f19f4           original BL; inherited host malloc return
+0x3f19f4 [preinstalled host malloc substitute, returned 0x7829e0e0]
+0x128e88 mov  x28,x0              original owner pointer
+0x128e8c bl   #0x12e2fc          original ARM64 cost-owner constructor
+0x12e2fc adrp x8,#0x3fe000
+0x12e300 add  x8,x8,#0x1d0
+0x12e304 stp  xzr,xzr,[x0,#0x10]
+0x12e308 str  wzr,[x0,#0x20]
+0x12e30c add  x8,x8,#0x10
+0x12e310 stp  x8,xzr,[x0]
+0x12e314 ret
+0x128e90 [caller reached; LDR X8,[SP,#0x40] not executed]
+```
+
+Original `0x128e84 BL` had **X0=56** before the allocator substitute. The host substitute returned `0x7829e0e0`. The native constructor wrote exactly **five entries** to that new owner's memory: 8-byte zero stores at `+0x10` and `+0x18` at PC `0x12e304`, 4-byte zero metadata at `+0x20` at PC `0x12e308`, then native vptr `0x3fe1e0` at `+0x00` and zero at `+0x08` from the paired store at PC `0x12e310`.
+
+The first 36 source-written bytes matched exactly:
+
+```text
+e0e13f000000000000000000000000000000000000000000000000000000000000000000
+```
+
+The last 20 bytes of this fixture's 56-byte allocation happened to be zero; the constructor **did not write those bytes**, and no padding semantics are inferred. Original native owner SHA256 changed from `d4817aa5497628e7c77e6b606107042bbba3130888c5f47a375e6179be789fbb` to `f7696563b00b15f3e9bec92b7a1ca72823e84c9426b35ad086df0481e178a354`.
+
+**Protected-region writes: none.** The earlier genuine cost and Huber-loss ownership trees remained black/count 1 each, four Ceres parameter owners/tree nodes and first native residual/vector were unchanged. Original second 28-byte matcher-row hash `52f443eddd27177292028d6845fafede607ea3cd76e8c4b5dd6ad9f9593adf51`, second 40-byte native cost-data SHA256 `64b621a7c57bb9fca3a04098237cb9319bd47eca2f3762e6e249ca7eacfd0895` and second 24-byte `HuberLoss(35)` SHA256 `54546ce09ee0cb18f2b46f7db66a67e3776405df64a4719cecf4d574603f1a9f` remained unchanged.
+
+**Next checkpoint486:** read and prove the actual native stack owner at `SP+0x40` on this continuous second-row Ceres path, compare original source producer at `0x128afc..0x128b00`, and only execute `0x128e90` onward when pointer identity and object lifetime can be established. [Checkpoint450](../checkpoint450/README.md) identified the source-selected vtable `0x3fe0b8` and original parameter-block size template `[4,4,2,1]` on an earlier bounded *first-row* path; those results are not automatically assumed on the present second-row native VM. This checkpoint confirms a bare owner constructor, **not a second registered residual**, complete Ceres numeric optimization, Android Bionic allocation/free parity, exposure/brightness balancing or panorama pixel equality.
