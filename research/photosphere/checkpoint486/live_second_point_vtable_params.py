@@ -12,6 +12,9 @@ rodata 0x620f0, and the previous original stack-producer opcodes
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -226,7 +229,34 @@ def source_original_second_point_vtable_params_486(
         owner_writes,parameter_writes)
     assert {w["pc"] for w in owner_writes}=={"0x128e98","0x128ea0"}
     assert {w["pc"] for w in parameter_writes}=={"0x128eb4"}
+    second_wrapper_487=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES487")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==STOP
+        assert uc.reg_read(UC_ARM64_REG_X0)==0
+        assert params_ptr
+        source487=(Path(__file__).resolve().parents[1]/
+                   "checkpoint487/live_second_residual_wrapper_branch.py")
+        spec487=spec_from_file_location(
+            "photosphere_original_second_residual_wrapper487",source487)
+        assert spec487 and spec487.loader
+        module487=module_from_spec(spec487)
+        spec487.loader.exec_module(module487)
+        second_wrapper_487=module487.source_original_second_residual_wrapper_branch_487(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            second_owner_pointer=second_owner_pointer,
+            second_param_sizes_pointer=params_ptr,
+            second_huber_pointer=second_huber_pointer,
+            second_cost_data_pointer=second_cost_data_pointer,
+            original_row_pointer=original_row_pointer,
+            protected_snapshots=protected_snapshots)
+        assert second_wrapper_487["source_original_branch_native_executed"]
+        assert second_wrapper_487["source_original_second_registration_call_not_executed"]
+        assert second_wrapper_487["source_original_predecessor_bytes_retained"]
     return {
+        "original_source_487_second_residual_wrapper_probe":second_wrapper_487,
         "checkpoint":486,
         "original_source_wiring_entry":hex(BEGIN),
         "original_source_wiring_parent_stop":hex(STOP),
