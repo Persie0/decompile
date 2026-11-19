@@ -8,6 +8,9 @@ Only inherited host malloc substitution, no synthetic Ceres writes.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -187,7 +190,31 @@ def source_original_second_point_owner_constructor_485(
     assert owner_writes
     assert all(CTOR<=int(w["pc"],16)<=CTOR_RET for w in owner_writes),(
         "checkpoint485 non-native constructor mutated owner",owner_writes)
+    native_wiring_486=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES486")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==STOP
+        assert owner and uc.reg_read(UC_ARM64_REG_X28)==owner
+        source486=(Path(__file__).resolve().parents[1]/
+                   "checkpoint486/live_second_point_vtable_params.py")
+        spec486=spec_from_file_location(
+            "photosphere_original_second_owner_wiring486",source486)
+        assert spec486 and spec486.loader
+        module486=module_from_spec(spec486)
+        spec486.loader.exec_module(module486)
+        native_wiring_486=module486.source_original_second_point_vtable_params_486(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            second_owner_pointer=owner,
+            second_huber_pointer=second_huber_pointer,
+            second_cost_data_pointer=second_cost_data_pointer,
+            original_row_pointer=original_row_pointer,
+            protected_snapshots=protected_snapshots)
+        assert native_wiring_486["original_source_second_owner_native_wiring_executed"]
+        assert native_wiring_486["original_source_second_owner_cost_data_preserved"]
     return {
+        "original_source_486_second_owner_vtable_params_probe":native_wiring_486,
         "checkpoint":485,
         "original_source_second_owner_start":hex(BEGIN),
         "original_source_second_owner_allocator_callsite":hex(MALLOC_BL),
