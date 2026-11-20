@@ -9,6 +9,9 @@ registration or Bionic allocator parity.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -204,7 +207,32 @@ def source_original_second_residual_ceres_entry_488(
         protected_writes)
     assert all(solver_sp-0xd0<=int(w["address"],16)<solver_sp
                for w in writes),("checkpoint488 source wrote outside call frame",writes)
+    source_scratch_489=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES489")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==NEXT_ALLOC
+        source489=(Path(__file__).resolve().parents[1]/
+                   "checkpoint489/live_second_residual_scratch_copy.py")
+        spec489=spec_from_file_location(
+            "photosphere_original_second_ceres_scratch489",source489)
+        assert spec489 and spec489.loader
+        module489=module_from_spec(spec489)
+        spec489.loader.exec_module(module489)
+        source_scratch_489=module489.source_original_second_residual_scratch_copy_489(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            second_owner_pointer=second_owner_pointer,
+            second_param_sizes_pointer=second_param_sizes_pointer,
+            second_huber_pointer=second_huber_pointer,
+            second_cost_data_pointer=second_cost_data_pointer,
+            original_row_pointer=original_row_pointer,
+            protected_snapshots=protected_snapshots)
+        assert source_scratch_489["source_original_second_source_copy_byte_exact"]
+        assert source_scratch_489["source_original_second_existing_first_residual_retained"]
+        assert source_scratch_489["source_original_second_sort_not_executed"]
     return {
+        "original_source_489_second_scratch_copy_probe":source_scratch_489,
         "checkpoint":488,
         "source_original_second_callsite":hex(CALL),
         "source_original_second_thunk_entry":hex(THUNK),
