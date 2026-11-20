@@ -222,6 +222,13 @@ def source_original_second_residual_wrapper_branch_487(
         owner_writes,stack_writes)
     assert len(writes)==10
     assert all(0x128db4<=int(w["pc"],16)<=0x128e00 for w in writes)
+    # Preserve exact checkpoint487 call-boundary register evidence before
+    # opt-in checkpoint488 source execution repurposes X24 and X0-X4.
+    index_at_registration_call=uc.reg_read(UC_ARM64_REG_X24)
+    registration_call_args=[hex(uc.reg_read(r)) for r in (
+        UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
+        UC_ARM64_REG_X3,UC_ARM64_REG_X4)]
+    assert index_at_registration_call==index_before+1
     second_registration_entry_488=None
     if os.environ.get("PHOTOSPHERE_FOURTH_CERES488")=="1":
         assert uc.reg_read(UC_ARM64_REG_PC)==CALL
@@ -270,16 +277,13 @@ def source_original_second_residual_wrapper_branch_487(
         "source_original_problem_wrapper_pimpl_pointer":hex(source_problem_owner),
         "source_original_second_point_index_before":index_before,
         "source_original_second_point_index_at_call":
-            uc.reg_read(UC_ARM64_REG_X24),
+            index_at_registration_call,
         "source_original_parameter_pointer_array_before":
             parameter_stack_before.hex(),
         "source_original_parameter_pointer_array_after":
             struct.pack("<4Q",*ptrs).hex(),
         "source_original_parameter_pointer_array_native_rebuilt":True,
-        "source_original_call_args_x0_x4":[
-            hex(uc.reg_read(r)) for r in
-            (UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
-             UC_ARM64_REG_X3,UC_ARM64_REG_X4)],
+        "source_original_call_args_x0_x4":registration_call_args,
         "source_original_native_pc_trace":[hex(v) for v in trace],
         "source_original_native_opcode_trace":opcodes,
         "source_original_native_write_trace":writes,
