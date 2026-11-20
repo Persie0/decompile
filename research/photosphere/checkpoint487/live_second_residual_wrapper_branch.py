@@ -10,6 +10,9 @@ The prior original Android malloc/free remain inherited host substitutes.
 """
 import hashlib
 import struct
+import os
+from pathlib import Path
+from importlib.util import spec_from_file_location,module_from_spec
 from capstone import Cs,CS_ARCH_ARM64,CS_MODE_ARM
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
 from unicorn.arm64_const import (
@@ -219,7 +222,39 @@ def source_original_second_residual_wrapper_branch_487(
         owner_writes,stack_writes)
     assert len(writes)==10
     assert all(0x128db4<=int(w["pc"],16)<=0x128e00 for w in writes)
+    # Preserve exact checkpoint487 call-boundary register evidence before
+    # opt-in checkpoint488 source execution repurposes X24 and X0-X4.
+    index_at_registration_call=uc.reg_read(UC_ARM64_REG_X24)
+    registration_call_args=[hex(uc.reg_read(r)) for r in (
+        UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
+        UC_ARM64_REG_X3,UC_ARM64_REG_X4)]
+    assert index_at_registration_call==index_before+1
+    second_registration_entry_488=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES488")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==CALL
+        source488=(Path(__file__).resolve().parents[1]/
+                   "checkpoint488/live_second_residual_ceres_entry.py")
+        spec488=spec_from_file_location(
+            "photosphere_original_second_residual_entry488",source488)
+        assert spec488 and spec488.loader
+        module488=module_from_spec(spec488)
+        spec488.loader.exec_module(module488)
+        second_registration_entry_488=module488.source_original_second_residual_ceres_entry_488(
+            vm,solver_sp,pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            second_owner_pointer=second_owner_pointer,
+            second_param_sizes_pointer=second_param_sizes_pointer,
+            second_huber_pointer=second_huber_pointer,
+            second_cost_data_pointer=second_cost_data_pointer,
+            original_row_pointer=original_row_pointer,
+            protected_snapshots=protected_snapshots)
+        assert second_registration_entry_488["source_original_second_native_entry_executed"]
+        assert second_registration_entry_488["source_original_second_native_scratch_allocator_unexecuted"]
+        assert second_registration_entry_488["source_original_second_existing_first_residual_retained"]
     return {
+        "original_source_488_second_residual_ceres_entry_probe":second_registration_entry_488,
         "checkpoint":487,
         "source_original_branch_entry":hex(BRANCH),
         "source_original_branch_source_x0_null":True,
@@ -242,16 +277,13 @@ def source_original_second_residual_wrapper_branch_487(
         "source_original_problem_wrapper_pimpl_pointer":hex(source_problem_owner),
         "source_original_second_point_index_before":index_before,
         "source_original_second_point_index_at_call":
-            uc.reg_read(UC_ARM64_REG_X24),
+            index_at_registration_call,
         "source_original_parameter_pointer_array_before":
             parameter_stack_before.hex(),
         "source_original_parameter_pointer_array_after":
             struct.pack("<4Q",*ptrs).hex(),
         "source_original_parameter_pointer_array_native_rebuilt":True,
-        "source_original_call_args_x0_x4":[
-            hex(uc.reg_read(r)) for r in
-            (UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,
-             UC_ARM64_REG_X3,UC_ARM64_REG_X4)],
+        "source_original_call_args_x0_x4":registration_call_args,
         "source_original_native_pc_trace":[hex(v) for v in trace],
         "source_original_native_opcode_trace":opcodes,
         "source_original_native_write_trace":writes,
