@@ -9,6 +9,7 @@ memmove implementations remain explicitly host-substituted. Stop before
 """
 import hashlib
 import struct
+import os
 from pathlib import Path
 from importlib.util import spec_from_file_location,module_from_spec
 from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
@@ -176,7 +177,35 @@ def source_original_second_residual_scratch_copy_489(
             hex(p))
     assert not protected_writes,(
         "checkpoint489 scratch copy wrote protected memory",protected_writes)
+    copied_at_489_stop=bytes(uc.mem_read(scratch,32))
+    assert copied_at_489_stop==args
+    native_sort_490=None
+    if os.environ.get("PHOTOSPHERE_FOURTH_CERES490")=="1":
+        assert uc.reg_read(UC_ARM64_REG_PC)==NEXT_SORT
+        source490=(Path(__file__).resolve().parents[1]/
+                   "checkpoint490/live_second_residual_four_pointer_sort.py")
+        spec490=spec_from_file_location(
+            "photosphere_second_original_four_pointer_sort490",source490)
+        assert spec490 and spec490.loader
+        module490=module_from_spec(spec490)
+        spec490.loader.exec_module(module490)
+        native_sort_490=module490.source_original_second_residual_four_pointer_sort_490(
+            vm,solver_sp,scratch_pointer=scratch,
+            source_parameter_bytes=args,
+            pimpl_pointer=pimpl_pointer,
+            first_node_pointer=first_node_pointer,
+            loss_node_pointer=loss_node_pointer,
+            cost_owner=cost_owner,loss_owner=loss_owner,
+            second_owner_pointer=second_owner_pointer,
+            second_param_sizes_pointer=second_param_sizes_pointer,
+            second_huber_pointer=second_huber_pointer,
+            second_cost_data_pointer=second_cost_data_pointer,
+            original_row_pointer=original_row_pointer,
+            protected_snapshots=protected_snapshots)
+        assert native_sort_490["source_original_second_sort_byte_exact"]
+        assert native_sort_490["source_original_first_residual_and_parameter_trees_unchanged"]
     return {
+        "original_source_490_second_four_pointer_sort_probe":native_sort_490,
         "checkpoint":489,
         "source_original_second_scratch_entry":hex(ENTRY),
         "source_original_second_scratch_allocator_import":hex(HOST_MALLOC),
@@ -187,7 +216,7 @@ def source_original_second_residual_scratch_copy_489(
         "source_original_second_native_parameter_pointer_sha256":
             hashlib.sha256(args).hexdigest(),
         "source_original_second_native_copied_bytes":
-            bytes(uc.mem_read(scratch,32)).hex(),
+            copied_at_489_stop.hex(),
         "source_original_second_native_source_pcs":inner["source_original_source_pcs"],
         "source_original_second_native_source_import_events":source_events,
         "source_original_second_native_source_memmove_bl_executed":True,
