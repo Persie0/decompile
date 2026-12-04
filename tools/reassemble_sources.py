@@ -21,6 +21,11 @@ ARCHIVES = [
         "google-camera-8.8.225.510547499.09-jadx-sources.zip",
         "e3893733c41acc88442424bd6649a51f62f6ad0fcc176b78c155500ccbfd0b65",
     ),
+    (
+        ROOT / "decompiled" / "lidl-plus" / "17.14.7",
+        "lidl-plus-17.14.7-jadx-sources.zip",
+        "e6a3a4c4a73d0d5d1b2f9c9d0c789e4c5e0d93c6ef935aaf21fa83ca84ddaf8d",
+    ),
 ]
 
 for folder, output_name, expected_sha256 in ARCHIVES:
