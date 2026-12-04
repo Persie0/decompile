@@ -1,0 +1,120 @@
+name: Archive Lidl Plus 17.14.7 JADX sources
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/decode-lidl-17.14.7.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lidl-decompile
+  cancel-in-progress: false
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download verified inputs
+        run: |
+          set -euxo pipefail
+          curl -Lf --retry 3 -o "$RUNNER_TEMP/jadx.zip" 'https://github.com/skylot/jadx/releases/download/v1.5.6/jadx-1.5.6.zip'
+          echo "545ea2be9c242511bc145755cf4bda2485ade42966e096f8b4d3da2a230e8974  $RUNNER_TEMP/jadx.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/jadx.zip" -d "$RUNNER_TEMP/jadx"
+          curl -Lf --retry 3 -o "$RUNNER_TEMP/lidl.apk" 'https://github.com/Persie0/decompile/releases/download/lidls/Lidl.Plus.ver.17.14.7.build.1470410282.apk'
+          echo "f5edc4f84d6e3395ae35c25d210e31cb5444becd0c826b1cc24bc8b1389b7b6a  $RUNNER_TEMP/lidl.apk" | sha256sum -c -
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          test -x "$AAPT"
+          "$AAPT" dump badging "$RUNNER_TEMP/lidl.apk" > "$RUNNER_TEMP/lidl-badging.txt"
+          grep "^package:" "$RUNNER_TEMP/lidl-badging.txt" | grep "name='com.lidl.eci.lidlplus'" | grep "versionCode='1470410282'" | grep "versionName='17.14.7'"
+      - name: Decode source only
+        run: |
+          set -euxo pipefail
+          rc=0
+          "$RUNNER_TEMP/jadx/bin/jadx" --no-res --deobf -d "$RUNNER_TEMP/decoded" "$RUNNER_TEMP/lidl.apk" || rc=$?
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 3 ]; then exit "$rc"; fi
+          test -n "$(find "$RUNNER_TEMP/decoded/sources" -name '*.java' -print -quit)"
+          echo "$rc" > "$RUNNER_TEMP/jadx-exit.txt"
+      - name: Create split archive and register it
+        run: |
+          set -euxo pipefail
+          python3 - <<'PY'
+          import hashlib, os, pathlib, re, zipfile
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          source = tmp / "decoded/sources"
+          archive = tmp / "lidl-plus-17.14.7-jadx-sources.zip"
+          files = sorted(p for p in source.rglob("*") if p.is_file())
+          with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as out:
+              for path in files:
+                  info = zipfile.ZipInfo("sources/" + path.relative_to(source).as_posix(), (1980, 1, 1, 0, 0, 0))
+                  info.compress_type = zipfile.ZIP_DEFLATED
+                  out.writestr(info, path.read_bytes())
+          data = archive.read_bytes()
+          digest = hashlib.sha256(data).hexdigest()
+          folder = pathlib.Path("decompiled/lidl-plus/17.14.7")
+          folder.mkdir(parents=True, exist_ok=True)
+          for part in folder.glob("part-*"):
+              part.unlink()
+          chunk_size = 480 * 1024
+          for i, offset in enumerate(range(0, len(data), chunk_size)):
+              (folder / f"part-{i:04d}").write_bytes(data[offset:offset + chunk_size])
+          script = pathlib.Path("tools/reassemble_sources.py")
+          old = script.read_text()
+          entry = (
+              '    (\n'
+              '        ROOT / "decompiled" / "lidl-plus" / "17.14.7",\n'
+              '        "lidl-plus-17.14.7-jadx-sources.zip",\n'
+              f'        "{digest}",\n'
+              '    ),\n'
+          )
+          pattern = r'    \(\n        ROOT / "decompiled" / "lidl-plus" / "17\.14\.7",\n.*?    \),\n'
+          old = re.sub(pattern, "", old, flags=re.S)
+          marker = "]\n\nfor folder, output_name, expected_sha256 in ARCHIVES:"
+          if old.count(marker) != 1:
+              raise SystemExit("Cannot locate archive registry")
+          script.write_text(old.replace(marker, entry + marker))
+          count = sum(p.suffix == ".java" for p in files)
+          chunks = len(list(folder.glob("part-*")))
+          rc = (tmp / "jadx-exit.txt").read_text().strip()
+          readme = folder.parent / "README.md"
+          readme.write_text(
+              "# Lidl Plus decompiled sources\n\n"
+              "Source-only approximate JADX output for Lidl Plus 17.14.7 (1470410282).\n\n"
+              "- Package: com.lidl.eci.lidlplus\n"
+              "- APK SHA-256: f5edc4f84d6e3395ae35c25d210e31cb5444becd0c826b1cc24bc8b1389b7b6a\n"
+              "- JADX: 1.5.6, automatic deobfuscation enabled\n"
+              f"- Java files: {count}\n"
+              f"- JADX exit code: {rc}\n"
+              f"- Archive chunks: {chunks}, at most 480 KiB each\n"
+              f"- ZIP bytes: {len(data)}\n"
+              f"- ZIP SHA-256: {digest}\n\n"
+              "Reassemble with `python3 tools/reassemble_sources.py` from the repository root.\n"
+          )
+          root_readme = pathlib.Path("README.md")
+          doc = root_readme.read_text()
+          bullet = "- **Lidl Plus 17.14.7** — split source archive under [decompiled/lidl-plus](decompiled/lidl-plus)."
+          if bullet not in doc:
+              marker = "\nReconstruct all archived source ZIPs"
+              if marker not in doc:
+                  raise SystemExit("Cannot locate README archive list")
+              root_readme.write_text(doc.replace(marker, bullet + "\n" + marker, 1))
+          PY
+          python3 tools/reassemble_sources.py
+      - name: Commit archive and metadata
+        run: |
+          set -euxo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- decompiled/lidl-plus README.md tools/reassemble_sources.py
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Archive Lidl Plus 17.14.7 JADX sources'
+          git push origin HEAD:main
